@@ -1339,6 +1339,8 @@
   game_alt:
   alias:
   - HMWR
+  tag:
+  - AI Generated
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
@@ -1661,6 +1663,7 @@
   tag:
   - Multiplayer
   - Level Editor
+  - AI Generated
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
