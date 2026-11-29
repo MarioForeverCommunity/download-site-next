@@ -462,10 +462,13 @@ const bbcodeTitle = (block) => {
   return `[align=center]${line}[/align]`;
 };
 
+// Discuz! 无法正确加载 URL 中含单引号的图片，需转为百分号编码
+const escapeBbcodeImageUrl = (url) => url.replace(/'/g, '%27');
+
 const renderBbcodeBlock = (block) => {
   const parts = [bbcodeTitle(block)];
   if (block.image) {
-    parts.push(`[align=center][img]${block.image}[/img][/align]`);
+    parts.push(`[align=center][img]${escapeBbcodeImageUrl(block.image)}[/img][/align]`);
   }
   if (block.links.length > 0) {
     const items = block.links
@@ -556,7 +559,7 @@ writeFileSync(
 );
 writeFileSync(
   bbcodeFile,
-  renderSections(
+  `[align=center][size=5][b]本月新作[/b][/size][/align]\n` + renderSections(
     sections,
     {
       block: renderBbcodeBlock,
