@@ -533,7 +533,7 @@
     swf: Super Mario Playgrounds 2.swf
     zip: Super Mario Playgrounds 2.zip
 - name: Super Mario Shooten
-  type: flash
+  type: mario
   software: mmf
   genre:
   - Multiplayer
@@ -544,18 +544,15 @@
   - '2003 ver, 2017 re-release':
       year: 2017
       installer: Super Mario Shooten (2003 version, 2017 re-release) (English).exe
-      portable:
-        zip: Super Mario Shooten (2003 version, 2017 re-release) (English).zip
+      portable: Super Mario Shooten (2003 version, 2017 re-release) (English).zip
   - '2011':
       year: 2011
       installer: Super Mario Shooten (with toolbar).exe
-      portable:
-        exe: Super Mario Shooten (2011).exe
-  - '2003':
+      portable: Super Mario Shooten (2011).exe
+  - 2003 (Polish):
       year: 2003
       installer: Super Mario Shooten (2003) (Polish).exe
-      portable:
-        zip: Super Mario Shooten (2003) (Polish).zip
+      portable: Super Mario Shooten (2003) (Polish).zip
 - name: Super Mario Starshine
   type: flash
   genre:
@@ -585,7 +582,9 @@
         exe: Super Mario The Curibo Shoe (2011).exe
         swf: Super Mario The Curibo Shoe.swf
 - name: Super Mario The Tag Play
-  type: flash
+  alias:
+  - Super Mario Berek Bross
+  type: mario
   software: mmf
   genre:
   - Multiplayer
@@ -593,21 +592,21 @@
   - en
   - pl
   ver:
-  - '2017':
+  - '2017 (Polish)':
       year: 2017
       installer: Super Mario The Tag Play (2017) (Polish).exe
-      portable:
-        zip: Super Mario The Tag Play (2017) (Polish).zip
+      portable: Super Mario The Tag Play (2017) (Polish).zip
   - '2011':
       year: 2011
       installer: Super Mario The Tag Play (2011, with toolbar).exe
-      portable:
-        exe: Super Mario The Tag Play (2011).exe
+      portable: Super Mario The Tag Play (2011).exe
   - '2006':
       year: 2006
       installer: Super Mario The Tag Play (2006).exe
-      portable:
-        zip: Super Mario The Tag Play (2006).zip
+      portable: Super Mario The Tag Play (2006).zip
+  - 2003 (Polish):
+      year: 2003
+      portable: Super Mario Berek Bross.zip
 - name: Super Mario Underwater
   type: flash
   genre:
