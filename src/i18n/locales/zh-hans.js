@@ -36,6 +36,8 @@ export default {
       catalogs: "目录",
       elsewhere: "社区站点",
       menu: "菜单",
+      collapseRail: "收起侧边栏",
+      expandRail: "展开侧边栏",
       aboutSite: "关于本站",
       sourceCode: "本站源码",
       siteStatus: "网站状态",

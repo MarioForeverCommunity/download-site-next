@@ -216,6 +216,34 @@ const docOpen = ref(false);
 const rootRef = ref(null);
 // Narrow screens collapse the rail into a toggleable panel.
 const railOpen = ref(false);
+const railModeChanging = ref(false);
+let railModeChangeFrame = null;
+
+// ── desktop rail collapse ────────────────────────────────────
+// On desktop the rail can switch to a compact icon-only navigation strip. The
+// brand mark and icon-bearing destinations stay available; mobile ignores this
+// presentation choice and continues to use the full-width drawer. The choice is
+// remembered so it survives page switches and reloads.
+const RAIL_COLLAPSED_KEY = "railCollapsed";
+
+function readRailCollapsed() {
+  try {
+    return localStorage.getItem(RAIL_COLLAPSED_KEY) === "1";
+  } catch (_e) {
+    // Private mode / disabled storage: start expanded.
+    return false;
+  }
+}
+
+const railCollapsed = ref(readRailCollapsed());
+
+watch(railCollapsed, (value) => {
+  try {
+    localStorage.setItem(RAIL_COLLAPSED_KEY, value ? "1" : "0");
+  } catch (_e) {
+    // Ignore: the collapse still applies for this page view.
+  }
+});
 
 // The catalog's results bar sticks directly beneath the topbar. On a phone the
 // topbar wraps to two rows (title + actions, then the two searches) and doc
@@ -337,9 +365,30 @@ const languageLabel = computed(() => localeInfo(displayLocale.value).name);
 // navigation already shows. Simplified titles are already short, and desktop
 // always gets the full title.
 const isNarrow = ref(false);
+const isIconRail = computed(() => railCollapsed.value
+  && !isNarrow.value
+  && typeof window !== "undefined"
+  && window.innerWidth > 860);
 
 function updateNarrow() {
-  isNarrow.value = window.innerWidth <= 860;
+  const narrow = window.innerWidth <= 860;
+  if (isNarrow.value !== narrow) {
+    // Suppress the rail's own width transition for one painted frame. The root
+    // grid animates directly to the new track size instead of interpolating the
+    // rail from 244px to 208px after the layout switch.
+    railModeChanging.value = true;
+    if (railModeChangeFrame !== null) cancelAnimationFrame(railModeChangeFrame);
+    railModeChangeFrame = requestAnimationFrame(() => {
+      railModeChangeFrame = requestAnimationFrame(() => {
+        railModeChanging.value = false;
+        railModeChangeFrame = null;
+      });
+    });
+  }
+  // When the phone drawer crosses into the desktop layout, close it so its
+  // scroll lock and Android back guard cannot outlive the overlay.
+  if (!narrow && railOpen.value) railOpen.value = false;
+  isNarrow.value = narrow;
 }
 
 const pageTitle = computed(() => {
@@ -408,6 +457,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateNarrow);
   window.removeEventListener("scroll", updateBackToTop);
   if (topbarObserver) topbarObserver.disconnect();
+  if (railModeChangeFrame !== null) cancelAnimationFrame(railModeChangeFrame);
 });
 
 watch(showChangelog, (open) => {
@@ -419,7 +469,7 @@ watch(showChangelog, (open) => {
   <div
     ref="rootRef"
     class="nx-root"
-    :class="{ 'rail-open': railOpen }"
+    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging }"
   >
     <!-- Scrim for the phone-only rail drawer: covers the page, dims it and
          takes the clicks that would otherwise reach the content behind. -->
@@ -439,112 +489,126 @@ watch(showChangelog, (open) => {
       class="nx-rail"
       @click="onRailClick"
     >
-      <a
-        class="nx-rail-brand"
-        href="./"
-      >
-        <img
-          :src="brandLogoSrc"
-          alt="Mario Forever"
-        />
-        <span class="nx-rail-brand-text">{{ t("app.brandText") }}</span>
-      </a>
-
-      <nav class="nx-rail-group">
-        <div class="nx-rail-title">{{ t("shell.catalogs") }}</div>
+      <!-- The compact desktop rail keeps icon-bearing destinations available
+           while their text labels are tucked away. -->
+      <div class="nx-rail-inner">
         <a
-          v-for="item in navEntries"
-          :key="item.id"
-          class="nx-rail-item"
-          :class="{ on: item.id === pageId }"
-          :href="item.link"
-          :aria-current="item.id === pageId ? 'page' : undefined"
+          class="nx-rail-brand"
+          href="./"
         >
-          <span class="nx-rail-icon"><NxIcon :name="NAV_ICONS[item.id] || 'list'" :size="14" /></span>
-          <span>{{ optionLabel(item) }}</span>
+          <img
+            :src="brandLogoSrc"
+            alt="Mario Forever"
+          />
+          <span class="nx-rail-brand-text">{{ t("app.brandText") }}</span>
         </a>
-      </nav>
 
-      <nav class="nx-rail-group">
-        <div class="nx-rail-title">{{ t("shell.elsewhere") }}</div>
-        <a
-          v-for="item in externalLinks"
-          :key="item.link"
-          class="nx-rail-item"
-          :href="item.link"
-          target="_blank"
-          rel="noopener"
-        >
-          <span>{{ newLabel(item) }}</span>
-        </a>
-      </nav>
+        <nav class="nx-rail-group">
+          <div class="nx-rail-title">{{ t("shell.catalogs") }}</div>
+          <a
+            v-for="item in navEntries"
+            :key="item.id"
+            class="nx-rail-item"
+            :class="{ on: item.id === pageId }"
+            :href="item.link"
+            :aria-current="item.id === pageId ? 'page' : undefined"
+            :aria-label="optionLabel(item)"
+            :title="isIconRail ? optionLabel(item) : undefined"
+          >
+            <span class="nx-rail-icon"><NxIcon :name="NAV_ICONS[item.id] || 'list'" :size="isIconRail ? 18 : 14" /></span>
+            <span>{{ optionLabel(item) }}</span>
+          </a>
+        </nav>
 
-      <!-- Site-level entries use the same row style as the catalog and
+        <nav class="nx-rail-group nx-rail-external">
+          <div class="nx-rail-title">{{ t("shell.elsewhere") }}</div>
+          <a
+            v-for="item in externalLinks"
+            :key="item.link"
+            class="nx-rail-item"
+            :href="item.link"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>{{ newLabel(item) }}</span>
+          </a>
+        </nav>
+
+        <!-- Site-level entries use the same row style as the catalog and
            external groups above. -->
-      <nav class="nx-rail-group nx-rail-meta">
-        <a
-          class="nx-rail-item"
-          :class="{ on: pageId === 'about' }"
-          href="./about.html"
-          :aria-current="pageId === 'about' ? 'page' : undefined"
-        >
-          <span class="nx-rail-icon"><NxIcon name="mail" :size="14" /></span>
-          <span>{{ t("shell.aboutSite") }}</span>
-        </a>
-        <button
-          type="button"
-          class="nx-rail-item"
-          @click="showChangelog = true"
-        >
-          <span class="nx-rail-icon"><NxIcon name="history" :size="14" /></span>
-          <span>{{ t("shell.changelog") }}</span>
-        </button>
-        <a
-          class="nx-rail-item"
-          href="https://github.com/MarioForeverCommunity/download-site-next"
-          target="_blank"
-          rel="noopener"
-        >
-          <span class="nx-rail-icon"><NxIcon name="github" :size="14" /></span>
-          <span>{{ t("shell.sourceCode") }}</span>
-        </a>
-        <!-- The status page is a Simplified-Chinese service, so every other rail
+        <nav class="nx-rail-group nx-rail-meta">
+          <a
+            class="nx-rail-item"
+            :class="{ on: pageId === 'about' }"
+            href="./about.html"
+            :aria-current="pageId === 'about' ? 'page' : undefined"
+            :aria-label="t('shell.aboutSite')"
+            :title="isIconRail ? t('shell.aboutSite') : undefined"
+          >
+            <span class="nx-rail-icon"><NxIcon name="mail" :size="isIconRail ? 18 : 14" /></span>
+            <span>{{ t("shell.aboutSite") }}</span>
+          </a>
+          <button
+            type="button"
+            class="nx-rail-item"
+            :aria-label="t('shell.changelog')"
+            :title="isIconRail ? t('shell.changelog') : undefined"
+            @click="showChangelog = true"
+          >
+            <span class="nx-rail-icon"><NxIcon name="history" :size="isIconRail ? 18 : 14" /></span>
+            <span>{{ t("shell.changelog") }}</span>
+          </button>
+          <a
+            class="nx-rail-item"
+            href="https://github.com/MarioForeverCommunity/download-site-next"
+            target="_blank"
+            rel="noopener"
+            :aria-label="t('shell.sourceCode')"
+            :title="isIconRail ? t('shell.sourceCode') : undefined"
+          >
+            <span class="nx-rail-icon"><NxIcon name="github" :size="isIconRail ? 18 : 14" /></span>
+            <span>{{ t("shell.sourceCode") }}</span>
+          </a>
+          <!-- The status page is a Simplified-Chinese service, so every other rail
              (Traditional Chinese included) omits the entry rather than linking
              to a page in a script the reader does not use. -->
-        <a
-          v-if="isSimplifiedUi"
-          class="nx-rail-item"
-          href="https://status.marioforever.net/"
-          target="_blank"
-          rel="noopener"
-        >
-          <span class="nx-rail-icon"><NxIcon name="info" :size="14" /></span>
-          <span>{{ t("shell.siteStatus") }}</span>
-        </a>
-      </nav>
+          <a
+            v-if="isSimplifiedUi"
+            class="nx-rail-item"
+            href="https://status.marioforever.net/"
+            target="_blank"
+            rel="noopener"
+            :aria-label="t('shell.siteStatus')"
+            :title="isIconRail ? t('shell.siteStatus') : undefined"
+          >
+            <span class="nx-rail-icon"><NxIcon name="info" :size="isIconRail ? 18 : 14" /></span>
+            <span>{{ t("shell.siteStatus") }}</span>
+          </a>
+        </nav>
 
-      <div class="nx-rail-foot">
-        <!-- Every interface except Simplified Chinese shows this notice here;
+        <div class="nx-rail-foot">
+          <!-- Every interface except Simplified Chinese shows this notice here;
              Traditional Chinese reads Simplified data but presents the
              international wording, so it needs the footer line back. -->
-        <p
-          v-if="!isSimplifiedUi"
-          class="nx-rail-legal"
-        >
-          {{ t("app.legal") }}
-        </p>
-        <span class="nx-rail-foot-meta">
-          {{ siteVersion }}<template v-if="commitUrl">
-            (<a
-              class="nx-rail-commit"
-              :href="commitUrl"
-              target="_blank"
-              rel="noopener"
-              :title="t('shell.viewCommit')"
-            >{{ commitShort }}</a>)
-          </template>
-        </span>
-        <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+          <p
+            v-if="!isSimplifiedUi"
+            class="nx-rail-legal"
+          >
+            {{ t("app.legal") }}
+          </p>
+          <span class="nx-rail-foot-meta">
+            {{ siteVersion }}<template v-if="commitUrl">
+              (<a
+                class="nx-rail-commit"
+                :href="commitUrl"
+                target="_blank"
+                rel="noopener"
+                :title="t('shell.viewCommit')"
+              >{{ commitShort }}</a>)
+            </template>
+          </span>
+          <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+        </div>
       </div>
     </aside>
 
@@ -554,6 +618,22 @@ watch(showChangelog, (open) => {
         ref="topbarRef"
         class="nx-topbar"
       >
+        <!-- Desktop-only: toggles the full rail and its icon-only form. The
+             phone menu button below takes over once the rail becomes a drawer. -->
+        <button
+          type="button"
+          class="nx-icon-btn nx-rail-collapse"
+          :aria-expanded="!railCollapsed"
+          :aria-label="railCollapsed ? t('shell.expandRail') : t('shell.collapseRail')"
+          :title="railCollapsed ? t('shell.expandRail') : t('shell.collapseRail')"
+          @click="railCollapsed = !railCollapsed"
+        >
+          <NxIcon
+            name="menu"
+            :size="16"
+          />
+        </button>
+
         <button
           type="button"
           class="nx-icon-btn nx-rail-toggle"

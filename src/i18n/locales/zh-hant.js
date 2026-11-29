@@ -44,6 +44,8 @@ export default {
       catalogs: "目錄",
       elsewhere: "社群網站",
       menu: "選單",
+      collapseRail: "收合側邊欄",
+      expandRail: "展開側邊欄",
       aboutSite: "關於本站",
       sourceCode: "本站原始碼",
       siteStatus: "網站狀態",

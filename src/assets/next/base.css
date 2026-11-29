@@ -46,6 +46,7 @@
   --nx-r: 5px;
   --nx-r-lg: 8px;
   --nx-rail-w: 244px;
+  --nx-rail-collapsed-w: 64px;
   --nx-pane-w: 236px;
   --nx-drawer-w: min(600px, 100vw);
   --nx-shadow-1: 0 1px 2px rgba(23, 24, 26, 0.06);
@@ -233,27 +234,42 @@ body.nx-body select:focus-visible {
      filter pane's tail, the rail footer — were hidden until the bar collapsed. */
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--nx-rail-w) minmax(0, 1fr);
+  transition: grid-template-columns 0.18s ease;
   align-items: stretch;
   background: var(--nx-canvas);
 }
 
 .nx-rail {
   width: var(--nx-rail-w);
-  flex: none;
+  grid-column: 1;
   background: var(--nx-rail);
   border-right: 1px solid var(--nx-line);
   padding: 12px 10px 18px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
   position: sticky;
   top: 0;
   align-self: flex-start;
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
+  /* The desktop collapse shrinks this box under its content; without this the
+     overflow would surface a horizontal scrollbar for the 0.18s slide. */
+  overflow-x: hidden;
   overscroll-behavior: contain;
+}
+
+/* Column layout lives on an inner wrapper so desktop collapsed mode can keep
+   icon-bearing navigation centered in the narrow rail. It still stretches to
+   the rail's height (never shrinks below its content), so the meta group's
+   `margin-top: auto` keeps pinning it to the bottom of the viewport. */
+.nx-rail-inner {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .nx-rail-brand {
@@ -450,7 +466,7 @@ body.nx-body select:focus-visible {
 }
 
 .nx-main {
-  flex: 1;
+  grid-column: 2;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -556,6 +572,90 @@ body.nx-body select:focus-visible {
   .nx-icon-btn.nx-rail-toggle {
     display: inline-flex;
   }
+}
+
+/* Bring both versions of the rail button slightly closer to the topbar edges
+   and their neighbouring title, without shrinking the hit target. */
+.nx-icon-btn.nx-rail-collapse,
+.nx-icon-btn.nx-rail-toggle {
+  margin-inline: -2px;
+}
+
+/* Desktop rail collapse. The button lives in the topbar, and the rail folds to
+   an icon-only navigation strip rather than disappearing or overlaying records.
+   The phone drawer remains a separate, full-width interaction. */
+.nx-icon-btn.nx-rail-collapse {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .nx-icon-btn.nx-rail-collapse {
+    display: inline-flex;
+  }
+
+  .nx-root.rail-collapsed {
+    grid-template-columns: var(--nx-rail-collapsed-w) minmax(0, 1fr);
+  }
+
+  .nx-rail {
+    /* Keep the phone drawer's transform in flight across the breakpoint so it
+       settles into the desktop rail instead of snapping into the layout. */
+    transition:
+      transform 0.2s ease,
+      width 0.18s ease,
+      padding 0.18s ease,
+      border-right-width 0.18s ease;
+  }
+
+  .nx-rail-inner {
+    width: calc(var(--nx-rail-w) - 20px);
+    transition: transform 0.18s ease, opacity 0.18s ease, visibility 0s;
+  }
+
+  .nx-root.rail-collapsed .nx-rail {
+    width: var(--nx-rail-collapsed-w);
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .nx-root.rail-collapsed .nx-rail-inner {
+    width: 100%;
+  }
+
+  .nx-root.rail-collapsed .nx-rail-meta {
+    border-bottom: 0;
+  }
+
+  .nx-root.rail-collapsed .nx-rail-brand,
+  .nx-root.rail-collapsed .nx-rail-title,
+  .nx-root.rail-collapsed .nx-rail-external,
+  .nx-root.rail-collapsed .nx-rail-foot,
+  .nx-root.rail-collapsed .nx-rail-item > span:not(.nx-rail-icon) {
+    display: none;
+  }
+
+  .nx-root.rail-collapsed .nx-rail-item {
+    justify-content: center;
+    gap: 0;
+    min-height: 44px;
+    padding: 8px 0;
+    border-radius: 12px;
+  }
+
+  .nx-root.rail-collapsed .nx-rail-icon {
+    width: 18px;
+    height: 18px;
+    justify-content: center;
+  }
+}
+
+/* The root keeps the same two grid tracks at every breakpoint. The first track
+   animates directly from 0 to the active desktop rail width, so the main area
+   yields once to the target width instead of briefly allocating 244px before
+   settling at 208px. Suppress the rail's own width transition during that mode
+   switch; its off-canvas transform and the grid track stay in sync. */
+.nx-root.rail-mode-changing .nx-rail {
+  transition: transform 0.18s ease;
 }
 
 /* Groups the two search fields. On desktop the wrapper is transparent
@@ -895,6 +995,50 @@ body.nx-body select:focus-visible {
 
 .nx-pane-reset:hover {
   text-decoration: underline;
+}
+
+/* Section header doubles as the collapse toggle: the caret sits right after the
+   title, and the button stretches so the whole header row is clickable. */
+.nx-pane-toggle {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nx-pane-toggle:hover {
+  color: var(--nx-ink);
+}
+
+.nx-pane-caret {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.nx-pane-caret.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+/* Selected-tag count in the section header; the h4's letter-spacing would make
+   the parentheses drift, so it is reset here. */
+.nx-pane-count {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A folded section is just its header, so the header must not leave the 6px
+   body gap above the divider. */
+.nx-pane-section.is-collapsed > h4 {
+  margin-bottom: 0;
 }
 
 /* radio list (region / platform / software / tag groups) */
@@ -3451,6 +3595,16 @@ html .nx-doc .carousel .carousel__next {
   .nx-slide-leave-to {
     transform: none;
   }
+
+  /* The rail collapse is a layout change, not decoration: keep it instant
+     instead of animating the width. */
+  .nx-root,
+  .nx-rail,
+  .nx-rail-inner,
+  .nx-root.rail-collapsed .nx-rail-inner,
+  .nx-root.rail-mode-changing .nx-rail {
+    transition: none;
+  }
 }
 
 /* ── responsive ───────────────────────────────────────────── */
@@ -3526,7 +3680,7 @@ html .nx-doc .carousel .carousel__next {
 
 @media (max-width: 860px) {
   .nx-root {
-    display: block;
+    grid-template-columns: 0 minmax(0, 1fr);
   }
 
   /* The rail collapses into an off-canvas panel opened from the topbar menu

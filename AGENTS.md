@@ -141,7 +141,7 @@ src/pages/<entry>/main.js
 
 ### 6.5 状态与共享层
 
-- localStorage 键：`design`（设计）、`darkMode`（`1`/`0`）、`locale`（新版界面语言，如 `zh-Hans` / `zh-Hant` / `en`）、`language`（旧版语言 `zh` / `en`，由新版同步写入，见第 9 节）、`displayMode`（列表/卡片）、默认排序、`pageSize`（每页条数，`0` = 全部）。新旧版共用，切换设计后保持。
+- localStorage 键：`design`（设计）、`darkMode`（`1`/`0`）、`locale`（新版界面语言，如 `zh-Hans` / `zh-Hant` / `en`）、`language`（旧版语言 `zh` / `en`，由新版同步写入，见第 9 节）、`displayMode`（列表/卡片）、`railCollapsed`（`1`/`0`，新版桌面端完整侧栏 / 64px 图标栏）、默认排序、`pageSize`（每页条数，`0` = 全部）。新旧版共用，切换设计后保持。
 - `src/util/Theme.js` 设置 `html[data-nx-theme]`，并同步 `body.dark` 以兼容旧版；密度不再由用户切换，列表固定紧凑、卡片固定舒适（`initDensity` / `setViewDensity`）。
 - `src/util/next/scrollLock.js`：遮罩打开时锁滚动。**不要**改成 `position: fixed` 或根元素 `overflow: hidden`，那会移走文档滚动容器，导致 sticky 的左栏与顶栏跳位。
 - `src/util/backGuard.js`：两套设计共用，Android 返回键先关闭最上层浮层（栈式，支持详情弹框上叠图片预览）；`src/util/useBackGuard.js` 把 Vue 的弹框开关状态接上守卫，旧版各弹框都通过它注册。它与 router 的 `history.replaceState` 配合，撤哨兵时不要调用 `history.back()`，否则会与路由导航竞争。
@@ -150,6 +150,7 @@ src/pages/<entry>/main.js
 
 - 旧版文件只做最小改动；新版样式必须限定在 `.nx-*` 或 `[data-nx-theme]` 之下，禁止引入作用到裸标签的全局样式。
 - 移动端顶栏与结果栏是 sticky 的；新增浮层要检查层级，`nx-to-top` 等固定按钮在抽屉展开时应隐藏。
+- 移动端视口跨入桌面断点（861px）时，`NxShell` 会关闭左栏抽屉并释放滚动锁 / 返回键守卫；`.nx-root` 始终使用两列网格，断点切换时第一列直接平滑过渡到目标侧栏宽度，主区域同步让位，避免先按 244px 再调整到 208px。桌面手动折叠是完整侧栏与 64px 图标栏间切换，隐藏站点 Logo、保留有图标的站内导航并移除底部分割线；移动端抽屉不应用该图标栏样式。
 - 手机顶栏标题在**任何非简体界面**（英文 / 波兰语 / 繁中）都取侧栏短标签（`option_zh_hant` / `option_alt` / `option`），简体与桌面端用完整 `title`；引擎页与 MW 资源页的繁体完整标题过长，必须走这条分支。
 - 详情 / 筛选 / 文档抽屉各自负责 `pushBackGuard` + `lockScroll`，卸载时必须释放，否则页面会永久锁滚动或吞掉返回键。
 - 任何 URL 写入都用 `replaceState` 并保留其他查询参数（尤其 `design`），否则分享链接、直达链接或设计选择会丢失。

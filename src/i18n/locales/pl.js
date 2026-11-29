@@ -42,6 +42,8 @@ export default {
       catalogs: "Katalogi",
       elsewhere: "Inne strony",
       menu: "Menu",
+      collapseRail: "Zwiń panel boczny",
+      expandRail: "Rozwiń panel boczny",
       aboutSite: "O stronie",
       sourceCode: "Kod źródłowy",
       siteStatus: "Stan strony",

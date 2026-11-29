@@ -8,7 +8,7 @@
 // Facets are multi-select (values inside one facet are OR-ed) because narrowing
 // a large catalog is rarely a single choice. Tags stay tri-state because
 // "has any of" / "has all of" / "excludes" are genuinely different questions.
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { useI18n } from "../../i18n/index.js";
 
@@ -63,6 +63,20 @@ const text = computed(() => ({
 }));
 
 const catalog = computed(() => props.catalog);
+
+// Section collapse state lives in the pane (not in the catalog) so it resets
+// with the page: a section folded away on one catalog should not hide the same
+// section on the next one.
+const collapsedSections = ref(new Set());
+
+const isCollapsed = (key) => collapsedSections.value.has(key);
+
+function toggleSection(key) {
+  const next = new Set(collapsedSections.value);
+  if (next.has(key)) next.delete(key);
+  else next.add(key);
+  collapsedSections.value = next;
+}
 
 const choiceFacets = computed(() => props.facets.filter((facet) => facet.kind !== "tags"));
 
@@ -130,9 +144,23 @@ function selectSingle(facet, value) {
       v-for="facet in choiceFacets"
       :key="facet.key"
       class="nx-pane-section"
+      :class="{ 'is-collapsed': isCollapsed(facet.key) }"
     >
       <h4>
-        <span>{{ facet.label }}</span>
+        <button
+          type="button"
+          class="nx-pane-toggle"
+          :aria-expanded="!isCollapsed(facet.key)"
+          @click="toggleSection(facet.key)"
+        >
+          <span>{{ facet.label }}</span>
+          <NxIcon
+            class="nx-pane-caret"
+            :class="{ 'is-collapsed': isCollapsed(facet.key) }"
+            name="chevronDown"
+            :size="9"
+          />
+        </button>
         <button
           v-if="facetCount(facet.key)"
           type="button"
@@ -142,78 +170,83 @@ function selectSingle(facet, value) {
       </h4>
 
       <div
-        v-if="facet.as === 'chips'"
-        class="nx-chips"
+        v-show="!isCollapsed(facet.key)"
+        class="nx-pane-body"
       >
-        <button
-          v-for="option in facet.options"
-          :key="option.value"
-          type="button"
-          class="nx-chip"
-          :class="{ 'on-or': isFacetOn(facet.key, option.value) }"
-          :aria-pressed="isFacetOn(facet.key, option.value)"
-          @click="catalog.toggleFacet(facet.key, option.value)"
+        <div
+          v-if="facet.as === 'chips'"
+          class="nx-chips"
         >
-          {{ option.label }}
-          <span
-            v-if="option.count != null"
-            class="nx-chip-n"
-          >{{ option.count }}</span>
-        </button>
-      </div>
-
-      <div
-        v-else
-        class="nx-checks"
-      >
-        <button
-          v-if="!facet.single"
-          type="button"
-          class="nx-check"
-          :class="{ on: !facetCount(facet.key) }"
-          @click="catalog.clearFacet(facet.key)"
-        >
-          <span class="nx-check-box">
-            <NxIcon
-              v-if="!facetCount(facet.key)"
-              name="check"
-              :size="10"
-            />
-          </span>
-          <span>{{ text.all }}</span>
-          <span class="nx-check-count">{{ catalog.total.value }}</span>
-        </button>
-
-        <button
-          v-for="option in facet.options"
-          :key="option.value"
-          type="button"
-          class="nx-check"
-          :class="{ on: isFacetOn(facet.key, option.value) }"
-          @click="facet.single ? selectSingle(facet, option.value) : catalog.toggleFacet(facet.key, option.value)"
-        >
-          <!-- single-choice facets use a radio dot, multi-select use a checkbox -->
-          <span
-            v-if="facet.single"
-            class="nx-radio"
-            :class="{ on: isFacetOn(facet.key, option.value) }"
-          />
-          <span
-            v-else
-            class="nx-check-box"
+          <button
+            v-for="option in facet.options"
+            :key="option.value"
+            type="button"
+            class="nx-chip"
+            :class="{ 'on-or': isFacetOn(facet.key, option.value) }"
+            :aria-pressed="isFacetOn(facet.key, option.value)"
+            @click="catalog.toggleFacet(facet.key, option.value)"
           >
-            <NxIcon
-              v-if="isFacetOn(facet.key, option.value)"
-              name="check"
-              :size="10"
+            {{ option.label }}
+            <span
+              v-if="option.count != null"
+              class="nx-chip-n"
+            >{{ option.count }}</span>
+          </button>
+        </div>
+
+        <div
+          v-else
+          class="nx-checks"
+        >
+          <button
+            v-if="!facet.single"
+            type="button"
+            class="nx-check"
+            :class="{ on: !facetCount(facet.key) }"
+            @click="catalog.clearFacet(facet.key)"
+          >
+            <span class="nx-check-box">
+              <NxIcon
+                v-if="!facetCount(facet.key)"
+                name="check"
+                :size="10"
+              />
+            </span>
+            <span>{{ text.all }}</span>
+            <span class="nx-check-count">{{ catalog.total.value }}</span>
+          </button>
+
+          <button
+            v-for="option in facet.options"
+            :key="option.value"
+            type="button"
+            class="nx-check"
+            :class="{ on: isFacetOn(facet.key, option.value) }"
+            @click="facet.single ? selectSingle(facet, option.value) : catalog.toggleFacet(facet.key, option.value)"
+          >
+            <!-- single-choice facets use a radio dot, multi-select use a checkbox -->
+            <span
+              v-if="facet.single"
+              class="nx-radio"
+              :class="{ on: isFacetOn(facet.key, option.value) }"
             />
-          </span>
-          <span>{{ option.label }}</span>
-          <span
-            v-if="option.count != null"
-            class="nx-check-count"
-          >{{ option.count }}</span>
-        </button>
+            <span
+              v-else
+              class="nx-check-box"
+            >
+              <NxIcon
+                v-if="isFacetOn(facet.key, option.value)"
+                name="check"
+                :size="10"
+              />
+            </span>
+            <span>{{ option.label }}</span>
+            <span
+              v-if="option.count != null"
+              class="nx-check-count"
+            >{{ option.count }}</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -221,9 +254,23 @@ function selectSingle(facet, value) {
     <section
       v-if="showDate"
       class="nx-pane-section"
+      :class="{ 'is-collapsed': isCollapsed('date') }"
     >
       <h4>
-        <span>{{ text.date }}</span>
+        <button
+          type="button"
+          class="nx-pane-toggle"
+          :aria-expanded="!isCollapsed('date')"
+          @click="toggleSection('date')"
+        >
+          <span>{{ text.date }}</span>
+          <NxIcon
+            class="nx-pane-caret"
+            :class="{ 'is-collapsed': isCollapsed('date') }"
+            name="chevronDown"
+            :size="9"
+          />
+        </button>
         <button
           v-if="catalog.hasDateFilter.value"
           type="button"
@@ -232,76 +279,81 @@ function selectSingle(facet, value) {
         >{{ text.reset }}</button>
       </h4>
 
-      <div class="nx-seg">
-        <button
-          type="button"
-          :class="{ on: !isRangeMode }"
-          @click="catalog.setDateMode('year')"
-        >{{ text.byYear }}</button>
-        <button
-          type="button"
-          :class="{ on: isRangeMode }"
-          @click="catalog.setDateMode('range')"
-        >{{ text.byRange }}</button>
-      </div>
-
-      <!-- years as multi-select chips: a 14-row radio list would bury the
-           filters below it, and several years are often wanted at once -->
       <div
-        v-if="!isRangeMode"
-        class="nx-chips"
+        v-show="!isCollapsed('date')"
+        class="nx-pane-body"
       >
-        <button
-          v-for="year in catalog.yearOptions.value"
-          :key="year"
-          type="button"
-          class="nx-chip"
-          :class="{ 'on-or': (catalog.filterYears.value || []).includes(year) }"
-          :aria-pressed="(catalog.filterYears.value || []).includes(year)"
-          @click="catalog.toggleYear(year)"
-        >
-          {{ year }}
-          <span class="nx-chip-n">{{ catalog.yearCounts.value.get(year) || 0 }}</span>
-        </button>
-      </div>
-
-      <div
-        v-else
-        class="nx-daterange"
-      >
-        <div class="nx-daterange-row">
-          <label :for="`nx-from-${catalog.uid}`">{{ text.from }}</label>
-          <input
-            :id="`nx-from-${catalog.uid}`"
-            class="nx-date"
-            type="date"
-            :min="catalog.dateBounds.value.min"
-            :max="catalog.dateBounds.value.max"
-            :value="catalog.rangeFrom.value"
-            @input="onFromInput"
-          />
-        </div>
-        <div class="nx-daterange-row">
-          <label :for="`nx-to-${catalog.uid}`">{{ text.to }}</label>
-          <input
-            :id="`nx-to-${catalog.uid}`"
-            class="nx-date"
-            type="date"
-            :min="catalog.dateBounds.value.min"
-            :max="catalog.dateBounds.value.max"
-            :value="catalog.rangeTo.value"
-            @input="onToInput"
-          />
-        </div>
-        <div class="nx-quick">
+        <div class="nx-seg">
           <button
-            v-for="range in quickRanges"
-            :key="range.label"
             type="button"
-            @click="applyQuick(range)"
-          >{{ range.label }}</button>
+            :class="{ on: !isRangeMode }"
+            @click="catalog.setDateMode('year')"
+          >{{ text.byYear }}</button>
+          <button
+            type="button"
+            :class="{ on: isRangeMode }"
+            @click="catalog.setDateMode('range')"
+          >{{ text.byRange }}</button>
         </div>
-        <p class="nx-daterange-hint">{{ text.rangeHint }}</p>
+
+        <!-- years as multi-select chips: a 14-row radio list would bury the
+             filters below it, and several years are often wanted at once -->
+        <div
+          v-if="!isRangeMode"
+          class="nx-chips"
+        >
+          <button
+            v-for="year in catalog.yearOptions.value"
+            :key="year"
+            type="button"
+            class="nx-chip"
+            :class="{ 'on-or': (catalog.filterYears.value || []).includes(year) }"
+            :aria-pressed="(catalog.filterYears.value || []).includes(year)"
+            @click="catalog.toggleYear(year)"
+          >
+            {{ year }}
+            <span class="nx-chip-n">{{ catalog.yearCounts.value.get(year) || 0 }}</span>
+          </button>
+        </div>
+
+        <div
+          v-else
+          class="nx-daterange"
+        >
+          <div class="nx-daterange-row">
+            <label :for="`nx-from-${catalog.uid}`">{{ text.from }}</label>
+            <input
+              :id="`nx-from-${catalog.uid}`"
+              class="nx-date"
+              type="date"
+              :min="catalog.dateBounds.value.min"
+              :max="catalog.dateBounds.value.max"
+              :value="catalog.rangeFrom.value"
+              @input="onFromInput"
+            />
+          </div>
+          <div class="nx-daterange-row">
+            <label :for="`nx-to-${catalog.uid}`">{{ text.to }}</label>
+            <input
+              :id="`nx-to-${catalog.uid}`"
+              class="nx-date"
+              type="date"
+              :min="catalog.dateBounds.value.min"
+              :max="catalog.dateBounds.value.max"
+              :value="catalog.rangeTo.value"
+              @input="onToInput"
+            />
+          </div>
+          <div class="nx-quick">
+            <button
+              v-for="range in quickRanges"
+              :key="range.label"
+              type="button"
+              @click="applyQuick(range)"
+            >{{ range.label }}</button>
+          </div>
+          <p class="nx-daterange-hint">{{ text.rangeHint }}</p>
+        </div>
       </div>
     </section>
 
@@ -309,9 +361,27 @@ function selectSingle(facet, value) {
     <section
       v-if="showTags && tagList.length"
       class="nx-pane-section"
+      :class="{ 'is-collapsed': isCollapsed('tags') }"
     >
       <h4>
-        <span>{{ text.tags }}</span>
+        <button
+          type="button"
+          class="nx-pane-toggle"
+          :aria-expanded="!isCollapsed('tags')"
+          @click="toggleSection('tags')"
+        >
+          <!-- the number is how many tags are selected, not how many records match -->
+          <span>{{ text.tags }}<span
+            v-if="catalog.activeTagCount.value"
+            class="nx-pane-count"
+          > ({{ catalog.activeTagCount.value }})</span></span>
+          <NxIcon
+            class="nx-pane-caret"
+            :class="{ 'is-collapsed': isCollapsed('tags') }"
+            name="chevronDown"
+            :size="9"
+          />
+        </button>
         <button
           v-if="catalog.activeTagCount.value"
           type="button"
@@ -319,31 +389,36 @@ function selectSingle(facet, value) {
           @click="catalog.clearTags()"
         >{{ text.reset }}</button>
       </h4>
-      <p class="nx-chip-hint">
-        {{ text.tagHint }}
-      </p>
-      <div class="nx-chips">
-        <button
-          v-for="item in tagList"
-          :key="item.tag"
-          type="button"
-          class="nx-chip"
-          :class="tagState(item.tag) ? `on-${tagState(item.tag)}` : ''"
-          :aria-pressed="!!tagState(item.tag)"
-          :data-tag="item.tag"
-          @click="catalog.cycleTag(item.tag)"
-        >
-          <span
-            v-if="tagState(item.tag) === 'and'"
-            class="nx-chip-mark"
-          >+</span>
-          <span
-            v-else-if="tagState(item.tag) === 'not'"
-            class="nx-chip-mark"
-          >−</span>
-          {{ item.label }}
-          <span class="nx-chip-n">{{ item.count }}</span>
-        </button>
+      <div
+        v-show="!isCollapsed('tags')"
+        class="nx-pane-body"
+      >
+        <p class="nx-chip-hint">
+          {{ text.tagHint }}
+        </p>
+        <div class="nx-chips">
+          <button
+            v-for="item in tagList"
+            :key="item.tag"
+            type="button"
+            class="nx-chip"
+            :class="tagState(item.tag) ? `on-${tagState(item.tag)}` : ''"
+            :aria-pressed="!!tagState(item.tag)"
+            :data-tag="item.tag"
+            @click="catalog.cycleTag(item.tag)"
+          >
+            <span
+              v-if="tagState(item.tag) === 'and'"
+              class="nx-chip-mark"
+            >+</span>
+            <span
+              v-else-if="tagState(item.tag) === 'not'"
+              class="nx-chip-mark"
+            >−</span>
+            {{ item.label }}
+            <span class="nx-chip-n">{{ item.count }}</span>
+          </button>
+        </div>
       </div>
     </section>
 

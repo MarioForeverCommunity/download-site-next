@@ -50,6 +50,8 @@ export default {
       catalogs: "Catalogs",
       elsewhere: "Links",
       menu: "Menu",
+      collapseRail: "Collapse sidebar",
+      expandRail: "Expand sidebar",
       aboutSite: "About & Contact",
       sourceCode: "Source code",
       siteStatus: "Site status",
