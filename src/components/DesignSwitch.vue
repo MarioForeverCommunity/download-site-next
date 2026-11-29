@@ -38,10 +38,9 @@ const text = computed(() => {
   return toNew ? "切换到新版设计" : "切换到经典设计";
 });
 
-const title = computed(() => {
-  const toNew = props.current === LEGACY_DESIGN;
-  return toNew ? "切换到新版设计 / Switch to new design" : "切换到经典设计 / Switch to legacy design";
-});
+// The tooltip and the accessible name reuse the visible label, which both call
+// sites fill from the i18n catalogue. A hard-coded bilingual string here ignored
+// the reader's language and duplicated the label in two scripts.
 
 function swap(event) {
   // Let modified clicks (new tab, middle click) behave natively.
@@ -66,8 +65,8 @@ const SWAP_ICON = ["M4 8h13", "M14 5l3 3-3 3", "M20 16H7", "M10 13l-3 3 3 3"];
 <template>
   <a
     :href="href"
-    :title="title"
-    :aria-label="title"
+    :title="text"
+    :aria-label="text"
     :class="['design-switch', `is-${variant}`]"
     :data-current="effectiveCurrent"
     @click="swap"
