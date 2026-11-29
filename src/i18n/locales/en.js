@@ -348,10 +348,9 @@ export default {
     page: {
       mfGamesListOptions: "List options",
       mfGamesExpandVersions: "List every version separately",
-      mfGamesOnlyWithImage: "Only entries with image",
       mfGamesLoading: "Loading the catalog…",
       mwLevelsListOptions: "List options",
-      mwLevelsOnlyWithImage: "Only entries with image",
+      mwLevelsOnlyWithImage: "Only entries with images",
       mwLevelsLoading: "Loading the level catalog…",
       assetsLoading: "Loading creative assets…",
       softendoLoading: "Loading the game catalog…",

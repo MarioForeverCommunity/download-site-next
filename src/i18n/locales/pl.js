@@ -330,10 +330,9 @@ export default {
     page: {
       mfGamesListOptions: "Opcje listy",
       mfGamesExpandVersions: "Każda wersja jako osobna pozycja",
-      mfGamesOnlyWithImage: "Tylko pozycje z obrazkiem",
       mfGamesLoading: "Wczytywanie katalogu…",
       mwLevelsListOptions: "Opcje listy",
-      mwLevelsOnlyWithImage: "Tylko pozycje z obrazkiem",
+      mwLevelsOnlyWithImage: "Tylko pozycje z obrazkami",
       mwLevelsLoading: "Wczytywanie katalogu poziomów…",
       assetsLoading: "Wczytywanie zasobów…",
       softendoLoading: "Wczytywanie katalogu gier…",

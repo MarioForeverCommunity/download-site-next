@@ -344,7 +344,6 @@ export default {
     page: {
       mfGamesListOptions: "清單選項",
       mfGamesExpandVersions: "每個版本分別列出",
-      mfGamesOnlyWithImage: "僅顯示附有圖片的遊戲",
       mfGamesLoading: "正在載入遊戲目錄…",
       mwLevelsListOptions: "清單選項",
       mwLevelsOnlyWithImage: "僅顯示附有圖片的作品",

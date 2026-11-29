@@ -262,23 +262,6 @@ publishShellHandlers({
             /></span>
             <span>{{ t("page.mfGamesExpandVersions") }}</span>
           </button>
-          <button
-            type="button"
-            class="nx-check"
-            :class="{ on: catalog.onlyWithImage.value }"
-            :aria-pressed="catalog.onlyWithImage.value"
-            @click="catalog.onlyWithImage.value = !catalog.onlyWithImage.value"
-          >
-            <span
-              class="nx-check-box"
-              aria-hidden="true"
-            ><NxIcon
-              v-if="catalog.onlyWithImage.value"
-              name="check"
-              :size="9"
-            /></span>
-            <span>{{ t("page.mfGamesOnlyWithImage") }}</span>
-          </button>
         </div>
       </section>
     </template>

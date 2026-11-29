@@ -17,3 +17,4 @@ __pycache__
 scripts/capture-game-screenshot.py
 scripts/fetch-mw-levels.py
 /.docs
+.workbuddy-ai/*

@@ -428,7 +428,6 @@ const filter_option = ref({
   platform : "",
   software : "",
   tags : {},
-  withImages : false,
 });
 
 const availableTags = computed(() => {
@@ -493,7 +492,6 @@ function clearFilter() {
   filter_option.value.platform = "";
   filter_option.value.software = "";
   filter_option.value.tags = {};
-  filter_option.value.withImages = false;
 }
 
 function openRandomGame() {
@@ -615,8 +613,6 @@ const filteredGames = computed(() => {
         const verObj = verRaw[Object.keys(verRaw)[0]];
         return detectSoftware(a, verObj) === software;
       })))
-      // Pre-check: entry must have at least one image
-      && (!filter_option.value.withImages || imageResolver.resolve(a) !== null)
   );
   if (!expandAllVersions.value) {
     if (!hasYearFilter && !hasPlatformFilter && !hasSoftwareFilter) {
@@ -673,8 +669,8 @@ const filteredGames = computed(() => {
       .filter(Boolean);
   } else {
     // flatMap 优化：每个版本单独一条，所有筛选条件都在 verRaw 层判断。
-    // 必须以 list（已应用名称/类型/图片等条目级筛选）为起点：直接用 games
-    // 会绕过「有图片」等条目级预筛选。
+    // 必须以 list（已应用名称/类型等条目级筛选）为起点：直接用 games
+    // 会绕过这些条目级预筛选。
     const expanded = list.flatMap((entry) => {
       // 名称/作者/别名等只需判断一次
       const nameMatch = (
@@ -1128,10 +1124,6 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
             {{ lan == "en" ? "Tags" : "标签筛选" }}
             <span v-if="activeTagCount > 0" class="tag-count-badge">{{ activeTagCount }}</span>
           </div>
-        </div>
-        <div class="inline-block">
-          <input v-model="filter_option.withImages" type="checkbox" id="withImages">
-          <label for="withImages">{{ lan == "en" ? "With images" : "有图片" }}</label>
         </div>
         <div class="inline-block">
           <input v-model="expandAllVersions" type="checkbox" id="expandAllVersions">

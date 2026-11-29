@@ -209,11 +209,13 @@ const NAV_ICONS = {
 const theme = getTheme();
 
 // ── menus ────────────────────────────────────────────────────
-const openMenu = ref(null); // 'lang' | 'settings' | null
+const openMenu = ref(null); // 'lang' | 'settings' | 'rail-links' | null
 const showChangelog = ref(false);
 const settingsOpen = ref(false);
 const docOpen = ref(false);
 const rootRef = ref(null);
+const railLinksTrigger = ref(null);
+const railLinksMenuStyle = ref({});
 // Narrow screens collapse the rail into a toggleable panel.
 const railOpen = ref(false);
 const railModeChanging = ref(false);
@@ -282,12 +284,29 @@ function closeMenus() {
   openMenu.value = null;
 }
 
+function toggleRailLinks() {
+  if (openMenu.value === "rail-links") {
+    closeMenus();
+    return;
+  }
+  const rect = railLinksTrigger.value?.getBoundingClientRect();
+  if (!rect) return;
+  const menuHeight = Math.min(window.innerHeight - 24, externalLinks.value.length * 36 + 10);
+  const desiredTop = rect.top + rect.height / 2 - menuHeight / 2 + 12;
+  const top = Math.max(12, Math.min(desiredTop, window.innerHeight - menuHeight - 12));
+  railLinksMenuStyle.value = {
+    left: `${Math.round(rect.right + 8)}px`,
+    top: `${Math.round(top)}px`,
+  };
+  openMenu.value = "rail-links";
+}
+
 function onDocClick(event) {
   // Clicking anywhere outside the topbar's menus closes them; clicking outside
-  // the (fixed) rail also collapses it on mobile. Both menu triggers must be
+  // the (fixed) rail also collapses it on mobile. Every menu trigger must be
   // excluded, otherwise the click that opens a menu immediately closes it.
   const target = event.target;
-  const insideMenu = target.closest && target.closest(".nx-menu, .nx-menu-trigger, .nx-rail-toggle");
+  const insideMenu = target.closest && target.closest(".nx-menu, .nx-menu-trigger, .nx-rail-toggle, .nx-rail-links-trigger, .nx-rail-links-menu");
   if (!insideMenu && openMenu.value) closeMenus();
   if (railOpen.value) {
     const insideRail = target.closest && target.closest(".nx-rail");
@@ -388,6 +407,7 @@ function updateNarrow() {
   // When the phone drawer crosses into the desktop layout, close it so its
   // scroll lock and Android back guard cannot outlive the overlay.
   if (!narrow && railOpen.value) railOpen.value = false;
+  if (narrow && openMenu.value === "rail-links") closeMenus();
   isNarrow.value = narrow;
 }
 
@@ -518,6 +538,22 @@ watch(showChangelog, (open) => {
             <span class="nx-rail-icon"><NxIcon :name="NAV_ICONS[item.id] || 'list'" :size="isIconRail ? 18 : 14" /></span>
             <span>{{ optionLabel(item) }}</span>
           </a>
+          <button
+            v-if="isIconRail && externalLinks.length"
+            ref="railLinksTrigger"
+            type="button"
+            class="nx-rail-item nx-rail-links-trigger"
+            :class="{ on: openMenu === 'rail-links' }"
+            :aria-label="t('shell.elsewhere')"
+            :title="t('shell.elsewhere')"
+            :aria-expanded="openMenu === 'rail-links'"
+            aria-haspopup="true"
+            aria-controls="nx-rail-links-menu"
+            @click.stop="toggleRailLinks"
+          >
+            <span class="nx-rail-icon"><NxIcon name="link" :size="18" /></span>
+            <span>{{ t("shell.elsewhere") }}</span>
+          </button>
         </nav>
 
         <nav class="nx-rail-group nx-rail-external">
@@ -611,6 +647,28 @@ watch(showChangelog, (open) => {
         </div>
       </div>
     </aside>
+
+    <Teleport to="body">
+      <Transition name="nx-fade">
+        <nav
+          v-if="openMenu === 'rail-links'"
+          id="nx-rail-links-menu"
+          class="nx-rail-links-menu"
+          :style="railLinksMenuStyle"
+          :aria-label="t('shell.elsewhere')"
+        >
+          <a
+            v-for="item in externalLinks"
+            :key="item.link"
+            class="nx-rail-links-item"
+            :href="item.link"
+            target="_blank"
+            rel="noopener"
+            @click="closeMenus"
+          >{{ newLabel(item) }}</a>
+        </nav>
+      </Transition>
+    </Teleport>
 
     <div class="nx-main">
       <!-- topbar: page title | two searches | actions -->

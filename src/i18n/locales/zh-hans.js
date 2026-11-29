@@ -335,7 +335,6 @@ export default {
     page: {
       mfGamesListOptions: "列表选项",
       mfGamesExpandVersions: "每个版本单独列出",
-      mfGamesOnlyWithImage: "仅显示有图片的作品",
       mfGamesLoading: "正在载入作品目录…",
       mwLevelsListOptions: "列表选项",
       mwLevelsOnlyWithImage: "仅显示有图片的作品",
