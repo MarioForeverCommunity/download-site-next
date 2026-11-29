@@ -180,6 +180,7 @@ export default {
       other: "其他",
       untagged: "未標籤",
       cancelled: "已取消",
+      unfinished: "未完成",
       shmup: "清版射擊遊戲",
       kaizo: "Kaizo",
       roguelike: "類 Rogue 遊戲",

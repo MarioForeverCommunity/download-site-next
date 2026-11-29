@@ -193,6 +193,7 @@ export default {
       other: "Other",
       untagged: "Untagged",
       cancelled: "Cancelled",
+      unfinished: "Unfinished",
       shmup: "Shmup",
       kaizo: "Kaizo",
       roguelike: "Roguelike",

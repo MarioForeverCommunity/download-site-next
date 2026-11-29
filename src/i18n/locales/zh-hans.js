@@ -172,6 +172,7 @@ export default {
       other: "其他",
       untagged: "未标签",
       cancelled: "已取消",
+      unfinished: "未完成",
       shmup: "STG",
       kaizo: "Kaizo",
       roguelike: "Roguelike",

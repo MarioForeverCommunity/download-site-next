@@ -178,6 +178,7 @@ export default {
       other: "Inne",
       untagged: "Bez tagów",
       cancelled: "Anulowane",
+      unfinished: "Nieukończona",
       shmup: "Shoot 'em up",
       kaizo: "Kaizo",
       roguelike: "Roguelike",
