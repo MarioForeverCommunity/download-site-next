@@ -1060,6 +1060,14 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
 
 // ── Softendo / Buziol games ──────────────────────────────────
 
+// A game's language is shown as one pill per language (never as a single
+// "both languages" pill) so the type column answers "which languages does this
+// ship in" at a glance. Labels reuse the language filter's own wording.
+const LANGUAGE_TAG_KEYS = {
+  en: "facet.english",
+  pl: "facet.polish"
+};
+
 export function buildSoftendoRecords(entries, lan) {
   return entries.map((entry) => {
     const yearRange = getSoftendoYearRange(entry);
@@ -1146,6 +1154,11 @@ export function buildSoftendoRecords(entries, lan) {
     const current = versions[0] || { downloads: [] };
     const genres = entry.genre ? (Array.isArray(entry.genre) ? entry.genre : [entry.genre]) : [];
     const language = entry.language ? (Array.isArray(entry.language) ? entry.language : [entry.language]) : [];
+    const languageTags = language
+      .filter((code) => LANGUAGE_TAG_KEYS[code])
+      // `key` is the bare code so the pill can pick its own colour token
+      // (`nx-dot-lang-en` / `nx-dot-lang-pl`).
+      .map((code) => ({ key: code, label: tr(lan, LANGUAGE_TAG_KEYS[code]) }));
     const image = getGameImageSync(entry, "softendo");
     // "Non-Mario" describes a category, so it follows the interface language;
     // the other series names (Mario, MFF, Flash, Banesoft) are proper nouns and
@@ -1175,6 +1188,9 @@ export function buildSoftendoRecords(entries, lan) {
       software: entry.software || null,
       softendoType: entry.type,
       tags: genres.map((genre) => ({ key: genre, label: tagLabel(genre, lan) })),
+      // Language pills sit in the type column next to the genres, but stay out
+      // of `tags` so the tag filter keeps listing genres only.
+      languageTags,
       language,
       languageLabel: getLanguageLabel(entry.language, lan),
       image,

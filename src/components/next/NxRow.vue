@@ -72,6 +72,10 @@ const tagPills = computed(() => props.record.tags.map((tag) => {
   return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
 }));
 
+// Softendo games list their languages as separate pills in the type column
+// (never a combined "both languages" pill).
+const languageTags = computed(() => props.record.languageTags || []);
+
 const regionLabel = computed(() => {
   const region = props.record.region;
   if (region === "chinese") return t("region.chinese");
@@ -259,6 +263,11 @@ function openLinks(event) {
         :key="tag.key"
         class="nx-tag"
         :style="tag.style"
+      >{{ tag.label }}</span>
+      <span
+        v-for="tag in languageTags"
+        :key="tag.key"
+        :class="['nx-dot', `nx-dot-lang-${tag.key}`]"
       >{{ tag.label }}</span>
       <span
         v-if="record.versionCount > 1"

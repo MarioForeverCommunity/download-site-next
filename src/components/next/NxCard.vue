@@ -51,6 +51,9 @@ const tagPills = computed(() => (props.record.kind === "mw"
   ? decoratedTags.value.filter((tag) => !isRuntimeTag(tag))
   : decoratedTags.value));
 
+// Softendo games list their languages as separate pills beside the genres.
+const languageTags = computed(() => props.record.languageTags || []);
+
 const regionLabel = computed(() => {
   const region = props.record.region;
   if (region === "chinese") return t("region.chinese");
@@ -162,6 +165,11 @@ const versionText = computed(() => {
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"
+        >{{ tag.label }}</span>
+        <span
+          v-for="tag in languageTags"
+          :key="tag.key"
+          :class="['nx-dot', `nx-dot-lang-${tag.key}`]"
         >{{ tag.label }}</span>
       </div>
     </div>

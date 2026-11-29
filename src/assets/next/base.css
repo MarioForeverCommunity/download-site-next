@@ -38,6 +38,9 @@
   --nx-cn: #b3261e;
   --nx-intl: #1f5fa8;
   --nx-cur: #1c6b45;
+  /* game languages: borrowed from the flags they stand for */
+  --nx-lang-en: #012168;
+  --nx-lang-pl: #db133c;
   --nx-warn: #8a5a00;
   --nx-warn-bg: #fdf4e0;
   --nx-warn-border: #f0e0b8;
@@ -89,6 +92,9 @@
   --nx-cn: #ef7a72;
   --nx-intl: #7cb0ea;
   --nx-cur: #63c295;
+  /* Same hues, lifted for dark surfaces so the small type stays legible. */
+  --nx-lang-en: #8fb2e8;
+  --nx-lang-pl: #f2809a;
   --nx-warn: #d9a94a;
   --nx-warn-bg: #2a2416;
   --nx-warn-border: #3d341f;
@@ -1898,6 +1904,20 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   color: var(--nx-muted);
   border-color: var(--nx-line);
   background: var(--nx-fill);
+}
+
+/* Game language pills: one colour per language, derived from its flag. The
+   tokens flip to lighter hues in dark mode, so these two rules serve both. */
+.nx-dot-lang-en {
+  color: var(--nx-lang-en);
+  border-color: color-mix(in srgb, var(--nx-lang-en) 30%, transparent);
+  background: color-mix(in srgb, var(--nx-lang-en) 7%, transparent);
+}
+
+.nx-dot-lang-pl {
+  color: var(--nx-lang-pl);
+  border-color: color-mix(in srgb, var(--nx-lang-pl) 30%, transparent);
+  background: color-mix(in srgb, var(--nx-lang-pl) 7%, transparent);
 }
 
 /* Platform badge in the detail drawer is an icon rather than text: no chip
