@@ -5,6 +5,42 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.4",
+    date: "2026-11-29",
+    features: [
+      "桌面端左栏可收起为 64px 图标导航栏：隐藏站点 Logo，以 18px 居中显示带图标的站内导航，隐藏无图标外链、页脚和底部分割线，并增加 Links 图标按钮以浮层列出站外链接（展开态仍直接显示列表）；折叠状态写入 localStorage `railCollapsed`，再次点击按钮恢复完整侧栏，移动端抽屉行为不变",
+      "新版目录筛选栏的每个分组标题都可点击折叠，标题右侧的箭头指示当前状态；「标签」标题旁会显示已选标签的个数，折叠状态只在当前页面有效",
+      "静态 JSON API 与前端规则对齐并补齐缺失字段：MF 图片新增 `cover`（站点卡片与详情实际展示的封面）与 `versionTitle`，MW 新增网盘数据包链接 `dataDownload`，Assets 的变体继承条目级网盘 / 发布链接并新增 `urlAlt` / `codeAlt` / `invalidAlt`，Softendo 新增 `language`；此前在 API 中为 `null` 的 22 个 Assets 变体链接现在可用"
+    ],
+    features_en: [
+      "The desktop rail folds into a 64px icon-based sidebar: the site logo, text-only external links, footer details and bottom divider are hidden, icon-bearing internal destinations are centred at 18px, and a Links button opens the external links in a flyout (the expanded rail still lists them inline). The state is stored in localStorage `railCollapsed`, a second click restores the full sidebar, and the mobile drawer is unchanged",
+      "Every filter group in the redesigned catalog can be folded from its header, with a caret showing the state; the tags header also shows how many tags are selected. Folding applies to the current page only",
+      "The static JSON API now matches the frontend rules and exposes fields the site already rendered: MF images gain `cover` (the image the cards and detail drawer actually show) and `versionTitle`, MW gains the netdisk data package `dataDownload`, asset variants inherit the entry-level netdisk / release links and gain `urlAlt` / `codeAlt` / `invalidAlt`, and Softendo gains `language`. The 22 asset variant links that used to return `null` now resolve"
+    ],
+    improvements: [
+      "新版全局设置抽屉中的「默认排序」与「每页条数」改为单选样式，并补上 `radiogroup` / `radio` 语义",
+      "MF 作品目录（新版与旧版）移除「仅显示有图片」筛选项：所有作品都已有图片，该筛选项已无意义；MW 关卡目录保留该选项"
+    ],
+    improvements_en: [
+      "The default sort and page size in the redesigned settings drawer now use radio styling with `radiogroup` / `radio` semantics",
+      "Removed the \"only with images\" filter from both MF catalogs, since every game ships images now, while the MW catalog keeps it"
+    ],
+    fixes: [
+      "修复新版结果栏的标签药丸点击后只在 OR / AND / NOT 之间循环、无法直接取消的问题：现在点击即移除该标签",
+      "修复视口从移动端跨入窄桌面端时，主区域先按 244px 侧栏宽度重排、再扩展至 208px 侧栏对应宽度的问题；改为侧栏占位列从 0 平滑过渡到目标宽度、主区域同步一次性让位，并在切换时关闭抽屉、释放滚动锁与返回键守卫"
+    ],
+    fixes_en: [
+      "Fixed the tag pills in the redesigned results bar only cycling through OR / AND / NOT instead of clearing: a click now removes the tag",
+      "Fixed the main area reflowing first for a 244px rail and then expanding to the 208px narrow-desktop width; the rail's grid track now transitions smoothly from zero to the target width while the main area yields in sync, and the drawer closes with its scroll lock and back-button guard released"
+    ],
+    misc: [
+      "升级 Vue、terser 等依赖；修复月度报告生成脚本对保留字符的转义"
+    ],
+    misc_en: [
+      "Updated dependencies (Vue, terser, …) and fixed reserved-character escaping in the monthly report script"
+    ]
+  },
+  {
     version: "3.0.0-rc.3",
     date: "2026-11-20",
     features: [
