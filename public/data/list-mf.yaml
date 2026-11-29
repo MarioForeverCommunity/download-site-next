@@ -8,8 +8,29 @@
   wiki_zh_url:
   wiki_en_url:
   ver:
-  - v2.0 Windows:
+  - v2.0.1 Windows:
       current: true
+      ver_alt:
+      date: 2026-11-29
+      source_url: https://www.marioforever.net/thread-4005-1-1.html
+      source_url_alt: https://www.youtube.com/watch?v=S6npVtxU2KI
+      download_url: https://nx.wtf/s/bVyIZ
+      code:
+      download_url_alt:
+      file_name: MF - PHANTOMIC TRILOGY v2.0.1 (Windows).zip
+      file_url:
+  - v2.0.1 Linux:
+      current: true
+      ver_alt:
+      date: 2026-11-29
+      source_url: https://www.marioforever.net/thread-4005-1-1.html
+      source_url_alt: https://www.youtube.com/watch?v=S6npVtxU2KI
+      download_url: https://nx.wtf/s/bVyIZ
+      code:
+      download_url_alt:
+      file_name: MF - PHANTOMIC TRILOGY v2.0.1 (Linux).zip
+      file_url:
+  - v2.0 Windows:
       ver_alt:
       date: 2026-11-29
       source_url: https://www.marioforever.net/thread-4005-1-1.html
@@ -20,7 +41,6 @@
       file_name: MF - PHANTOMIC TRILOGY (Windows).zip
       file_url:
   - v2.0 Linux:
-      current: true
       ver_alt:
       date: 2026-11-29
       source_url: https://www.marioforever.net/thread-4005-1-1.html
