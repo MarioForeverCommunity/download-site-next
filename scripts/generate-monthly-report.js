@@ -260,14 +260,19 @@ const applyOldVersionsPrefix = (entry) => {
   });
 };
 
-const pickLatestVersionInMonth = (entry, year, month) => {
+// 当月有多个 current: true 的版本时全部保留，否则只取当月最新版本
+const pickVersionsInMonth = (entry, year, month) => {
   const matched = entry.versions.filter((v) => sameMonth(v.verObj.date, year, month));
   if (matched.length === 0) return null;
-  return matched.reduce((latest, v) => {
-    const t = v.verObj.date ? v.verObj.date.getTime() : -Infinity;
-    const latestT = latest.verObj.date ? latest.verObj.date.getTime() : -Infinity;
-    return t > latestT ? v : latest;
-  });
+  const currents = matched.filter((v) => v.verObj.current === true);
+  const picked = currents.length > 1
+    ? currents
+    : [matched.reduce((latest, v) => {
+      const t = v.verObj.date ? v.verObj.date.getTime() : -Infinity;
+      const latestT = latest.verObj.date ? latest.verObj.date.getTime() : -Infinity;
+      return t > latestT ? v : latest;
+    })];
+  return picked.sort((a, b) => (a.verObj.date?.getTime() ?? 0) - (b.verObj.date?.getTime() ?? 0));
 };
 
 const getBadge = (entry, year, month) => {
@@ -358,6 +363,20 @@ const getImageUrl = (entry, category, verStr) => {
   return encodeUrlPath(SITE_BASE_URL + path);
 };
 
+// 分版本图片：仅当存在 title_<版本关键字> 命名的图片时才返回
+const getVersionImageUrl = (entry, verStr) => {
+  if (!verStr) return null;
+  const info = findGameInfo(entry, 'mf-games');
+  if (!info || !Array.isArray(info.images)) return null;
+  for (const img of info.images) {
+    const match = img.match(/^title_(.+)\.[^.]+$/i);
+    if (!match || !verStr.includes(match[1])) continue;
+    const base = info.dirName ? `/data/mf-games/${info.dirName}/` : '/data/mf-games/';
+    return encodeUrlPath(SITE_BASE_URL + base + img);
+  }
+  return null;
+};
+
 const sourceLink = (sourceUrl) => {
   const url = stripInvalidPrefix(sourceUrl);
   if (!url) return null;
@@ -366,37 +385,68 @@ const sourceLink = (sourceUrl) => {
   return { label: `发布链接（${desc}）`, url };
 };
 
-const resourceLinks = (links) => {
+// 下载链接的括号内改为版本名（多个文件时再附上文件名），不再固定写「社区资源站」
+const resourceLinks = (links, versionLabel) => {
   if (!links || links.length === 0) return [];
-  if (links.length === 1) {
-    return [{ label: '下载链接（社区资源站）', url: encodeUrlPath(links[0].url) }];
-  }
-  return links.map((link) => ({
-    label: `下载链接（社区资源站 - ${link.name}）`,
-    url: encodeUrlPath(link.url)
-  }));
+  return links.map((link) => {
+    const suffix = [versionLabel, link.name].filter(Boolean).join(' - ');
+    return {
+      label: suffix ? `下载链接（${suffix}）` : '下载链接',
+      url: encodeUrlPath(link.url)
+    };
+  });
 };
 
-const buildMfBlock = (entry, ver, year, month) => {
+const buildMfBlock = (entry, versions, year, month) => {
+  const multi = versions.length > 1;
+
+  // 多个版本共用同一条发布链接时只输出一次
   const links = [];
-  // 仅国内作品输出发布链接
   if (entry.type !== 'international') {
-    const source = sourceLink(ver.verObj.source_url);
-    if (source) links.push(source);
+    versions.forEach((ver) => {
+      const source = sourceLink(ver.verObj.source_url);
+      if (source && !links.some((item) => item.url === source.url)) links.push(source);
+    });
   }
 
-  const resourceUrl = getMfResourceUrl(entry, ver.verObj);
-  if (resourceUrl) {
-    links.push(...resourceLinks([{ name: null, url: resourceUrl }]));
+  const groups = versions
+    .map((ver) => {
+      const downloads = [];
+      const resourceUrl = getMfResourceUrl(entry, ver.verObj);
+      if (resourceUrl) {
+        // 仅在同时列出多个版本时才用版本名替换「社区资源站」
+        const label = multi && ver.verStr ? ver.verStr : '社区资源站';
+        downloads.push(...resourceLinks([{ name: null, url: resourceUrl }], label));
+      }
+      return {
+        label: ver.verStr,
+        image: multi ? getVersionImageUrl(entry, ver.verStr) : getImageUrl(entry, 'mf-games', ver.verStr),
+        links: downloads
+      };
+    })
+    .filter((group) => group.image || group.links.length > 0);
+
+  if (!multi) {
+    const group = groups[0];
+    return {
+      game: entry.game,
+      verStr: versions[0].verStr,
+      author: formatAuthor(entry),
+      badge: getBadge(entry, year, month),
+      image: group?.image || null,
+      links: [...links, ...(group?.links || [])],
+      versions: []
+    };
   }
 
   return {
     game: entry.game,
-    verStr: ver.verStr,
+    verStr: '',
     author: formatAuthor(entry),
     badge: getBadge(entry, year, month),
-    image: getImageUrl(entry, 'mf-games', ver.verStr),
-    links
+    image: getImageUrl(entry, 'mf-games', ''),
+    links,
+    versions: groups
   };
 };
 
@@ -417,7 +467,7 @@ const buildMwBlock = (entry) => {
   } else if (entry.file_name) {
     resources = [{ name: null, url: getMwLevelFileUrl(entry, entry.file_name) }];
   }
-  links.push(...resourceLinks(resources));
+  links.push(...resourceLinks(resources, '社区资源站'));
 
   return {
     game: entry.game,
@@ -425,7 +475,8 @@ const buildMwBlock = (entry) => {
     author: formatAuthor(entry),
     badge: '',
     image: getImageUrl(entry, 'mw-levels', ''),
-    links
+    links,
+    versions: []
   };
 };
 
@@ -444,8 +495,22 @@ const renderMarkdownBlock = (block) => {
   if (block.image) {
     parts.push(`![${block.game}](${block.image})`);
   }
-  if (block.links.length > 0) {
-    parts.push(block.links.map((link) => `- **${link.label}**：${link.url}`).join('\n'));
+  const hasVersionImage = block.versions.some((version) => version.image);
+  const links = hasVersionImage
+    ? block.links
+    : [...block.links, ...block.versions.flatMap((version) => version.links)];
+  if (links.length > 0) {
+    parts.push(links.map((link) => `- **${link.label}**：${link.url}`).join('\n'));
+  }
+  if (hasVersionImage) {
+    block.versions.forEach((version) => {
+      if (version.image) {
+        parts.push(`![${block.game}](${version.image})`);
+      }
+      if (version.links.length > 0) {
+        parts.push(version.links.map((link) => `- **${link.label}**：${link.url}`).join('\n'));
+      }
+    });
   }
   return parts.join('\n\n');
 };
@@ -465,16 +530,34 @@ const bbcodeTitle = (block) => {
 // Discuz! 无法正确加载 URL 中含单引号的图片，需转为百分号编码
 const escapeBbcodeImageUrl = (url) => url.replace(/'/g, '%27');
 
+const renderBbcodeList = (links) => {
+  const items = links
+    .map((link) => `[*][b]${link.label}[/b]：[url=${link.url}]${link.url}[/url]`)
+    .join('\n');
+  return `[list]${items}[/list]`;
+};
+
 const renderBbcodeBlock = (block) => {
   const parts = [bbcodeTitle(block)];
   if (block.image) {
     parts.push(`[align=center][img]${escapeBbcodeImageUrl(block.image)}[/img][/align]`);
   }
-  if (block.links.length > 0) {
-    const items = block.links
-      .map((link) => `[*][b]${link.label}[/b]：[url=${link.url}]${link.url}[/url]`)
-      .join('\n');
-    parts.push(`[list]${items}[/list]`);
+  const hasVersionImage = block.versions.some((version) => version.image);
+  const links = hasVersionImage
+    ? block.links
+    : [...block.links, ...block.versions.flatMap((version) => version.links)];
+  if (links.length > 0) {
+    parts.push(renderBbcodeList(links));
+  }
+  if (hasVersionImage) {
+    block.versions.forEach((version) => {
+      if (version.image) {
+        parts.push(`[align=center][img]${escapeBbcodeImageUrl(version.image)}[/img][/align]`);
+      }
+      if (version.links.length > 0) {
+        parts.push(renderBbcodeList(version.links));
+      }
+    });
   }
   return parts.join('\n');
 };
@@ -516,9 +599,9 @@ const mwList = load(readFileSync(join(dataDir, 'list-mw.yaml'), 'utf8'), { schem
 const mfEntries = mfList.map(normalizeMfEntry);
 
 const mfInMonth = mfEntries
-  .map((entry) => ({ entry, ver: pickLatestVersionInMonth(entry, targetYear, targetMonth) }))
-  .filter((item) => item.ver)
-  .sort((a, b) => (a.ver.verObj.date?.getTime() ?? 0) - (b.ver.verObj.date?.getTime() ?? 0));
+  .map((entry) => ({ entry, versions: pickVersionsInMonth(entry, targetYear, targetMonth) }))
+  .filter((item) => item.versions)
+  .sort((a, b) => (a.versions[0].verObj.date?.getTime() ?? 0) - (b.versions[0].verObj.date?.getTime() ?? 0));
 
 const domestic = mfInMonth.filter((item) => item.entry.type !== 'international');
 const international = mfInMonth.filter((item) => item.entry.type === 'international');
@@ -531,12 +614,12 @@ const mwInMonth = mwList
 const sections = [
   {
     title: `【${sectionMonth}国内Mario Forever作品】`,
-    blocks: domestic.map((item) => buildMfBlock(item.entry, item.ver, targetYear, targetMonth))
+    blocks: domestic.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
   },
   {
     title: `【${sectionMonth}国外Mario Forever作品】`,
     note: '由于后续版本更新变化，本月报列出的国外作品社区资源站下载链接可能会在未来出现失效的情况，请访问作品目录站：https://download.marioforever.net/mf-games.html 获取最新链接。',
-    blocks: international.map((item) => buildMfBlock(item.entry, item.ver, targetYear, targetMonth))
+    blocks: international.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
   },
   {
     title: `【${sectionMonth}Super Mario Worker Project作品】`,
