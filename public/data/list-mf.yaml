@@ -10962,16 +10962,37 @@
   type: international
   wiki_zh_url:
   wiki_en_url:
-  ver: '2022.09'
-  ver_alt:
-  date: 2022-09-12
-  source_url: http://legacy.pi-dev.com/super-mario
-  source_url_alt:
-  download_url: http://pi-dev.com/files/setup-mario2011.exe
-  code:
-  download_url_alt:
-  file_name: setup-mario2011.exe
-  file_url:
+  ver:
+  - '2022.09':
+      ver_alt:
+      date: 2022-09-12
+      source_url: http://legacy.pi-dev.com/super-mario
+      source_url_alt:
+      download_url: http://pi-dev.com/files/setup-mario2011.exe
+      code:
+      download_url_alt:
+      file_name: setup-mario2011.exe
+      file_url:
+  - '2021.09':
+      ver_alt:
+      date: 2021-09-28
+      source_url: http://legacy.pi-dev.com/super-mario
+      source_url_alt:
+      download_url: https://mfgg.net/index.php?act=resdb&param=03&c=2&id=36617
+      code:
+      download_url_alt:
+      file_name: SMB2011_.zip
+      file_url:
+  - Initial version:
+      ver_alt:
+      date: 2011-04-12
+      source_url: http://legacy.pi-dev.com/super-mario
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: setup-mario2011.exe
+      file_url:
 - game: MF Banesoft Parody
   game_alt:
   tag:
