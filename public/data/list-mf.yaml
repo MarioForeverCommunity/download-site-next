@@ -10954,6 +10954,7 @@
   alias:
   - Super Mario Bros. Infinity
   - SMB Infinity
+  - SMB2011
   tag:
   - Gun
   software: gamemaker
@@ -10973,15 +10974,35 @@
       download_url_alt:
       file_name: setup-mario2011.exe
       file_url:
-  - '2021.09':
+  - 2021.09 (MFGG):
       ver_alt:
       date: 2021-09-28
-      source_url: http://legacy.pi-dev.com/super-mario
+      source_url: https://mfgg.net/index.php?act=resdb&param=02&c=2&id=36617
       source_url_alt:
       download_url: https://mfgg.net/index.php?act=resdb&param=03&c=2&id=36617
       code:
       download_url_alt:
-      file_name: SMB2011_.zip
+      file_name: SMB2011 (2021.09) (mfgg).zip
+      file_url:
+  - 2020.03 (MFGG):
+      ver_alt:
+      date: 2020-04-03
+      source_url: https://mfgg.net/index.php?act=resdb&param=02&c=2&id=36617
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: SMB2011 (2020.03) (mfgg).zip
+      file_url:
+  - '2020.03':
+      ver_alt:
+      date: 2020-03-30
+      source_url: http://legacy.pi-dev.com/super-mario
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: setup-mario2011 (2020.03).exe
       file_url:
   - Initial version:
       ver_alt:
@@ -10991,7 +11012,7 @@
       download_url:
       code:
       download_url_alt:
-      file_name: setup-mario2011.exe
+      file_name: setup-mario2011 (2011.04).exe
       file_url:
 - game: MF Banesoft Parody
   game_alt:
