@@ -15,6 +15,12 @@ Engine by: Lyh and Szxychulun
 - Two extra levels are added in the game.
 - Some adjustments in certain levels in all worlds.
 
+3.) Third Batch (Volume 3) - November 30, 2026
+- The game consists of four worlds.
+- Two retro levels are added in the game.
+- Further adjustments in some levels.
+- All system fixes from the latest individual release are also implemented here.
+
 -- Individual Releases --
 
 1.) World -A (The Beginning) - June 26, 2025

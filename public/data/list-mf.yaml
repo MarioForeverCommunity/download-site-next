@@ -3665,8 +3665,18 @@
   wiki_zh_url:
   wiki_en_url:
   ver:
-  - World -L:
+  - Vol.3:
       current: true
+      ver_alt:
+      date: 2026-11-30
+      source_url: https://www.youtube.com/post/UgkxsqByTyFN5PpTXSnTJ-qFe-KVZYem2SQI
+      source_url_alt:
+      download_url: https://www.mediafire.com/file/bw5h9jcnkwuu974/MWMLWS_-_Vol._3.zip/file
+      code:
+      download_url_alt:
+      file_name: MWMLWS - Vol. 3.zip
+      file_url:
+  - World -L:
       ver_alt:
       date: 2026-11-27
       source_url: https://www.youtube.com/watch?v=4TM2wPxmdMw
@@ -3677,7 +3687,6 @@
       file_name: MWMLWS - World -L.zip
       file_url:
   - World -K (Bugfix):
-      current: true
       ver_alt:
       date: 2026-11-22
       source_url: https://www.youtube.com/watch?v=Jj85LS41zpA
@@ -3698,7 +3707,6 @@
       file_name: MWMLWS - World -K.zip
       file_url:
   - World -J:
-      current: true
       ver_alt:
       date: 2026-10-30
       source_url: https://www.youtube.com/watch?v=nelfyTurnpk
@@ -3709,7 +3717,6 @@
       file_name: MWMLWS - World -J.zip
       file_url:
   - World -I:
-      current: true
       ver_alt:
       date: 2026-10-10
       source_url: https://www.youtube.com/watch?v=6xjnjg10b0U
