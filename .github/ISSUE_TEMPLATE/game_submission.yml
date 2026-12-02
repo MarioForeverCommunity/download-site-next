@@ -1,5 +1,5 @@
 name: "作品提交 / Game Submission"
-description: "提交新的 Mario Forever / SMWP 作品或版本 / Submit a new game or version"
+description: "提交新的 Mario Forever / SMWP / MW Remake 作品或版本 / Submit a new game or version"
 title: "[Submission] <游戏名 / Game Name> - <版本 / Version>"
 labels: ["submission"]
 body:
@@ -14,7 +14,8 @@ body:
       description: "请选择该作品应收录的列表 / Choose which list this submission belongs to."
       options:
         - "Mario Forever (public/data/list-mf.yaml)"
-        - "Mario Worker (public/data/list-mw.yaml)"
+        - "Super Mario Worker Project (public/data/list-mw.yaml)"
+        - "Mario Worker Remake (public/data/list-mwr-db.yaml / list-mwr-other.yaml)"
     validations:
       required: true
   - type: input
@@ -83,7 +84,7 @@ body:
     id: extra_notes
     attributes:
       label: "（可选）其他补充说明 / (Optional) Additional notes"
-      description: "任何有助于收录与验证的信息；若目标列表为 SMWP，请在下方专项补充勾选是否自带 BGM/SMWP / Any helpful info for listing and verification; if Target list is SMWP, use the checkboxes below to indicate whether it bundles BGM/SMWP."
+      description: "任何有助于收录与验证的信息；若目标列表为 SMWP，请在下方专项补充勾选是否自带 BGM/SMWP；若目标列表为 MWR，请勾选关卡类型并在下文中补充来源（MWDB 编号、或网盘链接）/ Any helpful info for listing and verification; if Target list is SMWP, use the checkboxes below to indicate whether it bundles BGM/SMWP; if Target list is MWR, tick the entry types below and mention the source (MWDB ID or file host link) here."
     validations:
       required: false
   - type: checkboxes
@@ -94,5 +95,20 @@ body:
       options:
         - label: "是否自带 BGM / Bundles BGM"
         - label: "是否自带 SMWP / Bundles SMWP"
+  - type: input
+    id: mwr_version
+    attributes:
+      label: "（若为 MWR）MW Remake 版本 / (If MWR) MW Remake version"
+      description: "非 MWR 提交可留空 / leave blank for non-MWR submissions."
+      placeholder: "示例 Example: 3.0"
     validations:
       required: false
+  - type: checkboxes
+    id: mwr_specific
+    attributes:
+      label: "（若为 MWR）作品类型 / (If MWR) Entry types"
+      description: "仅当目标列表选择 MWR 时使用，可多选 / Only relevant when Target list is MWR; multiple choices allowed."
+      options:
+        - label: "关卡 / Level (mfel/mfes)"
+        - label: "场景 / Scenario (mfsc)"
+        - label: "地图 / Map (mfem)"

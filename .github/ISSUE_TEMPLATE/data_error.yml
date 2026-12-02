@@ -13,7 +13,8 @@ body:
       label: "涉及的列表 / Target list"
       options:
         - "Mario Forever (public/data/list-mf.yaml)"
-        - "Mario Worker (public/data/list-mw.yaml)"
+        - "Super Mario Worker Project (public/data/list-mw.yaml)"
+        - "Mario Worker Remake (public/data/list-mwr-db.yaml / list-mwr-other.yaml)"
     validations:
       required: true
   - type: input
@@ -63,8 +64,6 @@ body:
         - label: "文件名错误 / File name incorrect"
         - label: "字段值错误或拼写问题 / Field value/spelling incorrect"
         - label: "其他 / Other"
-    validations:
-      required: true
   - type: input
     id: incorrect_link
     attributes:
