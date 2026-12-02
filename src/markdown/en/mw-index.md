@@ -132,7 +132,9 @@ Mario Constructor Forever is a Mario Forever-like level editor built with GameMa
 ## Frequently Asked Questions
 
 **Q: How can I download levels for Mario Worker?**
-**A:** We currently don't host levels for variants such as Mario Worker Remake, while there's a **[Mario Worker Database](https://marioworkerdatabase.altervista.org/)** with a large number of MWR levels. This site does provide a **[levels catalog](https://download.marioforever.net/mw-levels.html)** for Mario Worker 1.1 and Super Mario Worker Project, although it is currently only available in Chinese. You can also search for levels on the Internet, such as YouTube, Discord servers, and MF forums.
+**A:** We currently maintain two level catalogs: [Mario Worker 1.1 & Super Mario Worker Project](https://download.marioforever.net/mw-levels.html) and [Mario Worker Remake](https://download.marioforever.net/mwr-levels.html).
+The Mario Worker Remake catalog includes levels from the [Mario Worker Database](https://marioworkerdatabase.altervista.org/) as well as other community sources. Most levels from the Mario Worker Database have already been added, but **the catalog is still incomplete, with some Mario Worker Remake levels from other sources yet to be collected.**
+Levels for other variants are not currently hosted here, but you can search for them elsewhere on the Internet, including YouTube, Discord servers, and MF forums.
 
 **Q: Is Mario Worker Remake backward compatible with MW 1.0 levels?**
 **A:** Different variants of Mario Worker are generally not compatible with one another, even if some are based on the original MW. The only notable exception is Super Mario Worker Project, which is backward compatible with MW 1.1. As a general rule, it is recommended to play levels using the same version they were created with.
