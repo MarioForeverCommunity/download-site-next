@@ -435,6 +435,10 @@ function onKeydown(event) {
 // Re-selecting the tab that is already open is not a navigation — the router
 // only scrolls to the top — so that path keeps the normal unwind and leaves no
 // stray entry in history.
+//
+// Blank space inside the panel is not a choice at all: tapping it must leave the
+// drawer open (the scrim outside remains the tap-to-close target). Only a link
+// or a button counts, which also closes the drawer behind the changelog it opens.
 function onRailClick(event) {
   // The click that follows a drag belongs to that gesture: swallow it so a
   // swipe that started on a link neither navigates nor dismisses the panel. It
@@ -446,7 +450,9 @@ function onRailClick(event) {
     return;
   }
   if (!railOpen.value) return;
-  const anchor = event.target.closest ? event.target.closest("a[href]") : null;
+  const tapped = event.target.closest ? event.target.closest("a[href], button") : null;
+  if (!tapped) return;
+  const anchor = tapped.closest("a[href]");
   if (anchor && anchor.target === "_blank") return;
   if (anchor) {
     const targetId = pageIdForHref(anchor.getAttribute("href"));
