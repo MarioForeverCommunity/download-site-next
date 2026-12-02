@@ -202,7 +202,7 @@ const NAV_ICONS = {
   "mw-levels": "hammer",
   "mwr-levels": "shapes",
   assets: "layers",
-  engines: "package",
+  engines: "gears",
   "mario-worker": "cube",
   softendo: "grid",
 };
