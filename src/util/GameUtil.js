@@ -310,18 +310,23 @@ export function getAuthorFolderURL(item, author, lan) {
     }
     return `https://file.marioforever.net/Mario Forever/安卓游戏/${encodeURIComponent(folder)}/`;
   }
-  // Mario Worker 作品：区分合作作品和 MW 4.4 / MW 4.0
+  // Mario Worker 作品：标题层与英文资源站不同 —— 中文站分「吧友作品 / Mario Worker 4.4 作品」，
+  // 英文站压平成 <作者>/
   if (item.category === 'mw') {
     const folder = author || item.author;
     if (!folder) return null;
+    if (lan == 'en') {
+      const flat = Array.isArray(folder) ? '合作作品' : folder;
+      return `${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(flat)}/`;
+    }
     // MW 4.4 / MW 4.0 作品使用单独的目录
     if (item.smwp_ver === 'MW 4.4' || item.smwp_ver === 'MW 4.0') {
-      return `https://file.marioforever.net/Mario Worker/Mario Worker 4.4 作品/${encodeURIComponent(folder)}/`;
+      return `${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${encodeURIComponent(folder)}/`;
     }
     if (folder === '合作作品' || Array.isArray(folder)) {
       return 'https://file.marioforever.net/Mario Worker/合作作品/';
     }
-    return `https://file.marioforever.net/Mario Worker/吧友作品/${encodeURIComponent(folder)}/`;
+    return `${MW_LEVEL_BASE_PATH}吧友作品/${encodeURIComponent(folder)}/`;
   }
   // 非 Android 保持原有逻辑
   if (item.type !== "international") {
@@ -415,8 +420,30 @@ export function getMwrAuthorFolderUrl(author) {
 }
 
 const MW_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario Worker/"
+// English File Hub path for the same levels: one flat folder per author, no
+// 吧友作品 / Mario Worker 4.4 作品 tiers. Collaborations keep the 合作作品 folder name
+// because that is the literal directory on the hub.
+const MW_LEVEL_EN_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
 const SMWP_BASE_PATH = "https://file.marioforever.net/smwp/"
 const SMWP_MW44_URL = "https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载"
+
+// Encode one path without escaping its separators: `file_name` may point into a
+// sub-folder ("116的小作/xxx.smwl").
+function encodePath(value) {
+  return String(value).split("/").map(encodeURIComponent).join("/")
+}
+
+/**
+ * 构建 MW 关卡下载链接（英文资源站路径）
+ * @param {object} entry - 关卡条目
+ * @param {string} fname - 文件名
+ * @returns {string|null} 下载 URL
+ */
+export function getMwLevelFileUrlEn(entry, fname) {
+  const author = Array.isArray(entry.author) ? "合作作品" : entry.author
+  if (!author || !fname) return null
+  return `${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(author)}/${encodePath(fname)}`
+}
 
 /**
  * 构建 MW 关卡下载链接

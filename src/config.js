@@ -220,7 +220,9 @@ export const navTop = [
     "title_zh_hant" : "Mario Worker 1.1 與 Super Mario Worker Project 關卡作品目錄",
     "title_alt" : "Mario Worker 1.1 & Super Mario Worker Project Levels Catalog",
     "title_pl" : "Katalog poziomów Mario Worker 1.1 & Super Mario Worker Project",
-    "show_en" : false
+    "show_en" : true,
+    // The redesigned page has multilingual write-ups; legacy remains Chinese-only.
+    "show_legacy_en" : false
   },
   {
     "id" : "mwr-levels",

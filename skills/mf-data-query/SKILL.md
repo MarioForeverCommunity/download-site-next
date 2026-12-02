@@ -78,7 +78,7 @@ All resource site links (`file.marioforever.net`) are pre-computed in the JSON. 
 
 **Language selection**: pick `zh` or `en` according to the user's language; fall back to the other if the preferred one is null.
 
-**MW exception**: MW level resource links only exist in Chinese (`zh`); there are no English paths for MW.
+**MW paths**: MW level links use a flattened English tree — `en` points to `…/mario-worker/levels/<author>/<file>` (no `吧友作品` / `Mario Worker 4.4 作品` tiers), while `zh` keeps the Chinese tree.
 
 **URL encoding**: file names inside links are **NOT URL-encoded** (they may contain Chinese characters or spaces, e.g., `…/吧友作品/有名氏/dive.smwl`). Pass links through as-is; URL-encode at the client boundary only when required.
 
@@ -160,7 +160,7 @@ Each entry represents one Mario Worker level:
   "source": { "url": null, "invalid": false },
   "download": { "url": null, "code": null, "invalid": false },
   "resource": [                             // ARRAY; one item per file
-    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario Worker/吧友作品/..." }
+    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario Worker/吧友作品/...", "en": "https://file.marioforever.net/mario-worker/levels/..." }
   ],
   "dataResource": [],                       // ARRAY; data pack (e.g. music) files
   "smwp": { "zh": null },                   // pre-computed SMWP download link

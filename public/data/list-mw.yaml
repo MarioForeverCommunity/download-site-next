@@ -1,6 +1,7 @@
 ---
 - game: 黑历史
   author: 数字1528君
+  author_alt: Num1528
   smwp_ver: v0.2.4
   date: 2026-11-29
   source_url: https://www.marioforever.net/thread-4006-1-1.html
@@ -10,6 +11,7 @@
   file_url:
 - game: 秘密合战心门
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.12
   date: 2026-11-14
   source_url: https://www.marioforever.net/thread-4002-1-1.html
@@ -19,6 +21,7 @@
   file_url:
 - game: AS New Year 2023 Stage7
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.12
   date: 2026-10-16
   source_url: https://www.marioforever.net/thread-3978-1-1.html
@@ -29,6 +32,7 @@
   file_url:
 - game: 捉泥鳅.exe
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.8.0-beta.2
   date: 2026-08-22
   source_url: https://www.marioforever.net/thread-3942-1-1.html
@@ -39,6 +43,7 @@
   file_url:
 - game: LLX的1.8即兴关卡（0817）
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.8.0-beta.1
   date: 2026-08-17
   source_url: https://www.marioforever.net/thread-3930-1-1.html
@@ -53,6 +58,7 @@
   data_file_url: https://file.marioforever.net/Mario Worker/Mario Worker 杯/2026年第十五届/mwcup_music_pack_2026.zip
 - game: Flappy Bird
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.8.0-beta.1
   date: 2026-08-17
   source_url: https://www.marioforever.net/thread-3929-1-1.html
@@ -62,6 +68,7 @@
   file_url:
 - game: 26年MW杯正赛
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-08-15
   source_url: https://www.marioforever.net/thread-3924-1-1.html
@@ -78,6 +85,7 @@
   data_file_url: https://file.marioforever.net/Mario Worker/Mario Worker 杯/2026年第十五届/mwcup_music_pack_2026.zip
 - game: LongZongKuiYan World - Restart 残卷
   author: LongZongKuiYan
+  author_alt:
   smwp_ver: v1.7.11
   date: 2026-08-14
   source_url: https://www.marioforever.net/thread-2909-1-1.html
@@ -90,6 +98,7 @@
   alias:
   - ADO
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.8
   date: 2026-07-29
   source_url: https://www.marioforever.net/thread-3910-1-1.html
@@ -101,6 +110,7 @@
   file_url:
 - game: 后室2
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-07-11
   source_url: https://www.marioforever.net/thread-3881-1-1.html
@@ -110,6 +120,7 @@
   file_url:
 - game: 夏之旅3-1 3-2
   author: gaere54
+  author_alt:
   description: 发布帖由Fahlee代发
   smwp_ver: v1.7.11
   date: 2026-06-19
@@ -121,6 +132,7 @@
   file_url:
 - game: 巴甫洛夫
   author: 有名氏
+  author_alt: YMS
   description: 作品发布在2楼
   smwp_ver: v1.7.12
   date: 2026-06-18
@@ -131,6 +143,7 @@
   file_url:
 - game: 贴脸开大
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-06-10
   source_url: https://www.marioforever.net/thread-3860-1-1.html
@@ -140,6 +153,7 @@
   file_url:
 - game: Mario Worker Minix (yms edition)
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-06-09
   source_url: https://www.marioforever.net/thread-3859-1-1.html
@@ -149,6 +163,7 @@
   file_url:
 - game: minigame
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在37楼
   smwp_ver: v1.7.12
@@ -160,6 +175,7 @@
   file_url:
 - game: Some TROLLL
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在35楼
   smwp_ver: v1.7.2
@@ -171,6 +187,7 @@
   file_url:
 - game: 即兴焯作
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在34楼
   smwp_ver: v1.7.8
@@ -182,6 +199,7 @@
   file_url:
 - game: 荆棘行者
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-05-14
   source_url: https://www.marioforever.net/thread-3848-1-1.html
@@ -191,6 +209,7 @@
   file_url:
 - game: 切开关（B面）
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-05-13
   source_url: https://www.marioforever.net/thread-3847-1-1.html
@@ -200,6 +219,7 @@
   file_url:
 - game: 20260502即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在31楼
   smwp_ver: v1.7.12
   date: 2026-05-02
@@ -217,6 +237,12 @@
   - 玛丽的死对头
   - 超级玛丽迷01
   - zqh——123
+  author_alt:
+  - ƒresh★LAKE
+  - Green Sweet
+  - Mldsdt
+  - SuperMarioFan01
+  - zqh——123
   smwp_ver: v1.7.12
   date: 2026-05-01
   source_url: https://www.marioforever.net/thread-3843-1-1.html
@@ -233,6 +259,7 @@
   data_file_url:
 - game: 听声辨位
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.12
   date: 2026-05-01
   source_url: https://www.marioforever.net/thread-3841-1-1.html
@@ -245,6 +272,7 @@
   data_file_url:
 - game: 20260411即兴关卡
   author: 蓝太阳
+  author_alt: bluesun0505
   description: 作品发布在30楼
   smwp_ver: v1.7.12
   date: 2026-04-11
@@ -255,6 +283,7 @@
   file_url:
 - game: 20150323即兴关卡
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在28楼
   smwp_ver: v1.7.12
@@ -269,6 +298,7 @@
   - Boundless World
   - BW
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 这是作者 Welcome back to Marioworker Bar 2023 作品的单独发布版；另有所有关卡的 smwl，见发布帖，资源站暂未提供
   smwp_ver: v1.7.10
   date: 2026-02-17
@@ -282,6 +312,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1QbZgBxEMY/
 - game: 深潜（B面）
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-02-16
   source_url: https://www.marioforever.net/thread-3803-1-1.html
@@ -291,6 +322,7 @@
   file_url:
 - game: 深潜
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-02-15
   source_url: https://www.marioforever.net/thread-3802-1-1.html
@@ -300,6 +332,7 @@
   file_url:
 - game: 她在丛中笑（B面）
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.12
   date: 2026-02-14
   source_url: https://www.marioforever.net/thread-3799-1-1.html
@@ -309,6 +342,7 @@
   file_url:
 - game: 20251231即兴关卡
   author: '1168438795'
+  author_alt:
   description: 作品发布在23楼
   smwp_ver: v1.7.10
   date: 2025-12-31
@@ -319,6 +353,7 @@
   file_url:
 - game: 20251130即兴关卡
   author: '1168438795'
+  author_alt:
   description: 作品发布在22楼
   smwp_ver: v1.7.10
   date: 2025-11-30
@@ -329,6 +364,7 @@
   file_url:
 - game: 20251022即兴关卡
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.12
   date: 2025-10-22
   source_url: https://www.marioforever.net/thread-3732-1-1.html
@@ -338,6 +374,7 @@
   file_url:
 - game: 20251022即兴关卡
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.12
   date: 2025-10-22
   source_url: https://www.marioforever.net/thread-3731-1-1.html
@@ -351,6 +388,11 @@
   - '1168438795'
   - 有名氏
   - 超级玛丽迷01
+  author_alt:
+  - zqh——123
+  - '1168438795'
+  - YMS
+  - SuperMarioFan01
   smwp_ver: v1.7.12
   date: 2025-10-02
   source_url: https://www.marioforever.net/thread-3719-1-1.html
@@ -361,6 +403,7 @@
   file_url:
 - game: The Sea
   author: 芝士未名
+  author_alt:
   smwp_ver: v1.7.11
   date: 2025-09-28
   source_url: https://www.marioforever.net/thread-3717-1-1.html
@@ -370,6 +413,7 @@
   file_url:
 - game: 1-1地狱模式
   author: torbi
+  author_alt:
   smwp_ver: v1.7.11
   date: 2025-09-20
   source_url: https://www.marioforever.net/thread-3711-1-1.html
@@ -381,6 +425,7 @@
   alias:
   - NW
   author: nmnmoooh
+  author_alt:
   smwp_ver: v1.7.10
   date: 2025-09-14
   source_url: https://www.marioforever.net/thread-3705-1-1.html
@@ -391,6 +436,7 @@
   file_url:
 - game: 金芒山
   author: 有名氏
+  author_alt: YMS
   description: 关卡链接为更新版
   smwp_ver: v1.7.10
   date: 2025-07-13
@@ -406,6 +452,7 @@
   data_file_url:
 - game: Mldsdt Map Origin（完全翻新版）
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.11
   date: 2025-07-13
   source_url: https://www.marioforever.net/thread-3626-1-1.html
@@ -416,6 +463,7 @@
   file_url:
 - game: 20250614即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在27楼
   smwp_ver: v1.7.10
   date: 2025-06-14
@@ -433,6 +481,9 @@
   author:
   - zqh——123
   - 马里奥奥里马
+  author_alt:
+  - zqh——123
+  - mlaalm
   smwp_ver: v1.7.10
   date: 2025-06-10
   source_url: https://www.marioforever.net/thread-3595-1-1.html
@@ -443,6 +494,7 @@
   file_url:
 - game: 20250528即兴关卡-从前有座山
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在25楼
   smwp_ver: v1.7.10
   date: 2025-05-28
@@ -453,6 +505,7 @@
   file_url:
 - game: 20250526即兴关卡-A plus B calculator
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在24楼
   smwp_ver: v1.7.10
   date: 2025-05-26
@@ -463,6 +516,7 @@
   file_url:
 - game: interesting ice(20250508即兴关卡)
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在22楼
   smwp_ver: v1.7.10
   date: 2025-05-08
@@ -473,6 +527,7 @@
   file_url:
 - game: 20250504即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在21楼
   smwp_ver: v1.7.10
   date: 2025-05-04
@@ -492,6 +547,13 @@
   - '1168438795'
   - 蓝太阳
   - zqh——123
+  author_alt:
+  - ƒresh★LAKE
+  - YMS
+  - SuperMarioFan01
+  - '1168438795'
+  - bluesun0505
+  - zqh——123
   smwp_ver: v1.7.10
   date: 2025-04-30
   source_url: https://www.marioforever.net/thread-3573-1-1.html
@@ -505,6 +567,7 @@
   alias:
   - SWWP
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.10
   date: 2025-04-30
   source_url: https://www.marioforever.net/thread-3571-1-1.html
@@ -514,6 +577,7 @@
   file_url:
 - game: 20240614即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在20楼；作者注：“去年有个即兴关卡忘记发布了，现在补上”
   smwp_ver: v1.7.10
   date: 2025-04-21
@@ -524,6 +588,7 @@
   file_url:
 - game: 20250419即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在19楼
   smwp_ver: v1.7.10
   date: 2025-04-19
@@ -534,6 +599,7 @@
   file_url:
 - game: New Tall Castle 3(Beta)
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.10
   date: 2025-03-15
   source_url: https://www.marioforever.net/thread-3545-1-1.html
@@ -543,6 +609,7 @@
   file_url:
 - game: 大雪
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2025-02-12
   source_url: https://www.marioforever.net/thread-3530-1-1.html
@@ -552,6 +619,7 @@
   file_url:
 - game: 墙来了2
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2025-02-11
   source_url: https://www.marioforever.net/thread-3528-1-1.html
@@ -561,6 +629,7 @@
   file_url:
 - game: 墙来了
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2025-02-11
   source_url: https://www.marioforever.net/thread-3527-1-1.html
@@ -570,6 +639,7 @@
   file_url:
 - game: 25年MW杯热身赛评委组
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2025-02-09
   source_url: https://www.marioforever.net/thread-3524-1-1.html
@@ -579,6 +649,7 @@
   file_url:
 - game: 25年MW杯热身赛
   author: 有名氏
+  author_alt: YMS
   description: 帖子标题就是《25年MW杯热身赛》
   smwp_ver: v1.7.10
   date: 2025-02-07
@@ -589,6 +660,7 @@
   file_url:
 - game: 永夜颂歌1
   author: 有名氏
+  author_alt: YMS
   description: 帖子标题为《探索吃补给Q&先天发育之美》
   smwp_ver: v1.7.10
   date: 2025-02-06
@@ -599,6 +671,7 @@
   file_url:
 - game: align run(20250130即兴关卡)
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在17楼
   smwp_ver: v1.7.10
   date: 2025-01-30
@@ -609,6 +682,7 @@
   file_url:
 - game: 20250130即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在16楼
   smwp_ver: v1.7.10
   date: 2025-01-30
@@ -619,6 +693,7 @@
   file_url:
 - game: 硬核F阶关卡 - 有阻碍的FJ合集
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2025-01-28
   source_url: https://www.marioforever.net/thread-3501-1-1.html
@@ -628,6 +703,7 @@
   file_url:
 - game: 硬核F阶关卡
   author: 有名氏
+  author_alt: YMS
   description: 关卡链接为更新版
   smwp_ver: v1.7.10
   date: 2025-01-27
@@ -638,6 +714,7 @@
   file_url:
 - game: YMS作品合集
   author: 有名氏
+  author_alt: YMS
   description: 关卡《树莓根下》音乐包可选；关卡《危途疑踪》SMWP 版本为 v1.7.9
   smwp_ver: v1.7.10
   date: 2025-01-13
@@ -653,6 +730,7 @@
   data_file_url:
 - game: Green Sweet SMWP 关卡精选集
   author: 绿色的糖果
+  author_alt: Green Sweet
   description: SMWP版本从 v1.4 至 v1.6 之间
   smwp_ver:
   date: 2024-12-15
@@ -663,6 +741,7 @@
   file_url:
 - game: 20241209即兴关卡
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 群内发布，未在社区发布
   smwp_ver: v1.7.10
   date: 2024-12-09
@@ -673,6 +752,7 @@
   file_url:
 - game: 20241127即兴关卡
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在15楼
   smwp_ver: v1.7.10
   date: 2024-11-27
@@ -683,6 +763,7 @@
   file_url:
 - game: 20241107即兴关卡
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在14楼
   smwp_ver: v1.7.10
   date: 2024-11-07
@@ -693,6 +774,7 @@
   file_url:
 - game: 20240912即兴关卡即兴关卡
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: v1.7.10
   date: 2024-11-07
   description: 作品发布在14楼；日期为发布于论坛的日期
@@ -703,6 +785,7 @@
   file_url:
 - game: 逆旅
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2024-10-12
   source_url: https://www.marioforever.net/thread-3408-1-1.html
@@ -712,6 +795,7 @@
   file_url:
 - game: 一个小迷宫
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.10
   date: 2024-10-11
   source_url: https://www.marioforever.net/thread-3406-1-1.html
@@ -721,6 +805,7 @@
   file_url:
 - game: 沙中遗迹
   author: 有名氏
+  author_alt: YMS
   smwp_ver: v1.7.10
   date: 2024-10-10
   description: 更新版于 2025-01-13 发布，见“YMS作品合集”
@@ -731,6 +816,7 @@
   file_url:
 - game: Little Level Lite
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.10
   date: 2024-10-09
   source_url: https://www.marioforever.net/thread-3400-1-1.html
@@ -743,6 +829,7 @@
   alias:
   - SMWM
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.10
   date: 2024-10-01
@@ -764,6 +851,14 @@
   - 超级玛丽迷01
   - 有名氏
   - LLX奶油马里奥
+  author_alt:
+  - zqh——123
+  - '1168438795'
+  - Num1528
+  - bluesun0505
+  - SuperMarioFan01
+  - YMS
+  - LLX
   smwp_ver: v1.7.10
   date: 2024-10-01
   source_url: https://www.marioforever.net/thread-3377-1-1.html
@@ -774,6 +869,7 @@
   file_url:
 - game: 20240912即兴关卡
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.10
   date: 2024-09-16
   description: 作品发布在13楼；日期为发布于论坛的日期
@@ -784,6 +880,7 @@
   file_url:
 - game: 20680819即兴关卡
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在12楼
   smwp_ver: v1.7.10
@@ -798,6 +895,7 @@
   - WTG
   - 一飞冲天
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: v1.7.9
   date: 2024-08-28
   description: 这是作者 Welcome back to Marioworker Bar 2022 作品的单独发布版；另有所有关卡的 smwl，见发布帖，资源站暂未提供
@@ -812,6 +910,7 @@
   - 马奥里解说（Chapter4）: https://www.bilibili.com/video/BV121sTeQEHk/
 - game: 20240812即兴关卡
   author: 玛丽的死对头
+  author_alt: Mldsdt
   description: 作品发布在11楼
   smwp_ver: v1.7.10
   date: 2024-08-12
@@ -822,6 +921,7 @@
   file_url:
 - game: 微恐与抽象！乖乖隆地洞
   author: 有名氏
+  author_alt: YMS
   description: 已包含在 YMS 作品合集中，关卡文件名为：危途疑踪.smwl
   smwp_ver: v1.7.9
   date: 2024-07-28
@@ -832,6 +932,7 @@
   file_url:
 - game: SLSE前10关试玩版
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.10
   date: 2024-07-23
   source_url: https://www.marioforever.net/thread-3285-1-1.html
@@ -841,6 +942,7 @@
   file_url:
 - game: SLSF前10关试玩版
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.10
   date: 2024-07-23
   source_url: https://www.marioforever.net/thread-3285-1-1.html
@@ -850,6 +952,7 @@
   file_url:
 - game: 流浪地球2：太空电梯
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.10
   date: 2024-06-27
@@ -861,6 +964,7 @@
   file_url:
 - game: 20240610即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在10楼
   smwp_ver: v1.7.10
   date: 2024-06-10
@@ -871,6 +975,7 @@
   file_url:
 - game: For 6463 - Reply (By mlaalm)
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 更新版，发布于17楼，请使用 Welcome back to Marioworker Bar 2024 自带的 MW 游玩
   smwp_ver: v1.7.10
   date: 2024-06-10
@@ -881,6 +986,7 @@
   file_url:
 - game: 20XX
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.10
   date: 2024-06-09
   homepage: http://20xx.top/
@@ -913,6 +1019,13 @@
   - 马里奥奥里马
   - 878yfy
   - zqh——123
+  author_alt:
+  - dmgvn
+  - '1168438795'
+  - lz
+  - mlaalm
+  - 878yfy
+  - zqh——123
   smwp_ver: v1.7.10
   date: 2024-06-09
   source_url: https://www.marioforever.net/thread-3215-1-1.html
@@ -925,6 +1038,7 @@
   alias:
   - FR
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.10
   date: 2024-05-24
   source_url: https://www.marioforever.net/thread-3188-1-1.html
@@ -945,6 +1059,15 @@
   - 蓝太阳
   - 超级玛丽迷01
   - 马里奥奥里马
+  author_alt:
+  - '1168438795'
+  - LLX
+  - Mldsdt
+  - zqh——123
+  - ƒresh★LAKE
+  - bluesun0505
+  - SuperMarioFan01
+  - mlaalm
   smwp_ver: v1.7.10
   date: 2024-05-04
   source_url: https://www.marioforever.net/thread-3171-1-1.html
@@ -956,6 +1079,7 @@
   file_url:
 - game: 神秘之山51版
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.10
   date: 2024-05-04
   source_url: https://www.marioforever.net/thread-3170-1-1.html
@@ -965,6 +1089,7 @@
   file_url:
 - game: 早八大作战
   author: '1168438795'
+  author_alt:
   description: 作品发布在21楼
   smwp_ver: v1.7.10
   date: 2024-04-11
@@ -975,6 +1100,7 @@
   file_url:
 - game: 20240410即兴关卡2
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在9楼
   smwp_ver: v1.7.10
   date: 2024-04-10
@@ -985,6 +1111,7 @@
   file_url:
 - game: 20240410即兴关卡
   author: 马里奥奥里马
+  author_alt: mlaalm
   description: 作品发布在9楼
   smwp_ver: v1.7.10
   date: 2024-04-10
@@ -995,6 +1122,7 @@
   file_url:
 - game: 篇半下9wfms
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
   date: 2024-04-01
   source_url: https://www.marioforever.net/thread-3147-1-1.html
@@ -1004,6 +1132,7 @@
   file_url:
 - game: EZ8by3
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: v1.7.10
   date: 2024-03-30
   source_url: https://www.marioforever.net/thread-3143-1-1.html
@@ -1013,6 +1142,7 @@
   file_url:
 - game: New Tall Castle 4(Beta)
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.10
   date: 2024-03-27
   source_url: https://www.marioforever.net/thread-3140-1-1.html
@@ -1022,6 +1152,7 @@
   file_url:
 - game: Mario Worker Rainbow Land World 2
   author: 色粉堵塞
+  author_alt: SFDS
   alias:
   - MWRL2
   smwp_ver: v1.7.9
@@ -1033,6 +1164,7 @@
   file_url:
 - game: 翱翔——飞跃地平线
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2024-02-08
   source_url: https://www.marioforever.net/thread-3090-1-1.html
@@ -1042,6 +1174,7 @@
   file_url:
 - game: 20680627即兴关卡
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   description: 作品发布在7楼
   smwp_ver: v1.7.10
@@ -1053,6 +1186,7 @@
   file_url:
 - game: 20240208即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在6楼
   smwp_ver: v1.7.10
   date: 2024-02-08
@@ -1063,6 +1197,7 @@
   file_url:
 - game: MW杯乱入关卡——不婚不育
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 此为第十三届 MW 杯热身赛乱入关卡，未在社区发布
   smwp_ver: v1.7.10
   date: 2024-02-03
@@ -1073,6 +1208,7 @@
   file_url:
 - game: MWO：IC废案
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2024-01-27
   source_url: https://www.marioforever.net/thread-3071-1-1.html
@@ -1082,6 +1218,7 @@
   file_url:
 - game: Someone's Diary-Volume 01
   author: CivilCode
+  author_alt:
   smwp_ver: v1.7.10
   date: 2024-01-15
   source_url: https://www.marioforever.net/thread-3059-1-1.html
@@ -1092,6 +1229,7 @@
   file_url:
 - game: Professor Road残卷——教程关
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2024-01-01
   source_url: https://www.marioforever.net/thread-3043-1-1.html
@@ -1101,6 +1239,7 @@
   file_url:
 - game: Fast Run For New Year
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: v1.7.10
   date: 2024-01-01
   source_url: https://www.marioforever.net/thread-3042-1-1.html
@@ -1110,6 +1249,7 @@
   file_url:
 - game: smfw9上半篇
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
   date: 2023-12-31
   source_url: https://www.marioforever.net/thread-3036-1-1.html
@@ -1121,6 +1261,7 @@
   alias:
   - PR
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2023-12-24
   source_url: https://www.marioforever.net/thread-3030-1-1.html
@@ -1130,6 +1271,7 @@
   file_url:
 - game: 20231221即兴关卡
   author: zqh——123
+  author_alt:
   description: 作品发布在3楼
   smwp_ver: v1.7.10
   date: 2023-12-21
@@ -1140,6 +1282,7 @@
   file_url:
 - game: 20231217即兴关卡
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-12-17
   source_url: https://www.marioforever.net/thread-3024-1-1.html
@@ -1149,6 +1292,7 @@
   file_url:
 - game: 20231201即兴关卡
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-12-01
   source_url: https://www.marioforever.net/thread-3013-1-1.html
@@ -1158,6 +1302,7 @@
   file_url:
 - game: Tall Castle 5(Beta)
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-12-01
   source_url: https://www.marioforever.net/thread-3012-1-1.html
@@ -1167,6 +1312,7 @@
   file_url:
 - game: 我去我忘记了给关卡加实心
   author: '1168438795'
+  author_alt:
   description: 作品发布在16楼
   smwp_ver: v1.7.10
   date: 2023-11-29
@@ -1177,6 +1323,7 @@
   file_url:
 - game: smfw9单关试玩版2
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
   date: 2023-11-01
   source_url: https://www.marioforever.net/thread-3000-1-1.html
@@ -1186,6 +1333,7 @@
   file_url:
 - game: Castle of the Scared Shells
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.9
   date: 2023-10-07
@@ -1196,6 +1344,7 @@
   file_url:
 - game: zqh room
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-10-01
   source_url: https://www.marioforever.net/thread-2965-1-1.html
@@ -1211,6 +1360,13 @@
   - 玛丽的死对头
   - 超级玛丽迷01
   - 马里奥奥里马
+  author_alt:
+  - ƒresh★LAKE
+  - zqh——123
+  - lz
+  - Mldsdt
+  - SuperMarioFan01
+  - mlaalm
   smwp_ver: v1.7.10
   date: 2023-09-29
   source_url: https://www.marioforever.net/thread-2969-1-1.html
@@ -1221,6 +1377,7 @@
   file_url:
 - game: 马里奥和游戏
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-09-02
   source_url: https://www.marioforever.net/thread-2925-1-1.html
@@ -1230,6 +1387,7 @@
   file_url:
 - game: 七夕夜上海
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2023-08-27
   source_url: https://www.marioforever.net/thread-2910-1-1.html
@@ -1239,6 +1397,7 @@
   file_url:
 - game: LongZongKuiYan World - Restart 单世界预览版
   author: LongZongKuiYan
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-08-26
   source_url: https://www.marioforever.net/thread-2909-1-1.html
@@ -1249,6 +1408,7 @@
   file_url:
 - game: AS的新年2023
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-08-26
   source_url: https://www.marioforever.net/thread-2904-1-1.html
@@ -1259,6 +1419,7 @@
   file_url:
 - game: 西安事变
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2023-08-07
   source_url: https://www.marioforever.net/thread-2835-1-1.html
@@ -1268,6 +1429,7 @@
   file_url:
 - game: Early-coming Christmas
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.9
   date: 2023-07-13
   source_url: https://www.marioforever.net/thread-2772-1-1.html
@@ -1277,6 +1439,7 @@
   file_url:
 - game: 新年小挑战：车站大作战
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-07-12
   source_url: https://www.marioforever.net/thread-2763-1-1.html
@@ -1288,6 +1451,7 @@
   alias:
   - ADO
   author: 玛丽的死对头
+  author_alt: Mldsdt
   description: 请使用 Welcome back to Marioworker Bar 2022 自带的 MW 游玩
   smwp_ver: v1.7.9
   date: 2023-07-01
@@ -1301,6 +1465,7 @@
   - imp
   - imperfect
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.10
   date: 2023-06-28
   source_url: https://www.marioforever.net/thread-2741-1-1.html
@@ -1317,8 +1482,8 @@
   - 高考回归2023
   - Boundless World
   - BW
-  author:
-  - 马里奥奥里马
+  author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: v1.7.10
   date: 2023-06-10
   source_url: https://www.marioforever.net/thread-2720-1-1.html
@@ -1331,6 +1496,7 @@
   alias:
   - 黑曜石
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.9
   date: 2023-06-02
   source_url: ~https://www.marioforever.net/thread-2711-1-1.html
@@ -1340,6 +1506,7 @@
   file_url:
 - game: 2023六一快乐关
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.10
   date: 2023-06-01
   source_url: https://www.marioforever.net/thread-2710-1-1.html
@@ -1350,6 +1517,7 @@
   file_url:
 - game: Withershins
   author: 毒蘑菇vn
+  author_alt: dmgvn
   description: 此为作者在群内发布的两个单关，未在社区发布
   smwp_ver: v1.7.9
   date: 2023-05-22
@@ -1368,6 +1536,13 @@
   - 超级玛丽迷01
   - 玛丽的死对头
   - ƒresh★LAKE
+  author_alt:
+  - '1168438795'
+  - LLX
+  - zqh——123
+  - SuperMarioFan01
+  - Mldsdt
+  - ƒresh★LAKE
   smwp_ver: v1.7.10
   date: 2023-05-03
   source_url: https://www.marioforever.net/thread-2694-1-1.html
@@ -1377,6 +1552,7 @@
   file_url:
 - game: Mario Worker Rhythm 3:A Trip In May
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-05-03
   source_url: https://www.marioforever.net/thread-2693-1-1.html
@@ -1386,6 +1562,7 @@
   file_url:
 - game: A L T A I R
   author: '1168438795'
+  author_alt:
   description: 作品发布在15楼
   smwp_ver: v1.7.10
   date: 2023-04-26
@@ -1396,6 +1573,7 @@
   file_url:
 - game: CHИ入队图
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.9
   date: 2023-04-01
@@ -1406,6 +1584,7 @@
   file_url:
 - game: 黒道、七転八希と辿りありく。
   author: '1168438795'
+  author_alt:
   description: 作品发布在13楼
   smwp_ver: v1.7.10
   date: 2023-03-31
@@ -1416,6 +1595,7 @@
   file_url:
 - game: Make Everyone Acquaintance
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.9
   date: 2023-02-11
   source_url: https://www.marioforever.net/thread-2616-1-1.html
@@ -1425,6 +1605,7 @@
   file_url:
 - game: MWO1 A-2加难版
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-02-03
   source_url: https://www.marioforever.net/thread-2594-1-1.html
@@ -1434,6 +1615,7 @@
   file_url:
 - game: 欢迎举报
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2023-01-07
   source_url: https://www.marioforever.net/thread-2510-1-1.html
@@ -1443,6 +1625,7 @@
   file_url:
 - game: 2023第一个MW关
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.9
   date: 2023-01-07
   source_url: https://www.marioforever.net/thread-2509-1-1.html
@@ -1452,6 +1635,7 @@
   file_url:
 - game: ARKana Album Vol. III -DETERMINATION-
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.10
   date: 2022-12-31
   source_url: https://www.marioforever.net/thread-2395-1-1.html
@@ -1462,6 +1646,7 @@
   file_url:
 - game: smfw9单关试玩版
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
   date: 2022-12-31
   source_url: https://www.marioforever.net/thread-2471-1-1.html
@@ -1471,6 +1656,7 @@
   file_url:
 - game: 轻松的生活1-3剧情解释
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2022-11-23
   source_url: https://www.marioforever.net/thread-2426-1-1.html
@@ -1480,6 +1666,7 @@
   file_url:
 - game: 轻松的生活Final预告
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2022-11-19
   source_url: ~https://www.marioforever.net/thread-2419-1-1.html
@@ -1489,6 +1676,7 @@
   file_url:
 - game: 是男人就下20层
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.9
   date: 2022-10-29
   source_url: ~https://www.marioforever.net/thread-2389-1-1.html
@@ -1500,6 +1688,7 @@
   alias:
   - 新四季世界
   author: '123568024'
+  author_alt:
   smwp_ver: v1.7.9
   date: 2022-10-11
   source_url: https://www.marioforever.net/thread-2376-1-1.html
@@ -1509,6 +1698,7 @@
   file_url:
 - game: 狼与香辛料-第一章：村庄
   author: 叶子的叶子
+  author_alt:
   smwp_ver: v1.7.9
   date: 2022-10-10
   source_url: https://www.marioforever.net/thread-2372-1-1.html
@@ -1518,6 +1708,7 @@
   file_url:
 - game: 'Mario Worker Water Rhythm2: Midnight Challenger'
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
   date: 2022-10-05
   source_url: https://www.marioforever.net/thread-2368-1-1.html
@@ -1533,6 +1724,13 @@
   - 数字1528君
   - s小s飞s侠s
   - Fahlee
+  author_alt:
+  - zqh——123
+  - Green Sweet
+  - '1168438795'
+  - Num1528
+  - xfx
+  - Fahlee
   smwp_ver: v1.7.10
   date: 2022-10-01
   source_url: https://www.marioforever.net/thread-2350-1-1.html
@@ -1543,6 +1741,7 @@
   file_url:
 - game: Mario Worker Odyssey-An Epic Picture Scroll
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-09-23
   source_url: https://www.marioforever.net/thread-2341-1-1.html
@@ -1553,6 +1752,7 @@
   file_url:
 - game: Lost World
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
   date: 2022-08-11
   source_url: https://www.marioforever.net/thread-2255-1-1.html
@@ -1562,6 +1762,7 @@
   file_url:
 - game: 轻松的生活2
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-07-18
   source_url: https://www.marioforever.net/thread-2176-1-1.html
@@ -1571,6 +1772,7 @@
   file_url:
 - game: Fantastic World 2：Golden Journey
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-06-26
   source_url: https://www.marioforever.net/thread-2121-1-1.html
@@ -1580,6 +1782,7 @@
   file_url:
 - game: 最终告别
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-06-18
   source_url: https://www.marioforever.net/thread-2109-1-1.html
@@ -1589,6 +1792,7 @@
   file_url:
 - game: Optional 6×3s
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-06-18
   source_url: https://www.marioforever.net/thread-2108-1-1.html
@@ -1598,6 +1802,7 @@
   file_url:
 - game: A short level
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-06-14
   source_url: https://www.marioforever.net/thread-2103-1-1.html
@@ -1619,6 +1824,11 @@
   - 玛丽的死对头
   - zqh——123
   - 马里奥奥里马
+  - '1168438795'
+  author_alt:
+  - Mldsdt
+  - zqh——123
+  - mlaalm
   - '1168438795'
   description: 作品发布在2楼
   smwp_ver: v1.7.8
@@ -1650,6 +1860,24 @@
   - 数字1528君
   - 我懂你不懂的lz
   - 无视我233
+  author_alt:
+  - xfx
+  - '1168438795'
+  - 6463HHL
+  - SuperMarioFan01
+  - dasasdhba
+  - CivilCode
+  - Fahlee
+  - gaere54
+  - HengShao
+  - Double J
+  - Happy Mario 9
+  - Green Sweet
+  - newlife2017
+  - nmnmoooh
+  - Num1528
+  - lz
+  - WSW
   smwp_ver: v1.7.8
   date: 2022-06-09
   source_url: https://www.marioforever.net/thread-2097-1-1.html
@@ -1660,6 +1888,7 @@
   file_url:
 - game: Mario Worker The Dragon Boat Festival
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
   date: 2022-06-04
   source_url: https://www.marioforever.net/thread-2090-1-1.html
@@ -1669,6 +1898,7 @@
   file_url:
 - game: 龟壳电路从入门到精通
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2022-05-31
   source_url: https://www.marioforever.net/thread-2082-1-1.html
@@ -1687,6 +1917,14 @@
   - 超级玛丽迷01
   - 绿色的糖果
   - 玛丽的死对头
+  author_alt:
+  - '1168438795'
+  - Fahlee
+  - newlife2017
+  - zqh——123
+  - SuperMarioFan01
+  - Green Sweet
+  - Mldsdt
   smwp_ver: v1.7.8
   date: 2022-05-01
   source_url: https://www.marioforever.net/thread-2036-1-1.html
@@ -1696,6 +1934,7 @@
   file_url:
 - game: 猪肉刺身
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2022-05-01
   source_url: https://www.marioforever.net/thread-2034-1-1.html
@@ -1705,6 +1944,7 @@
   file_url:
 - game: Random rotten
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.8
   date: 2022-04-10
   source_url: ~https://www.marioforever.net/thread-2024-1-1.html
@@ -1714,6 +1954,7 @@
   file_url:
 - game: MW接龙1：坑爹游戏
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-04-09
   source_url: https://www.marioforever.net/thread-2021-1-1.html
@@ -1723,6 +1964,7 @@
   file_url:
 - game: Mario Worker Purse
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2022-04-08
   source_url: https://www.marioforever.net/thread-2019-1-1.html
@@ -1735,6 +1977,7 @@
   data_file_url:
 - game: Xord
   author: '1168438795'
+  author_alt:
   description: 作品发布在12楼
   smwp_ver: v1.7.7
   date: 2022-04-03
@@ -1748,6 +1991,7 @@
   data_file_url:
 - game: Silent/Endless Iceland
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.8
   date: 2022-04-01
   source_url: https://www.marioforever.net/thread-2012-1-1.html
@@ -1757,6 +2001,7 @@
   file_url:
 - game: Mario Return to Neverland-Starcutter Map
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.8
   date: 2022-03-27
   source_url: ~https://www.marioforever.net/thread-2003-1-1.html
@@ -1767,6 +2012,7 @@
   file_url:
 - game: Clear Sky/Air Attack
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.8
   date: 2022-03-20
   source_url: https://www.marioforever.net/thread-1993-1-1.html
@@ -1776,6 +2022,7 @@
   file_url:
 - game: 即兴创作
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-03-19
   source_url: https://www.marioforever.net/thread-1990-1-1.html
@@ -1785,6 +2032,7 @@
   file_url:
 - game: Mario Worker Water Rhythm
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-03-19
   source_url: https://www.marioforever.net/thread-1989-1-1.html
@@ -1795,6 +2043,7 @@
   file_url:
 - game: Greenfield
   author: Vitzie629
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-03-18
   source_url: https://www.youtube.com/watch?v=VXtdrM7KV4g
@@ -1804,6 +2053,7 @@
   file_url:
 - game: 钱塘湖春行
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.7.8
   date: 2022-03-08
   source_url: https://www.marioforever.net/thread-1975-1-1.html
@@ -1816,6 +2066,7 @@
   - NR
   - 纳秘之路
   author: nmnmoooh
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-03-06
   source_url: https://www.marioforever.net/thread-1942-1-1.html
@@ -1825,6 +2076,7 @@
   file_url:
 - game: 拖延症
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2022-02-27
   source_url: https://www.marioforever.net/thread-1955-1-1.html
@@ -1834,6 +2086,7 @@
   file_url:
 - game: Cold Winter
   author: Vitzie629
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-02-21
   source_url: https://www.youtube.com/watch?v=jGzCVYUVHTA
@@ -1845,6 +2098,7 @@
   alias:
   - 庄子世界
   author: 我懂你不懂的lz
+  author_alt: lz
   smwp_ver: v1.7.8
   date: 2022-02-20
   source_url: https://www.marioforever.net/thread-923-5-1.html
@@ -1857,6 +2111,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1dS4y1z7dB/
 - game: Puzzle Lake
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.8
   date: 2022-02-20
@@ -1869,6 +2124,7 @@
   file_url:
 - game: The Sunset
   author: Vitzie629
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-02-19
   source_url: https://www.youtube.com/watch?v=fVNrvXs9F5U
@@ -1878,6 +2134,7 @@
   file_url:
 - game: Underground Pipe Maze
   author: Vitzie629
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-02-18
   source_url: https://www.youtube.com/watch?v=obzuMdUggSM
@@ -1887,6 +2144,7 @@
   file_url:
 - game: A Random Space
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-02-17
   source_url: ~https://www.marioforever.net/thread-1940-1-1.html
@@ -1897,6 +2155,7 @@
   file_url:
 - game: LOVE
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-02-11
   source_url: ~https://www.marioforever.net/thread-1927-1-1.html
@@ -1909,6 +2168,7 @@
   alias:
   - MWP
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-02-10
   source_url: ~https://www.marioforever.net/thread-1926-1-1.html
@@ -1919,6 +2179,7 @@
   file_url:
 - game: 4-Light or Dark Lake(fix)
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.8
   date: 2022-02-09
@@ -1929,6 +2190,7 @@
   file_url:
 - game: Ideological（fix）
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在42楼；本关为作者2022年MW杯热身赛关卡的修改版
   smwp_ver: v1.7.6
   date: 2022-02-08
@@ -1939,6 +2201,7 @@
   file_url:
 - game: MW大冲关VII
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.8
   date: 2022-02-01
   source_url: ~https://www.marioforever.net/thread-1915-1-1.html
@@ -1948,6 +2211,7 @@
   file_url:
 - game: Godiac
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-01-31
   source_url: https://www.marioforever.net/thread-1909-1-1.html
@@ -1958,6 +2222,7 @@
   file_url:
 - game: WSW Quest
   author: 无视我233
+  author_alt: WSW
   smwp_ver: v1.7.8
   date: 2022-01-29
   source_url: https://www.marioforever.net/thread-1907-1-1.html
@@ -1967,6 +2232,7 @@
   file_url:
 - game: AS新年三件套
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
   date: 2022-01-24
   source_url: https://www.marioforever.net/thread-1901-1-1.html
@@ -1977,6 +2243,7 @@
   file_url:
 - game: 不负责任的说
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-01-23
   source_url: ~https://www.marioforever.net/thread-1900-1-1.html
@@ -1987,6 +2254,7 @@
   file_url:
 - game: Snakes Love Shaking D
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   alias:
   - SLSD
   smwp_ver: v1.7.8
@@ -1998,6 +2266,7 @@
   file_url:
 - game: MYRXJ--SDDSCDH
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-01-20
   source_url: ~https://www.marioforever.net/thread-1888-1-1.html
@@ -2010,6 +2279,7 @@
   - MWR
   - MWRandom
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-01-18
   source_url: ~https://www.marioforever.net/thread-1886-1-1.html
@@ -2023,6 +2293,7 @@
   - MWR
   - MWRandom
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2022-01-18
   source_url: ~https://www.marioforever.net/thread-1886-1-1.html
@@ -2033,6 +2304,7 @@
   file_url:
 - game: ladder.smwl
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2022-01-09
   source_url: https://www.marioforever.net/thread-1873-1-1.html
@@ -2042,6 +2314,7 @@
   file_url:
 - game: 2022新年关卡
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.8
   date: 2022-01-05
   source_url: https://www.marioforever.net/thread-1870-1-1.html
@@ -2051,6 +2324,7 @@
   file_url:
 - game: 贺岁连连
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2021-12-31
   source_url: https://www.marioforever.net/thread-1852-1-1.html
@@ -2060,6 +2334,7 @@
   file_url:
 - game: Freedom!
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2021-12-12
   source_url: https://www.marioforever.net/thread-1819-1-1.html
@@ -2069,6 +2344,7 @@
   file_url:
 - game: Cloudy
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2021-11-15
   source_url: https://www.marioforever.net/thread-1754-1-1.html
@@ -2081,6 +2357,7 @@
   - MWH
   - MW-H
   author: zqh——123
+  author_alt:
   smwp_ver: v1.7.8
   date: 2021-11-13
   source_url: https://www.marioforever.net/thread-1746-1-1.html
@@ -2093,6 +2370,7 @@
   - Day 2 字幕解说 by Civilcode: https://www.bilibili.com/video/BV18P2BYmE2H/
 - game: Nhelv
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.8
   date: 2021-11-03
   description: 另有 MF 同名作品，最终关需要同时通关 MF 和 SMWP 版本进行游玩。
@@ -2107,6 +2385,7 @@
   - 原力总督游戏速读: https://www.bilibili.com/video/BV1EAarz5ENG/
 - game: Squid Game
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在33楼
   alias:
   - 鱿鱼游戏
@@ -2119,6 +2398,7 @@
   file_url:
 - game: Mario Worker Crazy（连载作品）
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-10-24
   source_url: ~https://www.marioforever.net/thread-1709-1-1.html
@@ -2128,6 +2408,7 @@
   file_url:
 - game: Super Detective Bros
   author: Fahlee
+  author_alt:
   smwp_ver: v1.7.8
   date: 2021-10-24
   source_url: https://www.marioforever.net/thread-1708-1-1.html
@@ -2140,6 +2421,7 @@
   - MWO
   - MWOutbreak
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-10-23
   source_url: ~https://www.marioforever.net/thread-1702-1-1.html
@@ -2150,6 +2432,7 @@
   file_url:
 - game: 鲁比克之方
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.8
   date: 2021-10-15
   source_url: https://www.marioforever.net/thread-1675-1-1.html
@@ -2159,6 +2442,7 @@
   file_url:
 - game: Fortune of Oracle Lords
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.8
   date: 2021-10-15
   source_url: https://www.marioforever.net/thread-1674-1-1.html
@@ -2168,6 +2452,7 @@
   file_url:
 - game: Castle World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-13
   source_url: https://www.youtube.com/watch?v=xPRfBK6H7kw
@@ -2177,6 +2462,7 @@
   file_url:
 - game: Tubular World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-12
   source_url: https://www.youtube.com/watch?v=9s_UrF4MadY
@@ -2186,6 +2472,7 @@
   file_url:
 - game: Fire World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-11
   source_url: https://www.youtube.com/watch?v=7Aspx5BOFq0
@@ -2195,6 +2482,7 @@
   file_url:
 - game: Treetop World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-10
   source_url: https://www.youtube.com/watch?v=k4dYHPSo1jA
@@ -2204,6 +2492,7 @@
   file_url:
 - game: Night World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-09
   source_url: https://www.youtube.com/watch?v=sIVyp8Oob3M
@@ -2213,6 +2502,7 @@
   file_url:
 - game: Hills World
   author: TheMarioVariable
+  author_alt:
   smwp_ver: MW 4.4
   date: 2021-10-08
   source_url: https://www.youtube.com/watch?v=UeM1i0tZ5p4
@@ -2222,6 +2512,7 @@
   file_url:
 - game: Mystories Mountain
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
   date: 2021-10-01
   source_url: https://www.marioforever.net/thread-1625-1-1.html
@@ -2235,6 +2526,11 @@
   - s小s飞s侠s
   - 我懂你不懂的lz
   - 数字1528君
+  author_alt:
+  - '1168438795'
+  - xfx
+  - lz
+  - Num1528
   smwp_ver: v1.7.8
   date: 2021-10-01
   source_url: https://www.marioforever.net/thread-1528-1-1.html
@@ -2247,6 +2543,7 @@
   - MWA
   - MWAwaken
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-09-20
   source_url: ~https://www.marioforever.net/thread-1574-1-1.html
@@ -2257,6 +2554,7 @@
   file_url:
 - game: Sadistic
   author: '1168438795'
+  author_alt:
   description: 作品发布在9楼
   smwp_ver: v1.7.8
   date: 2021-09-12
@@ -2267,6 +2565,7 @@
   file_url:
 - game: Fantastic Journey
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: v1.7.8
   date: 2021-08-28
   source_url: https://www.marioforever.net/thread-1492-1-1.html
@@ -2278,6 +2577,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1sV4y1H7ES/
 - game: 创意关卡小合集
   author: s小s飞s侠s
+  author_alt: xfx
   description: 原帖名为《xfx第十届MW杯乱入关卡合集》
   smwp_ver: v1.7.6
   date: 2021-08-13
@@ -2290,6 +2590,7 @@
   alias:
   - MWH
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-07-18
   source_url: ~https://www.marioforever.net/thread-1307-1-1.html
@@ -2300,6 +2601,7 @@
   file_url:
 - game: AS没疯1
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
   date: 2021-06-30
   source_url: https://www.marioforever.net/thread-1247-1-1.html
@@ -2310,6 +2612,7 @@
   file_url:
 - game: Find The Rainbow
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
   date: 2021-06-27
   source_url: https://www.marioforever.net/thread-1243-1-1.html
@@ -2319,6 +2622,7 @@
   file_url:
 - game: Fahlee-Album6修复版
   author: Fahlee
+  author_alt:
   description: 2021 修复版
   smwp_ver: v1.7.7
   date: 2021-06-27
@@ -2331,6 +2635,7 @@
   alias:
   - 泰拉瑞亚
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   description: 音乐包可选
   smwp_ver: v1.7.6
   date: 2021-06-10
@@ -2346,6 +2651,7 @@
   data_file_url:
 - game: For lz - Silent Traveller
   author: '1168438795'
+  author_alt:
   description: 此为单关smwl版，请使用Welcome back to Marioworker Bar 2021自带的MW游玩
   smwp_ver: v1.7.6
   date: 2021-06-09
@@ -2369,6 +2675,12 @@
   - 天碧苑
   - 玛丽的死对头
   - s小s飞s侠s
+  author_alt:
+  - '1168438795'
+  - zqh——123
+  - Tian-BY
+  - Mldsdt
+  - xfx
   smwp_ver: v1.7.6
   date: 2021-06-09
   source_url: https://www.marioforever.net/thread-1193-1-1.html
@@ -2379,6 +2691,7 @@
   file_url:
 - game: xfx疯了
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-05-28
   source_url: ~https://www.marioforever.net/thread-1179-1-1.html
@@ -2389,6 +2702,7 @@
   file_url:
 - game: 他山之石
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
   date: 2021-05-26
   source_url: https://www.marioforever.net/thread-1175-1-1.html
@@ -2398,6 +2712,7 @@
   file_url:
 - game: “金”字塔
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
   date: 2021-05-23
   source_url: https://www.marioforever.net/thread-1167-1-1.html
@@ -2407,6 +2722,7 @@
   file_url:
 - game: Deja Vu
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.7
   date: 2021-05-21
   source_url: https://www.marioforever.net/thread-1164-1-1.html
@@ -2419,6 +2735,7 @@
   data_file_url:
 - game: 我不当谜语人
   author: 数字1528君
+  author_alt: Num1528
   smwp_ver: v1.7.7
   date: 2021-05-15
   source_url: https://www.marioforever.net/thread-1155-1-1.html
@@ -2429,6 +2746,7 @@
   file_url:
 - game: xfxddhnbnhhshl？
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-05-14
   source_url: ~https://www.marioforever.net/thread-1153-1-1.html
@@ -2439,6 +2757,7 @@
   file_url:
 - game: 差不多得了????
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.6
   date: 2021-05-10
   source_url: https://www.marioforever.net/thread-1137-1-1.html
@@ -2448,6 +2767,7 @@
   file_url:
 - game: asdihshdfhasuhd
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
   date: 2021-05-09
   source_url: https://www.marioforever.net/thread-1134-1-1.html
@@ -2457,6 +2777,7 @@
   file_url:
 - game: tsnmzqrxjhxfxhhsh
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-05-05
   source_url: ~https://www.marioforever.net/thread-1131-1-1.html
@@ -2466,6 +2787,7 @@
   file_url:
 - game: 20*15系列五关测试
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
   date: 2021-05-05
   source_url: https://www.marioforever.net/thread-1130-1-1.html
@@ -2475,6 +2797,7 @@
   file_url:
 - game: wzcfdzgxzpjnmlp
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-05-04
   source_url: ~https://www.marioforever.net/thread-1121-1-1.html
@@ -2484,6 +2807,7 @@
   file_url:
 - game: smf's world
   author: 超级玛丽迷01
+  author_alt: SuperMarioFan01
   description: W1、W2 SMWP 版本为 v1.7.6，W3~W8 SMWP 版本为 v1.7.8
   smwp_ver: v1.7.8
   date: 2021-04-16
@@ -2494,6 +2818,7 @@
   file_url:
 - game: M W 运 动 会
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-04-16
   source_url: ~https://www.marioforever.net/thread-1074-1-1.html
@@ -2503,6 +2828,7 @@
   file_url:
 - game: 如何让锤子龟发挥更大优势
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
   date: 2021-04-11
   source_url: https://www.marioforever.net/thread-1067-1-1.html
@@ -2512,6 +2838,7 @@
   file_url:
 - game: 钻水管打的库巴
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
   date: 2021-04-08
   source_url: https://www.marioforever.net/thread-1061-1-1.html
@@ -2523,6 +2850,7 @@
   alias:
   - Aether
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.6
   date: 2021-04-05
   source_url: https://www.marioforever.net/thread-1001-1-1.html
@@ -2535,6 +2863,7 @@
   - 原力总督游戏速读: https://www.bilibili.com/video/BV1AQYWzrETg/
 - game: Mario Worker Rainbow Land World 1
   author: 色粉堵塞
+  author_alt: SFDS
   alias:
   - MWRL1
   smwp_ver: v1.7.6
@@ -2546,6 +2875,7 @@
   file_url:
 - game: The Happy Level 2
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-04-04
   source_url: ~https://www.marioforever.net/thread-1056-1-1.html
@@ -2555,6 +2885,7 @@
   file_url:
 - game: 板栗仔的逆袭
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.6
   date: 2021-03-14
   source_url: https://www.marioforever.net/thread-1037-1-1.html
@@ -2564,6 +2895,7 @@
   file_url:
 - game: MW大冲关VI
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-03-05
   source_url: ~https://www.marioforever.net/thread-1011-1-1.html
@@ -2576,6 +2908,7 @@
   file_url:
 - game: order.smwl
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.6
   date: 2021-02-28
   source_url: https://www.marioforever.net/thread-994-1-1.html
@@ -2585,6 +2918,7 @@
   file_url:
 - game: 坑爹世界一世界试玩版
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
   date: 2021-02-28
   source_url: https://www.marioforever.net/thread-993-1-1.html
@@ -2594,6 +2928,7 @@
   file_url:
 - game: 赤焰杯
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2021-02-26
   source_url: ~https://www.marioforever.net/thread-987-1-1.html
@@ -2603,6 +2938,7 @@
   file_url:
 - game: a mega bad level
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.6
   date: 2021-02-24
   source_url: https://www.marioforever.net/thread-979-1-1.html
@@ -2612,6 +2948,7 @@
   file_url:
 - game: 坑爹世界
   author: AS-ChenFeng
+  author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
   date: 2021-02-13
   source_url: https://www.marioforever.net/thread-933-1-1.html
@@ -2621,6 +2958,7 @@
   file_url:
 - game: Harold's Old Map
   author: 哈德萝·戈德纹
+  author_alt: BaiBuChuanYangYouFeiJian
   smwp_ver: v1.6.5
   date: 2021-02-12
   source_url: https://www.marioforever.net/thread-931-1-1.html
@@ -2630,6 +2968,7 @@
   file_url:
 - game: Oracle of Elements v1.5
   author: LongZongKuiYan
+  author_alt:
   smwp_ver: v1.6.5
   date: 2021-02-11
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Oracle_of_Elements
@@ -2640,6 +2979,7 @@
   file_url:
 - game: A.R.K. -Ragnarok-
   author: '1168438795'
+  author_alt:
   description: 包含作者2021年MW杯预赛关卡Fix版
   smwp_ver: v1.7.6
   date: 2021-02-09
@@ -2653,6 +2993,7 @@
   alias:
   - NW
   author: nmnmoooh
+  author_alt:
   smwp_ver: v1.7.6
   date: 2021-01-14
   source_url: https://www.marioforever.net/thread-801-1-1.html
@@ -2663,6 +3004,7 @@
   file_url:
 - game: 红配绿
   author: '1168438795'
+  author_alt:
   description: 作品发布在6楼
   smwp_ver: v1.7.6
   date: 2021-01-05
@@ -2673,6 +3015,7 @@
   file_url:
 - game: 第9.5届MW杯
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.6
   date: 2021-01-01
   source_url: https://www.marioforever.net/thread-798-1-1.html
@@ -2682,6 +3025,7 @@
   file_url:
 - game: MW大冲关V
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2020-12-31
   source_url: ~https://www.marioforever.net/thread-796-1-1.html
@@ -2693,6 +3037,7 @@
   alias:
   - 标点哥
   author: 們桃螕
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-12-25
   source_url: https://tieba.baidu.com/p/7167297747
@@ -2704,6 +3049,7 @@
   alias:
   - 标点哥
   author: 們桃螕
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-12-13
   source_url: https://tieba.baidu.com/p/7147332634
@@ -2715,6 +3061,7 @@
   alias:
   - 标点哥
   author: 們桃螕
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-12-08
   source_url: https://tieba.baidu.com/p/7137406726
@@ -2726,6 +3073,7 @@
   alias:
   - 标点哥
   author: 們桃螕
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-12-01
   source_url: https://tieba.baidu.com/p/7123588455
@@ -2735,6 +3083,7 @@
   file_url:
 - game: Simply Linked Stages C
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   alias:
   - SLSC
   smwp_ver: v1.7.6
@@ -2746,6 +3095,7 @@
   file_url:
 - game: Aleph-0
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-11-22
   source_url: https://www.marioforever.net/thread-764-1-1.html
@@ -2758,6 +3108,7 @@
   - 原力总督游戏速读: https://www.bilibili.com/video/BV1pfhizqEAH/
 - game: Silent Movie
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在30楼
   smwp_ver: v1.7.6
   date: 2020-11-22
@@ -2769,6 +3120,7 @@
   file_url:
 - game: MW Zeta Series
   author: 茚三酮y-
+  author_alt: David YST
   description: 发布帖为 李泽LXVI 转载
   smwp_ver: v1.7.6
   date: 2020-11-20
@@ -2779,6 +3131,7 @@
   file_url:
 - game: 草.smwl
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.6
   date: 2020-11-18
   source_url: https://www.marioforever.net/thread-782-1-1.html
@@ -2788,6 +3141,7 @@
   file_url:
 - game: Tears of the Times（XFX Album）
   author: s小s飞s侠s
+  author_alt: xfx
   description: 包括「xfx的小型作品」中的部分关卡
   smwp_ver: v1.7.6
   date: 2020-10-14
@@ -2798,6 +3152,7 @@
   file_url:
 - game: Garbage Mountain
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-10-14
   source_url: https://www.marioforever.net/thread-738-1-1.html
@@ -2807,6 +3162,7 @@
   file_url:
 - game: Identity
   author: '1168438795'
+  author_alt:
   description: 作品发布在4楼
   smwp_ver: v1.7.6
   date: 2020-10-12
@@ -2817,6 +3173,7 @@
   file_url:
 - game: A Bad Level
   author: '1168438795'
+  author_alt:
   description: 作品发布在3楼
   smwp_ver: v1.7.6
   date: 2020-10-11
@@ -2827,6 +3184,7 @@
   file_url:
 - game: Nothing
   author: '1168438795'
+  author_alt:
   description: 作品发布在2楼
   smwp_ver: v1.7.6
   date: 2020-10-11
@@ -2837,6 +3195,7 @@
   file_url:
 - game: Super Mario Worker Maker v1.0.0
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.6
   date: 2020-10-02
@@ -2849,6 +3208,7 @@
   file_url:
 - game: 5日杀
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.7.5
   date: 2020-10-01
   source_url: https://www.marioforever.net/thread-712-1-1.html
@@ -2858,6 +3218,7 @@
   file_url:
 - game: Water Pipe Maze
   author: 张振民66
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-09-11
   source_url: https://tieba.baidu.com/p/6940589916
@@ -2867,6 +3228,7 @@
   file_url:
 - game: The Nether
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-09-08
   source_url: https://www.marioforever.net/thread-691-1-1.html
@@ -2876,6 +3238,7 @@
   file_url:
 - game: MW大冲关IV
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2020-09-01
   source_url: ~https://www.marioforever.net/thread-686-1-1.html
@@ -2885,6 +3248,7 @@
   file_url:
 - game: Different Worlds
   author: 张振民66
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-08-30
   source_url: https://tieba.baidu.com/p/6915805971
@@ -2894,6 +3258,7 @@
   file_url:
 - game: Getting Over it With XFX II
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.6
   date: 2020-08-25
   source_url: ~https://www.marioforever.net/thread-675-1-1.html
@@ -2906,6 +3271,7 @@
   file_url:
 - game: 马里奥夏之旅
   author: gaere54
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-08-23
   source_url: https://www.marioforever.net/thread-670-1-1.html
@@ -2915,6 +3281,7 @@
   file_url:
 - game: Nightland
   author: 张振民66
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-08-22
   source_url: https://tieba.baidu.com/p/6897971808
@@ -2924,6 +3291,7 @@
   file_url:
 - game: First Blocking of Love
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.6
   date: 2020-08-20
   source_url: https://www.marioforever.net/thread-665-1-1.html
@@ -2935,6 +3303,7 @@
   alias:
   - MWNA
   author: 6463喝喝了
+  author_alt: 6463HHL
   smwp_ver: v1.7.6
   date: 2020-08-19
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Worker_Nature_Adventure
@@ -2946,6 +3315,7 @@
   file_url:
 - game: Become hollow inside！
   author: 张振民66
+  author_alt:
   smwp_ver: v1.7.6
   date: 2020-08-17
   source_url: https://tieba.baidu.com/p/6888215338
@@ -2959,6 +3329,7 @@
   alias:
   - 老子世界
   author: 我懂你不懂的lz
+  author_alt: lz
   smwp_ver: v1.7.6
   date: 2020-08-03
   source_url: https://www.marioforever.net/thread-624-1-1.html
@@ -2976,6 +3347,12 @@
   - 毒蘑菇vn
   - R大次郎
   - '1168438795'
+  author_alt:
+  - zqh——123
+  - xfx
+  - dmgvn
+  - yuyangmiau
+  - '1168438795'
   smwp_ver: v1.7.4
   date: 2020-07-08
   source_url: https://www.marioforever.net/thread-558-1-1.html
@@ -2992,6 +3369,7 @@
   alias:
   - 十年
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 原作为10th Anniversary Album返场作品
   smwp_ver: v1.7.3
   date: 2020-06-27
@@ -3002,6 +3380,7 @@
   file_url:
 - game: Castle Maze
   author: 2333ty
+  author_alt:
   smwp_ver: v1.7.3
   date: 2020-06-26
   source_url: https://www.marioforever.net/thread-496-1-1.html
@@ -3013,6 +3392,7 @@
   alias:
   - 十周年合集
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.7.3
   date: 2020-06-25
   source_url: https://www.marioforever.net/thread-537-1-1.html
@@ -3025,6 +3405,7 @@
   alias:
   - MWCW
   author: s小s飞s侠s
+  author_alt: xfx
   description: 另有单世界版
   smwp_ver: v1.7.3
   date: 2020-06-24
@@ -3035,6 +3416,7 @@
   file_url:
 - game: The Happy Level
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.7.2
   date: 2020-06-05
   source_url: ~https://www.marioforever.net/thread-497-1-1.html
@@ -3044,6 +3426,7 @@
   file_url:
 - game: Colorful Continents
   author: 2333ty
+  author_alt:
   smwp_ver: v1.7.0
   date: 2020-05-31
   source_url: https://www.marioforever.net/thread-496-1-1.html
@@ -3053,6 +3436,7 @@
   file_url:
 - game: xfx的瓜
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在28楼
   smwp_ver: v1.7.0
   date: 2020-05-28
@@ -3063,6 +3447,7 @@
   file_url:
 - game: 塘埔冰室
   author: Fahlee
+  author_alt:
   description: 此为作者在群内发布的单关，未在社区发布
   smwp_ver: v1.7.0
   date: 2020-05-24
@@ -3073,6 +3458,7 @@
   file_url:
 - game: Hold Your Speed!
   author: ƒresh★LAKE
+  author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.6.5
   date: 2020-04-29
@@ -3083,6 +3469,7 @@
   file_url:
 - game: 夜沙堡
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在25楼
   smwp_ver: v1.6.5
   date: 2020-04-12
@@ -3093,6 +3480,7 @@
   file_url:
 - game: MWBP连载周刊
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.6.5
   date: 2020-04-10
   source_url: https://www.marioforever.net/thread-457-1-1.html
@@ -3102,6 +3490,7 @@
   file_url:
 - game: Program Rebirth
   author: 我懂你不懂的lz
+  author_alt: lz
   smwp_ver: v1.6.5
   date: 2020-03-16
   source_url: https://www.marioforever.net/thread-415-1-1.html
@@ -3114,6 +3503,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1bN4y1B7mG/
 - game: Save ZMJ
   author: 阿伏伽德罗常数
+  author_alt:
   smwp_ver: v1.6.5
   date: 2020-03-01
   source_url: https://www.marioforever.net/thread-392-1-1.html
@@ -3123,6 +3513,7 @@
   file_url:
 - game: 阿伏伽德罗常数单关作品
   author: 阿伏伽德罗常数
+  author_alt:
   smwp_ver: v1.6.5
   date: 2020-02-28
   source_url: https://www.marioforever.net/thread-381-1-1.html
@@ -3132,6 +3523,7 @@
   file_url:
 - game: 普通雪地
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在17楼
   smwp_ver: v1.6.5
   date: 2020-02-21
@@ -3142,6 +3534,7 @@
   file_url:
 - game: Unidentified world
   author: 毒蘑菇vn
+  author_alt: dmgvn
   smwp_ver: v1.6.5
   date: 2020-02-20
   source_url: https://tieba.baidu.com/p/6502621386
@@ -3153,6 +3546,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1ty4y1t7tP/
 - game: Artistic Conception
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在15楼
   alias:
   - 意境
@@ -3167,6 +3561,7 @@
   alias:
   - 新四季世界
   author: '123568024'
+  author_alt:
   smwp_ver: v1.6.5
   date: 2020-02-19
   source_url: https://www.marioforever.net/thread-352-1-1.html
@@ -3176,6 +3571,7 @@
   file_url:
 - game: XFX Windmill Kingdom
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在13楼
   alias:
   - 燺芾峡风车王国
@@ -3189,6 +3585,7 @@
   file_url:
 - game: 画卷
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在11楼
   smwp_ver: v1.6.5
   date: 2020-02-18
@@ -3199,6 +3596,7 @@
   file_url:
 - game: 中心谜团
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在9楼
   smwp_ver: v1.6.5
   date: 2020-02-17
@@ -3211,6 +3609,7 @@
   file_url:
 - game: Getting Over it With XFX
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在7楼
   alias:
   - 与xfx一起掘地求升！
@@ -3223,6 +3622,7 @@
   file_url:
 - game: 迷沙塔II
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在6楼
   smwp_ver: v1.6.5
   date: 2020-02-15
@@ -3233,6 +3633,7 @@
   file_url:
 - game: 新人试炼关卡
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.5
   date: 2020-02-14
   source_url: ~https://www.marioforever.net/thread-342-1-1.html
@@ -3244,6 +3645,7 @@
   alias:
   - 月光
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.6.5
   date: 2020-02-14
   source_url: https://www.marioforever.net/thread-341-1-1.html
@@ -3254,6 +3656,7 @@
   file_url:
 - game: Secret Land Stories B
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   alias:
   - SLSB
   smwp_ver: v1.6.5
@@ -3268,6 +3671,7 @@
   - QDCK
   - 情窦初开
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.6.5
   date: 2020-01-31
   source_url: https://www.marioforever.net/thread-320-1-1.html
@@ -3277,6 +3681,7 @@
   file_url:
 - game: Unfolding Album
   author: nmnmoooh
+  author_alt:
   smwp_ver: v1.6.5
   date: 2020-01-20
   source_url: https://www.marioforever.net/thread-297-1-1.html
@@ -3286,6 +3691,7 @@
   file_url:
 - game: MW大冲关III
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.5
   date: 2019-12-21
   source_url: https://archive.marioforever.net/post/6404443098.html
@@ -3295,6 +3701,7 @@
   file_url:
 - game: Match Makes Miracle
   author: '1168438795'
+  author_alt:
   smwp_ver: v1.6.5
   date: 2019-10-15
   source_url: https://www.marioforever.net/thread-137-1-1.html
@@ -3304,6 +3711,7 @@
   file_url:
 - game: 迷沙塔
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在27楼
   smwp_ver: v1.6.5
   date: 2019-10-02
@@ -3314,6 +3722,7 @@
   file_url:
 - game: Strange levels Series A
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   alias:
   - SLSA
   smwp_ver: v1.6.5
@@ -3325,6 +3734,7 @@
   file_url:
 - game: 贼船
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在25楼
   smwp_ver: v1.6.5
   date: 2019-09-28
@@ -3335,6 +3745,7 @@
   file_url:
 - game: 普通城堡
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在23楼
   smwp_ver: v1.6.5
   date: 2019-09-22
@@ -3345,6 +3756,7 @@
   file_url:
 - game: 又做了个关
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.5
   date: 2019-09-21
   source_url: https://archive.marioforever.net/post/6266133083.html
@@ -3354,6 +3766,7 @@
   file_url:
 - game: Mario Forever Fantastic Land 重制版半发布
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.6.5
   date: 2019-08-24
   source_url: https://tieba.baidu.com/p/6235445725
@@ -3363,6 +3776,7 @@
   file_url:
 - game: Battle of the Big Castle
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.5
   date: 2019-08-19
   source_url: https://archive.marioforever.net/post/6230701800.html
@@ -3372,6 +3786,7 @@
   file_url:
 - game: The Ghost Cage
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 马里奥奥里马庆生之作
   smwp_ver: v1.6.5
   date: 2019-08-09
@@ -3382,6 +3797,7 @@
   file_url:
 - game: 5A-LLX-Trade war
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 第八届 MW 杯四分之一决赛乱入关卡
   smwp_ver: v1.6.5
   date: 2019-08-02
@@ -3395,6 +3811,7 @@
   alias:
   - WLSW
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: v1.6.2
   date: 2019-06-29
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland_Secret_Worlds
@@ -3407,6 +3824,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1MJ41157yK/
 - game: MW大冲关II
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.2
   date: 2019-06-14
   source_url: https://archive.marioforever.net/post/6162776487.html
@@ -3416,6 +3834,7 @@
   file_url:
 - game: MW大冲关
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.2
   date: 2019-06-12
   source_url: https://archive.marioforever.net/post/6160746687.html
@@ -3432,6 +3851,12 @@
   - zqh——123
   - 克洛伊Prime
   - 马里奥奥里马
+  author_alt:
+  - bluesun0505
+  - CivilCode
+  - zqh——123
+  - ChloePrime
+  - mlaalm
   description: For xfx (By zqh) 附带音乐、SMWP 版本为 v1.6.1
   smwp_ver: v1.6.2
   date: 2019-06-08
@@ -3443,6 +3868,7 @@
   file_url:
 - game: Melody of Night Fisherman
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 蓝太阳庆生之作，BGM 为 cut 版
   smwp_ver: v1.6.2
   date: 2019-05-04
@@ -3454,6 +3880,7 @@
   file_url:
 - game: Lucky 52 (Sequel)
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 纳秘庆生之作
   smwp_ver: v1.6.1
   date: 2019-04-13
@@ -3464,6 +3891,7 @@
   file_url:
 - game: 黑暗冲锋+落潮危机
   author: s小s飞s侠s
+  author_alt: xfx
   description: 作品发布在5楼
   smwp_ver: v1.6.0
   date: 2019-03-09
@@ -3474,6 +3902,7 @@
   file_url:
 - game: 多面迷踪+干涸之河
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.0
   date: 2019-03-02
   source_url: https://archive.marioforever.net/post/6053615096.html
@@ -3483,6 +3912,7 @@
   file_url:
 - game: 海滨穿梭+深入黑暗
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.6.0
   date: 2019-02-23
   source_url: https://archive.marioforever.net/post/6045784527.html
@@ -3492,6 +3922,7 @@
   file_url:
 - game: Desert v1.03
   author: s小s飞s侠s
+  author_alt: xfx
   description: 发布帖为 v1.01
   smwp_ver: v1.5.2
   date: 2019-02-06
@@ -3502,6 +3933,7 @@
   file_url:
 - game: 顶特率：成为马里奥
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.5.2
   date: 2018-11-27
   source_url: https://archive.marioforever.net/post/5953076695.html
@@ -3517,6 +3949,7 @@
   - EM
   - Extra Maps
   author: nmnmoooh
+  author_alt:
   smwp_ver: v1.5.2
   date: 2018-08-28
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
@@ -3529,6 +3962,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV16t411a7Yq/
 - game: The Road of Mario's
   author: 数字1528君
+  author_alt: Num1528
   smwp_ver: v1.5.0
   date: 2018-08-22
   source_url: https://tieba.baidu.com/p/5850055970
@@ -3538,6 +3972,7 @@
   file_url:
 - game: 沙城+管道森林
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.4.5
   date: 2018-08-16
   source_url: https://archive.marioforever.net/post/5842717135.html
@@ -3547,6 +3982,7 @@
   file_url:
 - game: Super Mario Forever 2014 MW ver.残卷
   author: LongZongKuiYan
+  author_alt:
   smwp_ver: v1.4.5
   date: 2018-08-03
   source_url: https://tieba.baidu.com/p/5823614224
@@ -3556,6 +3992,7 @@
   file_url:
 - game: An old tale残卷
   author: 把僵尸炖了
+  author_alt: Dun Zombie
   smwp_ver: v1.3.1
   date: 2018-07-27
   source_url: https://tieba.baidu.com/p/5812095668
@@ -3565,6 +4002,7 @@
   file_url:
 - game: Mario Worker Journey World H
   author: 878yfy
+  author_alt:
   smwp_ver: v1.4.4
   date: 2018-07-25
   source_url: https://tieba.baidu.com/p/5810100344
@@ -3574,6 +4012,7 @@
   file_url:
 - game: Dream of Lunatic Seasons(Beta)
   author: Fahlee
+  author_alt:
   description: 文件为2021重打包版，难度非常高；本作正式版见Fahlee Album 6修复版
   smwp_ver: v1.4.1
   date: 2018-06-15
@@ -3584,6 +4023,7 @@
   file_url:
 - game: 空中逃亡
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.4.1
   date: 2018-06-10
   source_url: https://archive.marioforever.net/post/5740199140.html
@@ -3593,6 +4033,7 @@
   file_url:
 - game: A Small Maze
   author: 无视我233
+  author_alt: WSW
   smwp_ver: v1.4.1
   date: 2018-06-09
   source_url: https://tieba.baidu.com/p/5738665884
@@ -3604,6 +4045,7 @@
   alias:
   - 高考回归2018
   author: zqh——123
+  author_alt:
   smwp_ver: v1.4.1
   date: 2018-06-08
   source_url: https://tieba.baidu.com/p/5737130610
@@ -3614,6 +4056,7 @@
   file_url:
 - game: Red Crystal Prelude
   author: 我懂你不懂的lz
+  author_alt: lz
   description:
   smwp_ver: MW 4.4
   date: 2018-05-01
@@ -3626,6 +4069,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1Es411J7Cr/
 - game: 雪地一日+沙漠中心
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v1.4.1
   date: 2018-04-22
   source_url: https://archive.marioforever.net/post/5661366451.html
@@ -3638,6 +4082,7 @@
   - QDCK
   - 情窦初开
   author: LLX奶油马里奥
+  author_alt: LLX
   description: 附带存档
   smwp_ver: v0.2.4
   date: 2018-02-12
@@ -3653,6 +4098,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1ps411n7Er/
 - game: Fahlee-Album5
   author: Fahlee
+  author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
   date: 2018-02-09
@@ -3663,6 +4109,7 @@
   file_url:
 - game: Fahlee-Album4
   author: Fahlee
+  author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
   date: 2018-02-05
@@ -3673,6 +4120,7 @@
   file_url:
 - game: Fahlee-Album3
   author: Fahlee
+  author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
   date: 2018-02-01
@@ -3683,6 +4131,7 @@
   file_url:
 - game: Fahlee-Album2
   author: Fahlee
+  author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
   date: 2018-01-29
@@ -3693,6 +4142,7 @@
   file_url:
 - game: Fahlee-Album1
   author: Fahlee
+  author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
   date: 2018-01-26
@@ -3703,6 +4153,7 @@
   file_url:
 - game: 冰与火
   author: s小s飞s侠s
+  author_alt: xfx
   smwp_ver: v0.2.4
   date: 2017-08-19
   source_url: https://archive.marioforever.net/post/5279733975.html
@@ -3712,6 +4163,7 @@
   file_url:
 - game: Celebration!!!
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.3.0
   date: 2017-08-17
   source_url: https://tieba.baidu.com/p/5276991814
@@ -3723,6 +4175,7 @@
   alias:
   - WLSW
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: v1.2.7
   date: 2017-08-15
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland_Secret_Worlds
@@ -3733,6 +4186,7 @@
   file_url:
 - game: Wonderful World
   author: 番木瓜反抗
+  author_alt:
   smwp_ver: v1.2.2
   date: 2017-08-12
   source_url: https://tieba.baidu.com/p/5269303412
@@ -3742,6 +4196,7 @@
   file_url:
 - game: Mldsdt Map Origin
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: v1.2.7
   date: 2017-08-03
   source_url: https://archive.marioforever.net/post/5255732090.html
@@ -3754,6 +4209,7 @@
   - GM
   - BNEM
   author: nmnmoooh
+  author_alt:
   smwp_ver: MW 4.4
   date: 2017-08-01
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
@@ -3767,6 +4223,7 @@
   - QDCK
   - 情窦初开
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: v1.2.2
   date: 2017-08-01
   source_url: https://tieba.baidu.com/p/5253070371
@@ -3776,6 +4233,7 @@
   file_url:
 - game: SAVE ZQH全集修正版V1.2
   author: zqh——123
+  author_alt:
   description: World 8使用SMWP v0.2版本
   smwp_ver: MW 4.4
   date: 2017-07-05
@@ -3788,6 +4246,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1Bx411q7WT/
 - game: Mario Worker Journey World A~G
   author: 878yfy
+  author_alt:
   smwp_ver: v0.2.4
   date: 2017-04-22
   source_url: https://tieba.baidu.com/p/5084987143
@@ -3804,6 +4263,14 @@
   - R大次郎
   - 把僵尸炖了
   - 玛丽的死对头
+  author_alt:
+  - BaiBuChuanYangYouFeiJian
+  - Fahlee
+  - LLX
+  - xfx
+  - yuyangmiau
+  - Dun Zombie
+  - Mldsdt
   description: 活动发起人为哈德萝·戈德纹（百步穿杨又飞剑），现在已咕；发布日期取活动开始时间
   smwp_ver: v0.2.4
   date: 2017-04-15
@@ -3814,6 +4281,7 @@
   file_url:
 - game: Solitary Moon Chapter
   author: 我懂你不懂的lz
+  author_alt: lz
   description:
   smwp_ver: MW 4.4
   date: 2017-02-08
@@ -3826,6 +4294,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1Ux41167Dr/
 - game: The Desolate Ruin
   author: 无视我233
+  author_alt: WSW
   smwp_ver: v0.2.4
   date: 2017-02-06
   source_url: https://tieba.baidu.com/p/4968389019
@@ -3838,6 +4307,7 @@
   - QDCK
   - 情窦初开
   author: LLX奶油马里奥
+  author_alt: LLX
   smwp_ver: MW 4.4
   date: 2016-08-18
   source_url: https://archive.marioforever.net/post/4737402134.html
@@ -3848,6 +4318,7 @@
   file_url:
 - game: Times Album
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: v0.2.4
   date: 2016-08-15
   source_url: https://tieba.baidu.com/p/4732275649
@@ -3861,6 +4332,7 @@
   alias:
   - TAOI
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2016-07-08
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/The_Adventure_On_The_Islands
@@ -3873,6 +4345,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1cx411J7FN/
 - game: Fahlee-Album6-Don't be regretful
   author: Fahlee
+  author_alt:
   description: 初版
   smwp_ver: MW 4.4
   date: 2016-06-16
@@ -3883,6 +4356,7 @@
   file_url:
 - game: VN’s Conspiracy
   author: 我懂你不懂的lz
+  author_alt: lz
   description:
   smwp_ver: MW 4.4
   date: 2016-05-02
@@ -3893,6 +4367,7 @@
   file_url:
 - game: Randomize
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2016-02-14
   source_url: https://tieba.baidu.com/p/4352247051
@@ -3902,6 +4377,7 @@
   file_url:
 - game: Fahlee-Worlds Album5
   author: Fahlee
+  author_alt:
   description: 2016 更新版，非初版
   smwp_ver: MW 4.4
   date: 2016-02-04
@@ -3912,6 +4388,7 @@
   file_url:
 - game: Grand Theft Auto 1
   author: 大爷23大买卖吗
+  author_alt: Daye
   smwp_ver: MW 4.4
   date: 2016-01-01
   source_url: https://tieba.baidu.com/p/4244349170
@@ -3921,6 +4398,7 @@
   file_url:
 - game: Deep Sleep
   author: 我懂你不懂的lz
+  author_alt: lz
   description:
   smwp_ver: MW 4.4
   date: 2015-08-18
@@ -3934,6 +4412,7 @@
   - BE
   - 库巴帝国
   author: 大幽灵王
+  author_alt: CivilCode
   smwp_ver: MW 4.4
   date: 2015-07-13
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Bowser%27s_Empire
@@ -3944,6 +4423,7 @@
   file_url:
 - game: Last Flag
   author: Fahlee
+  author_alt:
   description: 旧作品整合发布，包含原版Fahlee-Album 5的作品和2014.8.14后发布的一些单关作品
   smwp_ver: MW 4.4
   date: 2015-06-22
@@ -3954,6 +4434,7 @@
   file_url:
 - game: Bzshzpm Album 1
   author: bzshzpm
+  author_alt:
   smwp_ver: MW 4.4
   date: 2015-05-01
   source_url: https://tieba.baidu.com/p/3735466369
@@ -3966,6 +4447,7 @@
   - MFML
   description: 半集，后来被作者迁移到MMF平台了
   author: 大爷23大买卖吗
+  author_alt: Daye
   smwp_ver: MW 4.4
   date: 2015-03-08
   source_url: https://tieba.baidu.com/p/3669123429
@@ -3975,6 +4457,7 @@
   file_url:
 - game: Little Room 1
   author: 我懂你不懂的lz
+  author_alt: lz
   description:
   smwp_ver: MW 4.4
   date: 2015-03-08
@@ -3985,6 +4468,7 @@
   file_url:
 - game: 王一凡01234567-Worlds Album1
   author: wyf01234567
+  author_alt:
   smwp_ver: MW 4.4
   date: 2015-02-27
   source_url: https://tieba.baidu.com/p/3606322186
@@ -3996,6 +4480,7 @@
   alias:
   - 新四季世界
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2015-01-03
   source_url: https://tieba.baidu.com/p/3505880300
@@ -4007,6 +4492,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1Vx411h72y/
 - game: Natsy World 残卷
   author: 祝贺高考成功
+  author_alt: Bostoncake
   smwp_ver: MW 4.4
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3333767560
@@ -4016,6 +4502,7 @@
   file_url:
 - game: The National Day
   author: 祝贺高考成功
+  author_alt: Bostoncake
   smwp_ver: MW 4.4
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3333767560
@@ -4025,6 +4512,7 @@
   file_url:
 - game: Rolling in the deep
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3332445770
@@ -4037,6 +4525,7 @@
   - WL
   - 仙境
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: MW 4.4
   date: 2014-09-05
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland
@@ -4049,6 +4538,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1tx411v7SH/
 - game: The Seasons 3
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2014-08-19
   source_url: https://tieba.baidu.com/p/3242033248
@@ -4058,6 +4548,7 @@
   file_url:
 - game: Bostoncake's Return
   author: 祝贺高考成功
+  author_alt: Bostoncake
   smwp_ver: MW 4.4
   date: 2014-08-18
   source_url: https://tieba.baidu.com/p/3239339319
@@ -4070,6 +4561,7 @@
   - GM
   - BNEM
   author: nmnmoooh
+  author_alt:
   smwp_ver: MW 4.4
   date: 2014-08-12
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
@@ -4082,6 +4574,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1ox411h7Bh/
 - game: Night Mare 全集
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: MW 4.4
   date: 2014-08-04
   source_url: https://tieba.baidu.com/p/3207815182
@@ -4091,6 +4584,7 @@
   file_url:
 - game: Mario Forever 复刻V1.0
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: MW 4.4
   date: 2014-06-27
   source_url: https://tieba.baidu.com/p/3131188150
@@ -4102,6 +4596,7 @@
   - 马奥里全流程视频: https://www.bilibili.com/video/BV1Xx411v7os/
 - game: My Soul - The End
   author: Fahlee
+  author_alt:
   smwp_ver: MW 4.4
   date: 2014-03-09
   source_url: https://tieba.baidu.com/p/2909755009
@@ -4111,6 +4606,7 @@
   file_url:
 - game: Fantastic Journey 残卷
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: MW 4.4
   date: 2014-03-08
   source_url: https://tieba.baidu.com/p/2908586736
@@ -4122,6 +4618,7 @@
   file_url:
 - game: Old World
   author: Fahlee
+  author_alt:
   description: 旧作品整合发布，包含旧版Fahlee World 5.5中的关卡和Fahlee旧作Perfect World
   smwp_ver: MW 4.4
   date: 2014-02-01
@@ -4132,6 +4629,7 @@
   file_url:
 - game: The Seasons 2
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2013-08-24
   source_url: https://tieba.baidu.com/p/2552292603
@@ -4144,6 +4642,7 @@
   - LG
   - 传说世界
   author: nmnmoooh
+  author_alt:
   smwp_ver: MW 4.4
   date: 2013-08-21
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Legend_World
@@ -4156,6 +4655,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1vx411e7V4/
 - game: Pitfall World
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2013-08-13
   source_url: https://tieba.baidu.com/p/2529221207
@@ -4165,6 +4665,7 @@
   file_url:
 - game: The ghost track fans World 全集 V1.0
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: MW 4.4
   date: 2013-07-08
   source_url: https://tieba.baidu.com/p/2443879657
@@ -4174,6 +4675,7 @@
   file_url:
 - game: The Seasons
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2013-04-21
   source_url: https://tieba.baidu.com/p/2283061288
@@ -4187,6 +4689,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV15x411m7fr/
 - game: Black Cloud Album 1 第二弹
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2013-04-20
   source_url: https://tieba.baidu.com/p/2281046000
@@ -4199,6 +4702,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1qx411m7dt/
 - game: Bluesun's world
   author: 蓝太阳
+  author_alt: bluesun0505
   smwp_ver: MW 4.4
   date: 2013-01-25
   source_url: https://tieba.baidu.com/p/2120155715
@@ -4208,6 +4712,7 @@
   file_url:
 - game: Dangerous Canyon
   author: 祝贺高考成功
+  author_alt: Bostoncake
   smwp_ver: MW 4.4
   date: 2012-11-19
   source_url: https://tieba.baidu.com/p/1995374334
@@ -4217,6 +4722,7 @@
   file_url:
 - game: Great Adventure
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-11-06
   source_url: https://tieba.baidu.com/p/1968074351
@@ -4226,6 +4732,7 @@
   file_url:
 - game: 123568024 World V1.5
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-10-20
   source_url: https://tieba.baidu.com/p/1932688418
@@ -4237,6 +4744,7 @@
   alias:
   - 禅境花园
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-10-08
   source_url: https://tieba.baidu.com/p/1909200453
@@ -4246,6 +4754,7 @@
   file_url:
 - game: Black Cloud Album 1 第一弹
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-10-02
   source_url: https://tieba.baidu.com/p/1896113825
@@ -4255,6 +4764,7 @@
   file_url:
 - game: Mysterious Land World V1.1
   author: '123568024'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-09-19
   source_url: https://tieba.baidu.com/p/1862458690
@@ -4264,6 +4774,7 @@
   file_url:
 - game: Old World
   author: 毒蘑菇vn
+  author_alt: dmgvn
   smwp_ver: MW 4.4
   date: 2012-09-08
   source_url: https://tieba.baidu.com/p/1848883465
@@ -4276,6 +4787,7 @@
   - DW
   - 梦想世界
   author: nmnmoooh
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-08-31
   source_url: https://tieba.baidu.com/p/1832237165
@@ -4287,6 +4799,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1mx41127Kw/
 - game: zqh world
   author: zqh——123
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-08-11
   source_url: https://tieba.baidu.com/p/1786116035
@@ -4298,6 +4811,7 @@
   alias:
   - 奇幻的故事
   author: lahztc1
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-08-10
   source_url: https://tieba.baidu.com/p/1782765494
@@ -4307,6 +4821,7 @@
   file_url:
 - game: Nmnmoooh Album 2 第二弹
   author: nmnmoooh
+  author_alt:
   description:
   smwp_ver: MW 4.4
   date: 2012-07-25
@@ -4317,6 +4832,7 @@
   file_url:
 - game: Nmnmoooh Album 2 第一弹
   author: nmnmoooh
+  author_alt:
   description:
   smwp_ver: MW 4.4
   date: 2012-07-15
@@ -4327,6 +4843,7 @@
   file_url:
 - game: New Adventure Worlds
   author: lahztc1
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-05-09
   source_url: https://tieba.baidu.com/p/1579624182
@@ -4336,6 +4853,7 @@
   file_url:
 - game: A new journey
   author: 玛丽的死对头
+  author_alt: Mldsdt
   smwp_ver: MW 4.4
   date: 2012-05-06
   source_url: https://tieba.baidu.com/p/1574546779
@@ -4345,6 +4863,7 @@
   file_url:
 - game: Fahlee-Worlds Album4
   author: Fahlee
+  author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
   date: 2012-04-02
@@ -4355,6 +4874,7 @@
   file_url:
 - game: Fahlee-Worlds Album3
   author: Fahlee
+  author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
   date: 2012-03-25
@@ -4365,6 +4885,7 @@
   file_url:
 - game: Fahlee-Worlds Album2
   author: Fahlee
+  author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
   date: 2012-03-18
@@ -4375,6 +4896,7 @@
   file_url:
 - game: Fahlee-Worlds Album1
   author: Fahlee
+  author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
   date: 2012-03-11
@@ -4385,6 +4907,7 @@
   file_url:
 - game: Mario Forever 3
   author: 毒蘑菇vn
+  author_alt: dmgvn
   smwp_ver: MW 4.4
   date: 2012-03-09
   source_url: https://tieba.baidu.com/p/1448243221
@@ -4396,6 +4919,7 @@
   - 马奥里解说: https://www.bilibili.com/video/BV1gx411v7C7/
 - game: shasdo Child World
   author: shasdo
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-03-01
   source_url: https://tieba.baidu.com/p/1434401396
@@ -4405,6 +4929,7 @@
   file_url:
 - game: Shasdo Creative Album 2
   author: shasdo
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-02-26
   source_url: https://tieba.baidu.com/p/1429766393
@@ -4417,6 +4942,7 @@
   - 纳秘之陆
   - NL
   author: nmnmoooh
+  author_alt:
   description: 日期为最初发布时间；此版本为 2013-02-16 更新版
   smwp_ver: MW 4.4
   date: 2012-02-07
@@ -4428,6 +4954,7 @@
   file_url:
 - game: Fahlee World
   author: Fahlee
+  author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
   date: 2012-01-23
@@ -4438,6 +4965,7 @@
   file_url:
 - game: Normal Worlds
   author: lahztc1
+  author_alt:
   smwp_ver: MW 4.4
   date: 2012-01-21
   source_url: https://tieba.baidu.com/p/1382897105
@@ -4447,6 +4975,7 @@
   file_url:
 - game: Shasdo Creative Album
   author: shasdo
+  author_alt:
   smwp_ver: MW 4.4
   date: 2011-11-09
   source_url: https://tieba.baidu.com/p/1276974560
@@ -4456,6 +4985,7 @@
   file_url:
 - game: Bostoncake Crazy Album
   author: 祝贺高考成功
+  author_alt: Bostoncake
   smwp_ver: MW 4.4
   date: 2011-10-28
   source_url: https://tieba.baidu.com/p/1261366722
@@ -4465,6 +4995,7 @@
   file_url:
 - game: 勇闯恐怖城堡
   author: 马里奥奥里马
+  author_alt: mlaalm
   smwp_ver: MW 4.4
   date: 2011-10-22
   source_url: https://tieba.baidu.com/p/1254083848
@@ -4474,6 +5005,7 @@
   file_url:
 - game: Nmnmoooh Difficult Album
   author: nmnmoooh
+  author_alt:
   description:
   smwp_ver: MW 4.4
   date: 2011-09-10
@@ -4484,6 +5016,7 @@
   file_url:
 - game: Nmnmoooh Dream 2010 beta
   author: nmnmoooh
+  author_alt:
   smwp_ver: MW 4.4
   date: 2011-02-05
   source_url: https://tieba.baidu.com/p/993192895
@@ -4493,6 +5026,7 @@
   file_url:
 - game: New The terrorist Ziyou
   author: duanKUBOxie
+  author_alt:
   smwp_ver: MW 4.4
   date: 2010-05-16
   source_url: https://archive.marioforever.net/post/772426008.html
@@ -4502,6 +5036,7 @@
   file_url:
 - game: 打败邓子悠（测验风波）
   author: duanKUBOxie
+  author_alt:
   smwp_ver: MW 4.4
   date: 2010-03-26
   source_url: https://tieba.baidu.com/p/736174620
@@ -4511,6 +5046,7 @@
   file_url:
 - game: dd World
   author: dd16168
+  author_alt:
   smwp_ver: MW 4.4
   date: 2009-10-04
   source_url: https://archive.marioforever.net/post/651053614.html
@@ -4520,6 +5056,7 @@
   file_url:
 - game: 5DWorld 3.0
   author: '551969070'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2009-05-31
   source_url: https://archive.marioforever.net/post/586560014.html
@@ -4529,6 +5066,7 @@
   file_url:
 - game: 5DWorld 2.5普通关全集
   author: '551969070'
+  author_alt:
   smwp_ver: MW 4.4
   date: 2009-05-15
   source_url: https://archive.marioforever.net/post/578963942.html
@@ -4538,6 +5076,7 @@
   file_url:
 - game: syzx World
   author: syzxchulun
+  author_alt:
   smwp_ver: MW 4.0
   date: 2008-02-01
   source_url: https://tieba.baidu.com/p/318013454
@@ -4548,6 +5087,7 @@
 - game: iridi levels
   description: 发布链接为转载贴；日期为最后修改时间
   author: iridi
+  author_alt:
   smwp_ver: MW 4.0
   date: 2006-12-17
   source_url: https://tieba.baidu.com/p/619079553
@@ -4558,6 +5098,7 @@
 - game: HLCrazyWorld
   description: 日期为最初发布时间
   author: HappyLee
+  author_alt:
   smwp_ver: MW 4.0
   date: 2006-12-04
   source_url: https://tieba.baidu.com/p/152592328
@@ -4568,6 +5109,7 @@
 - game: yule526自编关卡
   description: 日期为最初发布时间
   author: yule526
+  author_alt:
   smwp_ver: MW 4.0
   date: 2006-10-24
   source_url: https://tieba.baidu.com/p/142585074

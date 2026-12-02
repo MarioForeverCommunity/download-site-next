@@ -10,7 +10,7 @@ import axios from "axios";
 import MarkdownIt from "markdown-it";
 import NxIcon from "./NxIcon.vue";
 import NxGallery from "./NxGallery.vue";
-import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl } from "../../util/next/records.js";
+import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
@@ -85,10 +85,10 @@ async function loadLongDescription() {
   const url = getDescriptionSync(probe, category, contentLang.value);
   if (!url) return;
 
-  // A Traditional Chinese interface has no authored description file for most
-  // fangames: the source is description_zh.md, so convert that one text. MW
-  // descriptions are left exactly as written.
-  const convertForHant = record.kind === "mf" && localeNeedsConversion(props.locale);
+  // MF and MW descriptions are authored in Simplified Chinese; convert their
+  // YAML-adjacent Markdown text for the Traditional Chinese interface.
+  const convertForHant = (record.kind === "mf" || record.kind === "mw")
+    && localeNeedsConversion(props.locale);
   if (convertForHant) await prepareConversion(true);
 
   try {
@@ -306,14 +306,15 @@ const tagColors = computed(() => (props.record ? props.record.tags.map((tag) => 
 // one place.
 function authorFolderHref(record, lan) {
   const raw = (record && record.raw) || {};
-  // MF display names are converted for zh-Hant; the File Hub folder is named
-  // after the original author string, so use the raw one here.
-  const author = (record.kind === "mf" && record.authorZh)
+  // MF / MW display names are converted for zh-Hant; the File Hub folder is named
+  // after the original author string, so prefer the raw value here.
+  const rawAuthor = record.authorZh || "";
+  const author = (record.kind === "mf" && rawAuthor)
     || (record.authors && record.authors[0])
     || record.author || "";
 
   if (record.kind === "mw") {
-    const folder = record.authors && record.authors.length > 1 ? "合作作品" : author;
+    const folder = record.authors && record.authors.length > 1 ? "合作作品" : (rawAuthor || author);
     return getAuthorFolderURL({ category: "mw", smwp_ver: raw.smwp_ver, author: folder }, folder, lan);
   }
   // MWR works live one folder per author under /mario-worker/levels/<author>/,
@@ -371,7 +372,12 @@ const facts = computed(() => {
   // exists, is offered as a second link. A multi-author MW level is labelled
   // 合作作品 throughout the catalog, so its link searches that label instead of
   // a single name (MF works keep the first author).
-  const firstAuthor = (record.authors && record.authors[0]) || record.author;
+  // The name travels in the `?author=` URL, so it stays in the source script: the
+  // search index keeps every raw name in addition to the Traditional variant.
+  const rawAuthor = (record.authorZh || "").split(", ")[0];
+  const firstAuthor = rawAuthor
+    || (record.authors && record.authors[0])
+    || record.author;
   const isMwCollab = record.kind === "mw" && record.authors && record.authors.length > 1;
   rows.push({
     label: t.author,
@@ -387,15 +393,16 @@ const facts = computed(() => {
     rows.push({ label: t.region, value: region });
   }
   if (record.kind === "mw" && record.versionLabel) {
-    rows.push({ label: t.mw, value: mwVersionLabel(record.versionLabel) });
+    // Spell the MW prefix out in full in the info section; filter pills and the
+    // Runtime section keep their compact source labels.
+    rows.push({ label: t.mw, value: mwVersionDisplay(mwVersionLabel(record.versionLabel)) });
   }
   // MWDB records carry their own source metadata: the engine build, the content
   // kind (Level / Map / Scenario) and the id the mirror was taken from, which is
   // also what the original detail page is addressed by.
   if (record.kind === "mwr") {
-    // Label reuses the MW wording ("MW version"); the value names the editor.
-    // Numeric builds read "MWR v3.0"; named builds read "MW Android" /
-    // "Mario Constructor Master" without the MWR prefix or a v.
+    // Label reuses the MW wording ("MW version"); the value names the editor
+    // with its full product name, e.g. "Mario Worker Remake v3.0".
     if (record.mwrVer) rows.push({ label: t.mwrVersionLabel, value: mwrDetailVersion(record.mwrVer) });
     if (record.mwrType && record.mwrType.length) {
       // 规范值是 Level / Scenario / Map，展示走 i18n；一个包里可能同时含有
@@ -492,6 +499,16 @@ const showVersionsSection = computed(() => {
   return versions.some((v) => (v.downloads && v.downloads.length) || (v.dataDownloads && v.dataDownloads.length) || v.source || v.sourceAlt);
 });
 
+// The MW and MWR drawers state the editor version in the runtime block and never
+// show a version picker, so their section is a plain list of downloads. MF,
+// assets and Softendo keep the longer label that explains the picker above the
+// buttons.
+const versionsLabel = computed(() => (
+  props.record && (props.record.kind === "mw" || props.record.kind === "mwr")
+    ? t("detail.downloads")
+    : text.value.versions
+));
+
 // The "version" line is only meaningful when it carries information.
 //  - mf-games: platform alone is worth showing, so the row stays;
 //  - assets: an empty version row adds nothing, so it is hidden;
@@ -519,15 +536,15 @@ const versionLineLabel = computed(() => {
 });
 
 // The runtime line names the editor: versions like "v1.7.12" get the "SMWP"
-// prefix, while values that already start with "MW" (the old MW 4.0 / 4.4
-// line) are left as written.
+// prefix, while display labels already starting with "MW" are left as written.
 function mwVersionLabel(raw) {
   const text = String(raw || "").trim();
   if (!text) return "";
   return /^mw/i.test(text) ? text : `SMWP ${text}`;
 }
 
-const smwpDisplayVersion = computed(() => mwVersionLabel(props.record && props.record.smwpVersion));
+const smwpDisplayVersion = computed(() => mwVersionDisplay(mwVersionLabel(props.record
+  && (props.record.smwpDisplayVersion || props.record.smwpVersion))));
 
 // MWR versions use a few named builds next to the numeric ones. The runtime
 // sentence spells them out in full; the download button keeps the short label
@@ -535,8 +552,8 @@ const smwpDisplayVersion = computed(() => mwVersionLabel(props.record && props.r
 function mwrDetailVersion(value) {
   const v = String(value || "").trim();
   if (v === "MCM") return "Mario Constructor Master";
-  if (v === "Android") return "MW Android";
-  return /^[\d.]+$/.test(v) ? `MWR v${v}` : v;
+  if (v === "Android") return "Mario Worker Android";
+  return /^[\d.]+$/.test(v) ? `Mario Worker Remake v${v}` : v;
 }
 
 function mwrRuntimeName(value) {
@@ -1007,7 +1024,7 @@ onBeforeUnmount(() => {
             v-if="showVersionsSection"
             class="nx-section"
           >
-            <div class="nx-section-label">{{ text.versions }}</div>
+            <div class="nx-section-label">{{ versionsLabel }}</div>
 
             <div
               v-if="record.versions.length > 1 && !isExpandedVersion"

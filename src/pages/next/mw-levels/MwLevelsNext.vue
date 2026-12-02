@@ -1,15 +1,16 @@
 <script setup>
 // Mario Worker levels catalog — redesigned.
 //
-// Chinese-only, matching the legacy page (config.js `show_en: false`). The page
-// therefore always renders in a Chinese locale: `pageLocale` hands a Traditional
-// Chinese visitor the Traditional interface, and everyone else Simplified.
+// The redesigned catalog follows the locales of its discovered write-ups. The
+// legacy page remains Chinese-only and continues to use its Simplified-Chinese
+// markdown; only zh-Hant converts MW display text, while record identities stay raw.
 // No tag filter: MW entries carry only "自带 MW" / "BGM" runtime flags, which
 // the 运行要求 facet already expresses, so a second tag filter would duplicate it.
 import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import NxIcon from "../../../components/next/NxIcon.vue";
-import { applyLocale, getLocale, useI18n } from "../../../i18n/index.js";
+import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
+import { isConversionReady, prepareConversion } from "../../../i18n/convert.js";
 import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwList } from "../../../util/useMwList.js";
@@ -21,8 +22,8 @@ import { publishShell, publishShellHandlers } from "../../../util/next/shellStor
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 import { discoverDocs } from "../../../util/next/docFiles.js";
 
-// Only `markdown/zh-hans/mw-levels.md` exists today, so this page has one language and no menu.
-// Adding another `mw-levels-<locale>.md` would enable it without code changes.
+// Each locale-specific write-up becomes an available interface language and
+// appears in the shell menu automatically; the legacy page imports zh-hans only.
 const docs = discoverDocs(import.meta.glob("../../../markdown/*/mw-levels.md", {
   eager: true, import: "default",
 }));
@@ -49,13 +50,19 @@ const SORT_MAP = {
 };
 
 const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: false };
+const MW_1_1_LABEL = "MW 1.1";
+
+function smwpFacetValue(record) {
+  return record.smwpDisplayVersion || null;
+}
 
 const facets = computed(() => {
   const list = rawRecords.value;
   // Newest MW version first: the current editors are what visitors look for.
-  const smwpValues = distinctValues(list, (record) => record.smwpVersion).sort((a, b) => {
+  // Outside Simplified Chinese, MW 4.0 and MW 4.4 share one MW 1.1 filter chip.
+  const smwpValues = distinctValues(list, smwpFacetValue).sort((a, b) => {
     const rank = (value) => {
-      if (value === "MW 4.4") return 1;
+      if (value === "MW 4.4" || value === MW_1_1_LABEL) return 1;
       if (value === "MW 4.0") return 0;
       return 2;
     };
@@ -71,7 +78,7 @@ const facets = computed(() => {
       label: t("facet.smwp"),
       // Long option set rendered as pills, matching the year filter's shape.
       as: "chips",
-      getter: (record) => record.smwpVersion,
+      getter: smwpFacetValue,
       options: {
         records: list,
         list: smwpValues.map((value) => ({ value, label: value })),
@@ -135,10 +142,10 @@ function randomGame() {
   if (catalogRef.value) catalogRef.value.randomRecord();
 }
 
-async function load() {
+async function load(language = locale.value) {
   try {
     const [list] = await Promise.all([ensureMwList(), loadImageIndex().catch(() => null)]);
-    rawRecords.value = buildMwRecords(list, locale.value);
+    rawRecords.value = buildMwRecords(list, language);
   } catch (error) {
     console.error("Failed to load MW catalog:", error);
     rawRecords.value = [];
@@ -147,11 +154,22 @@ async function load() {
   }
 }
 
-onMounted(load);
+onMounted(async () => {
+  // MW names, authors, descriptions and video titles use the same Traditional
+  // conversion scope as the MF catalog; load the dictionary before building rows.
+  await prepareConversion(localeNeedsConversion(locale.value));
+  load(locale.value);
+});
 
 // The settings drawer can flip the File Hub direct-link switch while this page is
 // open; records bake their download URLs, so rebuild them to apply it at once.
-watch(getUseDirectLink(), load);
+watch(getUseDirectLink(), () => load(locale.value));
+
+// If the first visit outlasts prepareConversion's wait limit, rebuild once the
+// dictionary becomes available so every MW display field and search index updates.
+watch(() => isConversionReady(), (ready) => {
+  if (ready && localeNeedsConversion(locale.value)) load(locale.value);
+});
 
 // The catalog's own write-up, opened from the topbar; null hides the button.
 const doc = computed(() => pickDoc(locale.value, docs));
@@ -176,12 +194,31 @@ watchEffect(() => {
     showRandom: true,
   });
 });
-// The menu is hidden while the catalog ships a single write-up, but registering
-// the handler keeps a future `mw-levels-<locale>.md` from producing a menu whose
-// clicks only close it: records are rebuilt in the newly chosen locale.
-function changeLocale(code) {
-  locale.value = applyLocale(code);
-  load();
+function remapSmwpFacetSelection(fromLocale, toLocale) {
+  const fromSimplified = fromLocale === "zh-Hans";
+  const toSimplified = toLocale === "zh-Hans";
+  if (fromSimplified === toSimplified) return;
+
+  const selected = new Set(catalog.facetValues.value.smwp || []);
+  if (fromSimplified) {
+    const hadMw40 = selected.delete("MW 4.0");
+    const hadMw44 = selected.delete("MW 4.4");
+    if (hadMw40 || hadMw44) selected.add(MW_1_1_LABEL);
+  } else if (selected.delete(MW_1_1_LABEL)) {
+    selected.add("MW 4.0");
+    selected.add("MW 4.4");
+  }
+  catalog.facetValues.value = { ...catalog.facetValues.value, smwp: Array.from(selected) };
+}
+
+// Preserve the version filter when switching between the two label schemes:
+// MW 1.1 expands back to both source values in Simplified Chinese.
+async function changeLocale(code) {
+  const nextLocale = applyLocale(code);
+  remapSmwpFacetSelection(locale.value, nextLocale);
+  locale.value = nextLocale;
+  await prepareConversion(localeNeedsConversion(nextLocale));
+  load(nextLocale);
 }
 
 publishShellHandlers({

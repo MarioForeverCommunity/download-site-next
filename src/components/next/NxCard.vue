@@ -2,7 +2,7 @@
 // Card density: the same record with its screenshot as the primary signal.
 // This is the browsing mode; the list is the scanning mode.
 import { computed } from "vue";
-import { formatIsoDate } from "../../util/next/records.js";
+import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
@@ -74,7 +74,7 @@ const regionLabel = computed(() => {
 //   mf     - only when every version is listed separately: the row's own
 //            version. Collapsed rows show the newest build only, so a version
 //            line there would just repeat the title's implicit "latest".
-//   mw     - the SMWP editor the level needs ("SMWP v1.7.12" / "MW 4.4")
+//   mw     - the SMWP editor the level needs ("SMWP v1.7.12" / "MW 4.4" or "MW 1.1")
 const versionText = computed(() => {
   const r = props.record;
   if (!r) return "";
@@ -85,16 +85,17 @@ const versionText = computed(() => {
     return parts.join(" \u00b7 ");
   }
   if (r.kind === "mw") {
-    const raw = r.smwpVersion || r.versionLabel || "";
+    const raw = r.smwpDisplayVersion || r.smwpVersion || r.versionLabel || "";
     if (!raw) return "";
-    // Values already naming the editor are left as written.
-    return /^mw\b/i.test(raw) ? raw : "SMWP " + raw;
+    // Values already naming the editor are left as written (then the MW prefix
+    // is spelled out); numeric SMWP values get the "SMWP " prefix.
+    return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
   }
   if (r.kind === "mwr") {
     const raw = r.versionLabel || "";
     if (!raw) return "";
-    // "MWR v3.0" for numeric builds; named builds (Android / MCM) as written.
-    if (/^[\d.]+$/.test(raw)) return `MWR v${raw}`;
+    if (raw === "Android") return "MW Android";
+    if (/^[\d.]+$/.test(raw)) return `MW Remake v${raw}`;
     return raw;
   }
   // `expandedFrom` is only set on rows produced by expandMfRecord, i.e. when the

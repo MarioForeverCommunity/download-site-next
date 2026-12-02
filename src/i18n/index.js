@@ -15,9 +15,9 @@
 //    write-ups and the changelog are written in. `zh-Hant` sites its interface in
 //    Traditional Chinese while reading the Simplified data; `localizedField()`
 //    picks the best-authored field without rewriting it. The `convert` flag on a
-//    locale now exists for exactly one thing: the Simplified-authored changelog
-//    (`convert.js`), which has no Traditional source file. Everything else that
-//    needs Traditional wording gets its own field or markdown document.
+//    locale enables a dynamic converter for the changelog and explicitly selected
+//    display fields in MF, MW and Assets records; all other content uses authored
+//    locale fields or Markdown and stays untouched.
 //
 // Link variants are governed by `prefersAltLinks()`: Chinese (Simplified and
 // Traditional alike) leads with the primary Chinese-community link, every other
@@ -123,11 +123,12 @@ export function localeNeedsConversion(code) {
 }
 
 /**
- * Convert site-produced text (navigation titles, page titles, link names, site
- * labels) into the locale's script.
+ * Convert a display string into the locale's script where the caller explicitly
+ * opts into conversion.
  *
- * This is for chrome the site itself writes — never for fan-made record names,
- * descriptions or markdown, which stay exactly as their authors wrote them.
+ * Call sites are limited to site chrome without a Traditional source and selected
+ * MF / MW / Assets record display fields. Authored Markdown write-ups and other
+ * record data remain untouched unless a catalog builder names those fields.
  *
  * @param {string} text
  * @param {string} code - locale code

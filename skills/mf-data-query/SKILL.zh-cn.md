@@ -162,7 +162,7 @@ https://download.marioforever.net/api/{endpoint}.json
   "source": { "url": null, "invalid": false },
   "download": { "url": null, "code": null, "invalid": false },
   "resource": [                             // 数组；每个文件一项
-    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario Worker/吧友作品/..." }
+    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario Worker/吧友作品/...", "en": "https://file.marioforever.net/mario-worker/levels/..." }
   ],
   "dataResource": [],                       // 数组；数据包（如音乐）文件
   "smwp": { "zh": null },                   // 预计算的 SMWP 下载链接

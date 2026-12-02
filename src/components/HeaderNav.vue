@@ -1,15 +1,22 @@
 <script setup>
 import { navTop, topBar } from "../config.js";
 
+// The redesigned site may offer more languages than the legacy page. A
+// `show_legacy_en: false` flag keeps a Chinese-only legacy page Chinese-only even
+// when its redesigned counterpart has English write-ups.
+function legacyLanguageAvailable(item, language) {
+  if (language === "zh") return item.show_zh !== false;
+  return Boolean(item.show_en) && item.show_legacy_en !== false;
+}
+
 // Legacy top-bar visibility. In addition to the language flags, an entry needs a
 // label the legacy design can actually print: `name` (Chinese) or `name_alt`
 // (English). Entries that only define the redesigned UI's `name_zh_new` /
 // `name_en_new` are hidden here and shown by the new design instead.
 function legacyEntryVisible(item) {
-  const zh = displayLan() == "zh";
-  if (zh && item.show_zh === false) return false;
-  if (!zh && !item.show_en) return false;
-  return zh ? !!item.name : !!(item.name_alt || item.name);
+  const language = displayLan();
+  if (!legacyLanguageAvailable(item, language)) return false;
+  return language === "zh" ? !!item.name : !!(item.name_alt || item.name);
 }
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 
@@ -36,18 +43,14 @@ const pageEntry = navTop.find(item => item.id === props.pageId);
 // on a page the legacy shell cannot render.
 const legacyVisible = (item) => {
   if (item.show_legacy === false) return false;
-  return (displayLan() == 'zh' && item.show_zh !== false)
-    || (displayLan() == 'en' && item.show_en);
+  return legacyLanguageAvailable(item, displayLan());
 };
 
 function displayLan() {
-  if (pageEntry.show_en == false && props.lanVar == "en") {
-    return "zh";
-  }
-  if (pageEntry.show_zh == false && props.lanVar == "zh") {
-    return "en";
-  }
-  return props.lanVar;
+  const language = props.lanVar;
+  if (legacyLanguageAvailable(pageEntry, language)) return language;
+  const fallback = language === "en" ? "zh" : "en";
+  return legacyLanguageAvailable(pageEntry, fallback) ? fallback : language;
 }
 
 // Mobile menu for top-left links
@@ -92,10 +95,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="warning" ref="warningRef" v-if="props.lanVar == 'en' && pageEntry.show_en == false">
+  <div class="warning" ref="warningRef" v-if="props.lanVar == 'en' && !legacyLanguageAvailable(pageEntry, 'en')">
     <strong>Warning: </strong>You are currently viewing a page that is only available in Chinese. If you have inadvertently accessed this page, please click <a href="./">here</a> to return to the index.
   </div>
-  <div class="warning warning-zh" ref="warningRef" v-if="props.lanVar == 'zh' && pageEntry.show_zh == false">
+  <div class="warning warning-zh" ref="warningRef" v-if="props.lanVar == 'zh' && !legacyLanguageAvailable(pageEntry, 'zh')">
     <strong>提示：</strong>您正在浏览仅提供英文版的页面。如果您无意中访问了此页面，请点击<a href="./">这里</a>返回首页。
   </div>
   <div class="topbar" ref="topbarRef">
@@ -153,8 +156,8 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- Right: language switch (unchanged) -->
-      <div style="float: right; display: inline;" v-if="pageEntry.show_en == true && pageEntry.show_zh !== false">
+      <!-- Right: show a switch only when both legacy languages exist. -->
+      <div style="float: right; display: inline;" v-if="legacyLanguageAvailable(pageEntry, 'zh') && legacyLanguageAvailable(pageEntry, 'en')">
         <a class="lan-item" :class="displayLan() == 'zh' ? 'active' : ''" @click="$emit('changeLanZh')">中文</a> |
         <a class="lan-item" :class="displayLan() == 'en' ? 'active' : ''" @click="$emit('changeLanEn')">English</a>
       </div>

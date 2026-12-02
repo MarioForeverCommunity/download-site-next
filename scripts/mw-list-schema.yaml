@@ -17,6 +17,13 @@ definitions:
           - type: array
             items:
               type: string
+      author_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
       smwp_ver:
         anyOf:
           - type: 'null'

@@ -80,7 +80,7 @@ All download links are unified into **link objects** containing the file name an
 Note that:
 
 - `zh` and `en` point to **the same file**; only the directory naming of the Community File Hub differs (the Chinese site uses Chinese directory names). Pick one based on the user interface language.
-- MW levels (`mw.json`) have **no `en`**, because SMWP works only have Chinese Community File Hub paths.
+- MW levels (`mw.json`) use a **flattened** English tree: `https://file.marioforever.net/mario-worker/levels/<author>/<file>` (no `吧友作品` / `Mario Worker 4.4 作品` tiers); collaborations keep the `合作作品` folder name.
 - Links on all endpoints are **not URL-encoded** at generation time: when `fileName` contains Chinese characters or spaces, they are concatenated as-is. Most HTTP clients and browsers handle this automatically; if yours does not, apply `encodeURI()` yourself.
 
 A robust way to pick a link:
@@ -285,7 +285,7 @@ Entries without version data have an empty `currentVersion` array.
 
 ### `/api/mw.json` — Super Mario Worker Project levels
 
-SMWP works only have Chinese data, so link objects **do not contain `en`**, and there are no bilingual fields like `nameAlt`/`type`.
+SMWP works only have Chinese data (no bilingual fields like `nameAlt`/`type`), but `resource` / `dataResource` link objects carry both a `zh` and an `en` path.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -312,7 +312,7 @@ SMWP works only have Chinese data, so link objects **do not contain `en`**, and 
 
 ```javascript
 for (const file of level.resource) {
-  console.log(file.fileName, file.zh)
+  console.log(file.fileName, file.zh, file.en)
 }
 ```
 
@@ -339,7 +339,8 @@ When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, 
   "resource": [
     {
       "fileName": "A Day Out (Golden Road).smwp",
-      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp"
+      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp",
+      "en": "https://file.marioforever.net/mario-worker/levels/玛丽的死对头/A Day Out (Golden Road).smwp"
     }
   ],
   "dataResource": [],

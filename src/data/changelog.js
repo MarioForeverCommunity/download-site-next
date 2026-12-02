@@ -7,32 +7,68 @@ export const changelog = [
   {
     version: "3.0.0-rc.5",
     date: "2026-12-02",
+    features: [
+      "新版新增「Mario Worker Remake 作品目录」（`mwr-levels.html`），收录 Mario Worker Database 的 MWR 作品。该目录只在新版界面存在，旧版导航不显示入口",
+      "静态 JSON API 新增 `mwr.json` 端点"
+    ],
+    features_en: [
+      "The redesigned UI gains a Mario Worker Remake catalog (`mwr-levels.html`) for MWR works mirrored from the Mario Worker Database. The catalog exists only in the redesigned UI, so the legacy navigation hides it and opening the page boots the new design directly",
+      "The static JSON API gains an `mwr.json` endpoint"
+    ],
     improvements: [
-      "新版手机端的左栏抽屉支持左滑收起：拖动时面板跟随手指移动、遮罩同步变淡，松手后按位移（超过面板宽度三分之一）或甩动速度决定收起还是回弹；垂直方向的滑动仍用于滚动抽屉，窄窗口下用鼠标拖拽同样有效"
+      "新版手机端的左栏抽屉支持左滑收起：拖动时面板跟随手指移动、遮罩同步变淡，松手后按位移（超过面板宽度三分之一）或甩动速度决定收起还是回弹；垂直方向的滑动仍用于滚动抽屉，窄窗口下用鼠标拖拽同样有效",
+      "网盘与下载服务的识别补充 Box、Google Drive 与 Mail.ru Cloud，Yandex 同时识别 `disk.yandex.ru` / `disk.yandex.com`",
+      "新版 MW 关卡目录新增繁体中文、英文与波兰语说明和界面；旧版设计仍保持仅中文",
+      "MW 目录在侧栏与非简中语言页面标题中改称「MW 1.1 & SMWP 作品目录」，以免与新的 MWR 目录混淆",
+      "新版 MW 关卡目录在非简体中文界面将 MW 4.0 / MW 4.4 的筛选项、作品版本和运行要求统一显示为 MW 1.1；英文与波兰文的编辑器下载链接改用英文资源站地址，简体中文保持原样",
+      "新版 MW 关卡的繁体中文界面按 MF 目录相同范围转换作品名、作者名、版本显示、描述、视频标题与作品长描述",
+      "新版 MW 关卡目录在英文 / 波兰文界面改用压平的英文资源站路径，数据包按钮的「社区资源站」文案与链接也随界面语言切换；繁中仍用中文路径",
+      "左栏「Level Editors」改用立方体图标",
+      "新版 MW 与 MWR 目录的版本列统一加宽以容纳 `SMWP v1.8.0-beta.2`；MWR 列表 / 卡片显示 `MW Remake vx.x` / `MW Android` / `MCM`，详情「信息 → MW 版本」改为完整产品名 `Mario Worker Remake vx.x` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊不变",
+      "新版 MW 关卡目录的列表、卡片与详情「信息 → MW 版本」把 MW 前缀写成全称：简体中文的 `MW 4.0` / `MW 4.4` 写作 `Mario Worker 4.0` / `Mario Worker 4.4`（仍是两个独立版本，不合并），非简体中文的 `MW 1.1` 写作 `Mario Worker 1.1`；详情「运行环境」的编辑器版本同样使用全称，筛选胶囊仍显示原来的简短标签",
+      "mw-levels 顶栏标题在窄桌面端（861–1024px）的非简体界面也改用侧栏短标签，避免过长标题挤占顶栏；其它页面与简体中文不受影响",
+      "mw-levels 作者搜索支持 YAML 的 `author_alt` 英文作者名：新版通过作者搜索索引包含英文名，旧版在搜索里也显式匹配 `author_alt`，因此用中英文作者名都能检索到作品；新版 MF / MW 的合作作品把每个作者（中文与 `author_alt`）分别作为搜索项，可按其中任一作者检索；`author_alias`（资源站路径中的作者名）也作为额外的作者搜索项，不参与显示"
     ],
     improvements_en: [
-      "The redesigned phone drawer can now be swiped left to dismiss: the panel follows the finger while the scrim fades with it, and releasing either closes it (past a third of its width, or a quick flick) or lets it snap back. Vertical gestures still scroll the rail, and dragging with a mouse works in narrow windows too"
+      "The redesigned phone drawer can now be swiped left to dismiss: the panel follows the finger while the scrim fades with it, and releasing either closes it (past a third of its width, or a quick flick) or lets it snap back. Vertical gestures still scroll the rail, and dragging with a mouse works in narrow windows too",
+      "Download-service detection now covers Box, Google Drive and Mail.ru Cloud, and Yandex is recognised on `disk.yandex.ru` / `disk.yandex.com` as well",
+      "The redesigned MW catalog now offers Traditional Chinese, English and Polish write-ups and interface text; the legacy design remains Chinese-only",
+      "The MW catalog is now called \"MW 1.1 & SMWP Catalog\" in the rail and in every page title, so it is not confused with the new MWR catalog",
+      "In non-Simplified interfaces, the redesigned MW catalog shows MW 4.0 and MW 4.4 as MW 1.1 in filters, records and runtime requirements; English and Polish editor links use the English File Hub path while Simplified Chinese remains unchanged",
+      "The Traditional Chinese MW catalog now converts level names, authors, version labels, descriptions, video titles and long descriptions using the same field scope as MF",
+      "The redesigned MW catalog now uses the flat English File Hub path in English and Polish, and the data-package button follows the interface language for both its label and its link; Traditional Chinese keeps the Chinese paths",
+      "The rail's Level Editors entry is now a cube icon",
+      "The MW and MWR catalogs now share a wider version column that fits `SMWP v1.8.0-beta.2`; MWR rows and cards read `MW Remake vx.x` / `MW Android` / `MCM`, while the detail drawer's MW version field uses full product names `Mario Worker Remake vx.x` / `Mario Worker Android` / `Mario Constructor Master`; filter pills keep the source values",
+      "MW catalog rows, cards and the detail drawer's MW version field now spell out the editor prefix: Simplified Chinese shows `Mario Worker 4.0` / `Mario Worker 4.4` as two distinct versions (not merged), while non-Simplified interfaces show `Mario Worker 1.1`; the detail drawer's Runtime section uses the full name too, while filter pills keep their compact source labels",
+      "The mw-levels topbar title now uses the compact sidebar label on narrow desktops (861–1024px) in non-Simplified interfaces, avoiding an overlong title crowding the bar; other pages and Simplified Chinese are unaffected",
+      "mw-levels author search now supports the `author_alt` English names from the YAML: the redesigned catalog includes them in its author search index, and the legacy page matches `author_alt` in its filter, so works can be found by either the Chinese or English author name. The redesigned MF and MW catalogs index every collaborator (Chinese and `author_alt`) as a separate term, so a multi-author work can be found by any one of its authors. `author_alias` (the File Hub folder spelling) is now accepted as an additional author-search term as well, without being displayed"
+    ],
+    misc: [
+      "YAML 校验（CI）从 MF / MW 扩展到 MWR 的两份列表、创作资源与 Softendo：补齐对应的 JSON Schema，修改这些文件时同样触发校验"
+    ],
+    misc_en: [
+      "YAML validation (CI) now covers the two MWR lists, the asset list and the Softendo list in addition to MF and MW, with matching JSON Schemas and the same trigger on edits"
     ]
   },
   {
     version: "3.0.0-rc.4",
     date: "2026-11-29",
     features: [
-      "桌面端左栏可收起为 64px 图标导航栏：隐藏站点 Logo，以 18px 居中显示带图标的站内导航，隐藏无图标外链、页脚和底部分割线，并增加 Links 图标按钮以浮层列出站外链接（展开态仍直接显示列表）；折叠状态写入 localStorage `railCollapsed`，再次点击按钮恢复完整侧栏，移动端抽屉行为不变",
+      "桌面端左栏可收起为 64px 图标导航栏：隐藏站点 Logo，以 18px 居中显示带图标的站内导航，隐藏无图标外链、页脚和底部分割线，并增加 Links 图标按钮以浮层列出站外链接（展开态仍直接显示列表）；折叠状态写入 localStorage `railCollapsed`，再次点击按钮恢复完整侧栏",
       "新版目录筛选栏的每个分组标题都可点击折叠，标题右侧的箭头指示当前状态；「标签」标题旁会显示已选标签的个数，折叠状态只在当前页面有效",
-      "静态 JSON API 与前端规则对齐并补齐缺失字段：MF 图片新增 `cover`（站点卡片与详情实际展示的封面）与 `versionTitle`，MW 新增网盘数据包链接 `dataDownload`，Assets 的变体继承条目级网盘 / 发布链接并新增 `urlAlt` / `codeAlt` / `invalidAlt`，Softendo 新增 `language`；此前在 API 中为 `null` 的 22 个 Assets 变体链接现在可用"
+      "静态 JSON API 与前端规则对齐并补齐缺失字段：MF 图片新增 `cover`（站点卡片与详情实际展示的封面）与 `versionTitle`，MW 新增网盘数据包链接 `dataDownload`，Assets 的变体继承条目级网盘 / 发布链接并新增 `urlAlt` / `codeAlt` / `invalidAlt`，Softendo 新增 `language`"
     ],
     features_en: [
-      "The desktop rail folds into a 64px icon-based sidebar: the site logo, text-only external links, footer details and bottom divider are hidden, icon-bearing internal destinations are centred at 18px, and a Links button opens the external links in a flyout (the expanded rail still lists them inline). The state is stored in localStorage `railCollapsed`, a second click restores the full sidebar, and the mobile drawer is unchanged",
+      "The desktop rail folds into a 64px icon-based sidebar: the site logo, text-only external links, footer details and bottom divider are hidden, icon-bearing internal destinations are centred at 18px, and a Links button opens the external links in a flyout (the expanded rail still lists them inline). The state is stored in localStorage `railCollapsed`, a second click restores the full sidebar",
       "Every filter group in the redesigned catalog can be folded from its header, with a caret showing the state; the tags header also shows how many tags are selected. Folding applies to the current page only",
-      "The static JSON API now matches the frontend rules and exposes fields the site already rendered: MF images gain `cover` (the image the cards and detail drawer actually show) and `versionTitle`, MW gains the netdisk data package `dataDownload`, asset variants inherit the entry-level netdisk / release links and gain `urlAlt` / `codeAlt` / `invalidAlt`, and Softendo gains `language`. The 22 asset variant links that used to return `null` now resolve"
+      "The static JSON API now matches the frontend rules and exposes fields the site already rendered: MF images gain `cover` (the image the cards and detail drawer actually show) and `versionTitle`, MW gains the netdisk data package `dataDownload`, asset variants inherit the entry-level netdisk / release links and gain `urlAlt` / `codeAlt` / `invalidAlt`, and Softendo gains `language`"
     ],
     improvements: [
-      "新版全局设置抽屉中的「默认排序」与「每页条数」改为单选样式，并补上 `radiogroup` / `radio` 语义",
+      "新版全局设置抽屉中的「默认排序」与「每页条数」改为单选样式",
       "MF 作品目录（新版与旧版）移除「仅显示有图片」筛选项：所有作品都已有图片，该筛选项已无意义；MW 关卡目录保留该选项"
     ],
     improvements_en: [
-      "The default sort and page size in the redesigned settings drawer now use radio styling with `radiogroup` / `radio` semantics",
+      "The default sort and page size in the redesigned settings drawer now use radio styling",
       "Removed the \"only with images\" filter from both MF catalogs, since every game ships images now, while the MW catalog keeps it"
     ],
     fixes: [
@@ -132,14 +168,14 @@ export const changelog = [
       "Traditional Chinese search accepts Traditional characters: MF title and author indexes keep the original Simplified values and append converted variants, so either script finds the same records"
     ],
     improvements: [
-      "简繁转换采用 OpenCC `s2twp`（`cn → twp`），除字形外还转换繁体常用词（软件 → 軟體、网络 → 網路、发布 → 釋出）；字典只在繁体中文打开更新履历或浏览 MF 作品 / 创作资源时按需加载，其它语言不再下载",
+      "简繁转换采用 OpenCC `s2twp`（`cn → twp`），除字形外还转换繁体常用词；字典只在繁体中文打开更新履历或浏览 MF 作品 / 创作资源时按需加载，其它语言不再下载",
       "MF 作品与创作资源的作品名、作者名、版本号和描述在繁体中文显示繁体，而版本键、深链与搜索原值保持原文，切换语言不影响版本选择、分享链接与筛选",
       "更新履历、首页、引擎页与 MW 资源页的「最后更新」按各自语言文档分别检测：繁体使用独立文档与繁体文案，缺失日期时不再借用其它语言的日期",
       "新增语言无需修改页面逻辑：语言菜单、文档选择与页面语言均由实际存在的文档决定，非中文文案全部人工编写，机器转换只用于少数没有繁体原文的内容"
     ],
     improvements_en: [
-      "Conversion now uses OpenCC `s2twp` (`cn → twp`), adding Traditional Chinese wording on top of the character conversion (软件 → 軟體, 网络 → 網路, 发布 → 釋出). The dictionary is loaded on demand — only when a Traditional visitor opens the changelog or browses MF works / assets — and is never downloaded in other languages",
-      "MF works and assets show Traditional titles, authors, version labels and descriptions, while version keys, deep links and search values stay in their original script, so selection, sharing and filtering are unchanged by a language switch",
+      "Conversion now uses OpenCC `s2twp` (`cn → twp`), adding Traditional Chinese wording on top of the character conversion. The dictionary is loaded on demand — only when a Traditional visitor opens the changelog or browses MF works / assets — and is never downloaded in other languages",
+      "MF works and assets show Traditional Chinese titles, authors, version labels and descriptions, while version keys, deep links and search values stay in their original script, so selection, sharing and filtering are unchanged by a language switch",
       "The \"Last updated\" line is tracked per document and locale on the changelog, home, engines and Mario Worker pages: Traditional Chinese uses its own files and wording, and never borrows another language's date",
       "Adding a language needs no code change: the menu, document choice and page locale all come from the files that actually exist; prose is authored, and machine conversion is reserved for the few texts without a Traditional original"
     ],
@@ -181,7 +217,7 @@ export const changelog = [
       "The legacy design drops the OverlayScrollbars dependency: modal scroll locking is now implemented natively, locking the background scroll and compensating for the scrollbar width, dark-mode scrollbars use the browser's native colours, and pages no longer load an extra third-party scrollbar library",
       "Legacy cards and list rows now annotate an invalid source link in the source tooltip as \"(site, Invalid)\"",
       "The redesigned English interface spells out the region badges as Chinese / International instead of CN / INT",
-      "The monthly-report generator prefers `desc_zh_abbr` from `config.js` for release-source names (for example \"B 站\" / \"MF 社区\")"
+      "The monthly-report generator prefers `desc_zh_abbr` from `config.js` for release-source names"
     ],
     fixes: [
       "修复旧版 Softendo 作品目录的标签筛选弹窗与作品详情弹窗打开时背景仍可滚动的问题",

@@ -578,6 +578,7 @@ const filteredGames = computed(() => {
         || fuzzyMatch(a.game_alt, query)
         || fuzzyMatch(getStrFromList(a.author), query)
         || fuzzyMatch(getStrFromList(a.author_alt), query)
+        || fuzzyMatch(getStrFromList(a.author_alias), query)
         || filterList(query, a.alias)
         || (Array.isArray(a.ver) && a.ver.some(verRaw => {
           const verObj = verRaw[Object.keys(verRaw)[0]];
@@ -679,6 +680,7 @@ const filteredGames = computed(() => {
           || fuzzyMatch(entry.game_alt, query)
           || fuzzyMatch(getStrFromList(entry.author), query)
           || fuzzyMatch(getStrFromList(entry.author_alt), query)
+          || fuzzyMatch(getStrFromList(entry.author_alias), query)
           || filterList(query, entry.alias)
       );
       if (!Array.isArray(entry.ver)) return [];

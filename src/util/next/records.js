@@ -1,4 +1,4 @@
-import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
+import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
@@ -425,6 +425,16 @@ function cleanVersionLabel(value) {
   return text;
 }
 
+// Display-only: spell the MW editor prefix out in full wherever a version is
+// shown. Filter pills and Runtime keep their compact source labels; only the
+// list / card / detail version text uses this. Other values (SMWP v1.7.12,
+// MWR versions) are left untouched.
+export function mwVersionDisplay(raw) {
+  const text = String(raw || "").trim();
+  const match = /^MW\s+(\d+(?:\.\d+)*)$/.exec(text);
+  return match ? `Mario Worker ${match[1]}` : text;
+}
+
 function mfVersions(entry, lan) {
   const versions = Array.isArray(entry.ver) ? entry.ver : [];
   const mapped = versions.map((verRaw) => {
@@ -641,7 +651,14 @@ export function buildMfRecords(entries, lan) {
         ...(Array.isArray(entry.alias) ? entry.alias : entry.alias ? [entry.alias] : [])], lan),
       // File names are matched exactly (no typo tolerance), like the legacy list.
       fileSearch: versions.flatMap((version) => version.files || []),
-      authorSearch: searchValues([authorText(entry, "zh"), authorText(entry, "en")], lan),
+      // Index every author separately so a single collaborator can be found,
+      // with both the Chinese names and the author_alt English names; author_alias
+      // is the File Hub folder spelling and is indexed too.
+      authorSearch: searchValues([
+        ...authorNames(entry, "zh"),
+        ...authorNames(entry, "en"),
+        entry.author_alias,
+      ].filter(Boolean), lan),
       raw: entry,
     };
   });
@@ -723,7 +740,8 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
   const lan = locale;
   const tr2 = (key, params) => tr(lan, key, params);
   return entries.map((entry) => {
-    const names = authorNames(entry, lan);
+    const identityNames = authorNames(entry, lan);
+    const names = identityNames.map((name) => localizeText(name, lan));
     // The raw YAML usually has only `file_name`; the File Hub URL is derived
     // from it with the same helper the legacy page and the API script use.
     // Reading `file_urls` alone left most records without a download button.
@@ -734,13 +752,19 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       ? processFileNamesWithVolumes(entry.file_name)
       : fileNames.map((name) => String(name).split("/").pop());
 
+    // English / Polish read the flat English File Hub tree (one folder per
+    // author, no 吧友作品 / 4.4 作品 tiers); Chinese locales keep the Chinese tree.
+    const useEnHub = prefersAltLinks(lan);
+    const levelFileUrl = (fileName) => (useEnHub
+      ? getMwLevelFileUrlEn(entry, fileName)
+      : getMwLevelFileUrl(entry, fileName));
     const downloads = fileNames.map((fileName, index) => ({
       label: fileNames.length > 1
         ? `${tr2("download.filehub")} (${displayNames[index] || `#${index + 1}`})`
         : tr2("download.filehub"),
       shortLabel: fileNames.length > 1 ? `#${index + 1}` : "File Hub",
       file: String(fileName).split("/").pop(),
-      url: direct(getMwLevelFileUrl(entry, fileName)),
+      url: direct(levelFileUrl(fileName)),
       code: null,
       invalid: false,
       primary: index === 0,
@@ -782,10 +806,32 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       .filter(Boolean)
       .map((name) => String(name).split("/").pop());
 
-    const dataDownloads = (entry.data_file_urls || []).map((item, index) => ({
-      label: item.name,
-      shortLabel: entry.data_file_urls.length > 1 ? `#${index + 1}` : "File Hub",
-      file: dataFileNames[index] || "",
+    // The data package lives in the same File Hub tree as the level itself, so it
+    // is rebuilt here from the YAML fields: `useMwList` already produced Chinese
+    // URLs with a hard-coded 「社区资源站」 label, but the button must follow the
+    // interface language (label and English base path).
+    const dataSourceNames = Array.isArray(entry.data_file_name)
+      ? entry.data_file_name.filter((name) => name != null)
+      : (entry.data_file_name ? [entry.data_file_name] : []);
+    // A multi-file data package keeps the per-file suffix `useMwList` used, so
+    // the buttons stay distinguishable ("(part1)", "(part2)", …).
+    const dataVolumeNames = Array.isArray(entry.data_file_name)
+      ? processFileNamesWithVolumes(entry.data_file_name)
+      : null;
+    const dataFileLinks = entry.data_file_url
+      ? [{ url: entry.data_file_url, file: "" }]
+      : dataSourceNames.map((name, index) => ({
+        url: levelFileUrl(name),
+        file: String(name).split("/").pop(),
+        volume: dataVolumeNames ? dataVolumeNames[index] : null,
+      }));
+
+    const dataDownloads = dataFileLinks.map((item, index) => ({
+      label: item.volume
+        ? `${tr2("download.filehub")} (${item.volume})`
+        : tr2("download.filehub"),
+      shortLabel: dataFileLinks.length > 1 ? `#${index + 1}` : "File Hub",
+      file: item.file || dataFileNames[index] || "",
       url: direct(item.url),
       code: null,
       invalid: false,
@@ -821,11 +867,22 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       entry.currentVer && entry.currentVer.source_url,
       entry.currentVer && entry.currentVer.source_url_alt,
     ]);
+    const smwpVersion = entry.smwp_ver || null;
+    const sourceVersionLabel = cleanVersionLabel(smwpVersion) || "";
+    const convertedVersionLabel = localizeText(sourceVersionLabel, lan);
+    const smwpDisplayVersion = lan !== "zh-Hans"
+      && (sourceVersionLabel === "MW 4.0" || sourceVersionLabel === "MW 4.4")
+      ? "MW 1.1"
+      : convertedVersionLabel;
+    const smwpUrl = prefersAltLinks(lan)
+      && (smwpVersion === "MW 4.0" || smwpVersion === "MW 4.4")
+      ? direct("https://file.marioforever.net/mario-worker/original-mw")
+      : (entry.smwp_url ? direct(entry.smwp_url) : null);
 
     return {
-      id: `mw::${entry.game}::${names.join("|")}`,
+      id: `mw::${entry.game}::${identityNames.join("|")}`,
       kind: "mw",
-      name: entry.game,
+      name: localizeText(entry.game, lan),
       nameZh: entry.game,
       nameAlt: entry.game_alt || null,
       author: names.join(", "),
@@ -833,9 +890,9 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       // Lists and cards show one label for a multi-author level (the legacy
       // design did the same); the details drawer still lists every author.
       displayAuthor: names.length > 1 ? tr2("detail.collab") : names.join(", "),
-      authorZh: names.join(", "),
+      authorZh: authorText(entry, "zh"),
       date: toDate(entry.date),
-      versionLabel: cleanVersionLabel(entry.smwp_ver) || "",
+      versionLabel: smwpDisplayVersion,
       versionCount: 1,
       region: null,
       platform: null,
@@ -844,13 +901,13 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       tags,
       image,
       images,
-      description: entry.description || null,
+      description: localizeText(entry.description || "", lan) || null,
       downloads: allDownloads,
       dataDownloads,
       versions: [{
-        verKey: entry.smwp_ver || "",
-        label: cleanVersionLabel(entry.smwp_ver) || "",
-        displayLabel: cleanVersionLabel(entry.smwp_ver) || "",
+        verKey: smwpVersion || "",
+        label: smwpDisplayVersion,
+        displayLabel: smwpDisplayVersion,
         date: toDate(entry.date),
         // MW records have no date/version line in the drawer, but do show the
         // level's own file name(s) and the data package's file name(s).
@@ -878,24 +935,34 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
         wiki: entry.wiki_zh_url || null,
         video: (entry.video || []).map((item) => {
           const key = Object.keys(item)[0];
-          return { title: key, url: item[key], site: getVideoDesc(item[key], lan) };
+          return { title: localizeText(key, lan), url: item[key], site: getVideoDesc(item[key], lan) };
         }),
       },
-      smwpVersion: entry.smwp_ver || null,
-      smwpUrl: entry.smwp_url ? direct(entry.smwp_url) : null,
+      smwpVersion,
+      smwpDisplayVersion,
+      smwpUrl,
       smwpDataUrl: entry.smwp_data_url ? direct(entry.smwp_data_url) : null,
       bundled: !!entry.has_bundled_smwp,
       hasBgm: !!entry.has_bgm,
       // `file_name` may be a list (multi-file / multi-volume builds), so each
       // name is indexed on its own instead of being stringified as one value.
-      titleSearch: [entry.game, entry.game_alt, ...(Array.isArray(entry.alias) ? entry.alias : entry.alias ? [entry.alias] : [])],
+      titleSearch: searchValues([entry.game, entry.game_alt, ...(Array.isArray(entry.alias) ? entry.alias : entry.alias ? [entry.alias] : [])], lan),
       // File names are matched exactly (no typo tolerance), like the legacy list.
       fileSearch: Array.isArray(entry.file_name) ? entry.file_name : entry.file_name ? [entry.file_name] : [],
-      // Multi-author levels are labelled 合作作品 everywhere in the UI, so the
-      // author search accepts that label in addition to the names themselves.
-      authorSearch: names.length > 1
-        ? [authorText(entry, "zh"), tr2("detail.collab")]
-        : [authorText(entry, "zh")],
+      // Each author is its own search term, so a collaborator can be found by
+      // name even on a multi-author level. Both the Chinese names and the
+      // author_alt English names are indexed (searchValues adds the zh-Hant
+      // variants when needed); author_alias is the File Hub folder spelling and
+      // is indexed too. Multi-author levels are labelled 合作作品 in the UI, so
+      // that label is accepted too.
+      authorSearch: [
+        ...searchValues([
+          ...authorNames(entry, "zh"),
+          ...authorNames(entry, "en"),
+          entry.author_alias,
+        ].filter(Boolean), lan),
+        ...(names.length > 1 ? [tr2("detail.collab")] : []),
+      ],
       raw: entry,
     };
   });

@@ -4,7 +4,7 @@
 import { computed } from "vue";
 import NxIcon from "./NxIcon.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
-import { formatIsoDate } from "../../util/next/records.js";
+import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import { dataLangOf, prefersAltLinks, useI18n } from "../../i18n/index.js";
@@ -141,13 +141,13 @@ const versionText = computed(() => {
   if (r.kind === "softendo") return r.yearLabel || "";
   const raw = r.versionLabel || "";
   if (!raw) return raw;
-  if (r.kind === "mw") return /^mw\b/i.test(raw) ? raw : "SMWP " + raw;
-  // MWR shows the editor and the version: "MWR v3.0". Named builds
-  // (Android / MCM) are self-describing and are printed verbatim.
+  if (r.kind === "mw") return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
+  // MWR shows the editor and the version: "MW Remake v3.0". The named Android
+  // build reads "MW Android"; MCM stays as its short source value.
   if (r.kind === "mwr") {
     const text = String(raw);
-    if (/^[\d.]+$/.test(text)) return `MWR v${text}`;
-    if (/^mwr\b/i.test(text)) return text;
+    if (text === "Android") return "MW Android";
+    if (/^[\d.]+$/.test(text)) return `MW Remake v${text}`;
     return text;
   }
   return raw;

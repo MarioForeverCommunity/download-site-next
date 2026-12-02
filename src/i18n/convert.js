@@ -1,15 +1,15 @@
-// Simplified → Traditional conversion for the one piece of site text that has no
-// Traditional source: the changelog (`src/data/changelog.js`).
+// Simplified → Traditional conversion for authored content that has no Traditional
+// source: the changelog and selected MF, MW and Assets display fields/descriptions.
 //
-// Everything else that needs Traditional wording is authored explicitly —
-// `option_zh_hant` / `title_zh_hant` / `desc_zh_hant` in config.js, dedicated
-// `*-zh-hant.md` write-ups, and the `zh-Hant` message catalogue. Fan-made record
-// names, author names and descriptions are never machine-converted.
+// Site chrome and write-ups have authored Traditional text (`*_zh_hant` config
+// fields, `markdown/zh-hant/*.md` and the `zh-Hant` message catalogue). Conversion
+// is deliberately limited to the catalog fields handled in records.js and their
+// long descriptions in NxDetail; it is not a post-render page-wide conversion.
 //
 // opencc-js carries a ~1 MB dictionary, so it is a **dynamic import loaded only
-// when a Traditional Chinese visitor opens the changelog**; until it arrives
-// `convertText()` is an identity function, so nothing can throw. The converter is
-// a `shallowRef`, so the drawer re-renders automatically when it lands.
+// when a conversion-enabled view is opened**; until it arrives `convertText()` is
+// an identity function, so nothing can throw. The converter is a `shallowRef`, so
+// dependent views rebuild when it lands.
 import { shallowRef } from "vue";
 
 const converter = shallowRef(null);

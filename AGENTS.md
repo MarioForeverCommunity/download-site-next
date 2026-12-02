@@ -165,7 +165,7 @@ src/pages/<entry>/main.js
 - 旧版文件只做最小改动；新版样式必须限定在 `.nx-*` 或 `[data-nx-theme]` 之下，禁止引入作用到裸标签的全局样式。
 - 移动端顶栏与结果栏是 sticky 的；新增浮层要检查层级，`nx-to-top` 等固定按钮在抽屉展开时应隐藏。
 - 移动端视口跨入桌面断点（861px）时，`NxShell` 会关闭左栏抽屉并释放滚动锁 / 返回键守卫；`.nx-root` 始终使用两列网格，断点切换时第一列直接平滑过渡到目标侧栏宽度，主区域同步让位，避免先按 244px 再调整到 208px。桌面手动折叠是完整侧栏与 64px 图标栏间切换，隐藏站点 Logo、保留有图标的站内导航并移除底部分割线；折叠态 Links 图标打开外链菜单，展开态继续显示外链列表；移动端抽屉不应用该图标栏样式。
-- 手机顶栏标题在**任何非简体界面**（英文 / 波兰语 / 繁中）都取侧栏短标签（`option_zh_hant` / `option_alt` / `option`），简体与桌面端用完整 `title`；引擎页与 MW 资源页的繁体完整标题过长，必须走这条分支。
+- 手机顶栏标题在**任何非简体界面**（英文 / 波兰语 / 繁中）都取侧栏短标签（`option_zh_hant` / `option_alt` / `option`），简体与桌面端用完整 `title`；引擎页与 MW 资源页的繁体完整标题过长，必须走这条分支。**窄桌面端（861–1024px）仅 mw-levels 例外**：非简体界面也取侧栏短标签，因为它的完整标题过长会挤顶栏；其它页面在窄桌面端仍用完整 `title`，简体中文的 mw-levels 也不受影响。
 - 详情 / 筛选 / 文档抽屉各自负责 `pushBackGuard` + `lockScroll`，卸载时必须释放，否则页面会永久锁滚动或吞掉返回键。
 - 任何 URL 写入都用 `replaceState` 并保留其他查询参数（尤其 `design`），否则分享链接、直达链接或设计选择会丢失。
 - `general.css` 对页面全局 `text-align: center` 的规则同样可能影响新版；新面板需显式声明 `text-align: left`。
@@ -182,7 +182,7 @@ src/pages/<entry>/main.js
 ### 6.8 验证要点
 
 - 每处 UI 改动都要在 `?design=next` 与 `?design=legacy` 下各走一遍中英文；新版额外验证 `?lang=zh-Hant`（界面与导航标题为繁体、作品数据仍为简体、进入旧版落到简体）与 `?lang=pl`（界面为波兰语、数据与链接规则同英文、进入旧版落到英文），以及：软路由切换不刷新文档、前进/后退同步、抽屉与 Android 返回键、分享与直达链接、分页与「随机游戏」跳页、回到顶部按钮。
-- MWR 目录额外验证：两个 YAML 合并后的条目数、`MWR v3.0`（数字版本）与 `MW Android` / `Mario Constructor Master`（命名版本）在列表、筛选、详情三处的措辞、资源站与网盘按钮并存、以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。
+- MWR 目录额外验证：两个 YAML 合并后的条目数；列表 / 卡片显示 `MW Remake v3.0` / `MW Android` / `MCM`，详情「MW 版本」显示完整产品名 `Mario Worker Remake v3.0` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊仍是 `3.0` / `Android` / `MCM`；资源站与网盘按钮并存，以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。MW 目录另验证：列表版本列 / 卡片 / 详情「信息 → MW 版本」把 MW 前缀写成全称——简体的 `MW 4.0` / `MW 4.4` 显示为 `Mario Worker 4.0` / `Mario Worker 4.4`（仍两个独立版本、不合并），非简体的 `MW 1.1` 显示为 `Mario Worker 1.1`，详情「运行环境」同样使用全称；筛选胶囊仍用简短源标签。
 - 完整清单见 [DESIGN.md](DESIGN.md) 第 8 节。
 
 ## 7. 站点更新履历（changelog）
@@ -214,12 +214,14 @@ src/pages/<entry>/main.js
 | YAML 字段 | API 字段 | 说明 |
 | --- | --- | --- |
 | `alias` | `aliases` | 别名 |
-| `author_alias` | —（仅影响链接） | 资源站路径中使用的作者名 |
+| `author_alias` | —（仅影响链接与搜索） | 资源站路径中使用的作者名；也作为额外的作者搜索项，不参与显示 |
 | `video` | — | 相关视频列表 |
 | `homepage` | `homepage` | 主页链接 |
 | `data_download_url` / `data_code` / `data_file_name` / `data_file_url` | `dataResource` | 数据包（如音乐）相关 |
 
-> `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。
+> `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。`author_alt` 提供英文作者名（字符串或与 `author` 逐位对应的数组）：新版 MW 目录的 `authorSearch` 把 `author` 与 `author_alt` 的每个作者分别作为搜索项（MF 目录同样如此），合作作品可按任一作者（中英文）检索；旧版 MW 页的 `filteredGames` 也显式 `fuzzyMatch(getStrFromList(a.author_alt), query)`，因此两个设计的作者搜索都能用英文名检索。`author_alias`（资源站路径用的作者名）不参与显示，但也作为额外的作者搜索项：新版在 `authorSearch` 中加入它，旧版 MF / MW 页在标题搜索里也匹配 `getStrFromList(a.author_alias)`。
+>
+> **资源站 base 路径分中文 / 非中文两套**（`records.js` 只按界面语言选一套）：中文（简体与繁体）沿用 `https://file.marioforever.net/Mario Worker/`，并按版本与作者分「吧友作品/<作者>/」「Mario Worker 4.4 作品/<作者>/」「合作作品/」；英文 / 波兰语等非中文界面改用压平的 `https://file.marioforever.net/mario-worker/levels/<作者>/`（合作作品为 `…/levels/合作作品/`）。两套都由 `GameUtil.js` 的 `getMwLevelFileUrl()` / `getMwLevelFileUrlEn()` 生成，作者名取 `author` 原文（不是 `author_alt`）。数据包的「社区资源站」按钮文案与链接也跟随该规则（`records.js` 依据 YAML 字段重建，不使用 `useMwList` 里固化的中文 URL 与文案）。
 
 ### MWR（list-mwr-db.yaml / list-mwr-other.yaml）
 
@@ -235,7 +237,7 @@ src/pages/<entry>/main.js
 | `source_url` | `source.url` | 源站详情页 |
 | — | `resource[]` | **仅 API 生成**：由「作者 + 文件名」推导的资源站链接，无对应 YAML 字段 |
 
-> `mwr_ver` 的两个命名版本不是 MWR 版本号：`Android` 指 Mario Worker Android，`MCM` 指 Mario Constructor Master。展示时只有数字版本加 `v` 前缀（`MWR v3.0`），命名版本原样显示。
+> `mwr_ver` 的两个命名版本不是 MWR 版本号：`Android` 指 Mario Worker Android，`MCM` 指 Mario Constructor Master。新版目录的列表 / 卡片显示为 `MW Remake v3.0`、`MW Android`、`MCM`；详情「信息 → MW 版本」改为完整产品名 `Mario Worker Remake v3.0`、`Mario Worker Android`、`Mario Constructor Master`；筛选胶囊仍保留源值 `3.0` / `Android` / `MCM`。详情「运行环境」与编辑器下载按钮继续使用各自的产品名（见 DESIGN.md）。
 
 ### Assets / Softendo / Original-MF
 
@@ -275,21 +277,22 @@ src/pages/<entry>/main.js
 
 `fields` 决定从记录里取哪个字段（按顺序回退），例如 `zh-Hant` 为 `["_zh_hant", "_zh", "", "_alt", "_en"]`；给 YAML 补上 `_<code>` 字段后自动优先生效。`fallbacks` 决定文案回退链（`zh-Hant` → `zh-Hans` → `en`；`pl` → `en`）。`legacy` 不写时默认 `en`，即「除繁体中文外，其余新语言进入旧版一律为英文」。
 
-### 9.2.1 opencc 的两个用途
+### 9.2.1 opencc 的用途与范围
 
-`src/i18n/convert.js` 的简→繁转换只服务两处**没有繁体原文、但又是站点目录核心内容**的文字：
+`src/i18n/convert.js` 的简→繁转换只用于**没有繁体原文、且在目录中直接展示**的有限字段，不做整页或作者文档的通用转换：
 
 1. `ChangelogDrawer.vue` 中的 `src/data/changelog.js` 条目（`features_en` 等英文条目不参与转换）；
 2. **MF 作品**：`buildMfRecords()` 的 `name`（标题）、`author` / `authors`（作者名）、版本号显示文字（`label` / `displayLabel`）、YAML `description` 与视频名称（`collectVideos()` 的 `title`；站点名走 `videoName` 表的 `desc_zh_hant`），以及 `NxDetail` 载入的作品级 `description_zh.md` 长文。文档页里的 `<MfGamesEntry>` 预览走同一个 `buildMfRecords()`，也一并转换。
-3. **Assets 资源**：`buildAssetRecord()` 的作品名（`name`）、YAML `description`、作者名（`author` / `authors`）、`variantLabel`（变体名）与 `versionLabel` / `label` / `displayLabel`（版本号）；`AssetsCard` 与详情抽屉共用这些字段，所以两处同时生效。文档页里的 `<AssetsEntry>` 预览走同一个构建器。
+3. **MW 关卡**：`buildMwRecords()` 的作品名（`name`）、作者名（`author` / `authors`）、版本显示文字（`versionLabel` / `smwpDisplayVersion`）、YAML `description` 与视频标题，以及 `NxDetail` 载入的关卡级 Markdown 长描述。列表 / 卡片 / 筛选 / 详情都用这些显示字段；`id`、`authorZh`、`smwpVersion`、`verKey` 和文件夹链接保持原文。
+4. **Assets 资源**：`buildAssetRecords()` 的作品名（`name`）、YAML `description`、作者名（`author` / `authors`）、`variantLabel`（变体名）与 `versionLabel` / `label` / `displayLabel`（版本号）；`AssetsCard` 与详情抽屉共用这些字段，所以两处同时生效。文档页里的 `<AssetsEntry>` 预览走同一个构建器。
 
 - 转换器是 `opencc-js/cn2t` 的**动态 import**（约 1MB 原始 / 455KB gzip）。转换方向用 `Converter({ from: "cn", to: "twp" })`（OpenCC `s2twp`），除字形外还换用台湾常用词（软件→軟體、网络→網路、发布→釋出、文件→檔案）；见 [opencc-js README-zh-CN](https://github.com/nk2028/opencc-js/blob/main/README-zh-CN.md)。
-- 加载时机按需：履历抽屉首次打开时、MF 目录页挂载/切换语言时、详情页载入 MF 长描述时、文档页解析 MF 条目时；`boot/next.js` 不预加载。`converter` 是 `shallowRef`，字典到位后自动刷新；加载失败时 `convertText()` 是恒等函数，页面照常显示原文。
+- 加载时机按需：履历抽屉首次打开时、MF / MW / Assets 目录页挂载或切换到繁中时、详情页载入 MF / MW 长描述时、MF 文档页解析条目时；`boot/next.js` 不预加载。`converter` 是 `shallowRef`，字典到位后相关目录重建显示字段与搜索索引；加载失败时 `convertText()` 是恒等函数，页面照常显示原文。
 - **其余繁体文案一律是"写出来的"，不是转出来的**：界面字符串在 `locales/zh-hant.js`；导航 / 页面标题用 `option_zh_hant` / `title_zh_hant`；站点名用 `desc_zh_hant`；站点说明文档用 `markdown/zh-hant/<page>.md`（按目录自动发现）。`localizedField()` / `labelFrom()` 只按字段链取值，不调用 opencc。
 - **转换不能动身份字段**：`verKey`、`id`、`authorZh` 全部保留原文。版本选择、深链、作者文件夹 URL（`NxDetail.authorFolderHref` 用 `authorZh`）因此不受影响；只有 `label` / `displayLabel` / `author` 等显示字段被转换。
-- **搜索兼容两种字形（仅 MF 目录）**：`records.js` 的 `searchValues()` 把 MF 记录的 `titleSearch` / `authorSearch` 原始值**保留**，并在繁中界面**追加** opencc 转换后的条目。因此繁中用户输入「超級馬里奧」「測試作者」能命中简体原文的作品，简体关键词也照常可用；其它语言 `localizeText()` 是恒等函数，数组不新增条目、也不加载字典。MW / Assets / Softendo 的搜索索引与页面都不涉及 opencc——它们的数据没有繁简差异，无需加载字典。
+- **搜索兼容两种字形（MF 与 MW 目录）**：`records.js` 的 `searchValues()` 保留原始标题 / 作者值，并在繁中界面追加 OpenCC 转换后的搜索项。因此繁中用户输入传统字形也能命中简体原文的 MF / MW 记录；简体关键词照常可用。其它语言的 `localizeText()` 是恒等函数，不新增转换搜索项，也不加载字典。Assets / Softendo 搜索不做字形转换。
 - **下载按钮文案走 i18n，不走 opencc**：Assets 的 File Hub 按钮把 `tr(lan, "download.filehub")` 作为名称覆盖传给 `getAssetResourceURLs()`，繁中得到 `社群資源網站`（简体 `社区资源站`、英文 `Community File Hub`），字典未加载时也正确。
-- **不转的内容**：MW / Softendo 的显示用作品名、作者名与描述、更新履历以外的站点文档长文。
+- **不转的内容**：Softendo 的作品名、作者名与描述，以及所有已按界面语言分别编写的站点 Markdown 文档；MW 的目录说明仍使用人工编写的 `markdown/zh-hant/mw-levels.md`，只有记录字段和作品级长描述按上述范围转换。
 - **网盘按钮的完整标签不要复用 GameUtil 的 `desc`**：`getDownloadInfo()` 对任何中文内容语言都打印 `desc_zh`，繁中会拿到简体名。`records.js` 的 `netdiskLabel()` 用 `desc_zh_hant` 重建「服务名 + 状态标记」；短标签走 `netdiskServiceName()`。同理，组件里调用 `sourceServiceName()` 必须传**界面 locale**，不能传 `contentLang`（`"zh"` 会归一化成 `zh-Hans`，`desc_zh_hant` 永不生效）。
 - 若将来某种中文变体的履历也缺繁体原文，照抄 `zh-Hant` 的 `convert` 声明即可；但若只是新增界面文本，请写进对应 locale 文件，不要用 opencc 顶替。
 
@@ -301,12 +304,12 @@ src/pages/<entry>/main.js
 - 站点自产的中文标签：`localizeText(text, locale)`（`zh-Hant` 转繁体，其它语言原样返回）。
 - Markdown 说明正文：按 locale 选择已经写好该文件（`markdown/<locale>/<page>.md`），没有对应文件时回退到简体 / 英文；**不要**在渲染后遍历 DOM 做机器转换。
 - **目录页的「目录说明」统一放在 `src/markdown/<locale>/<page>.md`**：目录名即 locale（`zh-hans` / `zh-hant` / `en` / `pl`），文件名是页面 id（`mf-index.md`、`mw-index.md`、`mf-games.md`、`engines.md`、`softendo.md`、`mw-levels.md`、`assets.md`）。`discoverDocs()` 从 glob 结果的父目录解析语言，`pickDoc()` 在没有对应文件时回退到同书写语言的文档。
-- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hant,en,pl}/mw-index.md`；引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `zh-hans/mw-levels.md`、创作资源 `zh-hans/assets.md`、MWR 目录 `{zh-hans,zh-hant,en,pl}/mwr-levels.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的三份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
+- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hant,en,pl}/mw-index.md`；引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `{zh-hans,zh-hant,en,pl}/mw-levels.md`（旧版仍固定使用简体中文文档）、创作资源 `zh-hans/assets.md`、MWR 目录 `{zh-hans,zh-hant,en,pl}/mwr-levels.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的三份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
 - 关于页的署名是**人工映射**，不是 opencc：`AboutNext.vue` 的 `ZH_HANT_NAMES` 按 `src/markdown/zh-hant/mf-games.md` 里的用户名写法（如「超級瑪莉迷01」「無視我233」「ChloePrime」）给出繁体显示名。新增贡献者时先在两份语言名单里都写好，再按需补映射。
 - **「最后更新」统一由页面提供**：所有文档 md 只声明 `lastUpdate*` prop 并渲染 `.last-update` 行，不在 md 里发 GitHub API 请求。旧版 `Engines.vue` 与其它旧版文档页一样在页面内取 `markdown/en/engines.md` 的提交时间再传给 `<introEn :lastUpdate="…" />`（旧版没有波兰语，仍只用英文文档）。
 - 链接 alt 规则：`prefersAltLinks(locale)`（中文 → 主链接优先，其它语言 → `_alt` 优先）。
 - 页面：`pageLocale(pageId)` 给出该页面能呈现的 locale（单语言页面会自动落到对应语言的默认 locale），随后 `watchEffect` 里 `publishShell({ locale })` 发布给外壳；语言菜单的切换回调是 `publishShellHandlers({ changeLocale })`，页面在其中调用 `applyLocale(code)` 并重建记录。
-- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/docFiles.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——MW 关卡 / 创作资源只有简体，菜单隐藏；引擎页与 MW 资源页目前是 `en` / `pl` / `zh-Hant`；首页、MF 作品、Softendo、关于页是四种语言。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
+- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/docFiles.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——创作资源只有简体，菜单隐藏；MW 关卡、MWR 目录、首页、MF 作品、Softendo 是四种语言；引擎页与 MW 资源页目前是 `en` / `pl` / `zh-Hant`。MW 关卡的旧版设计仍仅中文。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
 - 外壳的 `displayLocale` 以页面发布的 `locale` 为准（只有尚未发布时才回退到 `pageLocale()`）；因此页面切换语言后，繁体文案、导航显隐与文档选择不会互相打架。菜单可见时页面必须注册 `publishShellHandlers({ changeLocale })`，否则点击只会关闭菜单。
 - 菜单选项按**规范语言代号**排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称或浏览器 collation 排序；`NxShell` 的 `byLocaleCode` 负责这一点。
 - 品牌图按**界面语言**而非内容语言选择：只有简体中文用中文 logo（左栏 `logo_new.png`、占位图 `logo_hd.png`），繁中与英文 / 波兰语统一用 `logo2_hd.png`（MW 记录仍用 `marioworker.png`）。旧版 HeaderNav 没有繁中，保持原样。
@@ -324,9 +327,9 @@ src/pages/<entry>/main.js
 - 本地化字段后缀：`_zh` / `_en`（描述）、`_alt`（英文名 / 译名 / 备用链接）；`_zh_hant` 等新字段按语言追加即可
 - `config.js` 里的导航与站点名表也支持逐语言指定：`navTop` 用 `option_zh_hant` / `title_zh_hant`（简体 / 英文在前，繁中其次，`_pl` 最后）；新版简体侧栏另外优先取 `option_zh_new`（如「Mario Forever 作品目录」），旧版与其它语言仍用 `option` / `option_alt` 等字段，`sourceName` / `downloadName` 用 `desc_zh_hant`，`topBar` 的侧栏名用 `name_zh_hant_new`。所有新版专用名字的命名格式是 `<base>_<locale>_new`（`NxShell.newField()` 按 locale → 内容语言 → en → 裸 `<base>_new` 查找），`show_new` 是显隐开关、不参与此命名规则。未提供的条目按 `fields` 链回退到简体 / 英文原文（不转换），新增语言时可以只翻译高频条目，之后再逐条补齐
 - **固定取值集合要逐语言写明**：如 Softendo 游戏语言 `SoftendoUtil.js` 的 `LANGUAGE_LABELS`（`en` → Angielski，`pl` → Polski）。`labelFrom()` 的顺序是 `locale.code → data → en`，缺 `pl` 键就会回退英文，出现「Język: English」这种标签和值不同语言的情况。登记新语言时务必检查这类小字典
-- 侧栏 / 站外链接的显隐由 `show_zh`、`show_en`、`show_new`、`show_zh_hant` 四个开关决定，规则集中在 `src/util/next/entryVisibility.js` 的 `isEntryVisible()`（`NxShell` 的目录与站外链接共用同一函数）。**繁体界面的 `navTop` 按英文 / 波兰语的可见性判断**（`navContentLang = "en"`：显示引擎页与 MW 编辑器页，隐藏仅中文的 MW 关卡 / 创作资源目录），站外链接仍按内容语言与 `show_zh_hant` 判断，两者互不影响。`show_zh_hant: false` 只在新版繁体界面隐藏（仅面向大陆受众的账号入口），旧版 `HeaderNav` 不认这个字段
+- 新版侧栏 / 站外链接显隐由 `show_zh`、`show_en`、`show_new`、`show_zh_hant` 四个开关决定，规则集中在 `src/util/next/entryVisibility.js` 的 `isEntryVisible()`（`NxShell` 的目录与站外链接共用同一函数）；旧版语言可用性可用 `show_legacy_en: false` 单独收窄，避免新版新增英文内容影响旧版，由 `HeaderNav.vue` 处理。**繁体界面的 `navTop` 按英文 / 波兰语的可见性判断**（`navContentLang = "en"`：显示引擎页与 MW 编辑器页，隐藏仅中文的 MW 关卡 / 创作资源目录），站外链接仍按内容语言与 `show_zh_hant` 判断，两者互不影响。`show_zh_hant: false` 只在新版繁体界面隐藏（仅面向大陆受众的账号入口），旧版 `HeaderNav` 不认这个字段
 - 英文与其它非中文语言优先显示 `_alt` 字段，原始语言名可通过过滤检索
-- 个别页面仅面向单一语言（如引擎页仅英文、MW 作品目录与创作资源目录仅中文），由 `config.js` 的 `show_zh` / `show_en` 控制
+- 个别页面仅面向单一语言（如引擎页仅英文、创作资源目录仅中文）；MW 关卡目录在新版支持四种语言、旧版仍仅中文
 - 所有功能必须在新版所有已注册语言下都可用（最少验证 `zh-Hans` / `zh-Hant` / `en`）
 
 ## 10. 常见任务流程

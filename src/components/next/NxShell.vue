@@ -203,7 +203,7 @@ const NAV_ICONS = {
   "mwr-levels": "shapes",
   assets: "layers",
   engines: "package",
-  "mario-worker": "hammer",
+  "mario-worker": "cube",
   softendo: "grid",
 };
 
@@ -492,6 +492,10 @@ const languageLabel = computed(() => localeInfo(displayLocale.value).name);
 // navigation already shows. Simplified titles are already short, and desktop
 // always gets the full title.
 const isNarrow = ref(false);
+// Narrow desktop (861–1024px): the rail and filter pane are both visible but the
+// topbar has little room, so long titles crowd the action buttons. Only mw-levels
+// opts into a compact title here (its full titles are unusually long).
+const isCompactDesktop = ref(false);
 const isIconRail = computed(() => railCollapsed.value
   && !isNarrow.value
   && typeof window !== "undefined"
@@ -499,6 +503,7 @@ const isIconRail = computed(() => railCollapsed.value
 
 function updateNarrow() {
   const narrow = window.innerWidth <= 860;
+  isCompactDesktop.value = !narrow && window.innerWidth <= 1024;
   if (isNarrow.value !== narrow) {
     // Suppress the rail's own width transition for one painted frame. The root
     // grid animates directly to the new track size instead of interpolating the
@@ -526,6 +531,12 @@ const pageTitle = computed(() => {
   // some pages pass their full title explicitly, and that is what wrapped the
   // topbar and pushed the action buttons off the right edge.
   if (isNarrow.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
+    return optionLabel(entry);
+  }
+  // mw-levels has unusually long full titles; on a narrow desktop the topbar is
+  // too cramped, so it uses the compact sidebar label too — non-Simplified only.
+  if (isCompactDesktop.value && props.pageId === "mw-levels"
+      && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
     return optionLabel(entry);
   }
   // The Softendo catalog is the one page whose Chinese title is long enough to

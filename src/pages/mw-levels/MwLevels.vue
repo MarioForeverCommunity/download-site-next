@@ -516,6 +516,8 @@ const filteredGames = computed(() => {
       query == ""
         || fuzzyMatch(a.game, query)
         || fuzzyMatch(getStrFromList(a.author), query)
+        || fuzzyMatch(getStrFromList(a.author_alt), query)
+        || fuzzyMatch(getStrFromList(a.author_alias), query)
         || filterList(query, a.alias)
         || (Array.isArray(a.file_name)
           ? a.file_name.some(fn => normalizedIncludes(fn, query))

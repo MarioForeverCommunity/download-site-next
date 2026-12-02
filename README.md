@@ -125,7 +125,7 @@ The fields below are explained next. Because the site is available in both Chine
 | `tag` | No | String List | Tags used for filtering and display, e.g. `Single Level`, `Horror`, `Speedrun`. |
 | `author` | **Yes** | String | The author's name. |
 | `author_alt` | No | String | The author's English name (if the name is in Chinese). |
-| `author_alias` | No | String | The author name used when building Community File Hub paths (international games only). |
+| `author_alias` | No | String | The author name used when building Community File Hub paths (international games only). Not used for display, but accepted as an additional author-search term. |
 | `description_zh` | No | String | The description shown on the Chinese page (when the list page needs extra explanation). |
 | `description_en` | No | String | The description shown on the English page (when the list page needs extra explanation). |
 | `type` | **Yes** | String | Used by the filter feature. <br>`chinese`: games made by Chinese community members. <br>`international`: games made by international Mario Forever community members. |
@@ -163,7 +163,7 @@ The following fields apply to a specific version. For single-version games, writ
 
 ### Super Mario Worker Project Catalog
 
-The Super Mario Worker Project catalog is written in YAML and lives in `public/data/list-mw.yaml`. Since SMWP is mainly popular within the Chinese MF community, this catalog only powers the Chinese page and does not offer an English version. Here is an example entry (*note: for demonstration purposes, some descriptions and fields do not match any real entry exactly*):
+The Super Mario Worker Project catalog is written in YAML and lives in `public/data/list-mw.yaml`. The records themselves stay in their source language (mostly Chinese), but the redesigned catalog is now multilingual: Simplified Chinese, Traditional Chinese, English and Polish write-ups and interface are available, while the legacy design remains Chinese-only. The YAML therefore needs no translated descriptions — UI text comes from the locale files and the per-locale Markdown write-ups. Here is an example entry (*note: for demonstration purposes, some descriptions and fields do not match any real entry exactly*):
 
 ```yaml
 - game: A Day Out(S2简化版)
@@ -186,7 +186,8 @@ The fields are explained below.
 | `game` | **Yes** | String | The name of the level/work. |
 | `alias` | No | String List | Abbreviations or aliases, to make the work easier to find. |
 | `author` | **Yes** | String | The author's name. Multiple authors are supported (string list). |
-| `author_alias` | No | String | The author name used in Community File Hub paths (usually same as `author`, for author names containing non-ASCII/special characters). |
+| `author_alt` | No | String or String List | The author's English name (if the name is in Chinese). For collaborations, use a list in the same order as `author`; leave blanks for authors without a translation. Used as an alternate display name in non-Simplified interfaces and as an additional author-search term. |
+| `author_alias` | No | String | The author name used in Community File Hub paths (usually same as `author`, for author names containing non-ASCII/special characters). Not used for display, but accepted as an additional author-search term. |
 | `smwp_ver` | No | String | The SMWP version used by the work, e.g. `v1.7.12`. May be left empty for complex cases (e.g. multiple SMWP versions). |
 | `date` | **Yes** | Date | The release date. Use the `YYYY-MM-DD` format. |
 | `description` | No | String | The description shown **on the list page**. |

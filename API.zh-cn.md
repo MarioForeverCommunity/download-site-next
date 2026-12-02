@@ -80,7 +80,7 @@ for (const ep of manifest.endpoints) {
 需要注意：
 
 - `zh` 与 `en` 指向**同一份文件**，只是资源站的目录命名不同（中文站用中文目录名）。按用户界面语言择一即可。
-- MW 作品（`mw.json`）**没有 `en`**，因为 SMWP 作品只有中文资源站路径。
+- MW 作品（`mw.json`）的英文路径是**压平**的：`https://file.marioforever.net/mario-worker/levels/<作者>/<文件名>`（没有「吧友作品 / Mario Worker 4.4 作品」分层），合作作品仍用 `合作作品` 目录名。
 - 所有端点的链接在生成时都**不做 URL 编码**：`fileName` 含中文与空格时会原样拼接，多数 HTTP 客户端与浏览器会自动处理；若你的客户端不处理，请自行 `encodeURI()`。
 
 一个健壮的取链接写法：
@@ -285,7 +285,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
 
 ### `/api/mw.json` — Super Mario Worker Project 作品
 
-SMWP 作品只有中文数据，故链接对象**不含 `en`**，且无 `nameAlt`/`type` 等双语字段。
+SMWP 作品只有中文数据、无 `nameAlt`/`type` 等双语字段，但 `resource` / `dataResource` 的链接对象同时给出 `zh` 与 `en` 路径。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -312,7 +312,7 @@ SMWP 作品只有中文数据，故链接对象**不含 `en`**，且无 `nameAlt
 
 ```javascript
 for (const file of level.resource) {
-  console.log(file.fileName, file.zh)
+  console.log(file.fileName, file.zh, file.en)
 }
 ```
 
@@ -339,7 +339,8 @@ for (const file of level.resource) {
   "resource": [
     {
       "fileName": "A Day Out (Golden Road).smwp",
-      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp"
+      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp",
+      "en": "https://file.marioforever.net/mario-worker/levels/玛丽的死对头/A Day Out (Golden Road).smwp"
     }
   ],
   "dataResource": [],

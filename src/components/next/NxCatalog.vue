@@ -249,12 +249,19 @@ function legacySlugs(record) {
     .toLowerCase()
     .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  const slugs = [slugify(record.name)];
-  if (record.authors && record.authors.length) {
-    slugs.push(slugify(`${record.name}-${record.authors.join("-")}`));
-    for (const author of record.authors) slugs.push(slugify(`${record.name}-${author}`));
+  // Legacy `?game=` slugs are built from the YAML strings, so use the unconverted
+  // names here: a zh-Hant record displays converted text but must still resolve
+  // the link the legacy page produced.
+  const name = record.nameZh || record.name;
+  const rawAuthors = record.authorZh
+    ? record.authorZh.split(", ").filter(Boolean)
+    : (record.authors || []);
+  const slugs = [slugify(name)];
+  if (rawAuthors.length) {
+    slugs.push(slugify(`${name}-${rawAuthors.join("-")}`));
+    for (const author of rawAuthors) slugs.push(slugify(`${name}-${author}`));
   } else if (record.author) {
-    slugs.push(slugify(`${record.name}-${record.author}`));
+    slugs.push(slugify(`${name}-${record.author}`));
   }
   return slugs;
 }

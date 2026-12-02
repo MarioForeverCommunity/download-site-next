@@ -1754,18 +1754,17 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   --nx-cols: minmax(240px, 400px) minmax(72px, 108px) 88px;
 }
 
-/* MW levels keep the original version-column width: their labels are short
-   "SMWP x.y" strings, so the wider track the other catalogs gained is not
-   needed. The author column still follows the widened cap. */
+/* Both MW catalogs keep one line for the editor version ("SMWP v1.8.0-beta.2"
+   is the longest SMWP label); the shared version track is sized to fit it. */
 @media (min-width: 1240px) {
   .nx-row.is-mw {
-    --nx-cols: minmax(240px, 400px) minmax(72px, 132px) 88px 82px minmax(120px, 1fr) 132px;
+    --nx-cols: minmax(240px, 400px) minmax(72px, 132px) 128px 82px minmax(120px, 1fr) 132px;
   }
 }
 
 @media (min-width: 1025px) and (max-width: 1239px) {
   .nx-row.is-mw {
-    --nx-cols: minmax(160px, 400px) minmax(72px, 132px) 88px 82px minmax(132px, 1fr);
+    --nx-cols: minmax(120px, 400px) minmax(72px, 132px) 128px 82px minmax(132px, 1fr);
   }
 }
 
@@ -3745,6 +3744,13 @@ html .nx-doc .carousel .carousel__next {
   .nx-row,
   .nx-row.is-no-tags {
     --nx-cols: minmax(90px, 340px) minmax(56px, 90px) 68px 60px minmax(104px, 1fr);
+  }
+
+  /* The MW version column has to hold "SMWP v1.8.0-beta.2"; the shared 68px
+     track only fits the shorter "SMWP x.y" labels. The title loses the
+     difference. */
+  .nx-row.is-mw {
+    --nx-cols: minmax(70px, 340px) minmax(56px, 90px) 100px 60px minmax(104px, 1fr);
   }
 
   .nx-row.is-softendo,

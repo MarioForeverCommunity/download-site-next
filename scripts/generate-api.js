@@ -445,6 +445,8 @@ function buildMf() {
 // ---------------------------------------------------------------------------
 
 const MW_BASE = 'https://file.marioforever.net/Mario Worker/';
+// 英文资源站把 MW 作品压平成 <作者>/，没有「吧友作品 / Mario Worker 4.4 作品」分层
+const MW_EN_BASE = 'https://file.marioforever.net/mario-worker/levels/';
 const SMWP_BASE = 'https://file.marioforever.net/smwp/';
 const SMWP_MW44_URL = 'https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载';
 
@@ -488,6 +490,12 @@ function mwFileUrl(entry, fname) {
   return `${MW_BASE}${folder}/${fname}`;
 }
 
+// 镜像 src/util/GameUtil.js getMwLevelFileUrlEn
+function mwFileUrlEn(entry, fname) {
+  const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
+  return `${MW_EN_BASE}${author}/${fname}`;
+}
+
 function mwSmwpUrl(entry) {
   if (SmwpVersions[entry.smwp_ver]) {
     return `${SMWP_BASE}${SmwpVersions[entry.smwp_ver]}`;
@@ -520,6 +528,7 @@ function buildMw() {
     out.name = entry.game || '';
     out.aliases = toArray(entry.alias);
     out.author = entry.author == null ? [] : toArray(entry.author);
+    out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
     out.smwpVer = entry.smwp_ver || null;
     out.date = normDate(entry.date);
     out.hasBgm = !!entry.has_bgm;
@@ -537,10 +546,11 @@ function buildMw() {
     out.download = { url: dlUrl || null, code: entry.code || null, invalid: !!dlInvalid };
 
     // 主文件 / 数据文件（字段名与 mf.json 保持一致：resource / dataResource）
-    // MW 作品仅有中文资源站路径，故不含 en
+    // MW 作品在资源站也有英文路径（/mario-worker/levels/<作者>/），与前端
+    // records.js 的 getMwLevelFileUrlEn 镜像。
     const buildFiles = (fileName, explicitUrl) => {
       if (explicitUrl) {
-        return [{ fileName: null, zh: explicitUrl }];
+        return [{ fileName: null, zh: explicitUrl, en: explicitUrl }];
       }
       if (!fileName) return [];
       const names = Array.isArray(fileName) ? fileName : [fileName];
@@ -549,7 +559,8 @@ function buildMw() {
         if (fn == null) continue;
         result.push({
           fileName: fn,
-          zh: mwFileUrl(entry, fn)
+          zh: mwFileUrl(entry, fn),
+          en: mwFileUrlEn(entry, fn)
         });
       }
       return result;
@@ -620,9 +631,9 @@ function buildMwr() {
     // 的规则 —— 按「作者 / 文件名」拼到 /mario-worker/levels/ 下，不分中英文。
     const resource = mwrFileNames.length
       ? mwrFileNames.map(fileName => ({
-          fileName,
-          url: `https://file.marioforever.net/mario-worker/levels/${encodeURIComponent(String(entry.author || ''))}/${encodeURIComponent(fileName)}`
-        }))
+        fileName,
+        url: `https://file.marioforever.net/mario-worker/levels/${encodeURIComponent(String(entry.author || ''))}/${encodeURIComponent(fileName)}`
+      }))
       : [];
 
     out.download = {
