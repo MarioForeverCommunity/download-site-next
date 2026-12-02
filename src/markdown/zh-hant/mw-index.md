@@ -143,8 +143,8 @@ Mario Constructor Forever 是由 glider521al 開發、使用 GameMaker 7 製作�
 
 **Q：如何下載 Mario Worker 的關卡？**
 
-**A：**目前我們維護了兩個關卡目錄：[Mario Worker 1.1 與 Super Mario Worker Project](https://download.marioforever.net/mw-levels.html)，以及 [Mario Worker Remake](https://download.marioforever.net/mwr-levels.html)。
-Mario Worker Remake 目錄收錄了來自 [Mario Worker Database](https://marioworkerdatabase.altervista.org/) 及其他社群管道的關卡。目前已收錄 Mario Worker Database 中的絕大部分關卡，但**目錄尚未完整，仍有部分來自其他管道的 Mario Worker Remake 作品尚未收錄。**
+**A**：目前我們維護了兩個關卡目錄：[Mario Worker 1.1 與 Super Mario Worker Project](https://download.marioforever.net/mw-levels.html)，以及 [Mario Worker Remake](https://download.marioforever.net/mwr-levels.html)。
+Mario Worker Remake 目錄收錄了來自 [Mario Worker Database](https://marioworkerdatabase.altervista.org/) 及其他社群管道的關卡。目前已收錄 Mario Worker Database 中的絕大部分關卡，但**目錄尚未完整，仍有部分來自其他管道的 Mario Worker Remake 作品尚未收錄**。
 其他版本的 Mario Worker 關卡尚不在本站的收錄範圍內，但你也可以透過網路搜尋關卡，例如 YouTube、Discord 伺服器及 Mario Forever 論壇。
 
 **問：Mario Worker Remake 是否向下相容 MW 1.0 的關卡？**
