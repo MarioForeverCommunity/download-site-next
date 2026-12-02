@@ -1,0 +1,5 @@
+This is my first world. It contains all the levels of world 1 and the map.
+
+Have fun!
+
+It works only on MWRemake 3.03

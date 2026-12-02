@@ -1,0 +1,19 @@
+Thank you for downloading “Mario Worker Remake: Advanced Mario Bros - World 2”!
+
+In order to play, read the following instructions:
+1) Move all the files (including folders) in “levels” to the actual levels directory in your game.
+2) Do the same for the files in the other two folders (i.e. “maps” in (game)/maps, “scenarios” in (game)/scenarios).
+3) Open Mario Worker Remake, select “PLAY/TEST,” then “SCENARIO EDITOR AND PLAYER.”
+4) Click "LOAD" on the right side of the game's window, then load all the individual files you moved in the levels directory. (NOTE: Loading the scenario file won't work as it will cause the map to glitch out)
+5) Click on the MAP icon and click "LOAD CUSTOM MAP," then load the file you moved in the maps directory.
+6) You can customize the amount of lives you would like to go with.
+7) Now you can play “Mario Worker Remake: Advanced Mario Bros - World 2”!
+
+Credits:
+- Made by AppliconReal (me) with the help of Mario Worker Remake 3.0 (obviously).
+- Credits to TheMarioVariable for creating this spectacular game system.
+- Credits to Buziol Games/Softendo for shaping our childhood through Mario Forever!
+
+Note: Nothing much has been largely changed apart from 2-4, which I'd recommend checking out.
+
+Enjoy :)

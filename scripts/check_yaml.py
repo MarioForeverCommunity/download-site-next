@@ -24,6 +24,10 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 MF_SCHEMA = None
 MW_SCHEMA = None
+MWR_SCHEMA = None
+MWR_OTHER_SCHEMA = None
+ASSETS_SCHEMA = None
+SOFTENDO_SCHEMA = None
 
 class NoDatesSafeLoader(yaml.SafeLoader):
     @classmethod
@@ -56,6 +60,26 @@ def load_mw_schema():
     global MW_SCHEMA
     with open(os.path.join(ROOT, 'scripts', 'mw-list-schema.yaml'), 'r', encoding="utf-8") as schema:
         MW_SCHEMA = yaml.load(schema, Loader=yaml.SafeLoader)
+
+def load_mwr_schema():
+    global MWR_SCHEMA
+    with open(os.path.join(ROOT, 'scripts', 'mwr-list-schema.yaml'), 'r', encoding="utf-8") as schema:
+        MWR_SCHEMA = yaml.load(schema, Loader=yaml.SafeLoader)
+
+def load_mwr_other_schema():
+    global MWR_OTHER_SCHEMA
+    with open(os.path.join(ROOT, 'scripts', 'mwr-other-list-schema.yaml'), 'r', encoding="utf-8") as schema:
+        MWR_OTHER_SCHEMA = yaml.load(schema, Loader=yaml.SafeLoader)
+
+def load_assets_schema():
+    global ASSETS_SCHEMA
+    with open(os.path.join(ROOT, 'scripts', 'assets-list-schema.yaml'), 'r', encoding="utf-8") as schema:
+        ASSETS_SCHEMA = yaml.load(schema, Loader=yaml.SafeLoader)
+
+def load_softendo_schema():
+    global SOFTENDO_SCHEMA
+    with open(os.path.join(ROOT, 'scripts', 'softendo-list-schema.yaml'), 'r', encoding="utf-8") as schema:
+        SOFTENDO_SCHEMA = yaml.load(schema, Loader=yaml.SafeLoader)
 
 class MFListTest(TestCase):
     def test_mf_list_yaml_schema(self):
@@ -97,6 +121,87 @@ class MWListTest(TestCase):
             self.fail(msg=f'list-mf.yaml contains invalid properties')
         mw_list_file.close()
 
+class MWRListTest(TestCase):
+    def test_mwr_list_yaml_schema(self):
+        load_mwr_schema()
+        self.assertTrue(os.path.isdir(ROOT))
+        try:
+            mwr_list_path = os.path.join(ROOT, 'public', 'data', 'list-mwr-db.yaml')
+            mwr_list_file = open(mwr_list_path, 'r', encoding="utf-8")
+        except Exception:
+            self.fail(msg='Cannot open the list-mwr-db.yaml file.')
+        try:
+            mwr_list_yml = yaml.load(mwr_list_file.read(), Loader=NoDatesSafeLoader)
+        except Exception:
+            self.fail(msg='list-mwr-db.yaml file is invalid.')
+        try:
+            validator = jsonschema.Draft201909Validator(MWR_SCHEMA, format_checker=jsonschema.FormatChecker())
+            validator.validate(mwr_list_yml)
+        except jsonschema.exceptions.ValidationError:
+            self.fail(msg='list-mwr-db.yaml contains invalid properties')
+        mwr_list_file.close()
+
+
+class MWROtherListTest(TestCase):
+    def test_mwr_other_list_yaml_schema(self):
+        load_mwr_other_schema()
+        self.assertTrue(os.path.isdir(ROOT))
+        try:
+            path = os.path.join(ROOT, 'public', 'data', 'list-mwr-other.yaml')
+            f = open(path, 'r', encoding="utf-8")
+        except Exception:
+            self.fail(msg='Cannot open the list-mwr-other.yaml file.')
+        try:
+            data = yaml.load(f.read(), Loader=NoDatesSafeLoader)
+        except Exception:
+            self.fail(msg='list-mwr-other.yaml file is invalid.')
+        try:
+            validator = jsonschema.Draft201909Validator(MWR_OTHER_SCHEMA, format_checker=jsonschema.FormatChecker())
+            validator.validate(data or [])
+        except jsonschema.exceptions.ValidationError:
+            self.fail(msg='list-mwr-other.yaml contains invalid properties')
+        f.close()
+
+class AssetsListTest(TestCase):
+    def test_assets_list_yaml_schema(self):
+        load_assets_schema()
+        self.assertTrue(os.path.isdir(ROOT))
+        try:
+            assets_list_path = os.path.join(ROOT, 'public', 'data', 'list-assets.yaml')
+            assets_list_file = open(assets_list_path, 'r', encoding="utf-8")
+        except Exception:
+            self.fail(msg='Cannot open the list-assets.yaml file.')
+        try:
+            assets_list_yml = yaml.load(assets_list_file.read(), Loader=NoDatesSafeLoader)
+        except Exception:
+            self.fail(msg='list-assets.yaml file is invalid.')
+        try:
+            validator = jsonschema.Draft201909Validator(ASSETS_SCHEMA, format_checker=jsonschema.FormatChecker())
+            validator.validate(assets_list_yml)
+        except jsonschema.exceptions.ValidationError:
+            self.fail(msg='list-assets.yaml contains invalid properties')
+        assets_list_file.close()
+
+class SoftendoListTest(TestCase):
+    def test_softendo_list_yaml_schema(self):
+        load_softendo_schema()
+        self.assertTrue(os.path.isdir(ROOT))
+        try:
+            softendo_list_path = os.path.join(ROOT, 'public', 'data', 'list-softendo.yaml')
+            softendo_list_file = open(softendo_list_path, 'r', encoding="utf-8")
+        except Exception:
+            self.fail(msg='Cannot open the list-softendo.yaml file.')
+        try:
+            softendo_list_yml = yaml.load(softendo_list_file.read(), Loader=NoDatesSafeLoader)
+        except Exception:
+            self.fail(msg='list-softendo.yaml file is invalid.')
+        try:
+            validator = jsonschema.Draft201909Validator(SOFTENDO_SCHEMA, format_checker=jsonschema.FormatChecker())
+            validator.validate(softendo_list_yml)
+        except jsonschema.exceptions.ValidationError:
+            self.fail(msg='list-softendo.yaml contains invalid properties')
+        softendo_list_file.close()
+
 def run_test(testcases, msg):
     failures = 0
     for testcase in testcases:
@@ -121,5 +226,5 @@ if __name__ == '__main__':
         usage()
         sys.exit(0)
 
-    run_test([MFListTest, MWListTest],
+    run_test([MFListTest, MWListTest, MWRListTest, MWROtherListTest, AssetsListTest, SoftendoListTest],
              msg=('\033[1;31mThere are {0} error(s) inside repo. Please fix the errors and commit again.\033[m'))

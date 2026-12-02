@@ -6,11 +6,19 @@ on:
     paths:
       - public/data/list-mf.yaml
       - public/data/list-mw.yaml
+      - public/data/list-mwr-db.yaml
+      - public/data/list-mwr-other.yaml
+      - public/data/list-assets.yaml
+      - public/data/list-softendo.yaml
   push:
     branches: [ main ]
     paths:
       - public/data/list-mf.yaml
       - public/data/list-mw.yaml
+      - public/data/list-mwr-db.yaml
+      - public/data/list-mwr-other.yaml
+      - public/data/list-assets.yaml
+      - public/data/list-softendo.yaml
 
 jobs:
   build:

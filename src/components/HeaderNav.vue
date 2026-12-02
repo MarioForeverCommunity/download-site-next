@@ -30,6 +30,16 @@ defineEmits(['changeLanZh', 'changeLanEn']);
 
 const pageEntry = navTop.find(item => item.id === props.pageId);
 
+// The legacy header predates the redesigned catalogs. A page that only exists in
+// the new design (the MWR catalog, About) sets `show_legacy: false` so it never
+// appears in this older navigation — clicking through to it would otherwise land
+// on a page the legacy shell cannot render.
+const legacyVisible = (item) => {
+  if (item.show_legacy === false) return false;
+  return (displayLan() == 'zh' && item.show_zh !== false)
+    || (displayLan() == 'en' && item.show_en);
+};
+
 function displayLan() {
   if (pageEntry.show_en == false && props.lanVar == "en") {
     return "zh";
@@ -161,7 +171,7 @@ onBeforeUnmount(() => {
         <div class="nav desktop-only">
           <div class="radio-inputs">
             <a
-              v-for="nav in navTop.filter(item => (displayLan() == 'zh' && item.show_zh !== false) || (displayLan() == 'en' && item.show_en))"
+              v-for="nav in navTop.filter(item => legacyVisible(item))"
               :key="nav.id"
               class="radio"
               :class="nav.id == props.pageId ? 'checked' : ''"
@@ -204,7 +214,7 @@ onBeforeUnmount(() => {
           </button>
           <div class="nav-dropdown" v-if="isNavOpen">
             <a
-              v-for="nav in navTop.filter(item => (displayLan() == 'zh' && item.show_zh !== false) || (displayLan() == 'en' && item.show_en))"
+              v-for="nav in navTop.filter(item => legacyVisible(item))"
               :key="nav.id"
               class="nav-dropdown-item"
               :class="nav.id == props.pageId ? 'active' : ''"

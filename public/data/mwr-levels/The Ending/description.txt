@@ -1,0 +1,3 @@
+Bowser invaded (and broke) a desert. Can you beat the unbeatable?
+
+(NOTE: Level tested to determine if winnable, and it is. Also, I wanted to have custom music for Bowser, but no sound came out of any custom music).

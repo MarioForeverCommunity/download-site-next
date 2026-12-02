@@ -1,0 +1,12 @@
+This is a new version of my old World 1 (Created in Mario Worker 1.0).
+For the world to work properly, you must do the following:
+
+The "TS World 1-3" folder and the "TS World 1-4" folder should be moved to the "levels" folder.
+
+The "TS World 1 MAP" file should be moved to the "maps" folder.
+
+Other files should be moved to the "levels" folder.
+
+DO NOT CHANGE FOLDER NAMES!
+
+Thanks, TreSpiler :)

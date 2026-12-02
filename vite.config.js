@@ -73,6 +73,7 @@ export default defineConfig({
         index: resolve(".", "index.html"),
         "mf-games": resolve(".", "mf-games.html"),
         "mw-levels": resolve(".", "mw-levels.html"),
+        "mwr-levels": resolve(".", "mwr-levels.html"),
         "assets": resolve(".", "assets.html"),
         "mario-worker": resolve(".", "mario-worker.html"),
         softendo: resolve(".", "softendo.html"),

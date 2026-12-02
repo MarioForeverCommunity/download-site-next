@@ -1,0 +1,5 @@
+FIXED WORLD
+
+- Bowser now can't escape now
+
+- Blocker marks placed

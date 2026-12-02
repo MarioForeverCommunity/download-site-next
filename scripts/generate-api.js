@@ -172,16 +172,18 @@ function readDescriptionFiles(category, dirName) {
   if (!dirName) return { default: null, zh: null, en: null, files: [] };
   // image-index.json 里的目录名已做 URL 转义（# -> %23），读取磁盘文件时还原
   const baseDir = join(dataDir, category, dirName.replace(/%23/gi, '#'));
-  const names = ['description.md', 'description_zh.md', 'description_en.md'];
+  // MWR descriptions are plain text (.txt); the other catalogs use Markdown.
+  const ext = category === 'mwr-levels' ? 'txt' : 'md';
+  const names = [`description.${ext}`, `description_zh.${ext}`, `description_en.${ext}`];
   const result = { default: null, zh: null, en: null, files: [] };
   for (const name of names) {
     const filePath = join(baseDir, name);
     if (existsSync(filePath)) {
       result.files.push(`/data/${category}/${dirName}/${name}`);
       const content = readFileSync(filePath, 'utf8');
-      if (name === 'description.md') result.default = content;
-      else if (name === 'description_zh.md') result.zh = content;
-      else if (name === 'description_en.md') result.en = content;
+      if (name === `description.${ext}`) result.default = content;
+      else if (name === `description_zh.${ext}`) result.zh = content;
+      else if (name === `description_en.${ext}`) result.en = content;
     }
   }
   return result;
@@ -578,6 +580,64 @@ function buildMw() {
 
     out.images = resolveImages(imageIndex, 'mw-levels', entry);
     out.description = readDescriptionFiles('mw-levels', out.images.dir);
+    return out;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// MWR levels（Mario Worker Database 镜像，字段镜像 src/util/next/records.js
+// buildMwrRecords）。下载链接指向源站 download.php（对方的下载计数入口），
+// 若该包实际只含网盘外链则 download_url 已是网盘地址。
+// ---------------------------------------------------------------------------
+
+function buildMwr() {
+  // 两个 YAML 合并为一个 mwr 端点：MWDB 镜像（有 id）与其它来源（无 id）。
+  const list = [...loadYaml('list-mwr-db.yaml'), ...loadYaml('list-mwr-other.yaml')];
+  const imageIndex = loadJson('image-index.json');
+
+  return list.map(entry => {
+    const out = { category: 'mwr' };
+    out.id = entry.id == null ? null : entry.id;
+    out.name = entry.game || '';
+    out.author = entry.author || null;
+    out.date = normDate(entry.date);
+    out.tags = toArray(entry.tags);
+    out.type = entry.type || null;
+    out.mwrVer = entry.mwr_ver || null;
+    out.featured = !!entry.featured;
+    out.source = { url: entry.source_url || null, invalid: false };
+
+    // 下载地址可能是源站 download.php（保留了对方的下载计数），也可能是
+    // 该包实际只含一个网盘链接时的那条外链。托管方由前端 config.js 按 URL 判定，
+    // 与其它目录一致；文件大小留给客户端按需查询（社区资源站提供 OpenList API）。
+    const dlInvalid = typeof entry.download_url === 'string' && entry.download_url[0] === '~';
+    const dlUrl = dlInvalid ? entry.download_url.substring(1) : entry.download_url;
+    const mwrFileNames = (Array.isArray(entry.file_name) ? entry.file_name : (entry.file_name ? [entry.file_name] : []))
+      .filter(Boolean)
+      .map(name => String(name).split('/').pop());
+
+    // 资源站（Community File Hub）链接：镜像 src/util/GameUtil.js getMwrLevelFileUrl
+    // 的规则 —— 按「作者 / 文件名」拼到 /mario-worker/levels/ 下，不分中英文。
+    const resource = mwrFileNames.length
+      ? mwrFileNames.map(fileName => ({
+          fileName,
+          url: `https://file.marioforever.net/mario-worker/levels/${encodeURIComponent(String(entry.author || ''))}/${encodeURIComponent(fileName)}`
+        }))
+      : [];
+
+    out.download = {
+      url: dlUrl || null,
+      // 与 MW 端点一致：file_name 可能是多个文件（分卷等）
+      fileName: entry.file_name || null,
+      fileNames: mwrFileNames,
+      invalid: !!dlInvalid
+    };
+    out.resource = resource;
+
+    // 截图与简介走与 MW 关卡相同的「作品名文件夹」约定（public/data/mwr-levels/<game>/）
+    out.images = resolveImages(imageIndex, 'mwr-levels', entry);
+    out.description = readDescriptionFiles('mwr-levels', out.images.dir);
+
     return out;
   });
 }
@@ -1123,6 +1183,7 @@ function main() {
 
   const mf = buildMf();
   const mw = buildMw();
+  const mwr = buildMwr();
   const assets = buildAssets();
   const softendo = buildSoftendo();
   const originalMf = buildOriginalMf();
@@ -1131,6 +1192,7 @@ function main() {
   const files = {
     'mf.json': mf,
     'mw.json': mw,
+    'mwr.json': mwr,
     'assets.json': assets,
     'softendo.json': softendo,
     'original-mf.json': originalMf

@@ -200,6 +200,7 @@ const NAV_ICONS = {
   index: "home",
   "mf-games": "list",
   "mw-levels": "hammer",
+  "mwr-levels": "shapes",
   assets: "layers",
   engines: "package",
   "mario-worker": "hammer",
@@ -274,7 +275,105 @@ watch(railOpen, (open) => {
     releaseBack();
     releaseBack = null;
   }
+  // Scrim taps, nav clicks and the gesture itself all close the drawer; drop the
+  // drag bookkeeping so the next opening starts from rest.
+  if (!open) resetRailDrag();
 });
+
+// ── phone rail: flick it away ────────────────────────────────
+// Tapping the scrim closes the drawer, but the familiar phone gesture is to grab
+// the panel and pull it left. The rail follows the finger while the scrim fades
+// with it; letting go either snaps back or finishes the slide, depending on how
+// far (or how fast) the panel travelled. A mostly vertical gesture is left to
+// the browser so the rail can still be scrolled.
+const railRef = ref(null);
+const railDragX = ref(0);
+const railDragging = ref(false);
+const railWidth = ref(0);
+let railDrag = null;
+// Releasing a drag produces a click. It is the tail of the gesture, not a
+// choice, so it must not follow a link or dismiss a panel that is snapping back.
+let railClickBlockedUntil = 0;
+
+// Both values ride on the root as custom properties: the rail reads the drag
+// offset through its transform, the scrim reads the matching opacity. Keeping
+// them off the rail's own inline style means the scrim still fades out with the
+// `nx-fade` transition once the drawer is dismissed.
+const railDragStyle = computed(() => {
+  if (!railDragging.value) return {};
+  const width = railWidth.value || 1;
+  return {
+    "--nx-rail-drag": `${railDragX.value}px`,
+    "--nx-rail-scrim-opacity": String(Math.max(0, Math.min(1, 1 + railDragX.value / width)))
+  };
+});
+
+function resetRailDrag() {
+  railDrag = null;
+  railDragging.value = false;
+  railDragX.value = 0;
+}
+
+function onRailPointerDown(event) {
+  if (!isNarrow.value || !railOpen.value) return;
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  railDrag = {
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    lastX: event.clientX,
+    lastAt: event.timeStamp,
+    velocity: 0,
+    width: railRef.value ? railRef.value.getBoundingClientRect().width : 0,
+    active: false
+  };
+}
+
+function onRailPointerMove(event) {
+  const drag = railDrag;
+  if (!drag || event.pointerId !== drag.id) return;
+  const dx = event.clientX - drag.startX;
+  const dy = event.clientY - drag.startY;
+  if (!drag.active) {
+    // Vertical intent: hand the gesture back to the browser (the rail scrolls).
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+      resetRailDrag();
+      return;
+    }
+    if (dx > -6) return;
+    drag.active = true;
+    railWidth.value = drag.width || 1;
+    railDragging.value = true;
+  }
+  // The drawer only ever moves left from its resting position: dragging back
+  // past the start (or beyond the panel's own width) is clamped.
+  railDragX.value = Math.max(-drag.width, Math.min(0, dx));
+  const elapsed = event.timeStamp - drag.lastAt;
+  if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed;
+  drag.lastX = event.clientX;
+  drag.lastAt = event.timeStamp;
+  if (event.cancelable) event.preventDefault();
+}
+
+function endRailDrag(event) {
+  const drag = railDrag;
+  if (!drag || (event && event.pointerId !== drag.id)) return;
+  const dragged = drag.active;
+  const offset = railDragX.value;
+  resetRailDrag();
+  if (!dragged) return;
+  railClickBlockedUntil = performance.now() + 350;
+  // A quick flick dismisses the drawer even when it has not travelled far; a
+  // slow drag has to pass a third of the panel's width.
+  const flicked = drag.velocity < -0.5 && offset < -24;
+  if (flicked || offset < -drag.width / 3) railOpen.value = false;
+}
+
+function onRailPointerCancel() {
+  if (railDrag && railDrag.active) railClickBlockedUntil = performance.now() + 350;
+  resetRailDrag();
+}
 
 function toggleMenu(name) {
   openMenu.value = openMenu.value === name ? null : name;
@@ -337,6 +436,15 @@ function onKeydown(event) {
 // only scrolls to the top — so that path keeps the normal unwind and leaves no
 // stray entry in history.
 function onRailClick(event) {
+  // The click that follows a drag belongs to that gesture: swallow it so a
+  // swipe that started on a link neither navigates nor dismisses the panel. It
+  // is consumed here, so a tap that comes later still works.
+  if (performance.now() < railClickBlockedUntil) {
+    railClickBlockedUntil = 0;
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
   if (!railOpen.value) return;
   const anchor = event.target.closest ? event.target.closest("a[href]") : null;
   if (anchor && anchor.target === "_blank") return;
@@ -423,7 +531,7 @@ const pageTitle = computed(() => {
   // The Softendo catalog is the one page whose Chinese title is long enough to
   // crowd the phone topbar (the others are already short), so it uses the
   // sidebar name there too.
-  if (isNarrow.value && entry && entry.id === "softendo") {
+  if (isNarrow.value && entry && (entry.id === "softendo" || entry.id === "mwr-levels")) {
     return optionLabel(entry);
   }
   if (props.title) return props.title;
@@ -458,6 +566,11 @@ function scrollToTop() {
 onMounted(() => {
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeydown);
+  // The rail drag is tracked on the document: once the pointer leaves the panel
+  // mid-swipe the gesture has to keep following it.
+  document.addEventListener("pointermove", onRailPointerMove);
+  document.addEventListener("pointerup", endRailDrag);
+  document.addEventListener("pointercancel", onRailPointerCancel);
   updateNarrow();
   window.addEventListener("resize", updateNarrow);
   window.addEventListener("scroll", updateBackToTop, { passive: true });
@@ -474,6 +587,9 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener("click", onDocClick);
   document.removeEventListener("keydown", onKeydown);
+  document.removeEventListener("pointermove", onRailPointerMove);
+  document.removeEventListener("pointerup", endRailDrag);
+  document.removeEventListener("pointercancel", onRailPointerCancel);
   window.removeEventListener("resize", updateNarrow);
   window.removeEventListener("scroll", updateBackToTop);
   if (topbarObserver) topbarObserver.disconnect();
@@ -489,7 +605,8 @@ watch(showChangelog, (open) => {
   <div
     ref="rootRef"
     class="nx-root"
-    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging }"
+    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging, 'rail-dragging': railDragging }"
+    :style="railDragStyle"
   >
     <!-- Scrim for the phone-only rail drawer: covers the page, dims it and
          takes the clicks that would otherwise reach the content behind. -->
@@ -504,10 +621,12 @@ watch(showChangelog, (open) => {
     </Transition>
 
     <!-- left navigation rail; on narrow screens it collapses behind the
-         topbar's menu button -->
+         topbar's menu button and can be flicked left to dismiss it -->
     <aside
+      ref="railRef"
       class="nx-rail"
       @click="onRailClick"
+      @pointerdown="onRailPointerDown"
     >
       <!-- The compact desktop rail keeps icon-bearing destinations available
            while their text labels are tucked away. -->

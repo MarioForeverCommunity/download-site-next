@@ -1,0 +1,39 @@
+This Scenario was made by mwachah77 and facyAli7 it has no special relation to official levels
+
+------------------------------TITLES--------------------------------
+1)Presentation
+2)Story
+3)My favourite levels
+4)Credits
+5)How to play
+6)Contact me
+--------------------------------------------------------------------
+
+1)Presentation :
+This Mystery Island is a DANGEROUS PLACE that Mario landed on while he was searching some pina 
+colada for peach
+2)Story :
+  A- Unknown beach: Mario is exploring the Island to find an escape.
+  B- Dungeon: Mario fell in a Dungeon and after hearing the old man advice he went to the exit
+that lies near the dungeon.
+  C- Escape: Its time for the hardest evacuation that Mario is going to try because the legend
+said no one could escape the Island and its hell volcano.
+  D- Volcano Eject: BAAAAAM!! The explosion was reallyy strong that now mario is flying in the skies And luckily he got out of the island phewh...
+  E- Atlas Ocean: Hmmmm... It seems mario has seen that ocean before. He rember that this was the icy and freezing ocean. Finally he can dive there and go back home.
+  F- Anti-Raid : What in the blazes happened to peach castle! It seems mario must kick this bowser's ass again and surprise peach with some exotic pina colada.
+3)My favourite levels :
+  TOP- Island escape for its being my best creation in levels then we have Atlas Ocean since I liked the ice tricks.Just said that for no real reason...
+4)Credits:
+Scenario & map and level design : mwachah77
+Testing and winning : mwachah77 & facyAli7
+   Special thanks to mario worker V3.03
+5)How to play :
+Step1- Unzip the rar file
+Step2- Open the "Mystery Island" folder you'll find three folders copy each folder content in the destination of each correspendant folder with the same name in mario worker applicacation's folder .
+Step3- Open mario worker you'll absolutly find play/test tab click it then click scenarios Editor and player
+Step4- Here you need to observe each tab in the left tab you'll see the levels that were placed in your levels folder just 1click on them then cilck add for each one ( I recommend adding them in order ). Once this is done just enable and click load custom map, go to maps folder in mario worker folder and open the map I've provided. All what remains select how many lives you'll need  you do that in right tab. Done !
+Step5- Click play! ENJOY
+6)For more:
+You can contact me at anytime time via gmail my gmail is
+mwachah77@gmail.com
+ ---------------Thanks for attention--------------

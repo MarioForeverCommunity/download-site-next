@@ -1,0 +1,1 @@
+This catalog collects Mario Worker Remake and related works. Includes levels, scenarios, and maps from [Mario Worker Database](https://marioworkerdatabase.altervista.org/) and other sources shared by community members.

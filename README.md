@@ -28,11 +28,7 @@ We are grateful to everyone listed above, as well as many other community member
 
 Although file.marioforever.net also archives game resources and provides download links, it is limited by the [OpenList](github.com/OpenListTeam/OpenList) mechanism: it only supports filename searches (not game-name searches), and offers no convenient way to filter, sort, or browse historical versions. In addition, this catalog stores related information for many games, such as release links, Wiki links, and related videos.
 
-Moreover, the files on file.marioforever.net are uploaded and maintained by [Newlife2017](https://github.com/KHwang9883). By contributing to this repository through pull requests, you can help improve the resource list here - and, in turn, help improve file.marioforever.net as well!
-
-### Why is there no Mario Worker Remake content?
-
-Mario Worker Remake levels are maintained by an official, comprehensive [database](https://marioworkerdatabase.altervista.org/), where players can search for and download games quite conveniently. Mario Forever and Super Mario Worker Project games, however, are published in varied and scattered ways, so we are building this list to make it easier for players to discover, search for, and download them.
+Moreover, the files on file.marioforever.net are uploaded and maintained by [Newlife2017](https://github.com/KHwang9883). By contributing to this repository through pull requests, you can help improve the catalogs here — and, in turn, help improve file.marioforever.net as well!
 
 ## Help Us Improve the Catalog!
 
@@ -40,15 +36,15 @@ If a game or version is missing, some information is incorrect, or you would lik
 
 - Contact [Newlife2017](https://github.com/KHwang9883) directly;
 - [Open an Issue](https://github.com/MarioForeverCommunity/download-site-next/issues) with the details. If you have an account in the Chinese MF community, you can also post in this [feedback thread](https://www.marioforever.net/thread-1635-1-1.html);
-- If you have a GitHub account, you can [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository, update the game list, and contribute directly via a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). You do not need to install complex tools like Git or master version control - everything can be done through GitHub's web-based fork, edit, and pull request features! Just read the instructions below to learn how to edit the list correctly.
+- If you have a GitHub account, you can [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository, update the YAML data, and contribute directly via a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). You do not need to install complex tools like Git or master version control - everything can be done through GitHub's web-based fork, edit, and pull request features! Just read the instructions below to learn how to edit the list correctly.
 
-## Guide for Editing the Lists
+## Guide for Editing the Catalog
 
-This repository contains **four types of lists**: Mario Forever games, Super Mario Worker Project levels, Mario Forever Assets, and Softendo games. Since the field structures differ slightly between them, please read the section for each list carefully before editing.
+This repository contains **five types of catalogs**: Mario Forever games, Super Mario Worker Project levels, Mario Worker Remake works, Mario Forever assets, and Softendo games. Since their field structures differ slightly, please read the relevant section before editing a catalog.
 
-### Mario Forever Game List
+### Mario Forever Game Catalog
 
-The Mario Forever game list is written in YAML (a human-friendly data format) and lives in `public/data/list-mf.yaml`. Some games have multiple versions with different download links, so single-version and multi-version entries use slightly different formats. Here is a single-version example (*note: for demonstration purposes, some descriptions and fields do not match any real game exactly*):
+The Mario Forever game catalog is written in YAML (a human-friendly data format) and lives in `public/data/list-mf.yaml`. Some games have multiple versions with different download links, so single-version and multi-version entries use slightly different formats. Here is a single-version example (*note: for demonstration purposes, some descriptions and fields do not match any real game exactly*):
 
 ```yaml
 - game: Mario Forever - A Fabulous Space
@@ -165,9 +161,9 @@ The following fields apply to a specific version. For single-version games, writ
 | `data_file_name` | No | String | The data package's file name on the Community File Hub. Usually filled in by the site maintainer. |
 | `data_file_url` | No | String | The data package's full Community File Hub link. Usually filled in by the site maintainer. |
 
-### Super Mario Worker Project Game List
+### Super Mario Worker Project Catalog
 
-The Super Mario Worker Project game list is written in YAML and lives in `public/data/list-mw.yaml`. Since SMWP is mainly popular within the Chinese MF community, this list only powers the Chinese page and does not offer an English version. Here is an example entry (*note: for demonstration purposes, some descriptions and fields do not match any real entry exactly*):
+The Super Mario Worker Project catalog is written in YAML and lives in `public/data/list-mw.yaml`. Since SMWP is mainly popular within the Chinese MF community, this catalog only powers the Chinese page and does not offer an English version. Here is an example entry (*note: for demonstration purposes, some descriptions and fields do not match any real entry exactly*):
 
 ```yaml
 - game: A Day Out(S2简化版)
@@ -209,9 +205,40 @@ The fields are explained below.
 | `data_file_name` | No | String | The data package's file name on the Community File Hub. Usually filled in by the site maintainer. |
 | `data_file_url` | No | String | The data package's full Community File Hub link. Usually filled in by the site maintainer. |
 
-### Assets List
+### Mario Worker Remake Catalog
 
-The Assets list is written in YAML and lives in `public/data/list-assets.yaml`. It collects resources for Mario Forever development, including engines, addons, sprites, effects, and tools. Here is an example:
+The Mario Worker Remake catalog is split into **two YAML files**, which the page merges into one list:
+
+| File | Contents | `id` |
+| --- | --- | --- |
+| `public/data/list-mwr-db.yaml` | Works mirrored from the Mario Worker Database (MWDB) | **Required** — the MWDB upload number |
+| `public/data/list-mwr-other.yaml` | MWR works from any other source | Not used |
+
+Both files share the same fields (only `id` differs in whether it is required) and can be ordered freely; duplicate titles get `_2` / `_3` suffixes in file order. Players can browse by title, author, version, work type, and tags.
+
+```yaml
+- id: 1985 # MWDB upload number; omit this field in list-mwr-other.yaml
+  game: Ten Levels Part VII
+  author: zekotron
+  date: 2026-08-04
+  mwr_ver: "3.0"
+  type: [Level, Scenario] # One or more of Level / Scenario / Map
+  tags: [Castle, Dark, Forest]
+  file_name: Ten Levels Part VII.zip
+  download_url: https://example.com/Ten_Levels_Part_VII.zip
+  source_url: https://example.com/release-page
+```
+
+- Use `mwr_ver` for a version number or variant name, such as `3.0`, `2.5`, `Android`, or `MCM`. Leave it empty if the version is unknown.
+- `type` accepts `Level` (a single level), `Scenario` (multiple levels), and/or `Map`. Use a list when a package contains multiple formats, e.g. `[Level, Scenario, Map]`; leave it empty if unknown.
+- Use `tags` for themes, difficulty, and style. Keep version and work type in `mwr_ver` and `type`, respectively.
+- `file_name` should be the actual downloaded file name; use a list for split or multi-file works (e.g. `[part1.rar, part2.rar]`). `download_url` should be a link players can access. Prefix confirmed dead links with `~`, e.g. `~https://example.com/file.zip`.
+- Put the screenshot at `public/data/mwr-levels/<title>/showcase_1.webp` and the write-up in `description.txt` in the same folder; do not put long descriptions in YAML. Folder names follow the existing MF/MW media naming convention. Disambiguate duplicate titles with suffixes such as `_2` or `_3` and verify the image index.
+- Do not commit large game archives to Git; catalog entries should link to an accessible download. After editing the YAML or media, run `bun run generate-images && bun run generate-api` to refresh the image index and static API.
+
+### Assets Catalog
+
+The Assets catalog is written in YAML and lives in `public/data/list-assets.yaml`. It collects resources for Mario Forever development, including engines, addons, sprites, effects, and tools. Here is an example:
 
 ```yaml
 - name: Super Mario Ultra Engine
@@ -291,9 +318,9 @@ variants:
 
 Each variant can have its own `ver`, `date`, and `file_name`. If not specified in a variant, the parent entry's `download_url`, `code`, and `source_url` are inherited.
 
-### Softendo / Buziol Games List
+### Softendo / Buziol Games Catalog
 
-The Softendo games list is written in YAML and lives in `public/data/list-softendo.yaml`. These are games created by Buziol Games (Softendo). Here is an example:
+The Softendo games catalog is written in YAML and lives in `public/data/list-softendo.yaml`. These are games created by Buziol Games (Softendo). Here is an example:
 
 ```yaml
 - game: Mario Forever Block Party

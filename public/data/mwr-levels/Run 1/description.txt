@@ -1,0 +1,11 @@
+Greetings Mario Worker player.
+Thank you for setting up our "Run 1" world.
+There is one rule in this world:
+RUN OR DIE.
+Yes, if you don't run to the finish line, then your time will run out! The time can be up to 120 seconds. 
+Well, good luck!
+
+For beginners:
+To start our world, you must move the files of the levels folder (counting folders) to the levels game folder, worlds to worlds, and scenarios to scenarios.
+That's it!
+Enjoy it!

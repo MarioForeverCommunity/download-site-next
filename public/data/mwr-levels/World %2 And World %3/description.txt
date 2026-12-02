@@ -1,0 +1,13 @@
+Thanks for download the world!!!
+
+Here how to setup the world
+World %2 : Move "World %2 Scenario" to "scenarios" Mario Worker folder
+         : Move "World %2 .mfem" to "maps" Mario Worker folder
+         : Move "World %2-1,World %2-2,World %2-3,World %2-4" to "levels" Mario Worker folder
+
+World %3 : Move "World %3 Scenario" to "scenarios" Mario Worker Folder
+         : Move "World %3 .mfem" to "maps" Mario Worker Folder
+         : Move "World %3-1" folder to "levels" Mario Worker Folder
+         : Move "World %3-1.mfel,World %3-2" to "levels" Mario Worker Folder
+
+- I do not own all the custom tileset/scenery credits to owner.

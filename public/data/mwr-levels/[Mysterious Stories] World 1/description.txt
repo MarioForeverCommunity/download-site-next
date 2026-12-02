@@ -1,0 +1,28 @@
+============================
+-----Mysterious Stories-----
+==========World 1===========
+
+Info:
+
+Hello, this is my first world of this series. Map contains four levels, the last level takes place in castle according to the standard :D
+I`m working on "Mysterious Stories World 2" now which I will share soon.
+
+Instalation: 
+
+1. Copy folders to your Mario Worker direcotory
+2. Run Mario Worker Remake v3.03
+3. Click "PLAY/TEST" in main menu.
+4. Click "LOAD" Button and point the MS_World 1 scenario file.
+5. Click "PLAY" and enjoy ;)
+
+
+Contact and bug report:
+Steam: https://steamcommunity.com/id/wiadrobetonu
+E-Mail: mwiekiera97@wp.pl
+
+
+Levels and map created by wiadrobetonu
+
+=======================
+Thank you for download!
+=======================

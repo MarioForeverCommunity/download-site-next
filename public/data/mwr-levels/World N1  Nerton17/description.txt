@@ -1,0 +1,7 @@
+To launch this world, you need to do 2 steps.
+
+1. Levels (mfel format) are thrown into the levels folder.
+
+2. Transfer the Maps folder to the folder with Mario Worker Remake.
+
+3 (optional). Go to Play / Test and select scenario. Throw the levels (left) through the Add button, and select the map. Done!

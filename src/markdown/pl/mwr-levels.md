@@ -1,0 +1,1 @@
+Ten katalog zawiera prace związane z Mario Worker Remake, w tym większość pozycji z [Mario Worker Database](https://marioworkerdatabase.altervista.org/) oraz prace MW Remake z innych źródeł udostępnione przez członków społeczności.

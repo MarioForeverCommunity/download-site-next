@@ -1,0 +1,11 @@
+MADE BY: TreSpiler
+
+Move folder "TS World 1-4" to the folder "levels
+
+Move file "TS World 1 MAP" to the folder "maps"
+
+Move other files to the folder "levels"
+
+Do not change names and folders!
+
+Thanks for download :)

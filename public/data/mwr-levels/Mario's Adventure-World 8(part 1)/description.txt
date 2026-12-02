@@ -1,0 +1,1 @@
+Please note world 8 map theme is new super mario ds world 8 theme. the map8.dll included is it i changed it up cause of the glitch with custom map music. just switch the map in mwr 3.0 data folder with this one and enjoy.

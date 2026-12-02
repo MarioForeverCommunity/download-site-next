@@ -5,6 +5,16 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.5",
+    date: "2026-12-02",
+    improvements: [
+      "新版手机端的左栏抽屉支持左滑收起：拖动时面板跟随手指移动、遮罩同步变淡，松手后按位移（超过面板宽度三分之一）或甩动速度决定收起还是回弹；垂直方向的滑动仍用于滚动抽屉，窄窗口下用鼠标拖拽同样有效"
+    ],
+    improvements_en: [
+      "The redesigned phone drawer can now be swiped left to dismiss: the panel follows the finger while the scrim fades with it, and releasing either closes it (past a third of its width, or a quick flick) or lets it snap back. Vertical gestures still scroll the rail, and dragging with a mouse works in narrow windows too"
+    ]
+  },
+  {
     version: "3.0.0-rc.4",
     date: "2026-11-29",
     features: [

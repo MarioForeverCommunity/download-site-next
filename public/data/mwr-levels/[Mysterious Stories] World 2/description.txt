@@ -1,0 +1,28 @@
+============================
+-----Mysterious Stories-----
+==========World 2===========
+
+Info:
+
+Hi, second world is already here! I hope that you have fun!
+Third level contains approximately 5000 elements, so may load longer.
+
+Instalation: 
+
+1. Copy folders to your Mario Worker direcotory
+2. Run Mario Worker Remake v3.03
+3. Click "PLAY/TEST" in main menu.
+4. Click "LOAD" Button and point the MS_World 1 scenario file.
+5. Click "PLAY" and enjoy ;)
+
+
+Contact and bug report:
+Steam: https://steamcommunity.com/id/wiadrobetonu
+E-Mail: mwiekiera97@wp.pl
+
+
+Levels and map created by wiadrobetonu
+
+=======================
+Thank you for download!
+=======================

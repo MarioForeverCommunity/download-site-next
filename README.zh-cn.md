@@ -29,24 +29,20 @@
 
 此外，资源站中的游戏由 [newlife2017](https://github.com/KHwang9883) 上传维护；而本仓库中，你可以通过 pull request 的方式来帮助完善资源列表，并且以此帮助资源站的完善！
 
-### 为什么没有 Mario Worker Remake 相关内容？
+## 帮助我们完善目录！
 
-Mario Worker Remake 作品已经有官方、完善的 [数据库](https://marioworkerdatabase.altervista.org/) 进行维护，玩家已经可以较为便捷地搜索和下载游戏；而 Mario Forever 和 Super Mario Worker Project 作品由于发布方式多样、零散，因此我们尝试通过建立作品列表方式便于玩家了解、检索和下载。
-
-## 帮助我们完善列表！
-
-如果存在列表中缺失的作品或版本、错误的信息，或者你想要在作品的相关视频列表中添加你的视频，你可以通过如下方式帮助我们完善作品列表：
+如果存在目录中缺失的作品或版本、错误的信息，或者你想要在作品的相关视频列表中添加你的视频，你可以通过如下方式帮助我们完善作品目录：
 - 联系 [newlife2017](https://github.com/KHwang9883) 进行反馈；
 - 创建一个 [工单](https://github.com/MarioForeverCommunity/download-site-next/issues)，并描述问题。如果你拥有中文 MF 社区账号，你可以在 [反馈专贴](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈；
-- 如果你拥有 GitHub 账号，你可以 [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) 本仓库，更新其中的作品列表并通过提交 [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) 以**直接**为本仓库作出贡献。你并不需要下载 Git 等复杂的软件或者掌握版本管理的专业知识，只需要通过 GitHub 网页的 fork、编辑和 pull request 功能就可以完成这些操作！你所需要做的是阅读下面的说明来了解如何正确的编辑作品列表中的内容。
+- 如果你拥有 GitHub 账号，你可以 [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) 本仓库，更新其中的作品目录并通过提交 [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) 以**直接**为本仓库作出贡献。你并不需要下载 Git 等复杂的软件或者掌握版本管理的专业知识，只需要通过 GitHub 网页的 fork、编辑和 pull request 功能就可以完成这些操作！你所需要做的是阅读下面的说明来了解如何正确的编辑作品目录中的内容。
 
-## 列表修改指南
+## 目录修改指南
 
-本仓库包括 Mario Forever 作品、Super Mario Worker Project 作品、创作资源与 Softendo 游戏共**四类列表**。各类列表的字段构成有细微差别，请仔细阅读对应小节的说明，了解如何正确地编辑列表。
+本仓库包括 Mario Forever 作品、Super Mario Worker Project 作品、Mario Worker Remake 相关作品、创作资源与 Softendo 游戏共 **五类目录**。各类目录的字段构成有细微差别，请仔细阅读对应小节的说明，了解如何正确地编辑。
 
-### Mario Forever 作品列表
+### Mario Forever 作品目录
 
-Mario Forever 作品列表使用 yaml（这是一种人类便于阅读和编辑的数据格式）编写，位于 `public/data/list-mf.yaml` 中。部分作品可能有多个版本，每个版本有不同的下载链接，因此单版本和多版本作品的格式略有区别。这是一个单版本作品的示例（*请注意，出于演示目的，一些描述和实际作品信息并不完全相同*）：
+Mario Forever 作品目录使用 yaml（这是一种人类便于阅读和编辑的数据格式）编写，位于 `public/data/list-mf.yaml` 中。部分作品可能有多个版本，每个版本有不同的下载链接，因此单版本和多版本作品的格式略有区别。这是一个单版本作品的示例（*请注意，出于演示目的，一些描述和实际作品信息并不完全相同*）：
 
 ```yaml
 - game: Mario Forever - A Fabulous Space
@@ -163,9 +159,9 @@ Mario Forever 作品列表使用 yaml（这是一种人类便于阅读和编辑�
 | `data_file_name` | 否 | 字符串 | 数据包在资源站中的文件名。通常由资源维护者进行填写。 |
 | `data_file_url` | 否 | 字符串 | 数据包在资源站中的完整链接。通常由资源维护者进行填写。 |
 
-### Super Mario Worker Project 作品列表
+### Super Mario Worker Project 作品目录
 
-Super Mario Worker Project 作品列表使用 yaml（这是一种人类便于阅读和编辑的数据格式）编写，位于 `public/data/list-mw.yaml` 中。由于 SMWP 通常在中文 MF 社区中流行，作品列表中只为中文页面提供 SMWP 作品的显示，而非为中英双语提供支持。下面给出一个 SMWP 作品的示例（*请注意，出于演示目的，一些描述和实际作品信息并不完全相同*）：
+Super Mario Worker Project 作品目录使用 yaml（这是一种人类便于阅读和编辑的数据格式）编写，位于 `public/data/list-mw.yaml` 中。由于 SMWP 通常在中文 MF 社区中流行，作品目录中只为中文页面提供 SMWP 作品的显示，而非为中英双语提供支持。下面给出一个 SMWP 作品的示例（*请注意，出于演示目的，一些描述和实际作品信息并不完全相同*）：
 
 ```yaml
 - game: A Day Out(S2简化版)
@@ -207,9 +203,40 @@ Super Mario Worker Project 作品列表使用 yaml（这是一种人类便于阅
 | `data_file_name` | 否 | 字符串 | 数据包在资源站中的文件名。通常由资源维护者填写。 |
 | `data_file_url` | 否 | 字符串 | 数据包在资源站中的完整链接。通常由资源维护者填写。 |
 
-### 素材资源列表
+### Mario Worker Remake 作品目录
 
-素材资源列表使用 yaml 编写，位于 `public/data/list-assets.yaml` 中。该列表包含各种用于 Mario Forever 开发的资源，包括引擎、拓展包、素材、特效和工具等。下面给出一个示例：
+Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者合并展示：
+
+| 文件 | 收录内容 | `id` |
+| --- | --- | --- |
+| `public/data/list-mwr-db.yaml` | Mario Worker Database（MWDB）镜像的作品 | **必需**，即 MWDB 的上传编号 |
+| `public/data/list-mwr-other.yaml` | 其他来源的 MWR 作品 | 不需要 |
+
+两者字段完全相同（仅 `id` 的必需性不同），顺序也可自由混排；作品名相同时由文件顺序决定 `_2`、`_3` 后缀。作品按名称、作者、版本号、作品类型和标签筛选。
+
+```yaml
+- id: 1985 # MWDB 编号；list-mwr-other.yaml 中不需要此字段
+  game: Ten Levels Part VII
+  author: zekotron
+  date: 2026-08-04
+  mwr_ver: "3.0"
+  type: [Level, Scenario] # 支持 Level / Scenario / Map 的单值或多值
+  tags: [Castle, Dark, Forest]
+  file_name: Ten Levels Part VII.zip
+  download_url: https://example.com/Ten_Levels_Part_VII.zip
+  source_url: https://example.com/release-page
+```
+
+- `mwr_ver` 填版本号或版本名称，例如 `3.0`、`2.5`、`Android`、`MCM`。筛选栏会原样显示版本值；没有可靠版本信息时留空。
+- `type` 填 `Level`（单关）、`Scenario`（多关）和/或 `Map`（地图）。作品包里包含多种格式时使用列表，例如 `[Level, Scenario, Map]`；无法确认时留空。
+- `tags` 只用于主题、难度和风格等标签；版本与作品类型请分别填入 `mwr_ver` 和 `type`。
+- `file_name` 填下载后实际得到的文件名；分卷或多文件作品写字符串列表（如 `[part1.rar, part2.rar]`）。`download_url` 填玩家实际可访问的下载链接。链接已确认失效时，在 URL 前加 `~`，例如 `~https://example.com/file.zip`。
+- 截图放在 `public/data/mwr-levels/<作品名>/showcase_1.webp`；作品简介放在同一目录的 `description.txt`，不写入 YAML。目录名按现有 MF / MW 素材目录的命名规则生成；同名作品需要用 `_2`、`_3` 等区分，并同步检查图片索引。
+- 目录记录应直接指向可访问的下载地址。提交 YAML 与媒体文件后，运行 `bun run generate-images && bun run generate-api` 更新图片索引和静态 API。
+
+### 创作资源目录
+
+创作资源目录使用 yaml 编写，位于 `public/data/list-assets.yaml` 中。该目录包含各种用于 Mario Forever 开发的资源，包括引擎、拓展包、素材、特效和工具等。下面给出一个示例：
 
 ```yaml
 - name: Super Mario Ultra Engine
@@ -290,9 +317,9 @@ variants:
 
 每个变体可以有自己的 `ver`、`date` 和 `file_name`。如果未在变体中指定，则继承父条目的 `download_url`、`code` 和 `source_url`。
 
-### Softendo / Buziol Games 作品列表
+### Softendo / Buziol Games 游戏目录
 
-Softendo 作品列表使用 yaml 编写，位于 `public/data/list-softendo.yaml` 中。这些是 Buziol Games（Softendo）制作的游戏。下面给出一个示例：
+Softendo 游戏目录使用 yaml 编写，位于 `public/data/list-softendo.yaml` 中。这些是 Buziol Games（Softendo）制作的游戏。下面给出一个示例：
 
 ```yaml
 - game: Mario Forever Block Party

@@ -13,7 +13,7 @@ import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
-import { getAuthorFolderURL } from "../../util/GameUtil.js";
+import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
@@ -68,11 +68,21 @@ const longDescriptionHtml = computed(() => (longDescription.value ? md.render(lo
 async function loadLongDescription() {
   longDescription.value = "";
   const record = props.record;
-  if (!record || !record.raw) return;
-  const category = record.kind === "mw" ? "mw-levels" : "mf-games";
-  if (record.kind !== "mf" && record.kind !== "mw") return;
+  if (!record) return;
+  // MW and MWR both resolve their write-up from a `description.md` inside the
+  // record's own data folder; only the category folder differs.
+  const category = record.kind === "mw" ? "mw-levels"
+    : record.kind === "mwr" ? "mwr-levels" : "mf-games";
+  if (record.kind !== "mf" && record.kind !== "mw" && record.kind !== "mwr") return;
+  // MWR records carry no `raw` payload and their YAML key is `game`, while the
+  // record itself exposes `name`/`author`. The resolver only reads
+  // `game`+`author`, so hand it that shape for every catalog.
+  const probe = {
+    game: (record.raw && record.raw.game) || record.nameZh || record.name,
+    author: record.raw && record.raw.author,
+  };
 
-  const url = getDescriptionSync(record.raw, category, contentLang.value);
+  const url = getDescriptionSync(probe, category, contentLang.value);
   if (!url) return;
 
   // A Traditional Chinese interface has no authored description file for most
@@ -131,6 +141,11 @@ const text = computed(() => ({
   variant: t("detail.variant"),
   date: t("detail.date"),
   mw: t("detail.mw"),
+  mdw: t("detail.mdw"),
+  mwrVersionLabel: t("facet.smwp"),
+  mdwId: t("detail.mdwId"),
+  mwrTypeLabel: t("facet.mwrType"),
+  mwrTypeName: (value) => t(`mwrType.${String(value).toLowerCase()}`),
   chinese: t("region.chinese"),
   international: t("region.international"),
   latest: t("detail.latest"),
@@ -301,6 +316,9 @@ function authorFolderHref(record, lan) {
     const folder = record.authors && record.authors.length > 1 ? "合作作品" : author;
     return getAuthorFolderURL({ category: "mw", smwp_ver: raw.smwp_ver, author: folder }, folder, lan);
   }
+  // MWR works live one folder per author under /mario-worker/levels/<author>/,
+  // the same tree the download links use.
+  if (record.kind === "mwr") return getMwrAuthorFolderUrl(author);
   if (record.kind !== "mf") return null;
 
   // Like the legacy modal, the Android branch follows the displayed build.
@@ -359,7 +377,7 @@ const facts = computed(() => {
     label: t.author,
     value: record.author,
     href: authorFolderHref(record, contentLang.value),
-    authorQuery: record.kind === "mf" || record.kind === "mw"
+    authorQuery: record.kind === "mf" || record.kind === "mw" || record.kind === "mwr"
       ? (isMwCollab ? text.value.collab : firstAuthor)
       : null,
   });
@@ -370,6 +388,24 @@ const facts = computed(() => {
   }
   if (record.kind === "mw" && record.versionLabel) {
     rows.push({ label: t.mw, value: mwVersionLabel(record.versionLabel) });
+  }
+  // MWDB records carry their own source metadata: the engine build, the content
+  // kind (Level / Map / Scenario) and the id the mirror was taken from, which is
+  // also what the original detail page is addressed by.
+  if (record.kind === "mwr") {
+    // Label reuses the MW wording ("MW version"); the value names the editor.
+    // Numeric builds read "MWR v3.0"; named builds read "MW Android" /
+    // "Mario Constructor Master" without the MWR prefix or a v.
+    if (record.mwrVer) rows.push({ label: t.mwrVersionLabel, value: mwrDetailVersion(record.mwrVer) });
+    if (record.mwrType && record.mwrType.length) {
+      // 规范值是 Level / Scenario / Map，展示走 i18n；一个包里可能同时含有
+      // Level + Scenario + Map 三种文件，这时全部列出。
+      rows.push({
+        label: t.mwrTypeLabel,
+        value: record.mwrType.map((type) => t.mwrTypeName(type)).join(" / "),
+      });
+    }
+    if (record.mwrId != null) rows.push({ label: t.mdwId, value: String(record.mwrId) });
   }
   if (record.software) {
     rows.push({ label: t.madeWith, value: softwareLabel(record.software, props.locale) });
@@ -387,9 +423,11 @@ const facts = computed(() => {
   }
   if (record.date) {
     // A fangame's YAML date is the last time its entry/version was updated,
-    // while an MW level's date is its release date. A row that lists one build
-    // on its own shows that build's release date instead.
-    const dateLabel = record.kind === "mw" || isExpandedVersion.value ? t.released : t.updated;
+    // while an MW level's and an MWR work's date is the release date. A row that
+    // lists one build on its own shows that build's release date instead.
+    const dateLabel = record.kind === "mw" || record.kind === "mwr" || isExpandedVersion.value
+      ? t.released
+      : t.updated;
     rows.push({ label: dateLabel, value: formatIsoDate(record.date) });
   }
   return rows;
@@ -465,7 +503,8 @@ const showVersionName = computed(() => {
   if (!record || !v) return false;
   // An MW record's version is already stated in the drawer header and its
   // runtime block, so this line would render empty.
-  if (record.kind === "mw") return false;
+  // MW and MWR both state their editor version in the runtime section instead.
+  if (record.kind === "mw" || record.kind === "mwr") return false;
   if (v.label) return true;
   if (record.kind === "asset") return false;
   return !!v.platform;
@@ -475,7 +514,7 @@ const showVersionName = computed(() => {
 const versionLineLabel = computed(() => {
   const v = version.value;
   if (!v) return "";
-  if (props.record && props.record.kind === "mw") return "";
+  if (props.record && (props.record.kind === "mw" || props.record.kind === "mwr")) return "";
   return v.label || "";
 });
 
@@ -489,6 +528,39 @@ function mwVersionLabel(raw) {
 }
 
 const smwpDisplayVersion = computed(() => mwVersionLabel(props.record && props.record.smwpVersion));
+
+// MWR versions use a few named builds next to the numeric ones. The runtime
+// sentence spells them out in full; the download button keeps the short label
+// (and drops the MWR prefix for those named builds).
+function mwrDetailVersion(value) {
+  const v = String(value || "").trim();
+  if (v === "MCM") return "Mario Constructor Master";
+  if (v === "Android") return "MW Android";
+  return /^[\d.]+$/.test(v) ? `MWR v${v}` : v;
+}
+
+function mwrRuntimeName(value) {
+  const v = String(value || "").trim();
+  if (v === "MCM") return "Mario Constructor Master";
+  if (v === "Android") return "Mario Worker Android";
+  return `Mario Worker Remake ${v}`.trim();
+}
+
+// Label of the editor download button. The button always names the thing the
+// link actually downloads: an MWR build reads "MWR v3.0", while Android and MCM
+// are separate editors and read their full product names.
+// 2.5 and 2.0 never shipped as a standalone editor: they only exist inside
+// Mario Forever Remake, so the button says which MFR build carries them.
+const MFR_BUNDLE_VERSION = { "2.5": "3.7", "2.0": "3.1" };
+
+function mwrDownloadLabel(value) {
+  const v = String(value || "").trim();
+  if (v === "MCM") return "Mario Constructor Master";
+  if (v === "Android") return "MW Android";
+  const mfr = MFR_BUNDLE_VERSION[v];
+  if (mfr) return `MWR v${v}${t("download.mwrBundled", { app: t("download.mwrBundledMfr", { ver: mfr }) })}`;
+  return /^[\d.]+$/.test(v) ? `MWR v${v}` : v;
+}
 
 const hasLinks = computed(() => {
   const links = props.record && props.record.links;
@@ -659,14 +731,28 @@ async function fetchDataSizes(version) {
 // Names and sizes are paired per file, so a multi-file build reads
 // "file A 1 MB · file B 2 MB" instead of a list of names followed by a list of
 // sizes whose order the reader has to work out.
+// A record may already carry the size (the MWDB mirror records do: the size was
+// measured while downloading the file, and that site offers no metadata endpoint
+// to query), so `item.size` is used before falling back to the fetched map.
 function fileSizePairs(downloads, sizeMap, loading) {
-  return (downloads || [])
-    .filter((item) => item.file)
-    .map((item) => ({
-      key: `${item.url}::${item.file}`,
-      name: item.file,
-      size: loading ? "" : (sizeMap[item.url] || ""),
-    }));
+  // One record can expose the same file through several hosts (MWR entries have
+  // both a File Hub copy and the original MWDB / netdisk link). The file list
+  // describes the *files*, not the buttons, so repeat names collapse into one
+  // entry — otherwise the same name printed twice under "versions & downloads".
+  const seen = new Set();
+  const pairs = [];
+  for (const item of downloads || []) {
+    if (!item.file) continue;
+    const name = String(item.file);
+    if (seen.has(name)) continue;
+    seen.add(name);
+    pairs.push({
+      key: `${item.url}::${name}`,
+      name,
+      size: item.size || (loading ? "" : (sizeMap[item.url] || "")),
+    });
+  }
+  return pairs;
 }
 
 // Softendo builds have several differently-packaged links per version, so a
@@ -691,7 +777,12 @@ const dataFilePairs = computed(() => fileSizePairs(
 const showVersionMeta = computed(() => {
   const v = version.value;
   if (!v) return false;
-  const hasDate = props.record && props.record.kind !== "mw" && !!v.date;
+  // MW states its date in the drawer header and runtime block; MWR does too,
+  // so neither repeats it inside the versions & downloads panel.
+  const hasDate = props.record
+    && props.record.kind !== "mw"
+    && props.record.kind !== "mwr"
+    && !!v.date;
   return !!(hasDate || versionFilePairs.value.length);
 });
 
@@ -973,7 +1064,7 @@ onBeforeUnmount(() => {
                   <!-- Values only: the position in the line already says what each
                        one is (date, file name, file size). An MW level has no date
                        here because the drawer header and runtime block carry it. -->
-                  <span v-if="version.date && record.kind !== 'mw'">{{ formatIsoDate(version.date) }}</span>
+                  <span v-if="version.date && record.kind !== 'mw' && record.kind !== 'mwr'">{{ formatIsoDate(version.date) }}</span>
                   <span
                     v-if="versionFilePairs.length"
                     class="nx-file-list"
@@ -1137,12 +1228,13 @@ onBeforeUnmount(() => {
 
           <!-- MW runtime note -->
           <div
-            v-if="record.kind === 'mw' && record.smwpVersion"
+            v-if="(record.kind === 'mw' || record.kind === 'mwr') && record.smwpVersion"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.runtime }}</div>
             <p style="font-size:12.5px;line-height:1.6;color:var(--nx-ink-2);">
-              {{ record.bundled ? text.bundled : text.requires }} {{ smwpDisplayVersion }}
+              {{ record.bundled ? text.bundled : text.requires }}
+              {{ record.kind === 'mwr' ? mwrRuntimeName(record.smwpVersion) : smwpDisplayVersion }}
             </p>
             <div
               v-if="record.smwpUrl || record.smwpDataUrl"
@@ -1160,7 +1252,7 @@ onBeforeUnmount(() => {
                   name="download"
                   :size="12"
                 />
-                {{ smwpDisplayVersion }}
+                {{ record.kind === 'mwr' ? mwrDownloadLabel(record.smwpVersion) : smwpDisplayVersion }}
               </a>
               <a
                 v-if="record.smwpDataUrl"

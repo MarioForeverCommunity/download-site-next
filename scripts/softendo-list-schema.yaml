@@ -1,0 +1,136 @@
+---
+$schema: 'http://json-schema.org/draft-06/schema#'
+type: array
+items:
+  $ref: '#/definitions/GameElement'
+definitions:
+  GameElement:
+    type: object
+    additionalProperties: false
+    properties:
+      game:
+        anyOf:
+          - type: 'null'
+          - type: string
+      name:
+        anyOf:
+          - type: 'null'
+          - type: string
+      alias:
+        $ref: '#/definitions/Alias'
+      type:
+        type: string
+        enum:
+          - mario
+          - mff
+          - flash
+          - non-mario
+          - banesoft
+      software:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
+      genre:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
+      language:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
+      nsmf:
+        anyOf:
+          - type: 'null'
+          - type: boolean
+      initial_year:
+        anyOf:
+          - type: 'null'
+          - type: integer
+      # 单版本条目的版本字段
+      year:
+        anyOf:
+          - type: 'null'
+          - type: integer
+      installer:
+        anyOf:
+          - type: 'null'
+          - type: string
+      portable:
+        $ref: '#/definitions/Portable'
+      selfextract:
+        $ref: '#/definitions/Portable'
+      image:
+        anyOf:
+          - type: 'null'
+          - type: string
+      ver:
+        anyOf:
+          - type: 'null'
+          - type: array
+            items:
+              $ref: '#/definitions/VerElement'
+    required:
+      - type
+    # 标题写在 game 或 name，二者至少要有一个
+    anyOf:
+      - required:
+          - game
+      - required:
+          - name
+    title: GameElement
+  VerElement:
+    type: object
+    patternProperties:
+      "^.*$":
+        $ref: '#/definitions/VerObj'
+    required: []
+    title: VerElement
+  VerObj:
+    type: object
+    additionalProperties: false
+    properties:
+      year:
+        type: integer
+      installer:
+        anyOf:
+          - type: 'null'
+          - type: string
+      portable:
+        $ref: '#/definitions/Portable'
+      selfextract:
+        $ref: '#/definitions/Portable'
+      image:
+        anyOf:
+          - type: 'null'
+          - type: string
+    required:
+      - year
+    title: VerObj
+  Portable:
+    oneOf:
+      - type: 'null'
+      - type: string
+      - type: object
+        additionalProperties:
+          anyOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+    title: Portable
+  Alias:
+    anyOf:
+      - type: 'null'
+      - type: array
+        items:
+          type: string
+    title: Alias

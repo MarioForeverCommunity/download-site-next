@@ -1,0 +1,23 @@
+This world tries to imitate the classical style of the original Mario Forever. This world has five levels (2-1 to 2-5).
+
+WORLD 2-1: The Amazing Starland
+
+This short level is a classical Starland reminiscent of WORLD 3-1 in the original game.
+
+WORLD 2-2: Plumber of The Day
+
+The underground passage is blocked by wooden blocks. Mario must clear the passage with the beetroot power-up. Be careful not to lose the beetroot, or else Mario will be trapped underground until the time ends.
+
+WORLD 2-3: Tower Fright
+
+Mario, mistakenly believing that Princess Peach is trapped in the tower, enters the seven-floor castle to find her. However, after Mario reaches the fourth floor, he realizes that it is a trap, and he must race with the fast-rising lava.
+
+WORLD 2-4: Journey to The Sky Castle (Autoscroll Level)
+
+The tower is now filled with hot lava, and there is no way down. Mario has to descend by landing on the tall mushrooms one by one. After that, Mario continues his journey to the Sky Castle, located high in the air. Mario must rely on cloud platforms and Flying Koopas to reach the top: one wrong step will send Mario to the bottom. Just before reaching the castle, the sky has become dark, hinting that Bowser is near.
+
+WORLD 2-5: The Stormy Battle
+
+Mario must fight against Bowser under the thunderstorm.
+
+WORLD 3: Autumn will be uploaded tentatively on 22 May 2021.

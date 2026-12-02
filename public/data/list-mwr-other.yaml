@@ -1,0 +1,576 @@
+# MWR 作品（非 MWDB 来源）
+# 与 list-mwr-db.yaml 结构完全一致，唯一区别：不需要 `id`（那是 MWDB 的编号）。
+# 页面会把两个列表合并展示，作品名相同时按文件顺序决定 `_2`、`_3` 后缀。
+#
+# 字段（与 list-mwr-db.yaml 相同）：
+#   game         作品名
+#   author       作者
+#   date         发布日期 YYYY-MM-DD
+#   mwr_ver      MWR 版本号或版本名（3.0 / 2.5 / Android / MCM …）
+#   type         Level / Scenario / Map，可写单值或列表
+#   tags         主题、难度、风格标签
+#   file_name    实际下载得到的文件名
+#   download_url 下载地址；已失效的链接前加 ~
+#   source_url   发布页
+- game: World KK2
+  author: Major T-88
+  date: 2026-12-01
+  tags:
+  - Hardcore
+  - Underground
+  - Starland
+  type:
+  - Level
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: World KK2.zip
+- game: World KK1
+  author: Major T-88
+  date: 2026-11-30
+  tags:
+  - Easycore
+  - Normalcore
+  - Overworld
+  - Castle
+  type:
+  - Level
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: World KK1.zip
+- game: Gliched Land
+  author: vhigus
+  date: 2026-08-28
+  tags:
+  - Frustration
+  - Normalcore
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Glitched Land.7z
+- game: Mega Adventure - World 15
+  author: DeluxeGamer705
+  date: 2026-08-11
+  tags:
+  - Hardcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=z8Uk1fal0bw
+  download_url: https://www.mediafire.com/file/ac3wwcobfdvfmhx/Mega+Adventure+-+World+15.rar/file
+  file_name: Mega Adventure - World 15.rar
+- game: Spooky Autumn
+  author: Vontar
+  date: 2026-08-07
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Spooky Autumn.rar
+- game: Welcome
+  author: D.76
+  date: 2026-08-05
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/5jtrkj0xu7sgx8t/Welcome.rar/file
+  file_name: Welcome.rar
+- game: green hills
+  author: vhigus
+  date: 2026-07-01
+  tags:
+  - Normalcore
+  - Starland
+  - Overworld
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: green hills by vhigus(3).7z
+- game: World Lava Castle
+  author: vhigus
+  date: 2026-06-27
+  tags:
+  - Hardcore
+  - Normalcore
+  - Castle
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: world lava castle.7z
+- game: Mega Adventure - World 14
+  author: DeluxeGamer705
+  date: 2026-06-19
+  tags:
+  - Hardcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=7dQln7wmsFg
+  download_url: https://www.mediafire.com/file/ll0p87nt24vd0js/Mega+Adventure+-+World+14.rar/file
+  file_name: Mega Adventure - World 14.rar
+- game: classic trip 4-1
+  author: kacpi07
+  date: 2026-04-27
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: classic trip 4-1.zip
+- game: The Last Journey (re-release)
+  author: Vontar
+  date: 2026-04-20
+  tags:
+  - Frustration
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: The Last Journey(1).rar
+- game: Abandoned Land (re-release)
+  author: Vontar
+  date: 2026-04-19
+  tags:
+  - Frustration
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/o0l1mgwwa1c63ae/Abandoned+Land.rar/file
+  file_name: Abandoned Land.rar
+- game: Forever Land
+  author: Vontar
+  date: 2026-04-18
+  tags:
+  - Normalcore
+  type:
+  - Level
+  - Scenario
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Forever Land.rar
+- game: Grassland Area
+  author: MarioTrigger
+  date: 2026-04-07
+  tags:
+  - Normalcore
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: grassland area.zip
+- game: The Lost World (re-release)
+  author: Vontar
+  date: 2026-03-21
+  tags:
+  - Frustration
+  type:
+  - Level
+  - Scenario
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: The Lost World (2).rar
+- game: World 1 do World 4-3
+  author: aleks_anonim4444
+  date: 2026-03-06
+  tags:
+  - Normalcore
+  - Overworld
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Mario Worker v3.03 - World 1 do World 4-3.zip
+- game: World of Blocks
+  author: Vontar
+  date: 2026-03-01
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: World Of Blocks.rar
+- game: The Disaster Land
+  author: Vontar
+  date: 2026-02-28
+  tags:
+  - Hardcore
+  - Underground
+  - Normalcore
+  - Starland
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: The Disaster Land.rar
+- game: Deluxe's Older Levels
+  author: DeluxeGamer705
+  date: 2025-09-28
+  tags:
+  - Easycore
+  - Normalcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=fa0i--bnhnA
+  download_url: https://www.mediafire.com/file/y7iip3z9szudyl7/Deluxe's+Older+MWR+Levels.rar/file
+  file_name: Deluxe's Older MWR Levels.rar
+- game: World 5 by Koopa456
+  author: Koopa456
+  date: 2025-10-23
+  tags:
+  - Autoscroll
+  - Underground
+  type:
+  - Level
+  - Scenario
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/umyy4b0a1pdo9gl/World_5.rar/file
+  file_name: World 5.rar
+- game: World 4 by Koopa456
+  author: Koopa456
+  date: 2025-09-13
+  tags:
+  - Normalcore
+  - Fastrun
+  type:
+  - Level
+  - Scenario
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/twve4mxy8qmhvn1/World_4.rar/file
+  file_name: World 4.rar
+- game: World 3 by Koopa456
+  author: Koopa456
+  date: 2025-09-10
+  tags:
+  - Normalcore
+  - Starland
+  - Underground
+  - Castle
+  type:
+  - Level
+  - Scenario
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/8bhzz5kab100xzy/World_3.rar/file
+  file_name: World 3.rar
+- game: Mario Worker Remake alt Worlds Series(world 2 demo)
+  author: aboba
+  date: 2025-08-30
+  tags:
+  - Hardcore
+  - Easycore
+  type:
+  - Level
+  - Scenario
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/4hicurdtx39ak8r/alt_worlds(world_2_demo_%2B_fix).rar/file
+  file_name: alt worlds(world 2 demo + fix).rar
+- game: Mega Adventure - World 13
+  author: DeluxeGamer705
+  date: 2025-07-29
+  tags:
+  - Hardcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=rqebTR0s1-I
+  download_url: https://www.mediafire.com/file/c0wekeqy9rdphdt/Mega+Adventure+-+World+13.rar/file
+  file_name: Mega Adventure - World 13(1).rar
+- game: Mega Adventure - World 12
+  author: DeluxeGamer705
+  date: 2025-05-11
+  tags:
+  - Hardcore
+  - Underwater
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=nWtZg_vqMAc
+  download_url: https://mega.nz/file/b48hwICB#qaHvc0KQMN4kscke5KVGyzkkGlnVMBFt0fnI4_xrkcI
+  file_name: Mega Adventure - World 12(1).rar
+- game: Sunrise Hills
+  author: CapePilot
+  date: 2025-05-05
+  tags:
+  - Normalcore
+  - Overworld
+  - Castle
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Sunrise Hills.mfel
+- game: Mega Adventure - World 11
+  author: DeluxeGamer705
+  date: 2025-04-01
+  tags:
+  - Hardcore
+  - Overworld
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=myh5qmBQ2ao
+  download_url: https://www.mediafire.com/file/7qzvym804d1nrk7/Mega+Adventure+-+World+11.rar/file
+  file_name: Mega Adventure - World 11(1).rar
+- game: Castle Madness
+  author: El Joako
+  date: 2025-02-19
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: -F- Extra Level 14 - Castle Madness.rar
+- game: Mega Adventure - World 10
+  author: DeluxeGamer705
+  date: 2024-12-23
+  tags:
+  - Hardcore
+  - Tank
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=rhbzfVEF3Gc
+  download_url: https://www.mediafire.com/file/a63v84fyb8fx763/Mega+Adventure+-+World+10.rar/file
+  file_name: Mega Adventure - World 10(1).rar
+- game: World 2 by Koopa456
+  author: Koopa456
+  date: 2024-11-27
+  tags:
+  - Easycore
+  - Desert
+  - Underground
+  - Underwater
+  - Castle
+  type:
+  - Level
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: ~https://www.mediafire.com/file/6ltjb7ct4fpjcbe/World_2.rar/file
+  file_name: World 2.rar
+- game: Lost World 1 by Koopa456
+  author: Koopa456
+  date: 2024-11-26
+  tags:
+  - Easycore
+  - Overworld
+  - Castle
+  type:
+  - Level
+  - Scenario
+  - Map
+  mwr_ver: '3.0'
+  source_url:
+  download_url: ~https://www.mediafire.com/file/mgxrw0rv2gnwq3m/World+1.rar/file
+  file_name: Lost World 1.rar
+- game: DULL
+  author: Vontar
+  date: 2024-11-04
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: Dull.rar
+- game: Mega Adventure - World 9
+  author: DeluxeGamer705
+  date: 2024-10-26
+  tags:
+  - Normalcore
+  - Desert
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=tS6E0Ks4NI8
+  download_url: https://www.mediafire.com/file/rnezoblsq9mf3iw/Mega+Adventure+-+World+9.rar/file
+  file_name: Mega Adventure - World 9(1).rar
+- game: Mega Adventure - World 8
+  author: DeluxeGamer705
+  date: 2024-09-21
+  tags:
+  - Normalcore
+  - Overworld
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=iuXmLhUy4yU
+  download_url: https://www.mediafire.com/file/qt2pcgd2mi3mh3h/Mega+Adventure+-+World+8.rar/file
+  file_name: Mega Adventure - World 8(1).rar
+- game: Mario Worker Remake Unlimited Letter Worlds Series 0.5 World A
+  author: MrWiktor15
+  date: 2024-08-26
+  tags:
+  - Starland
+  - Easycore
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url: https://www.mediafire.com/file/12etgco3mqnf0m4/Mario_Forever_Unlimited_Letter_Worlds_Series_0.5.7z/file
+  file_name: Mario Forever Unlimited Letter Worlds Series 0.5.7z
+- game: Nostalgia 2020
+  author: Krih
+  date: 2024-07-28
+  tags:
+  - Hardcore
+  - Easycore
+  - Normalcore
+  - Tank
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url: ~https://drive.google.com/drive/folders/1TOQXGTRgCVs0f4HZFpauJSRy_mSyVm2I?usp=drive_link
+  file_name: Nostalgia 2020.zip
+- game: Mega Adventure - World 7
+  author: DeluxeGamer705
+  date: 2024-06-16
+  tags:
+  - Normalcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=P7npUHAuFOg
+  download_url: https://www.mediafire.com/file/yplsh54h1qqffzy/Mega+Adventure+-+World+7.rar/file
+  file_name: Mega Adventure - World 7(2).rar
+- game: Mega Adventure - World 6
+  author: DeluxeGamer705
+  date: 2024-06-16
+  tags:
+  - Normalcore
+  - Skyland
+  - Starland
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=cbAUvu-HxxY
+  download_url: https://www.mediafire.com/file/9thp7ys6a82qijt/Mega+Adventure+-+World+6.rar/file
+  file_name: Mega Adventure - World 6(1).rar
+- game: Mega Adventure - World 5
+  author: DeluxeGamer705
+  date: 2024-04-14
+  tags:
+  - Normalcore
+  - Starland
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=K_1G6t7wB7M
+  download_url: https://www.mediafire.com/file/l62iliaucbwserp/Mega+Adventure+-+World+5.rar/file
+  file_name: Mega Adventure - World 5(2).rar
+- game: Mega Adventure - World 4
+  author: DeluxeGamer705
+  date: 2024-03-03
+  tags:
+  - Easycore
+  - Skyland
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=rPJcEGgCj2k
+  download_url: https://www.mediafire.com/file/8ipsb2zz4gwwtes/Mega+Adventure+-+World+4.rar/file
+  file_name: Mega Adventure - World 4(2).rar
+- game: LAVA STARLAND
+  author: Third Star 248
+  date: 2024-01-29
+  tags:
+  - Normalcore
+  - Starland
+  type:
+  - Level
+  - Scenario
+  mwr_ver: '3.0'
+  source_url:
+  download_url: ~https://app.box.com/s/2riu7pvc65oe3swp2aq9i5xvsbw62dt9
+  file_name:
+  - LAVA STARLAND.zip
+  - LAVA STARLAND DEMO - TOMEKS CONTEST I ENTRY.zip
+- game: Mega Adventure - World 3
+  author: DeluxeGamer705
+  date: 2024-01-25
+  tags:
+  - Easycore
+  - Underground
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=vyhRoG4wqHs
+  download_url: https://www.mediafire.com/file/1gnr0l3k17ip29z/Mega+Adventure+-+World+3.rar/file
+  file_name: Mega Adventure - World 3(2).rar
+- game: Mega Adventure - World 2
+  author: DeluxeGamer705
+  date: 2024-01-08
+  tags:
+  - Autoscroll
+  - Easycore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=f2a7l0ELp0g
+  download_url: https://www.mediafire.com/file/d25n39zd8u4k141/Mega+Adventure+-+World+2.rar/file
+  file_name: Mega Adventure - World 2(2).rar
+- game: Mega Adventure - World 1
+  author: DeluxeGamer705
+  date: 2023-12-16
+  tags:
+  - Easycore
+  - Overworld
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=uRKOX2uBloE
+  download_url: https://www.mediafire.com/file/ik072i5fah0c5vu/Mega+Adventure+-+World+1.rar/file
+  file_name: Mega Adventure - World 1(2).rar
+- game: World 5-4
+  author: bighead
+  date: 2023-11-30
+  tags:
+  - Normalcore
+  - Original
+  - Castle
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name: World_5-4.mfel
+- game: World +-1
+  author: bighead
+  date: 2023-11-21
+  tags:
+  - Easycore
+  - Overworld
+  - Remake
+  type: Level
+  mwr_ver: '3.0'
+  source_url:
+  download_url:
+  file_name:
+  - World_-1.mfel
+  - Old_World_-1.mfel
+  - Another_Old_World_-1.mfel
+- game: World SZ
+  author: DeluxeGamer705
+  date: 2023-11-19
+  tags:
+  - Normalcore
+  - Original
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=kZ4sCccRFaA
+  download_url: https://www.mediafire.com/file/1whne0xil2b310r/World+SZ+by+DeluxeGamer705.rar/file
+  file_name: World SZ by DeluxeGamer705.rar
+- game: World CZ
+  author: DeluxeGamer705
+  date: 2023-08-18
+  tags:
+  - Autoscroll
+  - Normalcore
+  - Underwater
+  type: Level
+  mwr_ver: '3.0'
+  source_url: https://www.youtube.com/watch?v=VVuwaAUwE5g
+  download_url: https://www.mediafire.com/file/4b2q17mn3bw53hv/World+CZ+by+DeluxeGamer705.rar/file
+  file_name: World CZ by DeluxeGamer705.rar

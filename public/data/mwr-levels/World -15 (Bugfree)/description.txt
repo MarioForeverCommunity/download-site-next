@@ -1,0 +1,5 @@
+Update: A fatal bug fixed: In level 2 when you complete the level Mario would exit the first section of the level and next you would be walking in a endless white void without any way to continue to next level.
+
+All levels made easier except the final 4. In the 3rd Bowser battle music changed. Level 3 better designed.
+
+Dowload World -15: https://www.mediafire.com/file/ij2jh0fn4gs4u9c/World_-15.rar/file

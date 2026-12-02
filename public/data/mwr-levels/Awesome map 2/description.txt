@@ -1,0 +1,15 @@
+This is part 2 of my fangame Awesome map made by me. 
+
+Includes:
+
+- new levels inspired by Hardcore levels
+
+- Increased the difficulty level to Extremely Hard
+
+- Lava run
+
+- some bug fixes 
+
+- and more.
+
+Enjoy :)

@@ -1,0 +1,8 @@
+Hello, this is my first professional world, I had to change something many times because it just didn't work, for example.
+The fish disappeared after reloading section 2 in the castle, so I had to transform it without the fish. I tried to upload my art, but it just doesn't work :(.
+During the game you may encounter various bugs such as: 
+goomba going through the wall, 
+red turtles sometimes failing to collision reflection.
+I think this is a bug that Mariovariable missed. But let's not complain, he made a great level editor.
+Sorry for my English because i from Poland. 
+Anyway, have a nice game :)

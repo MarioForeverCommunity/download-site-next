@@ -8,6 +8,7 @@ download.marioforever.net 是一个 **Vue 3 静态站点**，用 Vite + 纯 Java
 
 - Mario Forever 原版与同人作品（MF）
 - Super Mario Worker Project 关卡（SMWP / MW）
+- Mario Worker Remake 关卡与作品（MWR）
 - 创作资源（引擎、拓展、素材、特效、工具）
 - 制作模板（引擎）导航页（Engines，仅英文版）
 - Softendo / Buziol Games 游戏
@@ -66,11 +67,13 @@ public/api/*.json           ← 静态 JSON API（生成产物）
 public/data/                  YAML 数据 + 各作品图片
 ├── list-mf.yaml              MF 同人作品
 ├── list-mw.yaml              SMWP 关卡
+├── list-mwr-db.yaml          MWR 关卡（MWDB 镜像，id 必需）
+├── list-mwr-other.yaml       MWR 关卡（非 MWDB 来源，无 id）
 ├── list-assets.yaml          创作资源
 ├── list-softendo.yaml        Softendo 游戏
 ├── list-original-mf.yaml     原版 MF 版本
 ├── image-index.json          （生成物）图片索引
-├── mf-games|mw-levels|assets|softendo/   各作品图片目录
+├── mf-games|mw-levels|mwr-levels|assets|softendo/   各作品图片目录
 └── mf-index|mw-index/        首页图库图片（原版 / MF Remake / MFCE、MW）
 public/api/                   （生成物）静态 JSON API
 scripts/
@@ -79,7 +82,11 @@ scripts/
 ├── compress-data.js          构建产物压缩
 ├── check_yaml.py             YAML 校验（CI 使用）
 ├── mf-list-schema.yaml       MF 列表 JSON Schema
-└── mw-list-schema.yaml       MW 列表 JSON Schema
+├── mw-list-schema.yaml       MW 列表 JSON Schema
+├── mwr-list-schema.yaml      MWR 列表 JSON Schema（list-mwr-db.yaml，id 必需）
+├── mwr-other-list-schema.yaml MWR 非 MWDB 列表 JSON Schema（list-mwr-other.yaml，无 id）
+├── assets-list-schema.yaml   Assets 列表 JSON Schema
+└── softendo-list-schema.yaml Softendo 列表 JSON Schema
 src/
 ├── assets/next/base.css      新版设计的全部令牌与样式（含深色主题）
 ├── boot/                     设计分支启动：entry / legacy / next / NxApp.vue
@@ -97,7 +104,7 @@ src/
 DESIGN.md                     新版设计的布局、交互与交接说明（改 UI 前先读）
 ```
 
-入口 HTML：`index.html`、`mf-games.html`、`mw-levels.html`、`assets.html`、`engines.html`、`mario-worker.html`、`softendo.html`；`about.html`（仅新版）。
+入口 HTML：`index.html`、`mf-games.html`、`mw-levels.html`、`mwr-levels.html`、`assets.html`、`engines.html`、`mario-worker.html`、`softendo.html`；`about.html`（仅新版）。
 
 ## 6. 新版设计（next design）
 
@@ -125,7 +132,7 @@ src/pages/<entry>/main.js
 
 ### 6.3 新版是单页应用
 
-- 8 个入口 HTML（含 `about.html`）各自挂载同一个 `NxApp`（`src/boot/NxApp.vue`），它常驻渲染 `NxShell`（左导航 + 顶栏 + 抽屉），只有内容区 `.nx-page-body` 随路由切换。
+- 9 个入口 HTML（含 `mwr-levels.html` 与 `about.html`）各自挂载同一个 `NxApp`（`src/boot/NxApp.vue`），它常驻渲染 `NxShell`（左导航 + 顶栏 + 抽屉），只有内容区 `.nx-page-body` 随路由切换。
 - 路由在 `src/util/next/router.js`：`ROUTES` 把 pageId 映射到入口 URL 与懒加载组件；拦截同源且指向已知入口的 `<a>`，用 `history.pushState` 更新 URL；`popstate` 处理前进/后退；外链、`target`、`download`、修饰键点击与同文档锚点交给浏览器。
 - 页面**不要自己渲染 `NxShell`**；在 `watchEffect` 中调用 `publishShell({ pageId, title, lan, doc, search, showAuthorSearch, showRandom })`（`src/util/next/shellStore.js`）发布外壳配置。未发布的字段会重置为默认值，避免上一页的搜索框或「目录说明」按钮残留。
 - 页面切换由 `NxApp` 的 `:key="currentPageId"` 强制重建，页面内不要依赖跨页留存的状态。
@@ -133,11 +140,18 @@ src/pages/<entry>/main.js
 
 ### 6.4 目录、详情与文档
 
-- 四个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索复用旧版的模糊匹配：`SearchUtil.fuzzyMatch` 容忍标点 / 空格差异与少量错字（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
+- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索复用旧版的模糊匹配：`SearchUtil.fuzzyMatch` 容忍标点 / 空格差异与少量错字（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`：平台、制作软件、`old-versions`、variant 拆分等规则必须与旧版 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 保持一致；三处同步修改。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*`（`src/util/next/docComponents.js`），条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
 - 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API（请求失败则隐藏该行），不是构建期注入。
+- **MWR 目录（`mwr-levels`）是五个目录页之一，规则与其它目录不同**：
+  - 数据分两个文件：`list-mwr-db.yaml`（MWDB 镜像，`id` 必需）与 `list-mwr-other.yaml`（非 MWDB 来源，无 `id`）。`useMwrList.js` 按此顺序合并，图片索引、API、`docUpdated` 都必须用同一顺序，否则同名作品的 `_2`/`_3` 后缀会错位。
+  - 记录 id 是 `mwr::<game>::<author>`，重名追加 `::2`、`::3`——**不含日期、不含 MWDB id**，因为非 MWDB 作品没有 id，url 参数不能依赖它。
+  - 下载按钮有两组：由「作者 + 文件名」推导的资源站链接（`getMwrLevelFileUrl`，`/mario-worker/levels/<作者>/<文件>`，作为 primary）与 YAML 里的原始 MWDB/网盘链接。资源站规则同样必须在 `generate-api.js` 的 `buildMwr()` 里镜像一份。
+  - 详情抽屉的「浏览作者资源站目录」指向 `/mario-worker/levels/<作者>/`（`getMwrAuthorFolderUrl`），与下载链接同一棵目录树；作者名原样编码，即使源站数据是 mojibake 也不做修正。
+  - 运行环境区的编辑器链接按版本映射（`MWR_EDITOR_URLS`）：3.0 指向 File Hub 的 MWR 3.03；**2.5 / 2.0 没有独立下载**，分别指向 MF Remake (PAL) 的 v3.7 / v3.1 记录；Android 与 MCM 是另外的编辑器，指向各自的官方地址，绝不能用 MWR 链接。
+  - `mwr_ver` 除数字版本外还有 `Android` / `MCM` 两个命名版本，任何「加 v 前缀」或「加 MWR 前缀」的地方都要先判断是否为数字。
 
 ### 6.5 状态与共享层
 
@@ -168,6 +182,7 @@ src/pages/<entry>/main.js
 ### 6.8 验证要点
 
 - 每处 UI 改动都要在 `?design=next` 与 `?design=legacy` 下各走一遍中英文；新版额外验证 `?lang=zh-Hant`（界面与导航标题为繁体、作品数据仍为简体、进入旧版落到简体）与 `?lang=pl`（界面为波兰语、数据与链接规则同英文、进入旧版落到英文），以及：软路由切换不刷新文档、前进/后退同步、抽屉与 Android 返回键、分享与直达链接、分页与「随机游戏」跳页、回到顶部按钮。
+- MWR 目录额外验证：两个 YAML 合并后的条目数、`MWR v3.0`（数字版本）与 `MW Android` / `Mario Constructor Master`（命名版本）在列表、筛选、详情三处的措辞、资源站与网盘按钮并存、以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。
 - 完整清单见 [DESIGN.md](DESIGN.md) 第 8 节。
 
 ## 7. 站点更新履历（changelog）
@@ -205,6 +220,22 @@ src/pages/<entry>/main.js
 | `data_download_url` / `data_code` / `data_file_name` / `data_file_url` | `dataResource` | 数据包（如音乐）相关 |
 
 > `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。
+
+### MWR（list-mwr-db.yaml / list-mwr-other.yaml）
+
+| YAML 字段 | API 字段 | 说明 |
+| --- | --- | --- |
+| `id` | `id` | MWDB 上传编号，**仅 `list-mwr-db.yaml` 必需**，`list-mwr-other.yaml` 不写 |
+| `game` / `author` / `date` | `name` / `author` / `date` | 关卡名、作者、发布日期（MWR 的 date 是发布日期，不是更新日期） |
+| `mwr_ver` | `mwrVer` | 版本：数字（`3.0` / `2.5` / `2.0`）或命名版本（`Android` / `MCM`） |
+| `type` | `type` | `Level` / `Scenario` / `Map`，可写数组（一个包内含多种格式） |
+| `tags` | `tags` | 源站 tag（主题 / 难度 / 风格），不含版本与类型 |
+| `file_name` | `download.fileName` / `download.fileNames` | 实际下载文件名，**可为数组**（分卷 / 多文件） |
+| `download_url` | `download.url` / `download.invalid` | 源站 `download.php` 或网盘原链；失效加 `~` 前缀 |
+| `source_url` | `source.url` | 源站详情页 |
+| — | `resource[]` | **仅 API 生成**：由「作者 + 文件名」推导的资源站链接，无对应 YAML 字段 |
+
+> `mwr_ver` 的两个命名版本不是 MWR 版本号：`Android` 指 Mario Worker Android，`MCM` 指 Mario Constructor Master。展示时只有数字版本加 `v` 前缀（`MWR v3.0`），命名版本原样显示。
 
 ### Assets / Softendo / Original-MF
 
@@ -270,7 +301,7 @@ src/pages/<entry>/main.js
 - 站点自产的中文标签：`localizeText(text, locale)`（`zh-Hant` 转繁体，其它语言原样返回）。
 - Markdown 说明正文：按 locale 选择已经写好该文件（`markdown/<locale>/<page>.md`），没有对应文件时回退到简体 / 英文；**不要**在渲染后遍历 DOM 做机器转换。
 - **目录页的「目录说明」统一放在 `src/markdown/<locale>/<page>.md`**：目录名即 locale（`zh-hans` / `zh-hant` / `en` / `pl`），文件名是页面 id（`mf-index.md`、`mw-index.md`、`mf-games.md`、`engines.md`、`softendo.md`、`mw-levels.md`、`assets.md`）。`discoverDocs()` 从 glob 结果的父目录解析语言，`pickDoc()` 在没有对应文件时回退到同书写语言的文档。
-- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hant,en,pl}/mw-index.md`；引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `zh-hans/mw-levels.md`、创作资源 `zh-hans/assets.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的三份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
+- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hant,en,pl}/mw-index.md`；引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `zh-hans/mw-levels.md`、创作资源 `zh-hans/assets.md`、MWR 目录 `{zh-hans,zh-hant,en,pl}/mwr-levels.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的三份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
 - 关于页的署名是**人工映射**，不是 opencc：`AboutNext.vue` 的 `ZH_HANT_NAMES` 按 `src/markdown/zh-hant/mf-games.md` 里的用户名写法（如「超級瑪莉迷01」「無視我233」「ChloePrime」）给出繁体显示名。新增贡献者时先在两份语言名单里都写好，再按需补映射。
 - **「最后更新」统一由页面提供**：所有文档 md 只声明 `lastUpdate*` prop 并渲染 `.last-update` 行，不在 md 里发 GitHub API 请求。旧版 `Engines.vue` 与其它旧版文档页一样在页面内取 `markdown/en/engines.md` 的提交时间再传给 `<introEn :lastUpdate="…" />`（旧版没有波兰语，仍只用英文文档）。
 - 链接 alt 规则：`prefersAltLinks(locale)`（中文 → 主链接优先，其它语言 → `_alt` 优先）。

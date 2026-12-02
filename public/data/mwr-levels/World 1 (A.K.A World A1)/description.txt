@@ -1,0 +1,16 @@
+Hi and 1st of all, thank you for downloading my world!!!
+
+Here i´m pleased to share with you my very 1st MF-Creation, which was originally built in early 2007 with the GameMaker-based Mario Worker v1.1 software. Welp, here´s it fully revamped, built from scratch and with some extras given as well"
+
+Follow the instructions right below here to make it work properly:
+World %2 : Move "World 1.mfsc" to "scenarios" which´s located inside the main Mario Worker directory
+         2- Copy and paste "World A1 .mfem" to the "maps" subfolder in the Mario Worker folder.
+         3- Move "World A1-1" and "World A1-2" to the "levels" subfolder.
+
+Credits:
+
+BrTh451 (F.K.A 451T): Level and content hosting
+TheMarioVariable: Level Editor developer
+Forever Team: Helpers and Beta Testing.
+00
+- I do not own all the custom tileset/scenery credits to owner.

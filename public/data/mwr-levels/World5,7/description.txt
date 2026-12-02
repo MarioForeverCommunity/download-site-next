@@ -1,0 +1,3 @@
+the link is located in a text document 
+
+I remember that you need to drag all the files and folders to the levels folder

@@ -1,0 +1,7 @@
+The sixth and final world in the Advanced Mario Bros series.
+
+Features two darkland levels, two tank levels, a castle, the final bossfight, and an ending.
+
+For better performance, a better operating system is recommended.
+
+If you encounter a "File is missing from the server" error, download the file from MediaFire instead: https://www.mediafire.com/file/ub5faskkjc93p7p/MWR-AMB-6.zip/file

@@ -1,0 +1,2 @@
+Part 1 includes folders for each level with musics, backgrounds and tiles. place in levels folder and enjoy.
+Part 2 contains the world map and its custom music, 4 snowy based overworld levels,1 underground level.World 4 also coming soon.

@@ -1,4 +1,4 @@
-import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
+import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
@@ -1260,3 +1260,257 @@ export function distinctValues(records, getter) {
 }
 
 export { slugify };
+
+// ── Mario Worker Database (MWDB) levels ──────────────────────
+// A separate catalog from `mw` (the community File Hub levels) even though the
+// files are all Mario Worker content: MWDB is an independent CloudLevels site,
+// some of its records carry a numeric id, but entries added from other sources
+// will not. Record identity is therefore derived from the entry itself
+// (name + author + date + a short tie-breaker) rather than from a source id.
+//
+// `download_url` points at MWDB's own `download.php?id=…` on purpose: that is
+// the site's counting download entry, so browsing our catalog keeps their
+// statistics honest. Where the uploaded package turned out to be nothing but a
+// netdisk pointer, the mirroring step put the real netdisk URL there instead;
+// the service name is then derived from the URL (config.js), not stored.
+// MWDB's tag list mixes five independent dimensions. For the one-line class
+// column only the most identifying ones matter, in this order: content kind
+// (Level / Map / Scenario), engine build, theme, difficulty, style.
+// `name + author` repeats in this catalog (46 pairs), so those entries need a
+// tie-breaker in their id. Like the image folders, the *first* occurrence keeps
+// the plain key and later ones get a suffix — computed once per catalog build,
+// so it stays stable across re-scrapes and does not depend on a MWDB id.
+function mwrDuplicateSuffixes(entries) {
+  const seen = new Map();
+  const suffixes = new Map();
+  for (const entry of entries) {
+    const key = `${entry.game}::${entry.author}`;
+    const n = seen.get(key) || 0;
+    seen.set(key, n + 1);
+    if (n > 0) {
+      const seed = entry.id != null ? String(entry.id) : (entry.file_name || key);
+      let hash = 0;
+      for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+      suffixes.set(entry, `::${n + 1}`);
+    }
+  }
+  return suffixes;
+}
+
+// Where each MWR version is obtained. MWR 3.0 is downloaded from the Community
+// File Hub; 2.5 and 2.0 only ever shipped bundled with Mario Forever Remake
+// (PAL), so they link to that record's matching version instead of a standalone
+// MWR download. Android and MCM are different editors entirely and have their
+// own official pages, so they must never receive an MWR link.
+const MWR_EDITOR_URLS = {
+  "3.0": "https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar",
+  "2.5": "https://download.marioforever.net/mf-games.html?design=next&id=mf%3A%3AMario+Forever+Remake+%28PAL%29%3A%3ATheMarioVariable%3A%3Av3.7",
+  "2.0": "https://download.marioforever.net/mf-games.html?design=next&id=mf%3A%3AMario+Forever+Remake+%28PAL%29%3A%3ATheMarioVariable%3A%3Av3.1",
+  "Android": "https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file",
+  "MCM": "https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip",
+};
+
+function mwrEditorUrl(version) {
+  const key = String(version || "").trim();
+  return MWR_EDITOR_URLS[key] || null;
+}
+
+const MWR_TAG_RANK = [
+  ["Level", "Map", "Scenario"],
+  ["MWRemake 3.0", "MWRemake 2.5", "MWRemake 2.0", "MWRemake 1.7", "MWRemake 1.2"],
+  ["Overworld", "Underground", "Starland", "Skyland", "Castle", "Underwater",
+    "Nightland", "Desert", "Beach", "Forest", "Iceland", "Volcano", "Tank",
+    "Tower", "Lava", "Dark", "Maze"],
+  ["Easycore", "Normalcore", "Hardcore", "Frustration"],
+  ["Original", "Remake", "Fastrun", "Autoscroll"],
+];
+
+function prioritizeMwrTags(tags) {
+  const remaining = new Set(tags);
+  const ordered = [];
+  for (const group of MWR_TAG_RANK) {
+    for (const value of group) {
+      if (remaining.delete(value)) ordered.push(value);
+    }
+  }
+  // Anything the ranking does not know about still shows, after the known ones.
+  for (const tag of tags) {
+    if (remaining.delete(tag)) ordered.push(tag);
+  }
+  return ordered;
+}
+
+export function buildMwrRecords(entries, lan) {
+  const duplicateSuffixes = mwrDuplicateSuffixes(entries);
+  return entries.map((entry) => {
+    const allTags = entry.tags || [];
+    // `tags` carries every tag: the tri-state tag filter (useCatalog) builds its
+    // pill list by walking each record's tags, so trimming here would hide most
+    // of the 25 MWDB tags from the filter. The *display* cap lives in the row /
+    // card components instead — see `ROW_TAG_LIMIT` usage below.
+    const tags = prioritizeMwrTags(allTags)
+      .map((tag) => ({ key: tag, label: tagLabel(tag, lan) }));
+
+    // Screenshots and the write-up follow the same folder convention as the MW
+    // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and
+    // `getDescriptionSync()` resolve them by game name — no per-record paths.
+    const imageProbe = { game: entry.game, author: entry.author };
+    const { image, images } = collectImages(imageProbe, "mwr-levels");
+
+    // `file_name` may be a list, like the MW catalog: an upload can be split into
+    // several files or volumes (a level pack plus a music pack, `part1.rar` +
+    // `part2.rar`, …). Each name pairs with its own download button so the drawer
+    // can show one row per file instead of a single combined label.
+    const fileNames = (Array.isArray(entry.file_name) ? entry.file_name : entry.file_name ? [entry.file_name] : [])
+      .filter((name) => name != null && name !== "")
+      .map((name) => String(name).split("/").pop());
+    // Multi-volume display names ("part1", "part2") come from the shared helper the
+    // MW catalog uses, so both catalogs label split archives identically.
+    const displayNames = fileNames.length > 1
+      ? processFileNamesWithVolumes(fileNames)
+      : fileNames;
+
+    const downloads = [];
+    // File Hub links are derived from author + file name, exactly like the MW
+    // catalog: the Community File Hub mirrors MWR works under
+    // `/mario-worker/levels/<author>/<file>`. They come first (primary) because
+    // they are the stable, site-owned copy; the original MWDB / netdisk link
+    // stays available as a second button.
+    fileNames.forEach((fileName, index) => {
+      const multi = fileNames.length > 1;
+      const suffix = multi ? (displayNames[index] || `#${index + 1}`) : null;
+      const hubUrl = getMwrLevelFileUrl(entry.author, fileName);
+      if (!hubUrl) return;
+      downloads.push({
+        label: multi ? `${tr(lan, "download.filehub")} (${suffix})` : tr(lan, "download.filehub"),
+        shortLabel: multi ? `#${index + 1}` : "File Hub",
+        file: fileName,
+        url: direct(hubUrl),
+        code: null,
+        invalid: false,
+        primary: index === 0,
+        kind: "filehub",
+      });
+    });
+
+    if (entry.download_url) {
+      // When the entry has no file name there is no File Hub link, so the
+      // original source must remain the primary button.
+      const noHub = downloads.length === 0;
+      // `~` prefix marks a dead link (deleted netdisk file, denied access, or an
+      // empty folder). Strip it and flag the button instead of handing the
+      // browser a URL starting with `~` — same convention as every other list.
+      const dlInvalid = String(entry.download_url).startsWith("~");
+      const dlUrl = dlInvalid ? entry.download_url.slice(1) : entry.download_url;
+      // The hosting service is derived from the URL through config.js, exactly
+      // like every other catalog: a netdisk link names its host, a plain link
+      // names MWDB (where the download actually happens).
+      const service = netdiskServiceName(dlUrl, lan);
+      // A single download link covers every file in the entry; each name becomes
+      // one button so the file list stays complete even when the host serves a
+      // bundle. With one file this is byte-for-byte the previous behaviour.
+      const buttons = fileNames.length ? fileNames : [null];
+      buttons.forEach((fileName, index) => {
+        const multi = buttons.length > 1;
+        const suffix = multi ? (displayNames[index] || `#${index + 1}`) : null;
+        downloads.push({
+          label: multi ? `${service || "MWDB"} (${suffix})` : (service || "MWDB"),
+          shortLabel: multi ? `#${index + 1}` : (service || "MWDB"),
+          file: fileName,
+          url: dlUrl,
+          code: entry.code || null,
+          invalid: dlInvalid,
+          // The File Hub copy above is the primary button; this is the original
+          // MWDB / netdisk source and stays visible next to it.
+          primary: noHub && index === 0,
+          kind: service ? "netdisk" : "filehub",
+        });
+      });
+    }
+
+    return {
+      // Same shape as the other catalogs (`mw::name::author`): no date, no
+      // source-specific id. A short hash is appended only when the name+author
+      // pair actually repeats in this catalog (e.g. two `World 8` uploads by
+      // the same author), keeping deep links stable for ordinary entries.
+      id: `mwr::${entry.game}::${entry.author}${duplicateSuffixes.get(entry) || ""}`,
+      kind: "mwr",
+      name: entry.game,
+      nameZh: entry.game,
+      nameAlt: entry.game_alt || null,
+      author: entry.author,
+      authors: [entry.author],
+      displayAuthor: entry.author,
+      authorZh: entry.author,
+      date: toDate(entry.date),
+      // `mwr_ver` is the bare version number ("3.0") or a named build
+      // (Android / MCM). The row and card read `versionLabel` for their version
+      // column; the drawer hides that line and states the editor in its runtime
+      // section instead (see NxDetail's `showVersionName`).
+      versionLabel: cleanVersionLabel(entry.mwr_ver) || "",
+      versionCount: 1,
+      region: null,
+      platform: null,
+      software: null,
+      sources: sourceSites([entry.source_url]),
+      tags,
+      image,
+      images,
+      description: null,
+      downloads,
+      dataDownloads: [],
+      versions: [{
+        verKey: entry.mwr_ver || "",
+        label: cleanVersionLabel(entry.mwr_ver) || "",
+        displayLabel: cleanVersionLabel(entry.mwr_ver) || "",
+        date: toDate(entry.date),
+        files: entry.file_name ? [entry.file_name] : [],
+        dataFiles: [],
+        downloads,
+        dataDownloads: [],
+        source: releasePost(entry.source_url).url,
+        sourceAlt: null,
+        sourceInvalid: false,
+        sourceAltInvalid: false,
+        current: true,
+        platform: null,
+        software: null,
+        sources: sourceSites([entry.source_url]),
+        repacker: null,
+      }],
+      links: {
+        home: null,
+        source: releasePost(entry.source_url).url,
+        sourceAlt: null,
+        sourceInvalid: false,
+        sourceAltInvalid: false,
+        repo: null,
+        wiki: null,
+        video: [],
+      },
+      // MWDB-specific fields the drawer prints directly.
+      // Feed the shared runtime section: it reads smwpVersion/smwpUrl and
+      // already renders "requires MWR x.y" with the editor download button.
+      smwpVersion: entry.mwr_ver || null,
+      smwpUrl: mwrEditorUrl(entry.mwr_ver),
+      smwpDataUrl: null,
+      bundled: false,
+      hasBgm: false,
+      mwrId: entry.id,
+      // Single formats stay a one-element array; multi-format uploads keep all
+      // values so the facet and the drawer can show them together.
+      mwrType: entry.type ? (Array.isArray(entry.type) ? entry.type : [entry.type]) : [],
+      mwrVer: entry.mwr_ver || null,
+      mwrTags: allTags,
+      // The row/card show only the most identifying tags (MWDB lets an uploader
+      // tick all 25, which would make a row taller than its thumbnail); the
+      // filter and the drawer still see every tag.
+      tagDisplayLimit: 5,
+      featured: !!entry.featured,
+      titleSearch: [entry.game, entry.game_alt].filter(Boolean),
+      fileSearch: entry.file_name ? [entry.file_name] : [],
+      authorSearch: [entry.author],
+      raw: entry,
+    };
+  });
+}

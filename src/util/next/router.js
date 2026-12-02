@@ -24,6 +24,7 @@ const ROUTES = {
   index: { href: "./", load: () => import("../../pages/next/index/MfIndexNext.vue") },
   "mf-games": { href: "./mf-games.html", load: () => import("../../pages/next/mf-games/MfGamesNext.vue") },
   "mw-levels": { href: "./mw-levels.html", load: () => import("../../pages/next/mw-levels/MwLevelsNext.vue") },
+  "mwr-levels": { href: "./mwr-levels.html", load: () => import("../../pages/next/mwr-levels/MwrLevelsNext.vue") },
   assets: { href: "./assets.html", load: () => import("../../pages/next/assets/AssetsNext.vue") },
   engines: { href: "./engines.html", load: () => import("../../pages/next/engines/EnginesNext.vue") },
   "mario-worker": { href: "./mario-worker.html", load: () => import("../../pages/next/mario-worker/MwIndexNext.vue") },

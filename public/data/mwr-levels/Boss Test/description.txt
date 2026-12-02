@@ -1,0 +1,18 @@
+BOSS TEST: Level by "Vario Mario". 
+
+Hello Everyone! This is my first Mario Worker Remake v3.0's test level. I have created this level to mainly test some of Bowser Koopa's 
+attacks on Mario.... with a cool background and soundtrack! 
+
+I've chosen attacks such as High Walking Speed, Hammer Attack, Flaming Breath and the Bill-Blaster. Enjoy!!!! :D
+
+LEVEL TYPE: A boss fight which is pretty hard considering the high-range attacks.
+
+SOUNDTRACKS TAKEN:-
+   => Level BGM: Mario Kart 64 (Koopa's Castle).
+   => Boss BGM: Mario & Luigi - Dream Team (Bowser Battle).
+
+BACKGROUND USED: New Super Mario Bros.: Castle BG.
+EDITOR: Mario Worker Remake v3.0 (July 2019).
+SETTINGS: Custom BG, Custom Musics, Rain-Effects etc...
+
+===============================================================================================

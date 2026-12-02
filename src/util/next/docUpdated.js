@@ -125,6 +125,7 @@ export async function getEngineDocLastUpdated() {
 const CATALOG_FILES = {
   mfGames: ["public/data/list-mf.yaml"],
   mwLevels: ["public/data/list-mw.yaml"],
+  mwrLevels: ["public/data/list-mwr-db.yaml", "public/data/list-mwr-other.yaml"],
   assets: ["public/data/list-assets.yaml"],
   softendo: ["public/data/list-softendo.yaml"],
 };

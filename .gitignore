@@ -18,3 +18,8 @@ scripts/capture-game-screenshot.py
 scripts/fetch-mw-levels.py
 /.docs
 .workbuddy-ai/*
+.screenshots
+
+# MWDB 抓取脚本与原始数据仅供一次性自动化使用，不进版本控制。
+# 目录页的数据源是 public/data/list-mwr-db.yaml 与 public/data/mwr-levels/，由人工维护。
+mwdb-catalog/

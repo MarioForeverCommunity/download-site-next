@@ -1,0 +1,19 @@
+Thanks for installing. New updates are coming soon. Have fun!
+
+------- For Scenario Work-------
+
+Bowsers Castle.mfel will be put in a file called "level"
+
+Bowsers Castle (Level 2) .mfel will be put in a file called "level"
+
+Bowsers Castle (Level 3) .mfel will be put in a file called "level"
+
+Bowsers Castle (Final) .mfel will be put in a file called "level"
+
+Bowsers Castle.mfem will be put in a file called "maps"
+
+Bowsers Castle Uptade! 1.2.mfsc will be put in a file called "scenerios"
+
+---------------------------------------
+
+If these are not done, the scenario will most likely be shown complete.

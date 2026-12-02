@@ -1,0 +1,6 @@
+First, I thank you for downloading my Level 2. And 1 also if you have downloaded.
+
+
+Unfortunately, the "Level 2" has lag. And also my level is a bit short, 
+because everything in it after X position 12800 is all automatically 
+erased during level test or phase saving.

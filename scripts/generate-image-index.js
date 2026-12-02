@@ -191,13 +191,26 @@ function generateImageIndex() {
   // Softendo uses direct image files, not subdirectories
   const softendoImages = getImageFiles(softendoDir);
 
+  // MWR（Mario Worker Database）与 MW 关卡同一套约定：一个作品一个文件夹，
+  // 里面放截图与 description.md。目录名同样由 sanitizeName(作品名) 推导。
+  // MWR 由两个文件组成：MWDB 镜像与其它来源。图片索引只关心「作品名 + 作者」，
+  // 因此按同一顺序合并即可，与页面的合并顺序保持一致。
+  const mwrList = [
+    ...loadYamlList('list-mwr-db.yaml'),
+    ...loadYamlList('list-mwr-other.yaml'),
+  ];
+  const mwrLevelsDir = join(imagesDir, 'mwr-levels');
+  const mwrSubdirs = getSubdirectoriesWithImages(mwrLevelsDir);
+
   const mfMapping = buildGameImageMapping(mfList, mfSubdirs, mfGamesDir);
   const mwMapping = buildGameImageMapping(mwList, mwSubdirs, mwLevelsDir);
+  const mwrMapping = buildGameImageMapping(mwrList, mwrSubdirs, mwrLevelsDir);
   const softendoMapping = buildSoftendoImageMapping(softendoList, {}, softendoImages);
 
   const index = {
     'mf-games': mfMapping,
     'mw-levels': mwMapping,
+    'mwr-levels': mwrMapping,
     'softendo': softendoMapping
   };
 
@@ -212,6 +225,8 @@ function generateImageIndex() {
   console.log(`softendo images: ${softendoImages.length}`);
   console.log(`mf-games mapped games: ${Object.keys(mfMapping).length}`);
   console.log(`mw-levels mapped games: ${Object.keys(mwMapping).length}`);
+  console.log(`mwr-levels subdirs: ${Object.keys(mwrSubdirs).length}`);
+  console.log(`mwr-levels mapped games: ${Object.keys(mwrMapping).length}`);
   console.log(`softendo mapped games: ${Object.keys(softendoMapping).length}`);
 
   const mfUsedDirs = new Set();
@@ -236,6 +251,18 @@ function generateImageIndex() {
   if (mwUnusedDirs.length > 0) {
     console.log(`\nmw-levels unmapped folders (${mwUnusedDirs.length}):`);
     mwUnusedDirs.forEach(d => console.log(`  - ${d}`));
+  }
+
+  const mwrUsedDirs = new Set();
+  for (const infoArray of Object.values(mwrMapping)) {
+    for (const info of infoArray) {
+      mwrUsedDirs.add(unescapeUrlName(info.dirName));
+    }
+  }
+  const mwrUnusedDirs = Object.keys(mwrSubdirs).filter(d => !mwrUsedDirs.has(d));
+  if (mwrUnusedDirs.length > 0) {
+    console.log(`\nmwr-levels unmapped folders (${mwrUnusedDirs.length}):`);
+    mwrUnusedDirs.forEach(d => console.log(`  - ${d}`));
   }
 
   const softendoUsedImages = new Set();

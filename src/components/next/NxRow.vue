@@ -67,7 +67,15 @@ const dateText = computed(() => formatIsoDate(props.record.date));
 // Every tag is shown, not just the first two: the class column is how a visitor
 // decides whether a record is relevant, so truncating it defeats the purpose.
 // `getTagPillColor` also covers the runtime flags, so the card view agrees.
-const tagPills = computed(() => props.record.tags.map((tag) => {
+// Catalogs that let an uploader tick dozens of tags (MWDB) set
+// `tagDisplayLimit`; the row then shows only the highest-ranked few, while the
+// tag filter and the detail drawer still see the full list.
+const showTags = computed(() => {
+  const limit = props.record.tagDisplayLimit;
+  return limit ? props.record.tags.slice(0, limit) : props.record.tags;
+});
+
+const tagPills = computed(() => showTags.value.map((tag) => {
   const colors = getTagPillColor(tag, theme.value === "dark");
   return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
 }));
@@ -132,8 +140,17 @@ const versionText = computed(() => {
   const r = props.record;
   if (r.kind === "softendo") return r.yearLabel || "";
   const raw = r.versionLabel || "";
-  if (r.kind !== "mw" || !raw) return raw;
-  return /^mw\b/i.test(raw) ? raw : "SMWP " + raw;
+  if (!raw) return raw;
+  if (r.kind === "mw") return /^mw\b/i.test(raw) ? raw : "SMWP " + raw;
+  // MWR shows the editor and the version: "MWR v3.0". Named builds
+  // (Android / MCM) are self-describing and are printed verbatim.
+  if (r.kind === "mwr") {
+    const text = String(raw);
+    if (/^[\d.]+$/.test(text)) return `MWR v${text}`;
+    if (/^mwr\b/i.test(text)) return text;
+    return text;
+  }
+  return raw;
 });
 
 const mobileMeta = computed(() => {
@@ -228,7 +245,7 @@ function openLinks(event) {
 
     <div class="nx-cell nx-num">
       <template v-if="record.kind === 'softendo'">{{ record.yearLabel || "—" }}</template>
-      <template v-else>{{ record.versionLabel || "—" }}</template>
+      <template v-else>{{ versionText || "—" }}</template>
     </div>
 
     <div

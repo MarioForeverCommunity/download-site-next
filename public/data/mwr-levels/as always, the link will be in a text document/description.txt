@@ -1,0 +1,5 @@
+Worold2,3,4 link https://disk.yandex.ru/d/HZDaA_ZcXiSH6
+
+maps2,3,4 link https://disk.yandex.ru/d/eY6zIeGiKqNqtA
+
+just unzip the archive and drag and drop all the folders and files to set up the episode itself and you will understand the maps

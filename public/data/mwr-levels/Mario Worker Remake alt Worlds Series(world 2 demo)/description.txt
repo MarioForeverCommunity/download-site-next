@@ -1,0 +1,11 @@
+Thank you for downloading alt worlds demo.
+Curently there are 2 worlds and 2 difficulties(normal and hard),more levels comming soon
+
+Here are the instructions to play (if you haven't known already):
+- Copy all the files and subfolders in each "level," "scenario" or "map" folder to their repective MWR folders (The files in "levels" to <MWR Directory>/levels and so on)
+- You can play the levels in any way you'd like: standalone, scenarios, maps."
+  • If you need some help in loading the scenarios/maps, here's an official guide: https://www.youtube.com/watch?v=y5Th9Mj_JdA
+  
+Credis for project snes developers for music that are used in level alt 1-3 and 2-3,alt 1-3(hard) and 2-3(hard)
+
+Enjoy!

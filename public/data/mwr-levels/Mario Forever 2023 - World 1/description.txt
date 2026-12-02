@@ -1,0 +1,5 @@
+Here is the first world of my new project - Mario Forever 2023! This game will contain 8 (9?) worlds, all with a unique theme and long levels. Currently I am making this in Mario Worker Remake, but when I finish the final world I will begin remaking it in Clickteam Fusion as a standalone game with extra features. The first world contains 5 long levels with unique themes. These levels are a little bit trickier than your usual Super Mario game but are still designed so they can be beatable by most people. If you encountered a glitch or are having trouble with a level, just write a comment down below and I will try my best to answer/fix the issue.
+
+More info can be found in the README file included in the download.
+
+(P.S. there are no checkpoints here, so watch your step or else you may play the same level over and over again :)

@@ -1,0 +1,11 @@
+World 2 here :D
+
+It is my first time using scenario, does it replace maps and levels' folder?
+
+Check for bugs and forgotten to remove tiles (like 2-5 -> the rotated 90 degree stone block is gone... so check for a tile part)
+
+Harder than World 1, but still easy. Just watch out for falling slabs in 2-5.
+
+To tenotelo:
+
+I am glad you like the beginning! :D The worlds will get harder over time and the first ones are very generous of coins and lives. World 3 I hope I can share tomorrow and World 4... in around 4 days (Finish 4-3, and maybe World 4 will have 6 levels too like World 3).

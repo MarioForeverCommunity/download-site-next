@@ -387,6 +387,33 @@ export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
 }
 
 // MW 关卡资源站基础路径
+// MWR 作品在资源站上的目录：https://file.marioforever.net/mario-worker/levels/<作者>/<文件名>
+// 不分中英文（资源站同一套路径），也没有 MW 的「吧友作品 / 合作作品」分层。
+const MWR_LEVEL_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
+
+/**
+ * 构建 MWR 关卡在资源站中的下载链接
+ * @param {string} author - 作者名（资源站的文件夹名）
+ * @param {string} fname - 文件名
+ * @returns {string} 资源站 URL
+ */
+export function getMwrLevelFileUrl(author, fname) {
+  const folder = String(author || "").trim()
+  if (!folder || !fname) return null
+  return `${MWR_LEVEL_BASE_PATH}${encodeURIComponent(folder)}/${encodeURIComponent(fname)}`
+}
+
+/**
+ * 构建 MWR 作者在资源站中的目录链接
+ * @param {string} author - 作者名（资源站的文件夹名）
+ * @returns {string} 资源站目录 URL
+ */
+export function getMwrAuthorFolderUrl(author) {
+  const folder = String(author || "").trim()
+  if (!folder) return null
+  return `${MWR_LEVEL_BASE_PATH}${encodeURIComponent(folder)}/`
+}
+
 const MW_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario Worker/"
 const SMWP_BASE_PATH = "https://file.marioforever.net/smwp/"
 const SMWP_MW44_URL = "https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载"

@@ -1,0 +1,1 @@
+brief instructions for newbies 1 unpack all folders and files into the game levels folder if you want to use the background in your levels then save the folder and set it approximately w1-1 it depends on how you set your level create a map to these levels before completing

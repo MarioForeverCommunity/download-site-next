@@ -40,6 +40,7 @@ import {
   faRightLeft,
   faRotateLeft,
   faShareNodes,
+  faShapes,
   faShuffle,
   faSort,
   faSun,
@@ -90,6 +91,7 @@ export const ICONS = {
   calendar: faCalendarDays,
   history: faClockRotateLeft,
   hammer: faHammer,
+  shapes: faShapes,
   mail: faEnvelope,
   share: faShareNodes,
   // legacy-only entries

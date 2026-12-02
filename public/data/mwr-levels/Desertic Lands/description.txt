@@ -1,0 +1,7 @@
+Get ready to play the longest desert level!
+
+-Custom tiles and sceneries
+
+-Custom music and background
+
+  Unfortunantely, due to the big number of objects the level will be kinda slow

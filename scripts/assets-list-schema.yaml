@@ -1,0 +1,178 @@
+---
+$schema: 'http://json-schema.org/draft-06/schema#'
+type: array
+items:
+  $ref: '#/definitions/AssetElement'
+definitions:
+  AssetElement:
+    type: object
+    additionalProperties: false
+    properties:
+      name:
+        type: string
+      name_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      alias:
+        $ref: '#/definitions/Alias'
+      author:
+        $ref: '#/definitions/Author'
+      author_alt:
+        $ref: '#/definitions/Author'
+      type:
+        type: string
+        enum:
+          - engine
+          - addon
+          - sprite
+          - effect
+          - tool
+          - mwtool
+      description:
+        anyOf:
+          - type: 'null'
+          - type: string
+      description_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      image:
+        anyOf:
+          - type: 'null'
+          - type: string
+      source_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      source_url_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      download_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      download_url_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      code:
+        anyOf:
+          - type: 'null'
+          - type: string
+      code_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      repo:
+        anyOf:
+          - type: 'null'
+          - type: string
+      ver:
+        anyOf:
+          - type: 'null'
+          - type: string
+      date:
+        type: string
+        format: date
+      file_name:
+        $ref: '#/definitions/FileName'
+      path:
+        anyOf:
+          - type: 'null'
+          - type: string
+      path_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      variants:
+        anyOf:
+          - type: 'null'
+          - type: array
+            items:
+              $ref: '#/definitions/VariantElement'
+    required:
+      - name
+      - author
+      - type
+    # 多版本资源只在 variants 内写日期，单版本资源在条目级写 date
+    anyOf:
+      - required:
+          - date
+      - required:
+          - variants
+    title: AssetElement
+  VariantElement:
+    type: object
+    patternProperties:
+      "^.*$":
+        $ref: '#/definitions/Variant'
+    required: []
+    title: VariantElement
+  Variant:
+    type: object
+    additionalProperties: false
+    properties:
+      variant_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      ver:
+        anyOf:
+          - type: 'null'
+          - type: string
+      date:
+        type: string
+        format: date
+      file_name:
+        $ref: '#/definitions/FileName'
+      # 变体可覆盖条目级的链接与提取码，未写时继承条目级
+      source_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      source_url_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      download_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      download_url_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+      code:
+        anyOf:
+          - type: 'null'
+          - type: string
+      code_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+    title: Variant
+  Alias:
+    anyOf:
+      - type: 'null'
+      - type: array
+        items:
+          type: string
+    title: Alias
+  Author:
+    anyOf:
+      - type: 'null'
+      - type: string
+      - type: array
+        items:
+          type: string
+    title: Author
+  FileName:
+    anyOf:
+      - type: 'null'
+      - type: string
+      - type: array
+        items:
+          type: string
+    title: FileName

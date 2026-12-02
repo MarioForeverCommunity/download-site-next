@@ -9,6 +9,9 @@
 //    meant for the mainland audience (a QQ group, a Bilibili account) and is
 //    dropped from the Traditional Chinese interface. The legacy header has no
 //    Traditional Chinese UI, so it ignores the field.
+//  - `show_legacy: false` — the mirror image of `show_new`: the page exists only
+//    in the redesigned UI (the MWR catalog, About) because the legacy design's
+//    page set is frozen, so `HeaderNav` drops it. Handled in HeaderNav, not here.
 //  - `show_zh` / `show_en` — which of the site's written languages the entry
 //    belongs to. `contentLang` is the language the *page* presents, not the
 //    interface language: a Chinese-only catalog opened by an English visitor

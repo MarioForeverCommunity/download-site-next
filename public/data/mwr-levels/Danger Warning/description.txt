@@ -1,0 +1,1 @@
+When the level is started, a spike ceil will fall at start. So, RUN!!!

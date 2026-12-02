@@ -323,7 +323,7 @@ export function hasLogoImageSync(game, category = 'mf-games') {
 
 export function getDescriptionSync(game, category, lan) {
   if (!game || !imageIndex) return null;
-  if (category !== 'mf-games' && category !== 'mw-levels') return null;
+  if (category !== 'mf-games' && category !== 'mw-levels' && category !== 'mwr-levels') return null;
 
   const gameInfo = findGameInfo(game, category);
   if (!gameInfo || !gameInfo.descriptions || gameInfo.descriptions.length === 0) return null;

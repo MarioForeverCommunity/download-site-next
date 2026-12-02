@@ -1,0 +1,1 @@
+world 500 -1,500-2, 500-3 and 500-4 including castle

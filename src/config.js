@@ -213,14 +213,31 @@ export const navTop = [
     "link" : "./mw-levels.html",
     "option" : "MW 作品目录",
     "option_zh_new": "Mario Worker 作品目录",
-    "option_zh_hant" : "Mario Worker 作品目錄",
-    "option_alt" : "MW Level Downloads",
-    "option_pl" : "Katalog poziomów MW",
+    "option_zh_hant" : "MW 1.1 & SMWP 作品目錄",
+    "option_alt" : "MW 1.1 & SMWP Catalog",
+    "option_pl" : "Katalog poziomów MW 1.1",
     "title" : "Mario Worker 关卡作品目录",
-    "title_zh_hant" : "Mario Worker 關卡作品目錄",
-    "title_alt" : "Mario Worker Levels Catalog",
-    "title_pl" : "Katalog poziomów Mario Worker",
+    "title_zh_hant" : "Mario Worker 1.1 與 Super Mario Worker Project 關卡作品目錄",
+    "title_alt" : "Mario Worker 1.1 & Super Mario Worker Project Levels Catalog",
+    "title_pl" : "Katalog poziomów Mario Worker 1.1 & Super Mario Worker Project",
     "show_en" : false
+  },
+  {
+    "id" : "mwr-levels",
+    "link" : "./mwr-levels.html",
+    "option" : "MW Remake 作品目录",
+    "option_zh_new" : "MW Remake 作品目录",
+    "option_zh_hant" : "MW Remake 作品目錄",
+    "option_alt" : "MW Remake Catalog",
+    "option_pl" : "Katalog poziomów MWR",
+    "title" : "Mario Worker Remake 作品目录",
+    "title_zh_hant" : "Mario Worker Remake 作品目錄",
+    "title_alt" : "Mario Worker Remake Levels Catalog",
+    "title_pl" : "Katalog poziomów Mario Worker Remake",
+    // 本目录只存在于新版界面（旧版没有对应页面），旧版导航不显示入口。
+    // 直接访问 mwr-levels.html 时按 about.html 的做法强制启动新版。
+    "show_legacy" : false,
+    "show_en" : true
   },
   {
     "id" : "assets",
@@ -403,6 +420,10 @@ export const downloadName = [
     "desc_en" : "Dropbox"
   },
   {
+    "domain" : /(app\.)?box\.com/,
+    "desc_en" : "Box"
+  },
+  {
     "domain" : "sendspace.com",
     "desc_en" : "Sendspace"
   },
@@ -428,8 +449,16 @@ export const downloadName = [
     "desc_en" : "Game Jolt"
   },
   {
-    "domain" : "yadi.sk",
+    "domain" : /yadi\.sk|disk\.yandex\.(ru|com)/,
     "desc_en" : "Yandex"
+  },
+  {
+    "domain" : "docs.google.com",
+    "desc_en" : "Google Drive"
+  },
+  {
+    "domain" : /cloud\.mail\.ru/,
+    "desc_en" : "Mail.ru Cloud"
   },
   {
     "domain" : /123(pan|\d{3})\.(com|cn)/,

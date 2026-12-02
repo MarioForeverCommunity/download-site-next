@@ -1,0 +1,21 @@
+This world tries to imitate the classical style of the original Mario Forever. This world has five levels (4-1 to 4-5) and a playable ending scene (4-6). This world marks the end of Mario's mission to save Princess Peach and the Mushroom Kingdom.
+
+WORLD 4-1: The Sky Ride
+
+Part of this overworld level is reminiscent of WORLD 5-2 in the original game, where Mario stands on a moving platform while crossing obstacles.
+
+WORLD 4-2: A Snowy Adventure
+
+The weather has been cold, and ice starts accumulating on the ground. Once reaching an ice bridge, Mario must watch his steps while crossing the slippery bridge. Mario must also learn to control his Fire Flower power-up by not hitting the ice cubes, or else he may slip to the bottom.
+
+WORLD 4-3: The Ugly Fortress
+
+This is a hellish level where Mario enters a dark castle, reminiscent of WORLD 3-4 in the original game. Mario must be careful of spikes and falling bricks in the castle. This level also marks the change in the mood of the game.
+
+WORLD 4-4: Crossing The Border
+
+This tank level is perhaps one of the most challenging levels I have created so far. After Mario exits the castle, tanks are already approaching Mario. Mario must avoid spinning projectiles, Bullet Bills, and fire blasts while crossing the fast-moving tanks.
+
+WORLD 4-5: The Haunted Mansion
+
+Mario enters Bowser's castle, where Princess Peach is imprisoned. The castle turns out to be a ghost house, and Mario must avoid the Boos while on his way to Bowser's room. After defeating Bowser, Mario has to find and free the princess to restore the Mushroom Kingdom.

@@ -34,10 +34,16 @@ const props = defineProps({
 const isWorkerMark = computed(() => props.kind === "mw"
   || (props.kind === "asset" && props.assetType === "mwtool"));
 
+// MWR (Mario Worker Remake) records are a different product from both Mario
+// Forever and classic Mario Worker, and many MWDB uploads ship no screenshot;
+// they get their own mark so the tile does not read as the wrong game.
+const isRemakeMark = computed(() => props.kind === "mwr");
+
 // Two brand marks ship with the site: the Chinese logo and the international
 // one. Simplified Chinese uses the Chinese mark; Traditional Chinese uses the
 // international one, like English and Polish.
 const src = computed(() => {
+  if (isRemakeMark.value) return "./images/mwremake.png";
   if (isWorkerMark.value) return "./images/marioworker.png";
   if (localeNeedsConversion(props.locale)) return "./images/logo2_hd.png";
   return dataLangOf(props.locale) === "zh" ? "./images/logo_hd.png" : "./images/logo2_hd.png";
@@ -47,7 +53,7 @@ const src = computed(() => {
 <template>
   <div
     class="nx-logo-ph"
-    :class="[`is-${variant}`, { 'is-mw': isWorkerMark }]"
+    :class="[`is-${variant}`, { 'is-mw': isWorkerMark, 'is-mwr': isRemakeMark }]"
   >
     <img
       :src="src"
@@ -97,5 +103,14 @@ const src = computed(() => {
 
   .nx-logo-ph.is-mw.is-cover img {
     width: 80%;
+  }
+
+  /* The Remake mark is a wide wordmark as well. */
+  .nx-logo-ph.is-mwr.is-thumb img {
+    width: 90%;
+  }
+
+  .nx-logo-ph.is-mwr.is-cover img {
+    width: 78%;
   }
 </style>

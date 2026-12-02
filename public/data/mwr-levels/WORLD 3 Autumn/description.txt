@@ -1,0 +1,19 @@
+This world tries to imitate the classical style of the original Mario Forever. This world has four levels (3-1 to 3-4).
+
+WORLD 3-1: The Piranha Plant Season
+
+This level is a classical overworld reminiscent of WORLD 6-3 in the original game.
+
+WORLD 3-2: In The Cave
+
+As you might have guessed, this level is a classical underground world.
+
+WORLD 3-3: Lakitu's Attack
+
+A combination of speedrun and Lakitu levels: Mario must reach the finish line as fast as possible while dodging Lakitu's falling Spinies.
+
+WORLD 3-4 The Fiery Chamber
+
+The battle against Bowser is quite different from usual this time. Mario must get ready for Bowser's new battle style.
+
+The final world, WORLD 4: Winter, will be released tentatively on 26 May 2021.

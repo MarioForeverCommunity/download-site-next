@@ -1,0 +1,3 @@
+World 2 contains 6 autumn themed levels
+
+Extract the zip, add the levels to your level folder, and enjoy!

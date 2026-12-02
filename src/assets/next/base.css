@@ -538,9 +538,14 @@ body.nx-body select:focus-visible {
 
 /* The rail drawer's scrim only exists on phones. It sits below the rail (z 90)
    but above the page, so the rail stays clickable while the content behind is
-   dimmed and inert. */
+   dimmed and inert. Its opacity can follow a drag on the rail (see NxShell);
+   `.nx-fade-*` below still wins while the scrim is entering or leaving. */
 .nx-rail-scrim {
   display: none;
+  opacity: var(--nx-rail-scrim-opacity, 1);
+  /* Only the release needs smoothing: a drag that snaps back returns the dim to
+     full instead of jumping there. `rail-dragging` removes it again. */
+  transition: opacity 0.2s ease;
 }
 
 /* ── topbar: page title + two searches + actions ──────────── */
@@ -3781,10 +3786,35 @@ html .nx-doc .carousel .carousel__next {
     /* Clear the home indicator / bottom browser bar so the rail footer is not
        the part that ends up underneath it. */
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    /* Leaving horizontal touch gestures to the shell lets a left swipe drag the
+       drawer with the finger; vertical panning still scrolls the rail. */
+    touch-action: pan-y;
   }
 
   .nx-root.rail-open .nx-rail {
-    transform: translateX(0);
+    /* A left swipe sets --nx-rail-drag so the drawer tracks the finger; without
+       a gesture the variable is absent and the panel sits flush at 0. */
+    transform: translateX(var(--nx-rail-drag, 0px));
+  }
+
+  /* The finger, not the transition curve, drives the panel while it is being
+     dragged; text selection and native link dragging are suppressed at once. */
+  .nx-root.rail-dragging .nx-rail {
+    transition: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* The scrim has to track the finger without a lag of its own. */
+  .nx-root.rail-dragging .nx-rail-scrim {
+    transition: none;
+  }
+
+  /* Grabbing the drawer with a mouse must not start the browser's own link or
+     image drag in place of the swipe. */
+  .nx-rail a,
+  .nx-rail img {
+    -webkit-user-drag: none;
   }
 
 

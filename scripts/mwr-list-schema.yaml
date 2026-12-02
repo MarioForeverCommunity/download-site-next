@@ -1,0 +1,58 @@
+$schema: 'http://json-schema.org/draft-06/schema#'
+type: array
+items:
+  $ref: '#/definitions/LevelElement'
+definitions:
+  LevelElement:
+    type: object
+    additionalProperties: false
+    properties:
+      id:
+        type: integer
+      game:
+        type: string
+      author:
+        type: string
+      date:
+        type: string
+        format: date
+      tags:
+        anyOf:
+          - type: 'null'
+          - type: array
+            items:
+              type: string
+      type:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
+      mwr_ver:
+        anyOf:
+          - type: 'null'
+          - type: string
+      # 单个文件写字符串；分卷 / 多文件（如 part1.rar + part2.rar）写列表，
+      # 与 list-mw.yaml 的 file_name 用法一致。
+      file_name:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
+      download_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      source_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+    required:
+      - id
+      - game
+      - author
+      - date
+    title: LevelElement

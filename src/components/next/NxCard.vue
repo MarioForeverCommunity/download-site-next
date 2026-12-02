@@ -32,7 +32,14 @@ const theme = getTheme();
 
 const metaDate = computed(() => formatIsoDate(props.record.date));
 
-const decoratedTags = computed(() => props.record.tags.map((tag) => {
+// Same cap as the list row: `tagDisplayLimit` keeps a card readable when the
+// source site allows dozens of tags per upload.
+const visibleTags = computed(() => {
+  const limit = props.record.tagDisplayLimit;
+  return limit ? props.record.tags.slice(0, limit) : props.record.tags;
+});
+
+const decoratedTags = computed(() => visibleTags.value.map((tag) => {
   const colors = getTagPillColor(tag, theme.value === "dark");
   return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
 }));
@@ -82,6 +89,13 @@ const versionText = computed(() => {
     if (!raw) return "";
     // Values already naming the editor are left as written.
     return /^mw\b/i.test(raw) ? raw : "SMWP " + raw;
+  }
+  if (r.kind === "mwr") {
+    const raw = r.versionLabel || "";
+    if (!raw) return "";
+    // "MWR v3.0" for numeric builds; named builds (Android / MCM) as written.
+    if (/^[\d.]+$/.test(raw)) return `MWR v${raw}`;
+    return raw;
   }
   // `expandedFrom` is only set on rows produced by expandMfRecord, i.e. when the
   // "list every version separately" option is on.

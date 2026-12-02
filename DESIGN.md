@@ -48,17 +48,18 @@ URL 参数可直接指定，写入浏览器本地存储（`design` 键）后不�
 
 - **底色区分**：左导航 `#f5f4f1`、筛选面板 `#faf9f7`、主区域纯白。
 - **顶栏**：页面标题 + 双搜索 + 动作区，整条 sticky。动作区顺序为说明（页面有文档时）→ 语言 → 深色模式 → 全局设置（四点图标）。侧栏按钮按断点切换：桌面端切换完整侧栏 / 图标栏，移动端打开 / 关闭抽屉。
-- **语言菜单**：选项由页面实际拥有的 Markdown 文件决定：说明文档统一放在 `src/markdown/<locale>/<page>.md`（目录名即 locale），`util/next/docFiles.js` 的 `discoverDocs()` 用 `import.meta.glob("markdown/*/<page>.md")` 按目录收集语言，页面把语言码发布到外壳，**只有一个语言时菜单隐藏**。因此 MW 关卡 / 创作资源只有简体（不显示菜单），引擎页与 MW 资源页目前是 English / Polski / 繁體中文，其余文档页是四种语言；以后在某个语言目录里新增 `<page>.md` 即自动出现在页面和菜单里，无需改逻辑。菜单按语言代号排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称。繁体中文的界面文案、站点名与站点说明正文都由 `*_zh_hant` 字段 / `markdown/zh-hant/<page>.md` 提供；`opencc-js` 用于更新履历、MF 作品标题 / 作者名 / 版本号显示文字 / 描述（YAML 与作品级 Markdown）、Assets 的作品名 / 描述 / 作者名 / 变体名 / 版本号（按需加载），身份字段（`verKey`、作者文件夹 URL）保持原文；Assets 下载按钮的「社群資源網站」来自 i18n 而非转换器；仅 MF 目录的搜索索引在繁中下追加繁体变体（原简体值保留，两种字形都可搜），其它目录既不转换也不加载字典。
+- **语言菜单**：选项由页面实际拥有的 Markdown 文件决定：说明文档统一放在 `src/markdown/<locale>/<page>.md`（目录名即 locale），`util/next/docFiles.js` 的 `discoverDocs()` 用 `import.meta.glob("markdown/*/<page>.md")` 按目录收集语言，页面把语言码发布到外壳，**只有一个语言时菜单隐藏**。因此 MW 关卡 / 创作资源只有简体（不显示菜单），MWR 目录提供简体 / 繁體 / English / Polski 四种，引擎页与 MW 资源页目前是 English / Polski / 繁體中文，其余文档页是四种语言；以后在某个语言目录里新增 `<page>.md` 即自动出现在页面和菜单里，无需改逻辑。菜单按语言代号排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称。繁体中文的界面文案、站点名与站点说明正文都由 `*_zh_hant` 字段 / `markdown/zh-hant/<page>.md` 提供；`opencc-js` 用于更新履历、MF 作品标题 / 作者名 / 版本号显示文字 / 描述（YAML 与作品级 Markdown）、Assets 的作品名 / 描述 / 作者名 / 变体名 / 版本号（按需加载），身份字段（`verKey`、作者文件夹 URL）保持原文；Assets 下载按钮的「社群資源網站」来自 i18n 而非转换器；仅 MF 目录的搜索索引在繁中下追加繁体变体（原简体值保留，两种字形都可搜），其它目录既不转换也不加载字典。
 - **左栏**：目录、站外链接，以及页脚（更新履历、源码、状态、版本号、构建时间与提交）。条目的显隐由 `config.js` 的 `show_zh` / `show_en` / `show_new` / `show_zh_hant` 控制（规则见 `util/next/entryVisibility.js`）；繁中界面的站内目录与英文 / 波兰语显示同一组页面，站外链接仍按中文规则显示（并隐去 `show_zh_hant: false` 的大陆专属入口），标签可逐语言用 `name_zh_hant_new` 覆盖。桌面端 244px，861–1024px 收为 208px；桌面端顶栏最左侧的侧边栏按钮（与移动端相同的 `menu` 图标）可将左栏切换为 64px 的**图标导航栏**：保留带图标的站内导航（含关于、履历、源码与状态），并增加 Links 图标按钮弹出外链菜单；菜单图标居中为 18px，标签以提示和无障碍名称保留；站点 Logo、无图标的站外链接、页脚和底部分割线隐藏。展开态仍直接显示 Links 列表，移动端完整抽屉不受影响。再次点击恢复完整侧栏，状态写入 localStorage `railCollapsed`；861px 及以下仍是菜单按钮展开的完整抽屉，桌面图标栏状态不影响移动端。视口由移动端跨入桌面端时，抽屉自动关闭并释放滚动锁 / 返回键守卫；左栏与主区域共用两列网格，断点切换时占位列从 0 平滑过渡到当前桌面断点的侧栏宽度，主区域同步一次性让位，不再先按 244px 侧栏重排、再扩展到 208px 侧栏对应的宽度。
 - **双搜索**：第一个匹配标题 / 别名 / 文件名，第二个只匹配作者，互不干扰。Softendo 目录没有真实作者，隐藏第二个搜索框（`showAuthorSearch: false`）。
-- **筛选常驻**：地区、平台 / 制作软件、MW 版本等均为**多选**（同一组内为「或」关系）；MW 版本以胶囊形式呈现。每组标题右侧有折叠箭头（`chevronDown`，收起时旋转为 `chevronRight` 方向），点击标题行即可折叠该组；折叠状态只存在于当前页面，不写入 localStorage，也不影响「重置」按钮的显隐。
+- **筛选常驻**：地区、平台 / 制作软件、MW 版本等均为**多选**（同一组内为「或」关系）；MW 版本以胶囊形式呈现。MWR 目录的版本组标题是「MWR 版本」，胶囊值为 `v3.0` / `v2.5` / `v2.0` 加两个命名版本 `MCM` / `Android`（命名版本不加 `v`）；作品类型组是「单关 / 多关 / 地图」加「未指定」。每组标题右侧有折叠箭头（`chevronDown`，收起时旋转为 `chevronRight` 方向），点击标题行即可折叠该组；折叠状态只存在于当前页面，不写入 localStorage，也不影响「重置」按钮的显隐。
 - **标签三态**：OR（主题色，含任一）→ AND（绿，`+`，含全部）→ NOT（红，`−`，排除）；颜色与符号双重编码，灰阶下仍可辨。
 - **发布时间筛选**：「年份」多选与「日期区间」二选一；日期区间可精确到日（含起止），并提供今年 / 去年 / 近 30 天快捷项。Softendo 页不显示该筛选（其条目只有年份区间，无发布日期）。
 - **密度**：列表固定为紧凑、卡片固定为舒适，不再提供手动切换——密度由当前视图决定（`Theme.js` 的 `setViewDensity`）。
 - **分页**：结果下方显示分页；每页条数在全局设置中选择 25 / 50 / 100 / 200 或全部显示（localStorage `pageSize`，新旧版共用，列表与卡片共用）。筛选、搜索或排序变化回到第一页；通过分享链接或「随机游戏」打开的记录会自动翻到其所在页。当前页码写入 URL（`?page=`，第 1 页时省略），刷新或复制链接后回到同一页。
 - **详情抽屉**：可逐条对比、含标题图 + showcase 轮播（单张全宽、分页在轨道下方、多图每 3 秒自动播放）、版本切换（`current` 缺失时按日期最新标注「最新」）、提取码一键复制、右上角分享按钮（复制目录内直达链接）、`?id=` 直达链接。
+- **MWR 详情抽屉的差异**：信息区用「MW 版本」标签显示 `MWR v3.0` / `MW Android` / `Mario Constructor Master`，日期行标签为「发布日期」（不是「更新日期」）；「版本与下载」不重复版本号，也不显示日期，只列文件名 + 文件大小，文件名按名称去重（同一文件既有资源站链接又有网盘链接时只出现一次）；下载区先给资源站按钮（primary），再给原始 MWDB / 网盘按钮；作者一行的「浏览作者资源站目录」指向资源站上该作者的 MWR 目录。底部「运行环境」写明所需编辑器并提供对应下载按钮：3.0 → MWR 3.03；2.5 / 2.0 显示「（MFR v3.7 附带）/（MFR v3.1 附带）」并链到 MF Remake (PAL) 对应版本；Android / MCM 分别链接各自官方发布。
 - **文档页**：容器不限宽（仅正文行宽控制在约 78 字符，尾注不受限），嵌入的作品条目支持**原地展开详情**，卡片在同一容器内按 1/2/3 列并排，轮播与 title 截图完整保留。轮播轨道高度固定取第一张截图的比例（切换图片不改变高度）；条目卡片的轮播最高 480px，容器宽度不足时整图按比例缩小而不裁切。文档页不显示搜索框与「目录说明」按钮。首页说明按界面语言分别提供简体 / 繁體 / English / Polski 四份 Markdown，MW 资源页与引擎页各提供 English / Polski / 繁體中文三份，Softendo 目录说明提供四份；MF 目录页用 glob 自动发现 `mf-games-<locale>.md`，新增文件即生效、缺文件回退简体 / 英文。「最后更新」按各自文件单独检测并由页面传给文档（旧版引擎页同样在页面内取英文文档的提交时间）。
-- **列表列**：作品（约 400px，含 variant 名）→ 作者 → 版本 → 日期 → 分类（全部标签换行显示）→ 动作（下载 / 发布页 / 源码 / Wiki / 主页，固定最右）。
+- **列表列**：作品（约 400px，含 variant 名）→ 作者 → 版本 → 日期 → 分类（全部标签换行显示）→ 动作（下载 / 发布页 / 源码 / Wiki / 主页，固定最右）。MWR 目录的版本列标题复用 MW 的「MW 版本」文案，值形如 `MWR v3.0`（数字版本才加 `MWR v`），命名版本显示为 `MW Android` / `Mario Constructor Master`。
 - **创作资源**：默认每个 variant 单独成行，不提供合并选项；同名变体各自成记录，可分别打开。
 - **强调色**：沿用旧版品牌蓝 `#008cff`；实心按钮使用同色系深一档（`#0068c4`）以保证白字达到 WCAG AA；深色主题提亮为 `#4da3ff`。
 - **移动端吸顶**：顶栏与结果栏在页面滚动时保持可见，结果栏紧贴顶栏下方、互不重叠。
@@ -83,6 +84,7 @@ src/boot/next.js                 新版启动：base.css、主题、文档组件
 src/boot/NxApp.vue               SPA 根组件：常驻外壳 + 内容区过渡
 src/util/next/router.js          前端软路由（pushState / popstate / 链接拦截）
 src/util/next/shellStore.js      页面 → 外壳的配置发布（标题 / 语言 / 说明 / 搜索模型）
+src/util/useMwrList.js           MWR 目录数据源：合并 list-mwr-db.yaml + list-mwr-other.yaml
 src/util/next/records.js         统一记录模型（与旧版页面、API 脚本规则一致）
 src/util/next/useNamedRecord.js  文档页按名称解析单条记录
 src/util/next/docComponents.js   Markdown 条目组件 → 新版预览组件的映射
@@ -106,12 +108,12 @@ src/components/next/             外壳 NxShell、筛选 NxFilterPane、结果 N
                                  目录说明 NxDocDrawer / NxDocPanels、文档条目 NxEntry*、
                                  原版表格 NxMfTable、占位图 NxLogoPlaceholder、
                                  图标 NxIcon（读取 iconMap.js，size 为显式像素）
-src/pages/next/<page>/           8 个页面的新版实现（只渲染内容，不再包裹外壳）
+src/pages/next/<page>/           9 个页面的新版实现（只渲染内容，不再包裹外壳）
 ```
 
 ### 新版是单页应用
 
-8 个入口 HTML（`index`、`mf-games`、`mw-levels`、`assets`、`engines`、`mario-worker`、`softendo`、`about`）各自挂载同一个 `NxApp`，它常驻渲染 `NxShell`（导航栏 + 顶栏 + 抽屉），只有顶栏以下的内容区随路由切换：
+9 个入口 HTML（`index`、`mf-games`、`mw-levels`、`mwr-levels`、`assets`、`engines`、`mario-worker`、`softendo`、`about`）各自挂载同一个 `NxApp`，它常驻渲染 `NxShell`（导航栏 + 顶栏 + 抽屉），只有顶栏以下的内容区随路由切换：
 
 - **路由**：`router.js` 拦截站内指向已知入口的 `<a>`，用 `history.pushState` 更新 URL 并切换页面组件；`popstate` 处理前进/后退。外链、`target`、`download`、修饰键点击和同文档锚点一律交给浏览器。
 - **页面 → 外壳**：页面不再渲染 `NxShell`，而是在 `watchEffect` 里调用 `publishShell()` 发布 `pageId / title / locale / doc / search / showAuthorSearch / showRandom`。发布时会先重置为默认值，因此文档页不会残留上一页的搜索框或「目录说明」按钮。语言切换由 `publishShellHandlers({ changeLocale })` 交回页面处理（页面调用 `applyLocale` 并重建记录）。
@@ -174,6 +176,7 @@ src/pages/next/<page>/           8 个页面的新版实现（只渲染内容，
 12. 分享 / 直达链接：从详情抽屉复制链接，新标签页打开后展开同一条记录；版本行复制的链接选中对应版本
 13. 回到顶部：滚动后出现，抽屉或遮罩打开时隐藏
 14. 浏览器标题为「页面名称 | 站点名称」，中英文后缀正确
+15. MWR 目录：版本胶囊为 `v3.0` / `v2.5` / `v2.0` / `MCM` / `Android`（命名版本无 `v`），列表版本列为「MW 版本」且值形如 `MWR v3.0`；详情「信息」用「MW 版本」+ `MWR v3.0`、「发布日期」，命名版本为 `MW Android` / `Mario Constructor Master`；「版本与下载」无日期、文件名不重复；资源站按钮与原始网盘按钮并存；「运行环境」对 2.5 / 2.0 显示「MFR vX.Y 附带」并链到 MF Remake 对应版本，Android / MCM 链到各自官方发布
 
 ## 9. 版本与提交
 
