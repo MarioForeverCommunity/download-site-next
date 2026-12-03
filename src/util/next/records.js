@@ -1410,6 +1410,14 @@ function prioritizeMwrTags(tags) {
 export function buildMwrRecords(entries, lan) {
   const duplicateSuffixes = mwrDuplicateSuffixes(entries);
   return entries.map((entry) => {
+    // `author` may be a list, exactly like the MW catalog: a work can be made by
+    // several people. Display joins them; the File Hub folder is the first name
+    // (that is the folder the upload was filed under).
+    const authors = (Array.isArray(entry.author) ? entry.author : (entry.author ? [entry.author] : []))
+      .filter(Boolean)
+      .map((name) => String(name));
+    const authorJoined = authors.join(", ");
+    const primaryAuthor = authors[0] || "";
     const allTags = entry.tags || [];
     // `tags` carries every tag: the tri-state tag filter (useCatalog) builds its
     // pill list by walking each record's tags, so trimming here would hide most
@@ -1421,7 +1429,7 @@ export function buildMwrRecords(entries, lan) {
     // Screenshots and the write-up follow the same folder convention as the MW
     // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and
     // `getDescriptionSync()` resolve them by game name — no per-record paths.
-    const imageProbe = { game: entry.game, author: entry.author };
+    const imageProbe = { game: entry.game, author: primaryAuthor };
     const { image, images } = collectImages(imageProbe, "mwr-levels");
 
     // `file_name` may be a list, like the MW catalog: an upload can be split into
@@ -1446,7 +1454,7 @@ export function buildMwrRecords(entries, lan) {
     fileNames.forEach((fileName, index) => {
       const multi = fileNames.length > 1;
       const suffix = multi ? (displayNames[index] || `#${index + 1}`) : null;
-      const hubUrl = getMwrLevelFileUrl(entry.author, fileName);
+      const hubUrl = getMwrLevelFileUrl(primaryAuthor, fileName);
       if (!hubUrl) return;
       downloads.push({
         label: multi ? `${tr(lan, "download.filehub")} (${suffix})` : tr(lan, "download.filehub"),
@@ -1500,15 +1508,16 @@ export function buildMwrRecords(entries, lan) {
       // source-specific id. A short hash is appended only when the name+author
       // pair actually repeats in this catalog (e.g. two `World 8` uploads by
       // the same author), keeping deep links stable for ordinary entries.
-      id: `mwr::${entry.game}::${entry.author}${duplicateSuffixes.get(entry) || ""}`,
+      id: `mwr::${entry.game}::${authorJoined}${duplicateSuffixes.get(entry) || ""}`,
       kind: "mwr",
       name: entry.game,
       nameZh: entry.game,
       nameAlt: entry.game_alt || null,
-      author: entry.author,
-      authors: [entry.author],
-      displayAuthor: entry.author,
-      authorZh: entry.author,
+      author: authorJoined,
+      authors,
+      displayAuthor: authorJoined,
+      // The File Hub folder / deep-link key uses the first author verbatim.
+      authorZh: primaryAuthor,
       date: toDate(entry.date),
       // `mwr_ver` is the bare version number ("3.0") or a named build
       // (Android / MCM). The row and card read `versionLabel` for their version
@@ -1576,7 +1585,7 @@ export function buildMwrRecords(entries, lan) {
       featured: !!entry.featured,
       titleSearch: [entry.game, entry.game_alt].filter(Boolean),
       fileSearch: entry.file_name ? [entry.file_name] : [],
-      authorSearch: [entry.author],
+      authorSearch: authors,
       raw: entry,
     };
   });

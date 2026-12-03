@@ -228,7 +228,7 @@ src/pages/<entry>/main.js
 | YAML 字段 | API 字段 | 说明 |
 | --- | --- | --- |
 | `id` | `id` | MWDB 上传编号，**仅 `list-mwr-db.yaml` 必需**，`list-mwr-other.yaml` 不写 |
-| `game` / `author` / `date` | `name` / `author` / `date` | 关卡名、作者、发布日期（MWR 的 date 是发布日期，不是更新日期） |
+| `game` / `author` / `date` | `name` / `author` / `date` | 关卡名、作者、发布日期（MWR 的 date 是发布日期，不是更新日期）。`author` 可写**字符串列表**表示合作作品，显示时用「、/ ,」连接，资源站目录与深链取首位作者 |
 | `mwr_ver` | `mwrVer` | 版本：数字（`3.0` / `2.5` / `2.0`）或命名版本（`Android` / `MCM`） |
 | `type` | `type` | `Level` / `Scenario` / `Map`，可写数组（一个包内含多种格式） |
 | `tags` | `tags` | 源站 tag（主题 / 难度 / 风格），不含版本与类型 |

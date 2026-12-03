@@ -11,8 +11,13 @@ definitions:
         type: integer
       game:
         type: string
+      # 单作者写字符串；多作者（合作作品）写字符串列表，与 list-mw.yaml 一致。
       author:
-        type: string
+        anyOf:
+          - type: string
+          - type: array
+            items:
+              type: string
       date:
         type: string
         format: date
