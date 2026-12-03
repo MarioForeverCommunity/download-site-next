@@ -87,6 +87,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/hoax5gaj95t20f0/XXX_Jungle_V1.5.rar/file
   file_name: XXX Jungle V1.5.rar
+- game: Forest Pack 3.0
+  author: Mario1215
+  date: 2026-11-26
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=zyfBU565FD0
+  download_url: https://www.mediafire.com/file/zv4n6eegotdn9w6/Forest_Pack_3.0.zip/file
+  file_name: Forest Pack 3.0.zip
 - game: XXX World Vol.82 V2.0
   author: PB Games
   date: 2026-11-25
@@ -114,6 +122,8 @@
 - game: XXX Lava V5.6
   author: PB Games
   date: 2026-11-22
+  tags:
+  - Lava
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -122,6 +132,8 @@
 - game: XXX Night
   author: PB Games
   date: 2026-11-21
+  tags:
+  - Nightland
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -186,6 +198,8 @@
 - game: XXX Starland V4.4
   author: PB Games
   date: 2026-11-14
+  tags:
+  - Starland
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -218,6 +232,8 @@
 - game: XXX Tower V1.5
   author: PB Games
   date: 2026-11-10
+  tags:
+  - Tower
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -258,6 +274,8 @@
 - game: XXX Desert V2.7
   author: PB Games
   date: 2026-11-06
+  tags:
+  - Desert
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -423,6 +441,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/05rnt98ic1c9cw9/XXX_World_Vol.54_V2.0.rar/file
   file_name: XXX World Vol.54 V2.0.rar
+- game: Yellow Pack
+  author: Mario1215
+  date: 2026-10-19
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=wB93ztaQe_s
+  download_url: https://www.mediafire.com/file/o681cjyf5tn2ple/Yellow_Pack.zip/file
+  file_name: Yellow Pack.zip
 - game: XXX World Vol.53 V2.0
   author: PB Games
   date: 2026-10-18
@@ -831,6 +857,16 @@
   source_url:
   download_url: https://www.mediafire.com/file/7r8bdt2ypkdhwpb/XXX_World_Vol.7_V2.0.rar/file
   file_name: XXX World Vol.7 V2.0.rar
+- game: Sand Pack v1.5
+  author: Mario1215
+  date: 2026-10-19
+  tags:
+  - Desert
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=gCSWrnu8pXg
+  download_url: https://www.mediafire.com/file/hdy62r6xqn6nkqk/Sand_Pack_v1.5.zip/file
+  file_name: Sand Pack v1.5.zip
 - game: XXX World Vol.4 V2.0
   author: PB Games
   date: 2026-08-30
@@ -1509,6 +1545,8 @@
 - game: XXX Snow Space
   author: PB Games
   date: 2022-12-28
+  tags:
+  - Iceland
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -1533,6 +1571,8 @@
 - game: XXX Snow Ruins
   author: PB Games
   date: 2022-12-14
+  tags:
+  - Iceland
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -1669,6 +1709,8 @@
 - game: XXX Snow Tundra
   author: PB Games
   date: 2022-09-15
+  tags:
+  - Iceland
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -1837,6 +1879,8 @@
 - game: XXX Lava Snow
   author: PB Games
   date: 2022-05-25
+  tags:
+  - Lava
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -1915,6 +1959,8 @@
 - game: XXX Lava Worlds
   author: PB Games
   date: 2022-03-15
+  tags:
+  - Lava
   mwr_ver: '3.0'
   type: Level
   source_url:
@@ -1971,6 +2017,8 @@
 - game: XXX Desert Worlds
   author: PB Games
   date: 2022-02-12
+  tags:
+  - Desert
   mwr_ver: '3.0'
   type: Level
   source_url:
