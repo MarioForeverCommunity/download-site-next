@@ -8,8 +8,12 @@ import { getLocale } from "../i18n/index.js";
 // fall back to it. `next` is the redesigned catalog UI. Both are mounted from
 // the same entry HTML files; only the page shell differs.
 //
-// Resolution order: `?design=` URL parameter (persisted, so a shared link opens
-// in the design it was copied from) -> stored choice -> DEFAULT_DESIGN.
+// Resolution order: `?design=` URL parameter (drives the current page, so a
+// shared link opens in the design it was copied from) -> stored choice ->
+// DEFAULT_DESIGN. Only an explicit switch in the UI stores a choice; the legacy
+// design in particular is never persisted from a URL alone, so visitors who
+// merely saw the legacy UI while it was still the default move on to the new
+// design when the default flips.
 //
 // The choice lives in localStorage under the same `design` key, mirroring the
 // theme (`darkMode`, see Theme.js): a cookie would only live for the browser
@@ -82,7 +86,12 @@ function storeDesign(value) {
 function readInitialDesign() {
   const fromUrl = readUrlDesign();
   if (fromUrl) {
-    storeDesign(fromUrl);
+    // Only an explicit switch inside the site writes the preference (see
+    // `setDesign`). Opening a page with `?design=legacy` (a shared link, a
+    // bookmark, or a pre-3.0.0 acceptance run where the legacy UI is still the
+    // default) must not pin the visitor to the legacy design: once the new
+    // design becomes the default, those visitors have to follow it.
+    if (fromUrl === NEXT_DESIGN) storeDesign(fromUrl);
     return fromUrl;
   }
   return readStoredDesign() || DEFAULT_DESIGN;

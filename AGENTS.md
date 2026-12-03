@@ -112,7 +112,7 @@ DESIGN.md                     新版设计的布局、交互与交接说明（�
 
 ### 6.1 设计选择与默认值
 
-- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。URL 参数会写回 localStorage，因此分享出去的链接保持复制时的设计。
+- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。只有用户在新版界面主动点击「切换到经典设计」才把旧版写入 localStorage；`?design=legacy` 只对本次访问生效、不写入存储（否则旧版仍是默认设计时无意访问过旧版的访客，会在新版成为默认后被困在旧版）。`?design=next` 仍写回 localStorage，避免旧版的多页跳转丢失选择。
 - 别名：`new` / `modern` / `beta` → `next`；`old` / `classic` → `legacy`。
 - 默认值：`3.0.0` 正式版发布前为旧版；`3.0.0` 稳定版及之后的版本（含 `3.0.1-beta.x`、`3.1.0-rc.x` 等预发布版）为新版。发版前验收新版需用 `?design=next` 或界面内开关。
 - 切换会整页重载，以重新执行入口 `main.js`；不要改成组件内热切换（两套界面的全局副作用如 `dark-mode.css` 的裸标签样式无法干净交接）。
