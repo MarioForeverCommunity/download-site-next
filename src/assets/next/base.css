@@ -3786,7 +3786,9 @@ html .nx-doc .carousel .carousel__next {
     height: 100dvh;
     z-index: 90;
     transform: translateX(-100%);
-    transition: transform 0.2s ease;
+    /* Dismissing is the quick, decisive move: a tap on the scrim has to feel
+       immediate. Opening keeps the slower, softer curve below. */
+    transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
     box-shadow: var(--nx-shadow-3);
     /* Clear the home indicator / bottom browser bar so the rail footer is not
@@ -3801,6 +3803,7 @@ html .nx-doc .carousel .carousel__next {
     /* A left swipe sets --nx-rail-drag so the drawer tracks the finger; without
        a gesture the variable is absent and the panel sits flush at 0. */
     transform: translateX(var(--nx-rail-drag, 0px));
+    transition: transform 0.2s ease;
   }
 
   /* The finger, not the transition curve, drives the panel while it is being
@@ -3957,6 +3960,9 @@ html .nx-doc .carousel .carousel__next {
   .nx-rail-scrim {
     display: block;
     z-index: 85;
+    /* Dragging the dimmed area pulls the panel with it, so horizontal touch
+       gestures belong to the shell here too; nothing scrolls behind it. */
+    touch-action: pan-y;
   }
 
   /* On a phone the bar sticks beneath the (taller, wrapped) topbar. Its items

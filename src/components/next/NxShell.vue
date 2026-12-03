@@ -365,9 +365,9 @@ function endRailDrag(event) {
   if (!dragged) return;
   railClickBlockedUntil = performance.now() + 350;
   // A quick flick dismisses the drawer even when it has not travelled far; a
-  // slow drag has to pass a third of the panel's width.
+  // slow drag has to pass a quarter of the panel's width.
   const flicked = drag.velocity < -0.5 && offset < -24;
-  if (flicked || offset < -drag.width / 3) railOpen.value = false;
+  if (flicked || offset < -drag.width / 4) railOpen.value = false;
 }
 
 function onRailPointerCancel() {
@@ -404,6 +404,13 @@ function onDocClick(event) {
   // Clicking anywhere outside the topbar's menus closes them; clicking outside
   // the (fixed) rail also collapses it on mobile. Every menu trigger must be
   // excluded, otherwise the click that opens a menu immediately closes it.
+  //
+  // The click released by a drag is the tail of that gesture: a panel that
+  // snapped back must stay open instead of being dismissed by its own swipe.
+  if (performance.now() < railClickBlockedUntil) {
+    railClickBlockedUntil = 0;
+    return;
+  }
   const target = event.target;
   const insideMenu = target.closest && target.closest(".nx-menu, .nx-menu-trigger, .nx-rail-toggle, .nx-rail-links-trigger, .nx-rail-links-menu");
   if (!insideMenu && openMenu.value) closeMenus();
@@ -626,14 +633,16 @@ watch(showChangelog, (open) => {
     :style="railDragStyle"
   >
     <!-- Scrim for the phone-only rail drawer: covers the page, dims it and
-         takes the clicks that would otherwise reach the content behind. -->
+         takes the clicks that would otherwise reach the content behind. A tap
+         dismisses the drawer (the document click handler owns that), and a drag
+         from here pulls the panel with it just like a drag on the rail. -->
     <Transition name="nx-fade">
       <button
         v-if="railOpen"
         type="button"
         class="nx-scrim nx-rail-scrim"
         :aria-label="t('shell.menu')"
-        @click="railOpen = false"
+        @pointerdown="onRailPointerDown"
       />
     </Transition>
 
