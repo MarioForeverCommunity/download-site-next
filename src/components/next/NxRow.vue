@@ -96,6 +96,12 @@ const primaryDownload = computed(() => {
   return downloads.find((item) => !item.invalid) || null;
 });
 
+// One link is one click. When the entry is really several resource-site files
+// (split archives) or also ships a data package, the action opens the detail
+// drawer instead, where every file can be picked — sending the visitor to an
+// arbitrary "first" file hid the rest of the download.
+const downloadChoice = computed(() => props.record.downloadChoice === true && !!primaryDownload.value);
+
 // The release post follows the reader's language: English prefers the alternate
 // post (usually the English-language thread) and Chinese the primary one. Invalid
 // posts are skipped first, so a dead primary falls back to a live alternate (and
@@ -296,8 +302,17 @@ function openLinks(event) {
       v-if="showActions"
       class="nx-row-actions"
     >
+      <button
+        v-if="primaryDownload && downloadChoice"
+        type="button"
+        :title="t('common.download')"
+        :aria-label="t('common.download')"
+        @click.stop="emit('open', record)"
+      >
+        <NxIcon name="download" :size="14" />
+      </button>
       <a
-        v-if="primaryDownload"
+        v-else-if="primaryDownload"
         :href="primaryDownload.url"
         target="_blank"
         rel="noopener"

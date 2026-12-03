@@ -360,6 +360,14 @@ function shortNetdiskLabel(desc) {
   return desc.replace(/\s*\((提取码|密码|Code|已失效|Invalid|暂无法访问|Temporarily Unavailable)[^)]*\)/g, "").trim();
 }
 
+// A catalog row can send the visitor straight to a file only when one file is all
+// there is. A build split into several archives (several `file_name` entries) or
+// one that ships an extra data package cannot be served by a single button, so
+// the row opens the detail drawer instead and lets the visitor pick there.
+function needsDownloadChoice(fileCount, dataPackages) {
+  return fileCount > 1 || dataPackages > 0;
+}
+
 // A download label must not repeat its extraction code: the detail drawer prints
 // the code in its own badge (and copies it on click), so a suffix here showed the
 // same code twice on one button.
@@ -632,6 +640,9 @@ export function buildMfRecords(entries, lan) {
       description,
       downloads: current ? current.downloads : [],
       dataDownloads: current ? current.dataDownloads : [],
+      // See `needsDownloadChoice`: several archives or a data package means the
+      // row's download button opens the drawer instead of one file.
+      downloadChoice: !!current && needsDownloadChoice(current.files.length, current.dataDownloads.length),
       versions,
       links: {
         home: localizedField(entry, "homepage", lan) || null,
@@ -904,6 +915,9 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       description: localizeText(entry.description || "", lan) || null,
       downloads: allDownloads,
       dataDownloads,
+      // Several files (or a data package) cannot be reached with one click: the
+      // row opens the drawer so every file stays available there.
+      downloadChoice: needsDownloadChoice(fileNames.length, dataDownloads.length),
       versions: [{
         verKey: smwpVersion || "",
         label: smwpDisplayVersion,
@@ -1091,6 +1105,8 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     description: localizeText(localizedField(entry, "description", lan) || "", lan) || null,
     downloads,
     dataDownloads: [],
+    // A resource published as several files opens the drawer from the row.
+    downloadChoice: needsDownloadChoice(downloads.filter((item) => item.kind === "filehub").length, 0),
     versions: [{
       verKey: variantKey || (variant.ver || ""),
       label: versionLabel,
@@ -1535,6 +1551,8 @@ export function buildMwrRecords(entries, lan) {
       description: null,
       downloads,
       dataDownloads: [],
+      // Split uploads (part1 / part2 …) open the drawer instead of one of them.
+      downloadChoice: needsDownloadChoice(fileNames.length, 0),
       versions: [{
         verKey: entry.mwr_ver || "",
         label: cleanVersionLabel(entry.mwr_ver) || "",
