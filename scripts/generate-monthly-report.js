@@ -618,7 +618,7 @@ const sections = [
   },
   {
     title: `【${sectionMonth}国外Mario Forever作品】`,
-    note: '由于后续版本更新变化，本月报列出的国外作品社区资源站下载链接可能会在未来出现失效的情况，请访问作品目录站：https://download.marioforever.net/mf-games.html 获取最新链接。',
+    note: '由于后续版本更新变化，本月报列出的国外作品社区资源站下载链接可能会在未来出现失效的情况，请访问作品目录：https://download.marioforever.net/mf-games.html 获取最新链接。',
     blocks: international.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
   },
   {

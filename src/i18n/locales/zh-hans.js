@@ -13,8 +13,8 @@ export default {
   aliases: ["zh", "zh-cn", "zh-sg", "zh-my", "zh-hans", "cn", "chs", "简体", "简体中文"],
   messages: {
     app: {
-      siteName: "Mario Forever 作品目录站",
-      brandText: "作品目录站",
+      siteName: "Mario Forever 社区下载门户",
+      brandText: "下载门户",
       legal: "本站并非 Softendo / Nintendo 官方网站，Mario 及相关版权归 Nintendo 所有。",
     },
     common: {
@@ -408,7 +408,7 @@ export default {
       apiDoc: "完整的字段说明见 API 文档",
       contact: "联系方式",
       contactNote: "若发现数据错误或有作品补充，欢迎通过以上任一方式联系。",
-      footer: "Mario Forever 作品目录站 · 由 Mario Forever 社区维护",
+      footer: "Mario Forever 社区下载门户 · 由 Mario Forever 社区维护",
       endpointIndex: "清单，列出全部端点、记录数与生成时间。",
       endpointMf: "Mario Forever 同人作品。",
       endpointMw: "Super Mario Worker Project 作品。",

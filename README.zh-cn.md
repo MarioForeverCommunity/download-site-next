@@ -1,4 +1,4 @@
-# Mario Forever 作品目录站
+# Mario Forever 社区下载门户
 
 [English](README.md) | **简体中文**
 

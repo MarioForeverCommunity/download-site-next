@@ -165,15 +165,20 @@ function label(item, key) {
   return localizedField(item, key, displayLocale.value) || item[key] || "";
 }
 
-// Redesigned-only names are `<base>_<locale>_new` (`name_zh_hant_new`,
-// `option_zh_new`, …). The suffix order follows the other config fields so a new
-// locale needs no code change: exact locale → content language → English → bare
-// `<base>_new`. Values are authored, not machine-converted.
+// Redesigned-only names follow the field this locale already reads for the same
+// label (`name_zh_hant_new`, `option_zh_new`, `option_alt_new`, …), then fall
+// back to exact locale → content language → English → bare `<base>_new`, so a new
+// locale needs no code change. Values are authored, not machine-converted.
 function newField(item, base, code) {
   const info = localeInfo(code);
   // Config suffixes are snake_case (`zh_hant`), locale codes are `zh-Hant`.
   const suffix = (value) => value.toLowerCase().replace(/-/g, "_");
-  return item[`${base}_${suffix(info.code)}_new`]
+  // English and Polish read the English label through `_alt`, so their redesigned
+  // wording lives in `option_alt_new` / `name_alt_new` rather than `_en_new`.
+  const fields = info.fields || ["_en", "_alt", ""];
+  const used = fields.find((value) => item[base + value]) || "";
+  return (used && item[`${base}${used}_new`])
+    || item[`${base}_${suffix(info.code)}_new`]
     || item[`${base}_${suffix(info.data)}_new`]
     || item[`${base}_en_new`]
     || item[`${base}_new`]
@@ -181,12 +186,13 @@ function newField(item, base, code) {
 }
 
 // The Chinese rail can carry a fuller name for a catalog than the legacy
-// header's short `option` ("Mario Forever 作品目录" vs "MF 作品目录"). Only the
-// new-design Simplified Chinese interface uses it; the legacy header and every
-// other locale keep their own fields.
+// header's short `option` ("Mario Forever 作品目录" vs "MF 作品目录"), and the
+// English / Polish rails have their own `option_alt_new`. Traditional Chinese
+// reads the same Simplified data, so it must not pick up `option_zh_new` through
+// the content-language fallback; it keeps its own authored label.
 function optionLabel(item) {
-  return (isSimplifiedUi.value && newField(item, "option", displayLocale.value))
-    || label(item, "option");
+  const redesigned = isTraditionalUi.value ? "" : newField(item, "option", displayLocale.value);
+  return redesigned || label(item, "option");
 }
 
 // Rail-only wording. `name_*_new` describes the same destination more fully, so
