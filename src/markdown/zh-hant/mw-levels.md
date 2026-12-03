@@ -6,5 +6,5 @@
 
 <div id="smwp-data-placement" style="display:none">
   <h3>SMWP 音樂包放置說明</h3>
-  <p>下載音樂包並解壓縮後，將其中的 Data 資料夾放入 SMWP 主程式（例如 SuperMarioWorkerProject_v1.x.x.exe）所在的資料夾内。如果該資料夾中已經有 Data 資料夾，請確認其中的檔案是否為所需的音樂包檔案。</p>
+  <p>下載音樂包並解壓縮後，將其中的 Data 資料夾放入 SMWP 主程式（例如 SuperMarioWorkerProject_v1.x.x.exe）所在的資料夾内。如果主程式所在的資料夾中已經有 Data 資料夾，請確認其中的檔案是否為所需的音樂檔案。</p>
 </div>
