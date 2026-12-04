@@ -1275,6 +1275,16 @@
   source_url: https://www.youtube.com/watch?v=plTEkz-kawM
   download_url: https://www.mediafire.com/file/pafe6rz9dfqhovj/World_N.zip/file
   file_name: World N.zip
+- game: Mario Forever Y-Series v1.1
+  author: QuasarYT09
+  date: 2026-01-18
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=3I58T0469l8
+  download_url: https://www.mediafire.com/file/iynp72syd0xtfvp/MWR_v3.03_-_Mario_Forever_Y-Series_v1.1.rar/file
+  file_name: MWR v3.03 - Mario Forever Y-Series v1.1.rar
 - game: Mario Worker Elite Letter Worlds World M
   author: FbdFeelingZ
   date: 2026-01-10
@@ -1627,6 +1637,16 @@
   type: Level
   source_url:
   file_name: Sunrise Hills.mfel
+- game: Mario Forever Y-Series v1.0
+  author: QuasarYT09
+  date: 2025-04-19
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=bzQYXE7VHfw
+  download_url: ~https://www.mediafire.com/file/4pwuumc35dy5j74/MWR_v3.03_-_Mario_Forever_Y-Series_v1.0.rar/file
+  file_name: MWR v3.03 - Mario Forever Y-Series v1.0.rar
 - game: Mario Forever Q Series World 1
   author: Super mario worker 679
   date: 2025-04-10
@@ -1643,6 +1663,26 @@
   source_url:
   download_url: https://www.mediafire.com/file/7qzvym804d1nrk7/Mega+Adventure+-+World+11.rar/file
   file_name: Mega Adventure - World 11(1).rar
+- game: Mario Forever Y-Series v0.5
+  author: QuasarYT09
+  date: 2025-03-25
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=cVOekhFffOg
+  download_url:
+  file_name: MWR v3.03 - Mario Forever Y-Series v0.5.rar
+- game: Mario Forever Y-Series v0.1
+  author: QuasarYT09
+  date: 2025-03-08
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=IAkl97hQJh4
+  download_url:
+  file_name: MWR v3.03 - Mario Forever Y-Series v0.1.rar
 - game: Super Mario Forever 2025 1.0 Minus Worlds 6~7
   author: Super mario worker 679
   date: 2025-02-20
