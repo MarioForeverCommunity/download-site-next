@@ -11,7 +11,7 @@ import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl } from "../
 import { getUseDirectLink, getDefaultSort } from "../../util/Language.js";
 import Icon from "../../components/icons/Icon.vue";
 import { filterList, getStrFromList } from "../../util/GameUtil.js"
-import { fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js"
+import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import Tooltip from '../../components/ToolTip.vue';
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
@@ -194,45 +194,66 @@ function sortByDate() {
 }
 
 const filteredAssets = computed(() => {
-  let expandedIndex = 0;
   const query = filter_option.value.name.trim();
-  const expanded = assets.value.flatMap((entry) => {
-    if (!entry.ver || entry.ver.length === 0) {
+  const matchesEntry = (entry, fuzzy) => {
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
+    const nameMatch = (
+      query == ""
+        || matchText(entry.name, query)
+        || matchText(entry.name_alt, query)
+        || matchText(getStrFromList(entry.author), query)
+        || filterList(query, entry.alias)
+    );
+    const fileNameMatch = Array.isArray(entry.ver) && entry.ver.some((verRaw) => {
+      const verObj = verRaw[Object.keys(verRaw)[0]];
+      return normalizedIncludes(verObj.file_name, query);
+    });
+    const typeMatch = !filter_option.value.type || entry.type == filter_option.value.type;
+    return typeMatch && (nameMatch || fileNameMatch);
+  };
+  let expandedIndex = 0;
+  const buildRows = (entries, fuzzy) => {
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
+    return entries.flatMap((entry) => {
       const nameMatch = (
         query == ""
-          || fuzzyMatch(entry.name, query)
-          || fuzzyMatch(entry.name_alt, query)
-          || fuzzyMatch(getStrFromList(entry.author), query)
+          || matchText(entry.name, query)
+          || matchText(entry.name_alt, query)
+          || matchText(getStrFromList(entry.author), query)
           || filterList(query, entry.alias)
       );
       const typeMatch = !filter_option.value.type || entry.type == filter_option.value.type;
-      if (!nameMatch || !typeMatch) return [];
-      return [{ ...entry, _expandedIndex: expandedIndex++ }];
-    }
-    const hasMultipleVariants = entry.ver.length > 1;
-    return entry.ver.map((verRaw) => {
-      const verKey = Object.keys(verRaw)[0];
-      const verObj = verRaw[verKey];
-      const nameMatch = (
-        query == ""
-          || fuzzyMatch(entry.name, query)
-          || fuzzyMatch(entry.name_alt, query)
-          || fuzzyMatch(getStrFromList(entry.author), query)
-          || filterList(query, entry.alias)
-      );
-      const fileNameMatch = normalizedIncludes(verObj.file_name, query);
-      if (!nameMatch && !fileNameMatch) return null;
-      const typeMatch = !filter_option.value.type || entry.type == filter_option.value.type;
-      if (!typeMatch) return null;
-      return {
-        ...entry,
-        currentVer: parseVer(verRaw),
-        currentVerStr: verKey,
-        _variantName: hasMultipleVariants ? verKey : null,
-        _expandedIndex: expandedIndex++
-      };
-    }).filter(item => item !== null);
-  });
+      if (!entry.ver || entry.ver.length === 0) {
+        if (!nameMatch || !typeMatch) return [];
+        return [{ ...entry, _expandedIndex: expandedIndex++ }];
+      }
+      const hasMultipleVariants = entry.ver.length > 1;
+      return entry.ver.map((verRaw) => {
+        const verKey = Object.keys(verRaw)[0];
+        const verObj = verRaw[verKey];
+        const fileNameMatch = normalizedIncludes(verObj.file_name, query);
+        if (!nameMatch && !fileNameMatch) return null;
+        if (!typeMatch) return null;
+        return {
+          ...entry,
+          currentVer: parseVer(verRaw),
+          currentVerStr: verKey,
+          _variantName: hasMultipleVariants ? verKey : null,
+          _expandedIndex: expandedIndex++
+        };
+      }).filter(item => item !== null);
+    });
+  };
+  // The threshold counts variant rows, not source entries. Fuzzy-only rows are
+  // appended before the common sort below, and `expandedIndex` keeps running so
+  // the date tie-breaker stays unique across both passes.
+  const strictEntries = assets.value.filter((entry) => matchesEntry(entry, false));
+  let expanded = buildRows(strictEntries, false);
+  if (shouldUseFuzzyFallback(expanded.length, query !== "")) {
+    const strictSet = new Set(strictEntries);
+    const fuzzyOnlyEntries = assets.value.filter((entry) => !strictSet.has(entry) && matchesEntry(entry, true));
+    expanded = expanded.concat(buildRows(fuzzyOnlyEntries, true));
+  }
   const datedItems = expanded
     .filter(e => e.currentVer && e.currentVer.date)
     .map(e => ({

@@ -18,7 +18,7 @@ import Icon from "../../components/icons/Icon.vue";
 import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
 import { getUseDirectLink, getDefaultSort } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
-import { fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js"
+import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
@@ -571,14 +571,15 @@ const filteredGames = computed(() => {
   const hasSoftwareFilter = software !== "";
 
   const query = filter_option.value.name.trim();
-  const list = games.value.filter((a) =>
-    (
+  const matchesEntry = (a, fuzzy) => {
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
+    return (
       query == ""
-        || fuzzyMatch(a.game, query)
-        || fuzzyMatch(a.game_alt, query)
-        || fuzzyMatch(getStrFromList(a.author), query)
-        || fuzzyMatch(getStrFromList(a.author_alt), query)
-        || fuzzyMatch(getStrFromList(a.author_alias), query)
+        || matchText(a.game, query)
+        || matchText(a.game_alt, query)
+        || matchText(getStrFromList(a.author), query)
+        || matchText(getStrFromList(a.author_alt), query)
+        || matchText(getStrFromList(a.author_alias), query)
         || filterList(query, a.alias)
         || (Array.isArray(a.ver) && a.ver.some(verRaw => {
           const verObj = verRaw[Object.keys(verRaw)[0]];
@@ -613,117 +614,140 @@ const filteredGames = computed(() => {
       && (!hasSoftwareFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
         const verObj = verRaw[Object.keys(verRaw)[0]];
         return detectSoftware(a, verObj) === software;
-      })))
-  );
-  if (!expandAllVersions.value) {
-    if (!hasYearFilter && !hasPlatformFilter && !hasSoftwareFilter) {
-      return list;
+      })));
+  };
+  const strictEntries = games.value.filter((a) => matchesEntry(a, false));
+  const sortExpandedRows = (rows) => {
+    if (sort_option.value.field === "game") {
+      rows.sort((a, b) => sort_option.value.asc
+        ? getName(a, lan.value).localeCompare(getName(b, lan.value))
+        : getName(b, lan.value).localeCompare(getName(a, lan.value))
+      );
+    } else if (sort_option.value.field === "author") {
+      rows.sort((a, b) => sort_option.value.asc
+        ? getAuthor(a, lan.value).localeCompare(getAuthor(b, lan.value))
+        : getAuthor(b, lan.value).localeCompare(getAuthor(a, lan.value))
+      );
+    } else if (sort_option.value.field === "date") {
+      rows.sort((a, b) => sort_option.value.asc
+        ? a.currentVer.date - b.currentVer.date
+        : b.currentVer.date - a.currentVer.date
+      );
+    } else {
+      applyDefaultSort(rows);
     }
-    return list
-      .map((entry) => {
-        if (!Array.isArray(entry.ver)) return entry;
-        const matchingVers = entry.ver.filter((verRaw) => {
-          const verKey = Object.keys(verRaw)[0];
-          const verObj = verRaw[verKey];
-          let match = true;
-          if (hasYearFilter) {
-            match = match && parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(year);
+  };
+  const buildRows = (entries, fuzzy) => {
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
+    if (!expandAllVersions.value) {
+      if (!hasYearFilter && !hasPlatformFilter && !hasSoftwareFilter) {
+        return entries;
+      }
+      return entries
+        .map((entry) => {
+          if (!Array.isArray(entry.ver)) return entry;
+          const matchingVers = entry.ver.filter((verRaw) => {
+            const verKey = Object.keys(verRaw)[0];
+            const verObj = verRaw[verKey];
+            let match = true;
+            if (hasYearFilter) {
+              match = match && parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(year);
+            }
+            if (hasPlatformFilter) {
+              match = match && detectPlatform(verKey, verObj.file_name) === platform;
+            }
+            if (hasSoftwareFilter) {
+              match = match && detectSoftware(entry, verObj) === software;
+            }
+            return match;
+          });
+          if (matchingVers.length === 0) return null;
+          // 所有版本都匹配时返回原始对象，保留 Object.assign 版本切换的持久性
+          if (matchingVers.length === entry.ver.length) {
+            return entry;
           }
-          if (hasPlatformFilter) {
-            match = match && detectPlatform(verKey, verObj.file_name) === platform;
+          // 检查当前版本是否匹配，若不匹配则切换到第一个匹配版本
+          const currentMatches = entry.currentVer && matchingVers.some(verRaw => {
+            const verKey = Object.keys(verRaw)[0];
+            return verKey === entry.currentVerStr;
+          });
+          if (currentMatches) {
+            return {
+              ...entry,
+              ver: matchingVers,
+              _original: entry,
+            };
           }
-          if (hasSoftwareFilter) {
-            match = match && detectSoftware(entry, verObj) === software;
-          }
-          return match;
-        });
-        if (matchingVers.length === 0) return null;
-        // 所有版本都匹配时返回原始对象，保留 Object.assign 版本切换的持久性
-        if (matchingVers.length === entry.ver.length) {
-          return entry;
-        }
-        // 检查当前版本是否匹配，若不匹配则切换到第一个匹配版本
-        const currentMatches = entry.currentVer && matchingVers.some(verRaw => {
-          const verKey = Object.keys(verRaw)[0];
-          return verKey === entry.currentVerStr;
-        });
-        if (currentMatches) {
+          // 切换到第一个匹配版本
+          const firstMatchingVerRaw = matchingVers[0];
+          const firstMatchingVerKey = Object.keys(firstMatchingVerRaw)[0];
+          const firstMatchingVerObj = firstMatchingVerRaw[firstMatchingVerKey];
           return {
             ...entry,
             ver: matchingVers,
+            currentVer: firstMatchingVerObj,
+            currentVerStr: firstMatchingVerKey,
+            currentVerStrAlt: firstMatchingVerObj.ver_alt || firstMatchingVerKey,
             _original: entry,
           };
-        }
-        // 切换到第一个匹配版本
-        const firstMatchingVerRaw = matchingVers[0];
-        const firstMatchingVerKey = Object.keys(firstMatchingVerRaw)[0];
-        const firstMatchingVerObj = firstMatchingVerRaw[firstMatchingVerKey];
-        return {
-          ...entry,
-          ver: matchingVers,
-          currentVer: firstMatchingVerObj,
-          currentVerStr: firstMatchingVerKey,
-          currentVerStrAlt: firstMatchingVerObj.ver_alt || firstMatchingVerKey,
-          _original: entry,
-        };
-      })
-      .filter(Boolean);
-  } else {
+        })
+        .filter(Boolean);
+    } else {
     // flatMap 优化：每个版本单独一条，所有筛选条件都在 verRaw 层判断。
     // 必须以 list（已应用名称/类型等条目级筛选）为起点：直接用 games
     // 会绕过这些条目级预筛选。
-    const expanded = list.flatMap((entry) => {
-      // 名称/作者/别名等只需判断一次
-      const nameMatch = (
-        query == ""
-          || fuzzyMatch(entry.game, query)
-          || fuzzyMatch(entry.game_alt, query)
-          || fuzzyMatch(getStrFromList(entry.author), query)
-          || fuzzyMatch(getStrFromList(entry.author_alt), query)
-          || fuzzyMatch(getStrFromList(entry.author_alias), query)
+      const expanded = entries.flatMap((entry) => {
+      // 名称/作者/别名等只需判断一次，并沿用本次构建的匹配模式
+        const nameMatch = (
+          query == ""
+          || matchText(entry.game, query)
+          || matchText(entry.game_alt, query)
+          || matchText(getStrFromList(entry.author), query)
+          || matchText(getStrFromList(entry.author_alt), query)
+          || matchText(getStrFromList(entry.author_alias), query)
           || filterList(query, entry.alias)
-      );
-      if (!Array.isArray(entry.ver)) return [];
-      // 计算每个版本的最新版标记
-      let latestIndexes = [];
-      if (entry.ver.length > 0) {
+        );
+        if (!Array.isArray(entry.ver)) return [];
+        // 计算每个版本的最新版标记
+        let latestIndexes = [];
+        if (entry.ver.length > 0) {
         // 先找所有 current: true
-        const currentIndexes = entry.ver.map((verRaw, idx) => {
-          const verObj = verRaw[Object.keys(verRaw)[0]];
-          return verObj.current === true ? idx : -1;
-        }).filter(idx => idx !== -1);
-        if (currentIndexes.length > 0) {
-          latestIndexes = currentIndexes;
-        } else {
+          const currentIndexes = entry.ver.map((verRaw, idx) => {
+            const verObj = verRaw[Object.keys(verRaw)[0]];
+            return verObj.current === true ? idx : -1;
+          }).filter(idx => idx !== -1);
+          if (currentIndexes.length > 0) {
+            latestIndexes = currentIndexes;
+          } else {
           // 没有 current: true，找日期最新，只保留第一个
-          const maxDate = Math.max(...entry.ver.map(verRaw => {
-            const verObj = verRaw[Object.keys(verRaw)[0]];
-            return new Date(verObj.date).getTime();
-          }));
-          const firstIdx = entry.ver.findIndex(verRaw => {
-            const verObj = verRaw[Object.keys(verRaw)[0]];
-            return new Date(verObj.date).getTime() === maxDate;
-          });
-          latestIndexes = firstIdx !== -1 ? [firstIdx] : [];
+            const maxDate = Math.max(...entry.ver.map(verRaw => {
+              const verObj = verRaw[Object.keys(verRaw)[0]];
+              return new Date(verObj.date).getTime();
+            }));
+            const firstIdx = entry.ver.findIndex(verRaw => {
+              const verObj = verRaw[Object.keys(verRaw)[0]];
+              return new Date(verObj.date).getTime() === maxDate;
+            });
+            latestIndexes = firstIdx !== -1 ? [firstIdx] : [];
+          }
         }
-      }
-      return entry.ver.map((verRaw, idx) => {
-        const verKey = Object.keys(verRaw)[0];
-        const verObj = verRaw[verKey];
-        // file_name匹配
-        const fileNameMatch = normalizedIncludes(verObj.file_name, query);
-        if (!nameMatch && !fileNameMatch) return null;
-        // 年份判断
-        const yearMatch = isNaN(parseInt(filter_option.value.year)) || (parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(filter_option.value.year));
-        // 类型判断
-        const typeVal = verObj.type || entry.type;
-        const typeMatch = filter_option.value.type === "" || typeVal == filter_option.value.type || filter_option.value.force;
-        const platformVal = detectPlatform(verKey, verObj.file_name);
-        const platformMatch = filter_option.value.platform === "" || platformVal === filter_option.value.platform;
-        const softwareVal = detectSoftware(entry, verObj);
-        const softwareMatch = filter_option.value.software === "" || softwareVal === filter_option.value.software;
-        const entryTags = entry.tag ? (Array.isArray(entry.tag) ? entry.tag : [entry.tag]) : [];
-        const tagMatch = Object.keys(filter_option.value.tags).length === 0
+        return entry.ver.map((verRaw, idx) => {
+          const verKey = Object.keys(verRaw)[0];
+          const verObj = verRaw[verKey];
+          // file_name匹配
+          const fileNameMatch = normalizedIncludes(verObj.file_name, query);
+          if (!nameMatch && !fileNameMatch) return null;
+          // 年份判断
+          const yearMatch = isNaN(parseInt(filter_option.value.year)) || (parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(filter_option.value.year));
+          // 类型判断
+          const typeVal = verObj.type || entry.type;
+          const typeMatch = filter_option.value.type === "" || typeVal == filter_option.value.type || filter_option.value.force;
+          const platformVal = detectPlatform(verKey, verObj.file_name);
+          const platformMatch = filter_option.value.platform === "" || platformVal === filter_option.value.platform;
+          const softwareVal = detectSoftware(entry, verObj);
+          const softwareMatch = filter_option.value.software === "" || softwareVal === filter_option.value.software;
+          const entryTags = entry.tag ? (Array.isArray(entry.tag) ? entry.tag : [entry.tag]) : [];
+          const tagMatch = Object.keys(filter_option.value.tags).length === 0
           || (() => {
             if (filter_option.value.tags["Untagged"]) {
               const tagStatesWithoutUntagged = { ...filter_option.value.tags };
@@ -735,51 +759,45 @@ const filteredGames = computed(() => {
             }
             return matchTagStates(entryTags, filter_option.value.tags);
           })();
-        // 国际作品旧版file_name前缀处理
-        let patchedVerRaw = { ...verRaw };
-        if (typeVal === "international" && verObj.file_name && !latestIndexes.includes(idx) && !verObj.current) {
-          if (!verObj.file_name.startsWith("old-versions/") && !verObj.file_name.toLowerCase().endsWith('.apk')) {
+          // 国际作品旧版file_name前缀处理
+          let patchedVerRaw = { ...verRaw };
+          if (typeVal === "international" && verObj.file_name && !latestIndexes.includes(idx) && !verObj.current) {
+            if (!verObj.file_name.startsWith("old-versions/") && !verObj.file_name.toLowerCase().endsWith('.apk')) {
             // 只patch file_name，不影响原数据
-            const newVerObj = { ...verObj, file_name: "old-versions/" + verObj.file_name };
-            patchedVerRaw = { [verKey]: newVerObj };
+              const newVerObj = { ...verObj, file_name: "old-versions/" + verObj.file_name };
+              patchedVerRaw = { [verKey]: newVerObj };
+            }
           }
-        }
-        if (yearMatch && typeMatch && platformMatch && softwareMatch && tagMatch) {
-          return {
-            ...entry,
-            ver: [patchedVerRaw],
-            currentVer: parseVer(patchedVerRaw),
-            currentVerStr: verKey,
-            currentVerStrAlt: patchedVerRaw[verKey].ver_alt,
-            type: typeVal,
-            _isVersionSplit: true,
-            _isLatestVersion: verKey && latestIndexes.includes(idx)
-          };
-        }
-        return null;
-      }).filter(Boolean);
-    });
-      // 按排序选项排序
-    if (sort_option.value.field === "game") {
-      expanded.sort((a, b) => sort_option.value.asc
-        ? getName(a, lan.value).localeCompare(getName(b, lan.value))
-        : getName(b, lan.value).localeCompare(getName(a, lan.value))
-      );
-    } else if (sort_option.value.field === "author") {
-      expanded.sort((a, b) => sort_option.value.asc
-        ? getAuthor(a, lan.value).localeCompare(getAuthor(b, lan.value))
-        : getAuthor(b, lan.value).localeCompare(getAuthor(a, lan.value))
-      );
-    } else if (sort_option.value.field === "date") {
-      expanded.sort((a, b) => sort_option.value.asc
-        ? a.currentVer.date - b.currentVer.date
-        : b.currentVer.date - a.currentVer.date
-      );
-    } else {
-      applyDefaultSort(expanded);
+          if (yearMatch && typeMatch && platformMatch && softwareMatch && tagMatch) {
+            return {
+              ...entry,
+              ver: [patchedVerRaw],
+              currentVer: parseVer(patchedVerRaw),
+              currentVerStr: verKey,
+              currentVerStrAlt: patchedVerRaw[verKey].ver_alt,
+              type: typeVal,
+              _isVersionSplit: true,
+              _isLatestVersion: verKey && latestIndexes.includes(idx)
+            };
+          }
+          return null;
+        }).filter(Boolean);
+      });
+      return expanded;
     }
-    return expanded;
+  };
+
+  // Count rows after version expansion, matching the redesigned catalog's
+  // granularity. The strict rows are built first; only when fewer than the
+  // threshold remain do we rescan for typo-tolerant matches.
+  let rows = buildRows(strictEntries, false);
+  if (shouldUseFuzzyFallback(rows.length, query !== "")) {
+    const strictSet = new Set(strictEntries);
+    const fuzzyOnlyEntries = games.value.filter((entry) => !strictSet.has(entry) && matchesEntry(entry, true));
+    rows = rows.concat(buildRows(fuzzyOnlyEntries, true));
   }
+  if (expandAllVersions.value) sortExpandedRows(rows);
+  return rows;
 });
 
 // Page size comes from the shared global setting (see GlobalSettings).

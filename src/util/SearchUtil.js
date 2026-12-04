@@ -4,6 +4,13 @@
 // "phantomsmagoria" still match "PHANTOM'SMAGORIA", "oldblood" matches
 // "Old-Blood", and "mem ories" matches "Memories".
 
+// Typo tolerance is only useful when the strict (punctuation/space-insensitive
+// substring) search returns too few results. Once there are enough strict
+// matches, approximate matches only add noise and can push the intended record
+// down the list. Ten is roughly one fifth of the default 50-row page: a small
+// result set still gets typo rescue, while common queries stay precise.
+export const FUZZY_FALLBACK_THRESHOLD = 1;
+
 /**
  * Normalize a string for search: uppercase and strip every non-alphanumeric
  * character. Uses Unicode property escapes so CJK and other scripts are
@@ -134,4 +141,57 @@ export function normalizedIncludes(target, query) {
   const nQuery = normalizeForSearch(q);
   if (nQuery === "") return true;
   return normalizeForSearch(target).includes(nQuery);
+}
+
+/**
+ * Whether a catalog should run the typo-tolerant pass.
+ * @param {number} strictCount - Rows retained by the strict pass.
+ * @param {boolean} [enabled] - False when there is no text query.
+ * @param {number} [threshold]
+ * @returns {boolean}
+ */
+export function shouldUseFuzzyFallback(strictCount, enabled = true, threshold = FUZZY_FALLBACK_THRESHOLD) {
+  return enabled && strictCount < threshold;
+}
+
+/**
+ * Two-pass filtering for catalog pages.
+ *
+ * Pass 1 evaluates `predicate(item, false)`, where text fields use
+ * `normalizedIncludes` (punctuation/space-insensitive but no edit distance).
+ * Pass 2 is only run when text search is active and pass 1 returned fewer than
+ * FUZZY_FALLBACK_THRESHOLD items; it re-evaluates the same predicate with
+ * `fuzzy = true`, allowing the small typo tolerance in `fuzzyMatch`.
+ *
+ * The threshold is applied to the final result of the predicate, so other
+ * active filters (year, type, tags, ...) are taken into account. Strict matches
+ * are collected first and fuzzy-only matches follow; pages may sort the merged
+ * result afterwards. `fuzzy` tells legacy pages that expand one entry into
+ * several rows which matcher their expansion step should use.
+ *
+ * @template T
+ * @param {T[]} items
+ * @param {(item: T, fuzzy: boolean) => boolean} predicate
+ * @param {{ enabled?: boolean, threshold?: number }} [options]
+ *   `enabled` defaults to true; pass false when no free-text query is present.
+ * @returns {{ items: T[], fuzzy: boolean }}
+ */
+export function searchWithFuzzyFallback(items, predicate, {
+  enabled = true,
+  threshold = FUZZY_FALLBACK_THRESHOLD,
+} = {}) {
+  const strict = [];
+  for (const item of items) {
+    if (predicate(item, false)) strict.push(item);
+  }
+  const fuzzy = shouldUseFuzzyFallback(strict.length, enabled, threshold);
+  if (!fuzzy) return { items: strict, fuzzy: false };
+
+  const strictSet = new Set(strict);
+  const fuzzyOnly = [];
+  for (const item of items) {
+    if (strictSet.has(item)) continue;
+    if (predicate(item, true)) fuzzyOnly.push(item);
+  }
+  return { items: strict.concat(fuzzyOnly), fuzzy: true };
 }

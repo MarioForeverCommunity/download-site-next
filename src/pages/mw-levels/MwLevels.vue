@@ -14,7 +14,7 @@ import Icon from "../../components/icons/Icon.vue";
 import introZh from '../../markdown/zh-hans/mw-levels.md';
 import { getAuthor, getDownloadLink, getDownloadDesc, getDownloadCode, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, getSmwpUrl, getSmwpDataUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
 import { getUseDirectLink, getDefaultSort } from "../../util/Language.js"
-import { fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js"
+import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
@@ -511,13 +511,39 @@ const selectedSmwpVer = ref("");
 
 const filteredGames = computed(() => {
   const query = filter_option.value.name.trim();
-  let result = games.value.filter((a) =>
-    (
+  const matchesSmwpVersion = (a) => {
+    if (!selectedSmwpVer.value) return true;
+    if (selectedSmwpVer.value === "unspecified") {
+      // 选中"未指定"时，筛出没有指定SMWP版本的作品
+      return !a.smwp_ver;
+    }
+    if (selectedSmwpVer.value === "MW 4.0" || selectedSmwpVer.value === "MW 4.4") {
+      // MW 4.0 / MW 4.4 特殊处理
+      return a.smwp_ver === selectedSmwpVer.value;
+    }
+    if (!a.smwp_ver) return false;
+    const ver = a.smwp_ver.replace(/^v/, "");
+    // 精确匹配主版本或完整版本，若选中如1.7.11，则1.7.11和1.7.11b都包含
+    if (/^\d+\.\d+$/.test(selectedSmwpVer.value)) {
+      // 选中主版本如1.7，匹配1.7.x
+      return ver.startsWith(selectedSmwpVer.value + ".");
+    } else if (/^\d+\.\d+\.\d+(\.\d+)?$/.test(selectedSmwpVer.value)) {
+      // 选中如1.7.11或1.7.12.1，匹配精确版本及带字母后缀的版本
+      return ver === selectedSmwpVer.value || ver.startsWith(selectedSmwpVer.value) && /[a-zA-Z]$/.test(ver);
+    } else if (/^\d+\.\d+\.\d+-beta\.\d+$/.test(selectedSmwpVer.value)) {
+      // 选中如1.8.0-beta.1，精确匹配
+      return ver === selectedSmwpVer.value;
+    }
+    return false;
+  };
+  return searchWithFuzzyFallback(games.value, (a, fuzzy) => {
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
+    return (
       query == ""
-        || fuzzyMatch(a.game, query)
-        || fuzzyMatch(getStrFromList(a.author), query)
-        || fuzzyMatch(getStrFromList(a.author_alt), query)
-        || fuzzyMatch(getStrFromList(a.author_alias), query)
+        || matchText(a.game, query)
+        || matchText(getStrFromList(a.author), query)
+        || matchText(getStrFromList(a.author_alt), query)
+        || matchText(getStrFromList(a.author_alias), query)
         || filterList(query, a.alias)
         || (Array.isArray(a.file_name)
           ? a.file_name.some(fn => normalizedIncludes(fn, query))
@@ -525,37 +551,9 @@ const filteredGames = computed(() => {
     )
       && (isNaN(parseInt(filter_option.value.year)) || (parseInt(a.date.toISOString().split('-')[0]) == parseInt(filter_option.value.year)))
       && (!filter_option.value.withImages || imageResolver.resolve(a) !== null)
-  );
-  if (showOnlyBundledSmwp.value) {
-    result = result.filter(a => a.has_bundled_smwp);
-  }
-  if (selectedSmwpVer.value) {
-    result = result.filter(a => {
-      if (selectedSmwpVer.value === "unspecified") {
-        // 选中"未指定"时，筛出没有指定SMWP版本的作品
-        return !a.smwp_ver;
-      }
-      if (selectedSmwpVer.value === "MW 4.0" || selectedSmwpVer.value === "MW 4.4") {
-        // MW 4.0 / MW 4.4 特殊处理
-        return a.smwp_ver === selectedSmwpVer.value;
-      }
-      if (!a.smwp_ver) return false;
-      const ver = a.smwp_ver.replace(/^v/, "");
-      // 精确匹配主版本或完整版本，若选中如1.7.11，则1.7.11和1.7.11b都包含
-      if (/^\d+\.\d+$/.test(selectedSmwpVer.value)) {
-        // 选中主版本如1.7，匹配1.7.x
-        return ver.startsWith(selectedSmwpVer.value + ".");
-      } else if (/^\d+\.\d+\.\d+(\.\d+)?$/.test(selectedSmwpVer.value)) {
-        // 选中如1.7.11或1.7.12.1，匹配精确版本及带字母后缀的版本
-        return ver === selectedSmwpVer.value || ver.startsWith(selectedSmwpVer.value) && /[a-zA-Z]$/.test(ver);
-      } else if (/^\d+\.\d+\.\d+-beta\.\d+$/.test(selectedSmwpVer.value)) {
-        // 选中如1.8.0-beta.1，精确匹配
-        return ver === selectedSmwpVer.value;
-      }
-      return false;
-    });
-  }
-  return result;
+      && (!showOnlyBundledSmwp.value || a.has_bundled_smwp)
+      && matchesSmwpVersion(a);
+  }, { enabled: query !== "" }).items;
 });
 
 // Page size comes from the shared global setting (see GlobalSettings).

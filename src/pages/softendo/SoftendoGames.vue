@@ -10,7 +10,7 @@ import PageBar from "../../components/PageBar.vue";
 import { usePagination } from "../../util/usePagination.js";
 import { normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange } from "../../util/SoftendoUtil.js";
 import { createGameImageResolver } from "../../util/ImageUtil.js";
-import { fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js";
+import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js";
 import Icon from "../../components/icons/Icon.vue";
 import axios from "axios";
 import Tooltip from "../../components/ToolTip.vue";
@@ -220,12 +220,13 @@ function openRandomGame() {
 }
 
 const filteredGames = computed(() => {
-  return games.value.filter((a) => {
+  const query = filter_option.value.name;
+  return searchWithFuzzyFallback(games.value, (a, fuzzy) => {
     const name = getSoftendoGameName(a);
-    const query = filter_option.value.name;
+    const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
     const nameMatch =
       query.trim() == "" ||
-      fuzzyMatch(name, query) ||
+      matchText(name, query) ||
       (a.alias && a.alias.some((al) => normalizedIncludes(al, query)));
     const typeMatch =
       filter_option.value.type == "" ||
@@ -245,7 +246,7 @@ const filteredGames = computed(() => {
         return matchTagStates(entryGenres, filter_option.value.genres);
       })();
     return nameMatch && typeMatch && softwareMatch && languageMatch && genreMatch;
-  });
+  }, { enabled: query.trim() !== "" }).items;
 });
 
 // Page size comes from the shared global setting (see GlobalSettings).

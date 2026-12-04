@@ -1,7 +1,7 @@
 import { ref, computed, watch } from "vue";
 import { getDefaultSort, getDisplayMode, getPageSize, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
 import { readPageParam, writePageParam } from "./PageParam.js";
-import { fuzzyMatch, normalizedIncludes } from "./SearchUtil.js";
+import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
 
 /**
  * Catalog state for the redesigned list pages.
@@ -278,11 +278,10 @@ export function useCatalog({
   }
 
   // ── search ─────────────────────────────────────────────────
-  // Free-text fields use the legacy fuzzy matcher (`SearchUtil.fuzzyMatch`):
-  // punctuation- and space-insensitive, with a small edit-distance tolerance for
-  // typos ("mamor" finds "Memory"). Structured fields use the strict normalized
-  // check, exactly like the legacy catalogs' file-name search.
-  function fieldsMatch(record, fields, needle, matcher = fuzzyMatch) {
+  // Free-text fields use `normalizedIncludes` for the first pass and
+  // `fuzzyMatch` only for the typo-rescue pass. Structured fields (file names)
+  // always use the strict normalized check, exactly like the legacy catalogs.
+  function fieldsMatch(record, fields, needle, matcher) {
     for (const getter of fields) {
       const value = typeof getter === "function" ? getter(record) : record[getter];
       if (value == null) continue;
@@ -307,11 +306,13 @@ export function useCatalog({
     const authorNeedle = authorQuery.value.trim();
     const activeFacetDefs = facetDefs.value.filter((f) => (facetValues.value[f.key] || []).length > 0);
 
-    let list = records.value.filter((record) => {
+    const hasTextSearch = !!titleNeedle || !!authorNeedle;
+    let list = searchWithFuzzyFallback(records.value, (record, fuzzy) => {
+      const textMatcher = fuzzy ? fuzzyMatch : normalizedIncludes;
       if (titleNeedle
-        && !fieldsMatch(record, titleFields, titleNeedle)
+        && !fieldsMatch(record, titleFields, titleNeedle, textMatcher)
         && !fieldsMatch(record, exactFields, titleNeedle, normalizedIncludes)) return false;
-      if (authorNeedle && !fieldsMatch(record, authorFields, authorNeedle)) return false;
+      if (authorNeedle && !fieldsMatch(record, authorFields, authorNeedle, textMatcher)) return false;
       for (const facet of activeFacetDefs) {
         // Within one facet the selected values are OR-ed: "Windows or Linux".
         const values = facetValues.value[facet.key];
@@ -321,7 +322,7 @@ export function useCatalog({
       if (resolveTags() && !matchesTags(record.tags)) return false;
       if (!matchesDate(record)) return false;
       return true;
-    });
+    }, { enabled: hasTextSearch }).items;
 
     const field = sort.value.field;
     if (field) {

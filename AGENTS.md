@@ -140,7 +140,7 @@ src/pages/<entry>/main.js
 
 ### 6.4 目录、详情与文档
 
-- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索复用旧版的模糊匹配：`SearchUtil.fuzzyMatch` 容忍标点 / 空格差异与少量错字（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
+- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`：平台、制作软件、`old-versions`、variant 拆分等规则必须与旧版 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 保持一致；三处同步修改。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*`（`src/util/next/docComponents.js`），条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
@@ -219,7 +219,7 @@ src/pages/<entry>/main.js
 | `homepage` | `homepage` | 主页链接 |
 | `data_download_url` / `data_code` / `data_file_name` / `data_file_url` | `dataResource` | 数据包（如音乐）相关 |
 
-> `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。`author_alt` 提供英文作者名（字符串或与 `author` 逐位对应的数组）：新版 MW 目录的 `authorSearch` 把 `author` 与 `author_alt` 的每个作者分别作为搜索项（MF 目录同样如此），合作作品可按任一作者（中英文）检索；旧版 MW 页的 `filteredGames` 也显式 `fuzzyMatch(getStrFromList(a.author_alt), query)`，因此两个设计的作者搜索都能用英文名检索。`author_alias`（资源站路径用的作者名）不参与显示，但也作为额外的作者搜索项：新版在 `authorSearch` 中加入它，旧版 MF / MW 页在标题搜索里也匹配 `getStrFromList(a.author_alias)`。
+> `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。`author_alt` 提供英文作者名（字符串或与 `author` 逐位对应的数组）：新版 MW 目录的 `authorSearch` 把 `author` 与 `author_alt` 的每个作者分别作为搜索项（MF 目录同样如此），合作作品可按任一作者（中英文）检索；旧版 MW 页的 `filteredGames` 也显式 `matchText(getStrFromList(a.author_alt), query)`，因此两个设计的作者搜索都能用英文名检索。`author_alias`（资源站路径用的作者名）不参与显示，但也作为额外的作者搜索项：新版在 `authorSearch` 中加入它，旧版 MF / MW 页在标题搜索里也匹配 `getStrFromList(a.author_alias)`。
 >
 > **资源站 base 路径分中文 / 非中文两套**（`records.js` 只按界面语言选一套）：中文（简体与繁体）沿用 `https://file.marioforever.net/Mario Worker/`，并按版本与作者分「吧友作品/<作者>/」「Mario Worker 4.4 作品/<作者>/」「合作作品/」；英文 / 波兰语等非中文界面改用压平的 `https://file.marioforever.net/mario-worker/levels/<作者>/`（合作作品为 `…/levels/合作作品/`）。两套都由 `GameUtil.js` 的 `getMwLevelFileUrl()` / `getMwLevelFileUrlEn()` 生成，作者名取 `author` 原文（不是 `author_alt`）。数据包的「社区资源站」按钮文案与链接也跟随该规则（`records.js` 依据 YAML 字段重建，不使用 `useMwList` 里固化的中文 URL 与文案）。
 
