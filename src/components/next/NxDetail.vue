@@ -1372,10 +1372,18 @@ onBeforeUnmount(() => {
           <!-- The write-up goes last: a long description would otherwise push
                the downloads and facts below the fold of the drawer. -->
           <div
-            v-if="record.description || longDescriptionHtml"
+            v-if="record.description || longDescriptionHtml || record.logoImage"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.about }}</div>
+            <!-- The logo is a banner, not a screenshot: it is centred here under
+                 the heading instead of mixing into the gallery above. -->
+            <img
+              v-if="record.logoImage"
+              class="nx-detail-logo"
+              :src="record.logoImage"
+              :alt="record.name"
+            />
             <p
               v-if="record.description"
               style="font-size:12.5px;line-height:1.65;color:var(--nx-ink-2);white-space:pre-wrap;overflow-wrap:break-word;"

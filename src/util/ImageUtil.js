@@ -304,6 +304,30 @@ export function getTitleImageSync(game, category = 'mf-games') {
   return getTitleImagePath(game, category);
 }
 
+// The logo (logo.*) is a banner, not a screenshot: it is shown apart from the
+// gallery, under the detail drawer's description heading.
+function getLogoImagePath(game, category) {
+  if (!game) return null;
+
+  const gameInfo = findGameInfo(game, category);
+  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return null;
+
+  const images = gameInfo.images;
+  const dirName = gameInfo.dirName;
+
+  const logoPath = findLogoImage(images);
+  if (!logoPath) return null;
+
+  return `/data/${category}/${dirName}/${logoPath}`;
+}
+
+export function getLogoImageSync(game, category = 'mf-games') {
+  if (!imageIndex) {
+    return null;
+  }
+  return getLogoImagePath(game, category);
+}
+
 function hasLogoImage(game, category) {
   if (!game) return false;
 

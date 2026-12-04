@@ -2,7 +2,7 @@ import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVid
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
-import { getGameImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
+import { getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
 import { getUseDirectLink } from "../Language.js";
 import { downloadName, sourceName } from "../../config.js";
 import { dataLangOf, localizedField, localizeText, prefersAltLinks, tFor } from "../../i18n/index.js";
@@ -377,19 +377,22 @@ function withoutCode(desc) {
 }
 
 // The title image must be first in the gallery (it is the recognisable image),
-// followed by the showcase shots in natural order.
+// followed by the showcase shots in natural order. The logo is a banner, not a
+// screenshot: it never joins the gallery — the detail drawer shows it on its
+// own, centred under the description heading.
 function collectImages(entry, category, verKey) {
   const probe = verKey ? { ...entry, currentVerStr: verKey } : entry;
+  const logoImage = getLogoImageSync(probe, category);
   const title = getGameImageSync(probe, category);
   const showcases = getShowcaseImagesSync(probe, category).map((item) => item.url);
   const images = [];
   const seen = new Set();
   for (const url of [title, ...showcases]) {
-    if (!url || seen.has(url)) continue;
+    if (!url || url === logoImage || seen.has(url)) continue;
     seen.add(url);
     images.push(url);
   }
-  return { image: title || (images[0] || null), images };
+  return { image: title || (images[0] || null), images, logoImage };
 }
 
 // A multi-version record that is not expanded still opens as one drawer, and
@@ -408,8 +411,11 @@ function collectAllVersionImages(entry, versions) {
 
   const images = [];
   const seen = new Set();
+  // Same banner rule as `collectImages`: a version without its own title screen
+  // falls back to the folder's first image, which can be the logo — keep it out.
+  const logoImage = probes.length ? getLogoImageSync(probes[0], "mf-games") : null;
   const push = (url) => {
-    if (!url || seen.has(url)) return;
+    if (!url || url === logoImage || seen.has(url)) return;
     seen.add(url);
     images.push(url);
   };
@@ -596,7 +602,7 @@ export function buildMfRecords(entries, lan) {
     // a work has exactly one region, so it never distinguishes two records.
     const id = `mf::${entry.game}::${rawNames.join("|")}`;
 
-    const { image, images } = collectImages(entry, "mf-games", current ? current.verKey : currentVerStr);
+    const { image, images, logoImage } = collectImages(entry, "mf-games", current ? current.verKey : currentVerStr);
 
     // `localizedField` walks the locale's own field chain, so `_zh_hans` /
     // `_ja` descriptions (once they exist) win over the generic fallbacks.
@@ -634,6 +640,8 @@ export function buildMfRecords(entries, lan) {
       tags,
       image,
       images,
+      // Banner shown under the description heading (never in the gallery).
+      logoImage,
       // The detail drawer of a non-expanded multi-version record shows every
       // build's screenshots; everywhere else keeps using `images`.
       galleryImages: versions.length > 1 ? collectAllVersionImages(entry, versions) : images,
@@ -865,7 +873,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       });
     }
 
-    const { image, images } = collectImages(entry, "mw-levels");
+    const { image, images, logoImage } = collectImages(entry, "mw-levels");
 
     const tags = [];
     // Runtime flags use the legacy design's own badge colours so the same
@@ -912,6 +920,8 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       tags,
       image,
       images,
+      // Banner shown under the description heading (never in the gallery).
+      logoImage,
       description: localizeText(entry.description || "", lan) || null,
       downloads: allDownloads,
       dataDownloads,
@@ -1446,7 +1456,7 @@ export function buildMwrRecords(entries, lan) {
     // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and
     // `getDescriptionSync()` resolve them by game name — no per-record paths.
     const imageProbe = { game: entry.game, author: primaryAuthor };
-    const { image, images } = collectImages(imageProbe, "mwr-levels");
+    const { image, images, logoImage } = collectImages(imageProbe, "mwr-levels");
 
     // `file_name` may be a list, like the MW catalog: an upload can be split into
     // several files or volumes (a level pack plus a music pack, `part1.rar` +
@@ -1505,8 +1515,8 @@ export function buildMwrRecords(entries, lan) {
         const multi = buttons.length > 1;
         const suffix = multi ? (displayNames[index] || `#${index + 1}`) : null;
         downloads.push({
-          label: multi ? `${service || "MWDB"} (${suffix})` : (service || "MWDB"),
-          shortLabel: multi ? `#${index + 1}` : (service || "MWDB"),
+          label: multi ? `${service || "MW Database"} (${suffix})` : (service || "MW Database"),
+          shortLabel: multi ? `#${index + 1}` : (service || "MW Database"),
           file: fileName,
           url: dlUrl,
           code: entry.code || null,
@@ -1548,6 +1558,8 @@ export function buildMwrRecords(entries, lan) {
       tags,
       image,
       images,
+      // Banner shown under the description heading (never in the gallery).
+      logoImage,
       description: null,
       downloads,
       dataDownloads: [],
