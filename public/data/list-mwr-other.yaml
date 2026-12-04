@@ -13,6 +13,14 @@
 #   download_url 下载地址；已失效的链接前加 ~
 #   source_url   发布页
 
+- game: XXX Star V1.2
+  author: PB Games
+  date: 2026-12-03
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/q0s0m6bo38kpi9c/XXX_Star_V1.2.rar/file
+  file_name: XXX Star V1.2.rar
 - game: XXX World Vol.85
   author: PB Games
   date: 2026-12-02
