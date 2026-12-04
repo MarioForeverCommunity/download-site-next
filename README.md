@@ -221,16 +221,20 @@ Both files share the same fields (only `id` differs in whether it is required) a
 - id: 1985 # MWDB upload number; omit this field in list-mwr-other.yaml
   game: Ten Levels Part VII
   author: zekotron
+  author_alt: # Optional English author name(s); shown outside Chinese and searched too
   date: 2026-08-04
   mwr_ver: "3.0"
   type: [Level, Scenario] # One or more of Level / Scenario / Map
   tags: [Castle, Dark, Forest]
   file_name: Ten Levels Part VII.zip
   download_url: https://example.com/Ten_Levels_Part_VII.zip
+  code: # Optional netdisk extraction code; the drawer shows and copies it
   source_url: https://example.com/release-page
 ```
 
 - Use `mwr_ver` for a version number or variant name, such as `3.0`, `2.5`, `Android`, or `MCM`. Leave it empty if the version is unknown.
+- `author_alt` holds the English author name(s) — a string, or a list matching `author` item by item. It only affects display outside Chinese interfaces and the author search; File Hub folders and deep links still use `author`.
+- `code` holds the extraction code / password a netdisk page asks for. The detail drawer prints it next to the download button and copies it on click; direct source links and File Hub copies need none.
 - `type` accepts `Level` (a single level), `Scenario` (multiple levels), and/or `Map`. Use a list when a package contains multiple formats, e.g. `[Level, Scenario, Map]`; leave it empty if unknown.
 - Use `tags` for themes, difficulty, and style. Keep version and work type in `mwr_ver` and `type`, respectively.
 - `file_name` should be the actual downloaded file name; use a list for split or multi-file works (e.g. `[part1.rar, part2.rar]`). `download_url` should be a link players can access. Prefix confirmed dead links with `~`, e.g. `~https://example.com/file.zip`.

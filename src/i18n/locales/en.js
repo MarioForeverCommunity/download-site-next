@@ -126,6 +126,7 @@ export default {
       smwp: "MW version",
       mwrVer: "MW Remake version",
       mwrType: "Type",
+      sourceNone: "No source",
       mwrTypeUnknown: "Unspecified",
       tag: "Tag",
       regionChinese: "Chinese",

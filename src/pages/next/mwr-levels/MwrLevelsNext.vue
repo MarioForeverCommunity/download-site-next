@@ -21,7 +21,7 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwrRecords, makeFacet, distinctValues } from "../../../util/next/records.js";
+import { buildMwrRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -113,6 +113,18 @@ const facets = computed(() => {
           })),
           { value: TYPE_UNKNOWN, label: t("facet.mwrTypeUnknown") },
         ],
+      },
+    }),
+    makeFacet({
+      key: "source",
+      label: t("facet.source"),
+      // Release posts are the ones mirrored from MWDB's own `file.php` pages plus
+      // the few hosted elsewhere; hand-added entries usually have none and fall
+      // into the shared "no release post" bucket.
+      getter: sourceFacetValue,
+      options: {
+        records: list,
+        list: sourceFacetOptions(list, locale.value),
       },
     }),
   ];

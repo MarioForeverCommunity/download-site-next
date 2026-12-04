@@ -16,7 +16,7 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwList } from "../../../util/useMwList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwRecords, makeFacet, distinctValues, sourceFacetOptions } from "../../../util/next/records.js";
+import { buildMwRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -106,8 +106,7 @@ const facets = computed(() => {
     makeFacet({
       key: "source",
       label: t("facet.source"),
-      getter: (record) => record.sources || [],
-      countFrom: (record) => record.sources || [],
+      getter: sourceFacetValue,
       options: {
         records: list,
         list: sourceFacetOptions(list, locale.value),

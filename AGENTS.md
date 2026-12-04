@@ -229,11 +229,13 @@ src/pages/<entry>/main.js
 | --- | --- | --- |
 | `id` | `id` | MWDB 上传编号，**仅 `list-mwr-db.yaml` 必需**，`list-mwr-other.yaml` 不写 |
 | `game` / `author` / `date` | `name` / `author` / `date` | 关卡名、作者、发布日期（MWR 的 date 是发布日期，不是更新日期）。`author` 可写**字符串列表**表示合作作品，显示时用「、/ ,」连接，资源站目录与深链取首位作者 |
+| `author_alt` | `authorAlt` | 英文作者名（字符串或与 `author` 逐位对应的列表）：非中文界面显示它、并作为额外的作者搜索项；`id`、`authorZh`、资源站目录与深链仍用 `author` |
 | `mwr_ver` | `mwrVer` | 版本：数字（`3.0` / `2.5` / `2.0`）或命名版本（`Android` / `MCM`） |
 | `type` | `type` | `Level` / `Scenario` / `Map`，可写数组（一个包内含多种格式） |
 | `tags` | `tags` | 源站 tag（主题 / 难度 / 风格），不含版本与类型 |
 | `file_name` | `download.fileName` / `download.fileNames` | 实际下载文件名，**可为数组**（分卷 / 多文件） |
 | `download_url` | `download.url` / `download.invalid` | 源站 `download.php` 或网盘原链；失效加 `~` 前缀 |
+| `code` | `download.code` | 网盘提取码 / 密码；详情抽屉在下载按钮旁显示并支持点击复制，资源站按钮不带 |
 | `source_url` | `source.url` | 源站详情页 |
 | — | `resource[]` | **仅 API 生成**：由「作者 + 文件名」推导的资源站链接，无对应 YAML 字段 |
 

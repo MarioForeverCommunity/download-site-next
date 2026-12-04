@@ -115,6 +115,7 @@ export default {
       mwrVer: "MW Remake 版本",
       mwrType: "作品類型",
       mwrTypeUnknown: "未指定",
+      sourceNone: "無發布頁",
       tag: "標籤",
       regionChinese: "國內",
       regionInternational: "海外",

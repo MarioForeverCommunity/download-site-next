@@ -219,16 +219,20 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
 - id: 1985 # MWDB 编号；list-mwr-other.yaml 中不需要此字段
   game: Ten Levels Part VII
   author: zekotron
+  author_alt: # 英文作者名，可选；非中文界面显示，并参与作者搜索
   date: 2026-08-04
   mwr_ver: "3.0"
   type: [Level, Scenario] # 支持 Level / Scenario / Map 的单值或多值
   tags: [Castle, Dark, Forest]
   file_name: Ten Levels Part VII.zip
   download_url: https://example.com/Ten_Levels_Part_VII.zip
+  code: # 网盘提取码，可选；详情抽屉会显示并支持一键复制
   source_url: https://example.com/release-page
 ```
 
 - `mwr_ver` 填版本号或版本名称，例如 `3.0`、`2.5`、`Android`、`MCM`。筛选栏会原样显示版本值；没有可靠版本信息时留空。
+- `author_alt` 填英文作者名，可写字符串或与 `author` 逐位对应的列表；它只影响非中文界面的显示与作者搜索，资源站目录与深链仍按 `author` 生成。
+- `code` 填网盘下载页需要的提取码 / 密码。详情抽屉会在下载按钮旁显示提取码，点击按钮即可复制；源站直链与资源站链接不需要填写。
 - `type` 填 `Level`（单关）、`Scenario`（多关）和/或 `Map`（地图）。作品包里包含多种格式时使用列表，例如 `[Level, Scenario, Map]`；无法确认时留空。
 - `tags` 只用于主题、难度和风格等标签；版本与作品类型请分别填入 `mwr_ver` 和 `type`。
 - `file_name` 填下载后实际得到的文件名；分卷或多文件作品写字符串列表（如 `[part1.rar, part2.rar]`）。`download_url` 填玩家实际可访问的下载链接。链接已确认失效时，在 URL 前加 `~`，例如 `~https://example.com/file.zip`。

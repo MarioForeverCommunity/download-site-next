@@ -14,7 +14,7 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMfList } from "../../../util/useMfList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMfRecords, expandMfRecord, makeFacet, sourceFacetOptions } from "../../../util/next/records.js";
+import { buildMfRecords, expandMfRecord, makeFacet, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -106,9 +106,9 @@ const facets = computed(() => {
       key: "source",
       label: t("facet.source"),
       // Each build may point at its own thread; the record's `sources` is the
-      // union across versions, so a site is findable without expanding.
-      getter: (record) => record.sources || [],
-      countFrom: (record) => record.sources || [],
+      // union across versions, so a site is findable without expanding. A record
+      // with no post falls into the shared "no release post" bucket.
+      getter: sourceFacetValue,
       options: {
         records: list,
         list: sourceFacetOptions(list, locale.value),

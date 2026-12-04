@@ -287,21 +287,38 @@ export function sourceSiteLabel(key, lan) {
   return siteNameOf(entry, lan) || key;
 }
 
+// Records with no release post at all share one bucket instead of vanishing
+// from the facet: every catalog has entries whose link is not known, and a
+// filter that silently hides them cannot answer "how much is uncovered?".
+export const SOURCE_NONE_KEY = "__source_none__";
+
+// Facet getter for `sources`: a record without a post reads as the bucket.
+export function sourceFacetValue(record) {
+  const sources = record && record.sources;
+  return sources && sources.length ? sources : [SOURCE_NONE_KEY];
+}
+
 // Options for the release-source facet: only the sites present in the catalog,
 // sorted by their English service name (the language-independent key) with the
-// "other" bucket last, named in the current language.
+// "other" bucket last, named in the current language. The "no release post"
+// bucket is added last, and only when the catalog actually has such records.
 export function sourceFacetOptions(records, lan) {
   const keys = new Set();
+  let uncovered = false;
   for (const record of records) {
-    for (const key of record.sources || []) keys.add(key);
+    const sources = record.sources || [];
+    if (sources.length === 0) uncovered = true;
+    for (const key of sources) keys.add(key);
   }
-  return Array.from(keys)
+  const list = Array.from(keys)
     .sort((a, b) => {
       if (a === OTHER_SOURCE_KEY) return 1;
       if (b === OTHER_SOURCE_KEY) return -1;
       return a.localeCompare(b, "en", { sensitivity: "base" });
     })
     .map((key) => ({ value: key, label: sourceSiteLabel(key, lan) }));
+  if (uncovered) list.push({ value: SOURCE_NONE_KEY, label: tr(lan, "facet.sourceNone") });
+  return list;
 }
 
 // Tieba threads at or below this id are no longer reachable on the original
@@ -1444,6 +1461,13 @@ export function buildMwrRecords(entries, lan) {
       .map((name) => String(name));
     const authorJoined = authors.join(", ");
     const primaryAuthor = authors[0] || "";
+    // `author_alt` is the English name list: non-Chinese interfaces display it,
+    // Chinese ones keep `author` — the same data-language rule as MF / MW. The
+    // identity fields (`id`, `authorZh`, the File Hub folder) stay on the raw
+    // `author` value, so deep links and folders never follow the interface.
+    const displayNameList = authorNames(entry, lan).filter(Boolean);
+    const shownAuthors = displayNameList.length ? displayNameList : authors;
+    const shownAuthorJoined = shownAuthors.join(", ");
     const allTags = entry.tags || [];
     // `tags` carries every tag: the tri-state tag filter (useCatalog) builds its
     // pill list by walking each record's tags, so trimming here would hide most
@@ -1539,9 +1563,9 @@ export function buildMwrRecords(entries, lan) {
       name: entry.game,
       nameZh: entry.game,
       nameAlt: entry.game_alt || null,
-      author: authorJoined,
-      authors,
-      displayAuthor: authorJoined,
+      author: shownAuthorJoined,
+      authors: shownAuthors,
+      displayAuthor: shownAuthorJoined,
       // The File Hub folder / deep-link key uses the first author verbatim.
       authorZh: primaryAuthor,
       date: toDate(entry.date),
@@ -1615,7 +1639,9 @@ export function buildMwrRecords(entries, lan) {
       featured: !!entry.featured,
       titleSearch: [entry.game, entry.game_alt].filter(Boolean),
       fileSearch: entry.file_name ? [entry.file_name] : [],
-      authorSearch: authors,
+      // Every author is indexed in both spellings, so a work is findable by the
+      // Chinese name or the `author_alt` English one.
+      authorSearch: Array.from(new Set([...authors, ...displayNameList])),
       raw: entry,
     };
   });

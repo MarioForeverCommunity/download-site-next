@@ -312,6 +312,13 @@ export const sourceName = [
     "desc_en" : "Mario Forever Forum"
   },
   {
+    // MWR catalog: releases mirrored from the Mario Worker Database keep their
+    // `file.php` release page. The name matches the fallback the MWR download
+    // buttons use when a URL has no known host.
+    "domain" : "marioworkerdatabase.altervista.org",
+    "desc_en" : "MW Database"
+  },
+  {
     "domain" : "themariovariable.org",
     "desc_zh" : "TMV 个人网站",
     "desc_zh_hant" : "TMV 個人網站",

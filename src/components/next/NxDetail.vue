@@ -318,8 +318,10 @@ function authorFolderHref(record, lan) {
     return getAuthorFolderURL({ category: "mw", smwp_ver: raw.smwp_ver, author: folder }, folder, lan);
   }
   // MWR works live one folder per author under /mario-worker/levels/<author>/,
-  // the same tree the download links use.
-  if (record.kind === "mwr") return getMwrAuthorFolderUrl(author);
+  // the same tree the download links use. The folder is named after the raw
+  // `author`, never the `author_alt` display name, so the link does not follow
+  // the interface language.
+  if (record.kind === "mwr") return getMwrAuthorFolderUrl(rawAuthor || author);
   if (record.kind !== "mf") return null;
 
   // Like the legacy modal, the Android branch follows the displayed build.

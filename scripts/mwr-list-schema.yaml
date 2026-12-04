@@ -18,6 +18,15 @@ definitions:
           - type: array
             items:
               type: string
+      # 英文作者名（可选）：非中文界面显示、并作为额外的作者搜索项，
+      # 写法与 author 一致；资源站目录与深链仍用 author。
+      author_alt:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              type: string
       date:
         type: string
         format: date
@@ -48,6 +57,11 @@ definitions:
             items:
               type: string
       download_url:
+        anyOf:
+          - type: 'null'
+          - type: string
+      # 网盘提取码（可选）：下载页需要的提取码 / 密码，详情抽屉显示并支持一键复制。
+      code:
         anyOf:
           - type: 'null'
           - type: string

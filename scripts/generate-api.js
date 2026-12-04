@@ -611,6 +611,8 @@ function buildMwr() {
     out.id = entry.id == null ? null : entry.id;
     out.name = entry.game || '';
     out.author = entry.author || null;
+    // 英文作者名（可选），与 MF / MW / Assets 端点的 authorAlt 同名同形。
+    out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
     out.date = normDate(entry.date);
     out.tags = toArray(entry.tags);
     out.type = entry.type || null;
@@ -641,6 +643,8 @@ function buildMwr() {
       // 与 MW 端点一致：file_name 可能是多个文件（分卷等）
       fileName: entry.file_name || null,
       fileNames: mwrFileNames,
+      // 网盘提取码（与前端 download.code 一致），无则 null
+      code: entry.code || null,
       invalid: !!dlInvalid
     };
     out.resource = resource;

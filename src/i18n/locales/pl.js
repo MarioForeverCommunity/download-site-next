@@ -113,6 +113,7 @@ export default {
       mwrVer: "Wersja MW Remake",
       mwrType: "Typ",
       mwrTypeUnknown: "Nieokreślona",
+      sourceNone: "Brak źródła",
       tag: "Tag",
       regionChinese: "Chiny",
       regionInternational: "Międzynarodowy",
