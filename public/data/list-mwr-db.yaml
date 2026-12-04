@@ -11,12 +11,14 @@
 # id            MWDB 作品编号（源站 file.php?id=），仅用于溯源与去重
 # game          关卡名（源站原文）
 # author        作者名（源站原文）
+# author_alt    英文作者名（可选；非中文界面显示，也用于作者搜索）
 # date          发布日期
 # tags          源站 tag 全集
 # type          Level / Map / Scenario（由 tag 派生）
 # mwr_ver       MWR 版本（由 tag 派生）
 # file_name     正常下载得到的实际文件名（含 .zip）；分卷或多文件时写列表
 # download_url  下载链接
+# code          网盘提取码（可选）
 # source_url    源站详情页
 - id: 1985
   game: Ten Levels Part VII

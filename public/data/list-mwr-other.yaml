@@ -5,12 +5,14 @@
 # 字段（与 list-mwr-db.yaml 相同）：
 #   game         作品名
 #   author       作者
+#   author_alt   英文作者名（可选，非中文界面显示、也用于作者搜索）
 #   date         发布日期 YYYY-MM-DD
 #   mwr_ver      MWR 版本号或版本名（3.0 / 2.5 / Android / MCM …）
 #   type         Level / Scenario / Map，可写单值或列表
 #   tags         主题、难度、风格标签
 #   file_name    实际下载得到的文件名
 #   download_url 下载地址；已失效的链接前加 ~
+#   code         网盘提取码（可选）
 #   source_url   发布页
 
 - game: XXX Star V1.2
@@ -2425,6 +2427,15 @@
   source_url:
   download_url: https://www.mediafire.com/file/irzo0lfaynqqvig/XXX_World_Vol.20.rar/file
   file_name: XXX World Vol.20.rar
+- game: 'Casual Level #7 Normal'
+  author: 戴维宁定理YST
+  date: 2022-03-14
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.marioforever.net/thread-2130-1-1.html
+  download_url: https://pan.baidu.com/s/1_bhNejIb_SNVVgg_DtG0Nw
+  code: 08hv
+  file_name: 'Casual Level #7 Normal.rar'
 - game: XXX World Vol.19 V1.1
   author: PB Games
   date: 2022-06-28
@@ -2571,6 +2582,15 @@
   source_url:
   download_url: ~https://www.mediafire.com/file/27rhp5741m3y6r1/XXX_Lava_Worlds.rar/file
   file_name: XXX Lava Worlds.rar
+- game: Mario Worker - Symbols World Series
+  author: 氢氧化钾炽焰君
+  date: 2022-03-14
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.marioforever.net/thread-1984-1-1.html
+  download_url: https://pan.baidu.com/s/1WbFJedf3WOF9fMypbmauKQ
+  code: '7788'
+  file_name: 'MF-Symbols World ; % $.zip'
 - game: XXX World Vol.12
   author: PB Games
   date: 2022-03-11
