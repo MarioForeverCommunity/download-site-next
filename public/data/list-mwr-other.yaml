@@ -737,6 +737,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/jscx0oeo9eri7h4/XXX_World_Vol.23_V2.0.rar/file
   file_name: XXX World Vol.23 V2.0.rar
+- game: Turgut's World Part 3
+  author: Turgut
+  date: 2026-09-16
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=1ayMXDE0Ezs
+  download_url: https://www.mediafire.com/file/nhpuix0civ34fzp/Turgut's+World+Part+3.rar/file
+  file_name: Turgut's World Part 3.rar
 - game: XXX World Vol.22 V2.0
   author: PB Games
   date: 2026-09-16
@@ -867,7 +875,7 @@
   file_name: XXX World Vol.7 V2.0.rar
 - game: Sand Pack v1.5
   author: Mario1215
-  date: 2026-10-19
+  date: 2026-08-31
   tags:
   - Desert
   mwr_ver: '3.0'
@@ -875,6 +883,14 @@
   source_url: https://www.youtube.com/watch?v=gCSWrnu8pXg
   download_url: https://www.mediafire.com/file/hdy62r6xqn6nkqk/Sand_Pack_v1.5.zip/file
   file_name: Sand Pack v1.5.zip
+- game: Turgut's World Part 2
+  author: Turgut
+  date: 2026-08-30
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=k98NHgEyCc0
+  download_url: https://www.mediafire.com/file/358aomwwekvbu8b/Turgut%2527s_World_Part_2.rar/file
+  file_name: Turgut's World Part 2.rar
 - game: XXX World Vol.4 V2.0
   author: PB Games
   date: 2026-08-30
@@ -922,6 +938,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/ac3wwcobfdvfmhx/Mega+Adventure+-+World+15.rar/file
   file_name: Mega Adventure - World 15.rar
+- game: Turgut's World Part 1
+  author: Turgut
+  date: 2026-08-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=jz66kBJSIZQ
+  download_url: https://www.mediafire.com/file/lcviv4b25h23qe3/Turgut%2527s_World_Part_1.rar/file
+  file_name: Turgut's World Part 1.rar
 - game: Spooky Autumn
   author: Vontar
   date: 2026-08-07
@@ -945,6 +969,22 @@
   source_url:
   download_url: https://www.mediafire.com/file/t1lr7fn3sdgp0vc/XXX_World_Vol.17_V2.0.rar/file
   file_name: XXX World Vol.17 V2.0.rar
+- game: Ancient Journey
+  author: vhigus
+  date: 2026-07-03
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=0WQB14ck1vc
+  download_url: https://hostuje.net/file.php?id=400535475e1374e364a205cbe9d916f7
+  file_name: Ancient Journey(1).7z
+- game: Anthracite Desert / Pyramid
+  author: FbdFeelingZ
+  date: 2026-07-02
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=j7Pkx1Ci3Nw
+  download_url: https://www.mediafire.com/file/4d1q724u3qitylh/Anthracite_Desert_-_Pyramid.zip/file
+  file_name: Anthracite Desert - Pyramid.zip
 - game: green hills
   author: vhigus
   date: 2026-07-01
@@ -967,6 +1007,88 @@
   source_url:
   download_url: https://www.mediafire.com/file/ll0p87nt24vd0js/Mega+Adventure+-+World+14.rar/file
   file_name: Mega Adventure - World 14.rar
+- game: cat mario level 9 remake + extras
+  author: idirfertat
+  date: 2026-06-19
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/bwx303bm1adwg9g/cat+mario+level+9+remake+++extras.zip/file
+  file_name: cat mario level 9 remake + extras.zip
+- game: cat mario remake 2.0
+  author: idirfertat
+  date: 2026-06-18
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Scenario
+  source_url:
+  download_url: https://www.mediafire.com/file/xvdg9ut3iwqcjeb/cat+mario+remake+2.0.zip/file
+  file_name: cat mario remake 2.0.zip
+- game: Muddy Haldera
+  author: FbdFeelingZ
+  date: 2026-06-17
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=IWXaFBKjmV0
+  download_url: https://www.mediafire.com/file/82reyk52q3ag9re/Muddy_Haldera.zip/file
+  file_name: Muddy Haldera.zip
+- game: Mario Forever W Series New Store World 3~7
+  author: Super mario worker 679
+  date: 2026-06-15
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/dfyer0vv9m6pdza/mwr_mario_forever_w_serires_new_store_world_3_and_7.zip/file
+  file_name: mwr mario forever w serires new store world 3 and 7.zip
+- game: cat mario level 7 remake
+  author: idirfertat
+  date: 2026-06-08
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/uif2me9ng796cel/cat+mario+level+7+remake.zip/file
+  file_name: cat mario level 7 remake.zip
+- game: cat mario level 6 remake
+  author: idirfertat
+  date: 2026-06-04
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/vvbfrluvw3fp2xy/cat_mario_level_6_remake.zip/file
+  file_name: cat mario level 6 remake.zip
+- game: World Grassland-1
+  author: vhigus
+  date: 2026-05-24
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=0WQB14ck1vc
+  download_url: https://hostuje.net/file.php?id=323d0931ef5f702e28f36d842ae05027
+  file_name: World Grassland-1.7z
+- game: cat mario level 5 remake
+  author: idirfertat
+  date: 2026-05-19
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: ~https://www.mediafire.com/file/dpwxpmha9cebo47/cat+mario+level+5+remake.zip/file
+  file_name: cat mario level 5 remake.zip
+- game: Mario Worker Elite Letter Worlds World Z
+  author: FbdFeelingZ
+  date: 2026-05-15
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=HwbqMKL57Q4
+  download_url: https://www.mediafire.com/file/s0jgoowe9sbnugv/World_Z.zip/file
+  file_name: World Z.zip
+- game: Super Mario Forever 2026 1.0 DLC U Series World 1
+  author: Super mario worker 679
+  date: 2026-05-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/01uzg8jlsd7bx87/super_mario_forever_2026_1.0_worlds_1_and_2.zip/file
+  file_name: super mario forever 2026 1.0 DLC U series world 1.zip
 - game: classic trip 4-1
   author: kacpi07
   date: 2026-04-27
@@ -993,11 +1115,17 @@
   author: Vontar
   date: 2026-04-18
   mwr_ver: '3.0'
-  type:
-  - Level
-  - Scenario
+  type: Level
   source_url:
   file_name: Forever Land.rar
+- game: Mario Worker Elite Letter Worlds World Y
+  author: FbdFeelingZ
+  date: 2026-04-14
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=M-EWjP2Xmw0
+  download_url: https://www.mediafire.com/file/i0l5iqfqqe2wpmq/World_Y.zip/file
+  file_name: World Y.zip
 - game: Grassland Area
   author: MarioTrigger
   date: 2026-04-07
@@ -1005,6 +1133,14 @@
   type: Level
   source_url:
   file_name: grassland area.zip
+- game: Mario Worker Elite Letter Worlds World X
+  author: FbdFeelingZ
+  date: 2026-03-26
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=jUD-qwbib2Q
+  download_url: https://www.mediafire.com/file/ursy0jxyd7fsppe/World_X.zip/file
+  file_name: World X.zip
 - game: The Lost World (re-release)
   author: Vontar
   date: 2026-03-21
@@ -1014,6 +1150,30 @@
   - Scenario
   source_url:
   file_name: The Lost World (2).rar
+- game: Mario Forever W Series New Store World 1~2
+  author: Super mario worker 679
+  date: 2026-03-21
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=rPFniJA1f9I
+  download_url: https://www.mediafire.com/file/vbp9grzmtwj5555/mwr_mario_forever_w_series_new_store_worlds_1_and_2.zip/file
+  file_name: mwr mario forever w series new store worlds 1 and 2.zip
+- game: Mario Worker Elite Letter Worlds World W
+  author: FbdFeelingZ
+  date: 2026-03-15
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=jRZdA9pgTTs
+  download_url: https://www.mediafire.com/file/ya4vu8nqqyg3zb8/World_W.zip/file
+  file_name: World W.zip
+- game: Mario Worker Elite Letter Worlds World V
+  author: FbdFeelingZ
+  date: 2026-03-09
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=IOF-erCFees
+  download_url: https://www.mediafire.com/file/nhglsxqfvvnpqz4/World_V.zip/file
+  file_name: World V.zip
 - game: World 1 do World 4-3
   author: aleks_anonim4444
   date: 2026-03-06
@@ -1021,6 +1181,22 @@
   type: Level
   source_url:
   file_name: Mario Worker v3.03 - World 1 do World 4-3.zip
+- game: Mario Worker Elite Letter Worlds World U
+  author: FbdFeelingZ
+  date: 2026-03-03
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=Th0Rucx9Twk
+  download_url: https://www.mediafire.com/file/vogtmck7m83bbxd/World+U.zip/file
+  file_name: World U.zip
+- game: Mario Forever Q Series World 3~4
+  author: Super mario worker 679
+  date: 2026-03-02
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/uy4xe5q7ftzcri8/mario_forever_Q_series_worlds_3_and_4.zip/file
+  file_name: mario forever Q series worlds 3 and 4.zip
 - game: World of Blocks
   author: Vontar
   date: 2026-03-01
@@ -1035,6 +1211,94 @@
   type: Level
   source_url:
   file_name: The Disaster Land.rar
+- game: Mario Worker Elite Letter Worlds World T
+  author: FbdFeelingZ
+  date: 2026-02-26
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=XW7iejHydMY
+  download_url: https://www.mediafire.com/file/klvmxvqwj5nnm2f/World_T.zip/file
+  file_name: World T.zip
+- game: Mario Forever Q Series World 2
+  author: Super mario worker 679
+  date: 2026-02-22
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/ohhx5jrjr4h035q/mario_forever_Q_series_world_2.zip/file
+  file_name: mario forever Q series world 2.zip
+- game: Mario Worker Elite Letter Worlds World S
+  author: FbdFeelingZ
+  date: 2026-02-20
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=OFnJx8rtC_I
+  download_url: https://www.mediafire.com/file/bzb0m5fj86t00ov/World_S.zip/file
+  file_name: World S.zip
+- game: Mario Worker Elite Letter Worlds World R
+  author: FbdFeelingZ
+  date: 2026-02-14
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=h80wrgSbvDw
+  download_url: https://www.mediafire.com/file/vnqr0k5x23fdhjh/World_R.zip/file
+  file_name: World R.zip
+- game: Mario Worker Elite Letter Worlds World Q
+  author: FbdFeelingZ
+  date: 2026-02-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=A9PYViPJhZs
+  download_url: https://www.mediafire.com/file/0tqm6u3cg3zm8nj/World_Q.zip/file
+  file_name: World Q.zip
+- game: Mario Worker Elite Letter Worlds World P
+  author: FbdFeelingZ
+  date: 2026-02-04
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=1UQK2XCyW8g
+  download_url: https://www.mediafire.com/file/evmqch9qdmdytv1/World_P.zip/file
+  file_name: World P.zip
+- game: Mario Worker Elite Letter Worlds World O
+  author: FbdFeelingZ
+  date: 2026-01-25
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=v0h6sDAzd8w
+  download_url: https://www.mediafire.com/file/r87k2dxbz4ppy9j/World_O.zip/file
+  file_name: World O.zip
+- game: Mario Worker Elite Letter Worlds World N
+  author: FbdFeelingZ
+  date: 2026-01-18
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=plTEkz-kawM
+  download_url: https://www.mediafire.com/file/pafe6rz9dfqhovj/World_N.zip/file
+  file_name: World N.zip
+- game: Mario Worker Elite Letter Worlds World M
+  author: FbdFeelingZ
+  date: 2026-01-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=FG3R-8EmDCk
+  download_url: https://www.mediafire.com/file/dezqz0ytgmyiyre/World_M.zip/file
+  file_name: World M.zip
+- game: Mario Worker Elite Letter Worlds World L
+  author: FbdFeelingZ
+  date: 2026-01-05
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=zmlzfI28xs4
+  download_url: https://www.mediafire.com/file/poolhk65gysr0ne/World_L.zip/file
+  file_name: World L.zip
+- game: Mario Worker Elite Letter Worlds World K
+  author: FbdFeelingZ
+  date: 2025-12-28
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=wTua63c22hg
+  download_url: https://www.mediafire.com/file/le9lbi3tu801pun/World+K.rar/file
+  file_name: World K.rar
 - game: XXX Santa V1.5
   author: PB Games
   date: 2025-12-26
@@ -1059,6 +1323,38 @@
   source_url:
   download_url: https://www.mediafire.com/file/6sqx8wv0lwaqg5n/XXX_Xmas_V2.0.rar/file
   file_name: XXX Xmas V2.0.rar
+- game: Mario Worker Elite Letter Worlds World J
+  author: FbdFeelingZ
+  date: 2025-12-22
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=Pl_q5drPWWA
+  download_url: https://www.mediafire.com/file/l55eshvzrf6b02w/World_J.rar/file
+  file_name: World J.rar
+- game: Mario Worker Elite Letter Worlds World I
+  author: FbdFeelingZ
+  date: 2025-12-16
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=kcf--wcQLzQ
+  download_url: https://www.mediafire.com/file/xu3rft4f8gw9vv0/World_I.zip/file
+  file_name: World I.zip
+- game: Mario Worker Elite Letter Worlds World H
+  author: FbdFeelingZ
+  date: 2025-12-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=I1SsP6mN5CU
+  download_url: https://www.mediafire.com/file/g5lsi9ibrtjpgs6/World_H.zip/file
+  file_name: World H.zip
+- game: Mario Worker Elite Letter Worlds World G
+  author: FbdFeelingZ
+  date: 2025-12-05
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=NmTRsnS4Ztw
+  download_url: https://www.mediafire.com/file/hbkxr7jnd78fecl/World_G.zip/file
+  file_name: World G.zip
 - game: XXX Minecraft 8
   author: PB Games
   date: 2025-12-03
@@ -1067,6 +1363,22 @@
   source_url:
   download_url: https://www.mediafire.com/file/ht62d2uckfdgeqd/XXX_Minecraft_8.rar/file
   file_name: XXX Minecraft 8.rar
+- game: Mario Worker Elite Letter Worlds World F
+  author: FbdFeelingZ
+  date: 2025-11-30
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=NmWgBOfT-QQ
+  download_url: https://www.mediafire.com/file/y88g7eh8cfx7cgq/World_F.zip/file
+  file_name: World F.zip
+- game: Mario Worker Elite Letter Worlds World E
+  author: FbdFeelingZ
+  date: 2025-11-22
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=omj-TJsJOwA
+  download_url: https://www.mediafire.com/file/q57tuwxmqesnv6t/World+E.zip/file
+  file_name: World E.zip
 - game: XXX Mineshaft
   author: PB Games
   date: 2025-11-17
@@ -1075,6 +1387,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/bm91w488mye5w25/XXX_Mineshaft.rar/file
   file_name: XXX Mineshaft.rar
+- game: Mario Worker Elite Letter Worlds World D
+  author: FbdFeelingZ
+  date: 2025-11-16
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=6XBkEKOFZnI
+  download_url: https://www.mediafire.com/file/17zyyg7q3r9fnai/World_D.rar/file
+  file_name: World D.rar
 - game: XXX Minecraft 7 V3.0
   author: PB Games
   date: 2025-11-15
@@ -1083,6 +1403,16 @@
   source_url:
   download_url: https://www.mediafire.com/file/ai1f2qnsshdmrol/XXX_Minecraft_7_V3.0.rar/file
   file_name: XXX Minecraft 7 V3.0.rar
+- game: Mario Worker Elite Letter Worlds World C
+  author: FbdFeelingZ
+  date: 2025-11-09
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=Ele0hBoaXG0
+  download_url: https://www.mediafire.com/file/odtpdherpducdjg/World_C.zip/file
+  file_name: World C.zip
 - game: XXX Minecraft 6 V3.0
   author: PB Games
   date: 2025-11-05
@@ -1091,6 +1421,26 @@
   source_url:
   download_url: https://www.mediafire.com/file/h2rhcetu7j75ymk/XXX_Minecraft_6_V3.0.rar/file
   file_name: XXX Minecraft 6 V3.0.rar
+- game: Mario Worker Elite Letter Worlds World B
+  author: FbdFeelingZ
+  date: 2025-11-02
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=UaEEhQdUoHM
+  download_url: https://www.mediafire.com/file/gn8wjio1t2usmx9/World_B.zip/file
+  file_name: World B.zip
+- game: Mario Worker Elite Letter Worlds World A
+  author: FbdFeelingZ
+  date: 2025-10-30
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Map
+  source_url: https://www.youtube.com/watch?v=KDVd2XTdl30
+  download_url: https://www.mediafire.com/file/eynoa6clj4gmx3e/World_A.zip/file
+  file_name: World A.zip
 - game: XXX Drollercaster World V3.5
   author: PB Games
   date: 2025-10-26
@@ -1134,6 +1484,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/a102upt89q1kvwg/XXX_Minecraft_3_V3.0.rar/file
   file_name: XXX Minecraft 3 V3.0.rar
+- game: Mario Forever W Series 1.0 World 2
+  author: Super mario worker 679
+  date: 2025-10-20
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/fcyalac845bquus/mario_forever_w_series_1.0_world_2.zip/file
+  file_name: mario forever w series 1.0 world 2.zip
 - game: XXX Minecraft 2 V3.0
   author: PB Games
   date: 2025-10-19
@@ -1150,6 +1508,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/8fd7xh0uueny567/XXX_Minecraft_V3.0.rar/file
   file_name: XXX Minecraft V3.0.rar
+- game: Mario Forever W Series 1.0 World 1
+  author: Super mario worker 679
+  date: 2025-10-11
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/7heeibzxqho5b14/mario_forever_w_series_1.0_world_1%25282%2529.zip/file
+  file_name: mario forever w series 1.0 world 1(2).zip
 - game: XXX Minecraft 7
   author: PB Games
   date: 2025-10-09
@@ -1166,6 +1532,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/y7iip3z9szudyl7/Deluxe's+Older+MWR+Levels.rar/file
   file_name: Deluxe's Older MWR Levels.rar
+- game: Super Mario Forever 2026 1.0 World 3~4
+  author: Super mario worker 679
+  date: 2025-09-19
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/7cgavh07o7bhp5k/super_mario_forever_2026_1.0_worlds_3_and_4.zip/file
+  file_name: super mario forever 2026 1.0 worlds 3 and 4.zip
 - game: World 4 by Koopa456
   author: Koopa456
   date: 2025-09-13
@@ -1199,6 +1573,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/4hicurdtx39ak8r/alt_worlds(world_2_demo_%2B_fix).rar/file
   file_name: alt worlds(world 2 demo + fix).rar
+- game: Super Mario Forever 2026 1.0 World 1~2
+  author: Super mario worker 679
+  date: 2025-08-25
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/01uzg8jlsd7bx87/super_mario_forever_2026_1.0_worlds_1_and_2.zip/file
+  file_name: super mario forever 2026 1.0 worlds 1 and 2.zip
 - game: Mega Adventure - World 13
   author: DeluxeGamer705
   date: 2025-07-29
@@ -1207,6 +1589,29 @@
   source_url:
   download_url: https://www.mediafire.com/file/c0wekeqy9rdphdt/Mega+Adventure+-+World+13.rar/file
   file_name: Mega Adventure - World 13(1).rar
+- game: cat mario level 4 remake
+  author: idirfertat
+  date: 2025-07-01
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  file_name: cat mario level 4 remake.zip
+- game: cat mario level 3 remake
+  author: idirfertat
+  date: 2025-06-13
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  file_name: cat mario level 3.zip
+- game: cat mario level 1~2 remake
+  author: idirfertat
+  date: 2025-06-12
+  mwr_ver: '3.0'
+  type:
+  - Level
+  - Scenario
+  source_url:
+  file_name: cat mario level 1~2 remake.zip
 - game: Mega Adventure - World 12
   author: DeluxeGamer705
   date: 2025-05-11
@@ -1222,6 +1627,14 @@
   type: Level
   source_url:
   file_name: Sunrise Hills.mfel
+- game: Mario Forever Q Series World 1
+  author: Super mario worker 679
+  date: 2025-04-10
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=1uuKs-dObEM
+  download_url: https://www.mediafire.com/file/nvihjgk29l8grw7/mario_forever_Q_series.zip/file
+  file_name: mario forever Q series.zip
 - game: Mega Adventure - World 11
   author: DeluxeGamer705
   date: 2025-04-01
@@ -1230,13 +1643,85 @@
   source_url:
   download_url: https://www.mediafire.com/file/7qzvym804d1nrk7/Mega+Adventure+-+World+11.rar/file
   file_name: Mega Adventure - World 11(1).rar
+- game: Super Mario Forever 2025 1.0 Minus Worlds 6~7
+  author: Super mario worker 679
+  date: 2025-02-20
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/9erydotzzp7fllq/Super_Mario_Forever_2025_1.0_Minus_worlds_6_and_7.zip/file
+  file_name: Super Mario Forever 2025 1.0 Minus worlds 6 and 7.zip
 - game: Castle Madness
   author: El Joako
   date: 2025-02-19
   mwr_ver: '3.0'
   type: Level
   source_url:
-  file_name: -F- Extra Level 14 - Castle Madness.rar
+  file_name: "-F- Extra Level 14 - Castle Madness.rar"
+- game: Ultra Adesya Worlds
+  author: Turgut
+  date: 2025-02-13
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=s71RbyGk0Co
+  download_url: https://www.mediafire.com/file/srhoa7d3blbsqgt/Mario_Worker_Remake_Ultra_Adesya_Worlds.rar/file
+  file_name: Mario Worker Remake Ultra Adesya Worlds.rar
+- game: Super Mario Bros 6 Forever World 1~3
+  author: Super mario worker 679
+  date: 2025-02-04
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=1EgLPATSJIU
+  download_url: https://www.mediafire.com/file/23w9aoumm436jgy/Super_mario_bros_6_forever_worlds_1-3.zip/file
+  file_name: Super mario bros 6 forever worlds 1-3.zip
+- game: A new problem world 7
+  author: Super mario worker 679
+  date: 2025-01-26
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/97ez0xjtarbxorq/MWR_3.03_episode_A_new_problem_world_7.zip/file
+  file_name: MWR 3.03 episode A new problem world 7.zip
+- game: A new problem world 4~6
+  author: Super mario worker 679
+  date: 2025-01-25
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/68s5nt2at35cy19/MWR_3.03_episode_A_new_problem_worlds_4_and_6.zip/file
+  file_name: MWR 3.03 episode A new problem worlds 4 and 6.zip
+- game: A new problem world 3
+  author: Super mario worker 679
+  date: 2025-01-15
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/n5ltmr1n4r05a4v/MWR_3.03_episode_A_new_problem_world_3.rar/file
+  file_name: MWR 3.03 episode A new problem world 3.rar
+- game: A new problem worlds 1~2
+  author: Super mario worker 679
+  date: 2025-01-14
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/8bwny4ehcpld0un/MWR_3.03_episode_A_new_problem_worlds_1-2.rar/file
+  file_name: MWR 3.03 episode A new problem worlds 1-2.rar
+- game: Super Mario Forever 2025 1.0 Minus Worlds 2~4
+  author: Super mario worker 679
+  date: 2025-01-08
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=W3Lt9ZLOlmQ
+  download_url: https://www.mediafire.com/file/virek5u4od3vjju/Super_Mario_Forever_2025_1.0_minus_worlds_2-4.zip/file
+  file_name: Super Mario Forever 2025 1.0 minus worlds 2-4.zip
+- game: Super Mario Forever 2025 1.0 Minus Worlds 1
+  author: Super mario worker 679
+  date: 2025-01-03
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=X2gXewrF_lc
+  download_url: https://www.mediafire.com/file/5incowv2rchctqr/Super_Mario_Forever_2025_1.0_Minus_world_1%25282%2529.rar/file
+  file_name: Super Mario Forever 2025 1.0 Minus world 1(2).rar
 - game: Mega Adventure - World 10
   author: DeluxeGamer705
   date: 2024-12-23
@@ -1245,6 +1730,46 @@
   source_url:
   download_url: https://www.mediafire.com/file/a63v84fyb8fx763/Mega+Adventure+-+World+10.rar/file
   file_name: Mega Adventure - World 10(1).rar
+- game: Super Mario Forever 2025 1.0 Addition
+  author: Super mario worker 679
+  date: 2024-12-18
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=DoJHeXR5HbY
+  download_url: https://www.mediafire.com/file/p4i78hjyptkxc7c/Super_Mario_Forever_202_1.0_addition.rar/file
+  file_name: Super Mario Forever 2025 1.0 addition.rar
+- game: Super Mario Forever 2025 1.0
+  author: Super mario worker 679
+  date: 2024-12-13
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=W1XLIv0xpK4
+  download_url: https://www.mediafire.com/file/b099kbruh0jho6o/Super_Mario_Forever_2025_1.0_Release_levels_for_Mario_forever.zip/file
+  file_name: Super Mario Forever 2025 1.0 Release levels for Mario forever.zip
+- game: Super Mario Forever 2025 World 4~8
+  author: Super mario worker 679
+  date: 2024-12-13
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=W1XLIv0xpK4
+  download_url:
+  file_name: the real super mario forever 2025 1.0 world 4-8 file.zip
+- game: Super Mario Forever 2025 World 2~3
+  author: Super mario worker 679
+  date: 2024-12-08
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=cmQmvdRg75w
+  download_url: https://www.mediafire.com/file/heab9fppepg08n0/Super_Mario_Forever_2025_world2_and_3.zip/file
+  file_name: Super Mario Forever 2025 world2 and 3.zip
+- game: Super Mario Bros 5 Forever World 4
+  author: Super mario worker 679
+  date: 2024-12-08
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
+  download_url: https://www.mediafire.com/file/42k2hr3oroj7t5h/Super_mario_bros_5_forever_world4.zip/file
+  file_name: Super mario bros 5 forever world4.zip
 - game: World 2 by Koopa456
   author: Koopa456
   date: 2024-11-27
@@ -1274,6 +1799,14 @@
   source_url:
   download_url: ~https://www.mediafire.com/file/wv2pg6zditis0o8/XXX_Boss_Battle.rar/file
   file_name: XXX Boss Battle.rar
+- game: Super Mario Forever 2025 World 1
+  author: Super mario worker 679
+  date: 2024-11-19
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=ql9VOkZYPjw
+  download_url: https://www.mediafire.com/file/znklj6bg7od56te/Super_Mario_Forever_2025_1.0worold_1.zip/file
+  file_name: Super Mario Forever 2025 1.0worold 1.zip
 - game: DULL
   author: Vontar
   date: 2024-11-04
@@ -1478,6 +2011,22 @@
   source_url:
   download_url: https://www.mediafire.com/file/4b2q17mn3bw53hv/World+CZ+by+DeluxeGamer705.rar/file
   file_name: World CZ by DeluxeGamer705.rar
+- game: Super Mario Bros 5 Forever World 3
+  author: Super mario worker 679
+  date: 2023-07-16
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
+  download_url: https://www.mediafire.com/file/1z7obxruosuywrh/world_3_forever.rar/file
+  file_name: world 3 forever.rar
+- game: Super Mario Bros 5 Forever World 2
+  author: Super mario worker 679
+  date: 2023-07-15
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
+  download_url: https://www.mediafire.com/file/of1uon044k73ceh/Super_mario_bros_5_forever_world2.rar/file
+  file_name: Super mario bros 5 forever world2.rar
 - game: XXX Dark
   author: PB Games
   date: 2023-05-24
@@ -1486,6 +2035,14 @@
   source_url:
   download_url: https://www.mediafire.com/file/15s04jeln61lavo/XXX_Dark.rar/file
   file_name: XXX Dark.rar
+- game: Super Mario Bros 5 Forever World 1
+  author: Super mario worker 679
+  date: 2023-04-13
+  mwr_ver: '3.0'
+  type: Level
+  source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
+  download_url: https://www.mediafire.com/file/uvg86xcrbc103gj/super_mario_forever_bros_5_world_1.rar/file
+  file_name: super mario forever bros 5 world 1.rar
 - game: XXX Winter
   author: PB Games
   date: 2023-03-26
