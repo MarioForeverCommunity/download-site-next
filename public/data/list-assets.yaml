@@ -981,6 +981,21 @@
   ver:
   date: 2015-02-17
   file_name: 真强悍的MW代码机器集.rar
+- name: Rubis Mario Forever Engine
+  alias:
+  - GameMaker Studio 1
+  author: Rubis et Cie
+  type: engine
+  description:
+  image: rubisgms.webp
+  source_url: https://rubisetcie.wixsite.com/rubisetcie/rubismarioforeverengine
+  download_url: https://www.mediafire.com/file/nz1w0j1feksdwi1/Rubis+Mario+Forever+Engine.gmz
+  code:
+  path: GameMaker引擎
+  path_alt: gamemaker
+  ver:
+  date: 2014-11-23
+  file_name: Rubis Mario Forever Engine.gmz
 - name: Mario Forever World 10 Engine
   alias:
   - MFW10E

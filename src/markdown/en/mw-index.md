@@ -112,17 +112,17 @@ Mario Worker: Community Edition is a Mario Forever level editor based on Godot 4
 ### Mario Worker 2
 Mario Worker 2 is an MW 1.1-like level editor developed by Rubis et Cie, built using GameMaker Studio 1. It's incompatible with MW 1.1 or any other MW variants.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">Download Mario Worker 2.2</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">Download Mario Worker 2.2</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-worker-2">Mario Worker 2 website</a>
 
 ### Mario Constructor Master
 Mario Constructor Master is the successor of Mario Worker 2, developed by Rubis et Cie and TheMarioVariable. It's open-source and developed in C++.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">Download Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Mario Constructor Master source repository</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">Download Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-constructor-master">Mario Constructor Master website</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Mario Constructor Master source repository</a>
 
 ### Mario Worker Android
 Mario Worker Android is a Mario Forever level editor based on Mario Worker 1.0, developed by Alexandro Games. It's incompatible with other MW 1.0-based editors.
 
-<a class="md-button" target="_blank" href="https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file">Download Mario Worker Android v1.3.1</a><a class="md-button" target="_blank" href="https://alexandrogames.altervista.org/mario-worker-android/">Mario Worker Android website</a>
+<a class="md-button" target="_blank" href="https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file">Download Mario Worker Android v1.3.1</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-android/mario-worker-android-v1.3.1.apk">Download Mario Worker Android v1.3.1 (mirror)</a><a class="md-button" target="_blank" href="https://alexandrogames.altervista.org/mario-worker-android/">Mario Worker Android website</a>
 
 ### Mario Constructor Forever
 Mario Constructor Forever is a Mario Forever-like level editor built with GameMaker 7, with physics different to that of the original Mario Forever or Mario Worker 4.x, created by glider521al.

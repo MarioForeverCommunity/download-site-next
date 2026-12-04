@@ -119,19 +119,19 @@ Mario Worker: Community Edition 是由 Meteo Dream 開發、以 Godot 4 的 Thun
 
 Mario Worker 2 是由 Rubis et Cie 開發、類似 MW 1.1 的關卡編輯器，使用 GameMaker Studio 1 製作。它與 MW 1.1 及其他任何 MW 變體均不相容。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">下載 Mario Worker 2.2</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">下載 Mario Worker 2.2</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-worker-2">Mario Worker 2 官方網站</a>
 
 ### Mario Constructor Master
 
 Mario Constructor Master 是 Mario Worker 2 的後繼作品，由 Rubis et Cie 和 TheMarioVariable 共同開發。此專案採用 C++ 開發，並已開放原始碼。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">下載 Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Mario Constructor Master 原始碼儲存庫</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">下載 Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-constructor-master">Mario Constructor Master 官方網站</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Mario Constructor Master 原始碼儲存庫</a>
 
 ### Mario Worker Android
 
 Mario Worker Android 是由 Alexandro Games 開發、以 Mario Worker 1.0 為基礎製作的 Mario Forever 關卡編輯器。它與其他以 MW 1.0 為基礎的編輯器均不相容。
 
-<a class="md-button" target="_blank" href="https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file">下載 Mario Worker Android v1.3.1</a><a class="md-button" target="_blank" href="https://alexandrogames.altervista.org/mario-worker-android/">Mario Worker Android 官方網站</a>
+<a class="md-button" target="_blank" href="https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file">下載 Mario Worker Android v1.3.1</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-android/mario-worker-android-v1.3.1.apk">下載 Mario Worker Android v1.3.1（社群資源網站）</a><a class="md-button" target="_blank" href="https://alexandrogames.altervista.org/mario-worker-android/">Mario Worker Android 官方網站</a>
 
 ### Mario Constructor Forever
 

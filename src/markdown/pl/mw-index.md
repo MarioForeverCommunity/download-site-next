@@ -122,13 +122,13 @@ Mario Worker: Community Edition to edytor poziomów do Mario Forever oparty na s
 
 Mario Worker 2 to edytor poziomów podobny do Mario Worker 1.1, opracowany przez Rubis et Cie przy użyciu GameMaker Studio 1. Nie jest kompatybilny z Mario Worker 1.1 ani z żadnym innym wariantem Mario Worker.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">Pobierz Mario Worker 2.2</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">Pobierz Mario Worker 2.2</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-worker-2">Strona internetowa Mario Worker 2</a>
 
 ### Mario Constructor Master
 
 Mario Constructor Master to następca Mario Worker 2, opracowany przez Rubis et Cie i TheMarioVariable. Jest projektem open source napisanym w języku C++.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">Pobierz Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Repozytorium źródłowe Mario Constructor Master</a>
+<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">Pobierz Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-constructor-master">Strona internetowa Mario Constructor Master</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Repozytorium źródłowe Mario Constructor Master</a>
 
 ### Mario Worker Android
 
