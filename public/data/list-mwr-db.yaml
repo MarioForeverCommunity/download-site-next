@@ -164,7 +164,7 @@
   source_url: https://marioworkerdatabase.altervista.org/file.php?id=1971
 - id: 1970
   game: 'Another Level #8 For Master171'
-  author: tian1di6
+  author: master171
   date: 2025-09-11
   tags:
   - Castle
@@ -342,7 +342,7 @@
   source_url: https://marioworkerdatabase.altervista.org/file.php?id=1948
 - id: 1946
   game: World JK (FIXED)
-  author: Gavin Pro Playz Stickman Party
+  author: Gavin Pro
   date: 2025-06-12
   type:
   - Level
@@ -353,7 +353,7 @@
   source_url: https://marioworkerdatabase.altervista.org/file.php?id=1946
 - id: 1944
   game: World PT-1 (FIXED)
-  author: Gavin Pro Playz Stickman Party
+  author: Gavin Pro
   date: 2025-06-11
   type: Level
   mwr_ver: '3.0'
@@ -362,7 +362,7 @@
   source_url: https://marioworkerdatabase.altervista.org/file.php?id=1944
 - id: 1941
   game: Depression Running
-  author: Gavin Pro Playz Stickman Party
+  author: Gavin Pro
   date: 2025-05-30
   type: Level
   mwr_ver: '3.0'
