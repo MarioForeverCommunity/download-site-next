@@ -425,24 +425,30 @@ function layoutBox(el) {
 // keeps a little breathing room against the screen border instead of touching it.
 const EDGE_MARGIN = 64;
 
+// One axis of the placement. `target` is the transform offset the anchored spot
+// asks for (not a screen coordinate), and the result is the offset to use.
+//
+// Both the "cannot fill the window, stay centred" and the "fills it, stay
+// edge-locked" cases come out of the same expression, and the movable range is
+// grown from the centre as the picture passes the window size. That is what
+// keeps a slow pinch smooth: at the exact moment the picture becomes as wide as
+// the screen the range is still zero, so the picture cannot snap to a new spot.
+function axisPan(target, start, size, viewport) {
+  const center = (viewport - size) / 2 - start;
+  if (size <= viewport) return center;
+  const margin = EDGE_MARGIN * Math.min(1, (size - viewport) / (viewport * 0.5));
+  const min = viewport - size - margin - start;
+  const max = margin - start;
+  const reached = Math.min(Math.max(target - center, min - center), max - center);
+  return center + reached;
+}
+
 function placePan(box, scale, anchorX, anchorY, u, v) {
   const width = box.width * scale;
   const height = box.height * scale;
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
   return {
-    x: width > vw + 0.5
-      ? Math.min(
-        Math.max(anchorX - box.left - u * width, vw - box.left - width - EDGE_MARGIN),
-        -box.left + EDGE_MARGIN
-      )
-      : (vw - width) / 2 - box.left,
-    y: height > vh + 0.5
-      ? Math.min(
-        Math.max(anchorY - box.top - v * height, vh - box.top - height - EDGE_MARGIN),
-        -box.top + EDGE_MARGIN
-      )
-      : (vh - height) / 2 - box.top,
+    x: axisPan(anchorX - box.left - u * width, box.left, width, window.innerWidth),
+    y: axisPan(anchorY - box.top - v * height, box.top, height, window.innerHeight),
   };
 }
 
@@ -465,10 +471,10 @@ function clampPan(x, y, scale) {
   const el = lightboxImgEl.value;
   if (!el) return { x, y };
   const box = layoutBox(el);
-  const width = box.width * scale;
-  const height = box.height * scale;
-  if (!overflowsViewport(width, height)) return { x: 0, y: 0 };
-  return placePan(box, scale, x + box.left + width / 2, y + box.top + height / 2, 0.5, 0.5);
+  return {
+    x: axisPan(x, box.left, box.width * scale, window.innerWidth),
+    y: axisPan(y, box.top, box.height * scale, window.innerHeight),
+  };
 }
 
 // Grow toward the click: whatever sits under the cursor stays there and simply
@@ -644,6 +650,22 @@ function startPinch() {
   }
 }
 
+// Pinch bounds. The smallest is the fitted width — squeezing further would just
+// be the fitted picture — and the largest is the same cap the click zoom uses,
+// so lifting the fingers never has to correct the size and make it jump.
+function pinchLimits() {
+  const el = lightboxImgEl.value;
+  const base = zoomedWidth.value;
+  const fit = zoomBaseWidth.value;
+  if (!el || !base) return { min: 1, max: 1 };
+  const natural = el.naturalWidth || base;
+  const maxWidth = Math.max(natural, fit * 2) * 2;
+  return {
+    min: fit ? Math.max(fit / base, 0.05) : 0.05,
+    max: Math.max(maxWidth / base, 1),
+  };
+}
+
 function onZoomPointerMove(event) {
   const pt = pointers.get(event.pointerId);
   if (!pt) return;
@@ -656,7 +678,9 @@ function onZoomPointerMove(event) {
     const a = pts[0];
     const b = pts[1];
     const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    const s = Math.min(Math.max(Math.hypot(b.x - a.x, b.y - a.y) / pinch.dist, 0.15), 12);
+    const limits = pinchLimits();
+    const raw = Math.hypot(b.x - a.x, b.y - a.y) / pinch.dist;
+    const s = Math.min(Math.max(raw, limits.min), limits.max);
     const rect = el.getBoundingClientRect();
     const w = zoomedWidth.value;
     const h = el.naturalWidth ? (w * el.naturalHeight) / el.naturalWidth : rect.height / (pinchScale.value || 1);
@@ -674,7 +698,6 @@ function onZoomPointerMove(event) {
     panY.value = pos.y;
     pinchScale.value = s;
     pinch.mid = mid;
-    refreshPannable();
     return;
   }
   const drag = zoomDrag;
@@ -713,15 +736,14 @@ function endPinch() {
   const el = lightboxImgEl.value;
   if (!p || !el) return;
   const fitWidth = zoomBaseWidth.value;
-  const width = Math.round(zoomedWidth.value * pinchScale.value);
-  // A pinch that squeezed the picture back to its fitted size settles there.
-  if (!fitWidth || width <= fitWidth * 1.02) {
+  const width = zoomedWidth.value * pinchScale.value;
+  // The pinch bounds already stop at the fitted size, so settling there is a
+  // no-op visually: the committed fitted picture matches what the fingers left.
+  if (!fitWidth || width <= fitWidth + 1) {
     resetZoom();
     return;
   }
-  const naturalWidth = el.naturalWidth || width;
-  const max = Math.round(Math.max(naturalWidth, fitWidth * 2) * 2);
-  commitZoomWidth(Math.min(width, max), p.mid.x, p.mid.y, p.u, p.v);
+  commitZoomWidth(Math.round(width), p.mid.x, p.mid.y, p.u, p.v);
 }
 
 // The pinch settles by writing the width once (with the transform reset) and

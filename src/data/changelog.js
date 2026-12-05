@@ -5,6 +5,60 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.6",
+    date: "2026-12-06",
+    features: [
+      "新版详情抽屉支持显示作品 logo：作品图片目录中如有 `logo.*`（如 `logo.webp`），「简介」标题下方居中展示该 logo；logo 是作品标志而非截图，不再与标题图、showcase 截图混在同一个轮播里（没有标题截图的作品此前会把 logo 当作首张截图）",
+      "新版 MWR 作品目录的筛选栏新增「发布来源」：按发布页所在站点（`MW Database`、`YouTube` 等）筛选，只列出目录中实际用到的站点，并单列「无发布页」分组",
+      "新版 MW 关卡目录新增 `Type` 关卡类型字段（mfl / smwl / mfs / smws / smwp），并支持筛选",
+      "全局设置新增「图集自动播放」：可选关闭、3 秒、5 秒、8 秒（默认 3 秒），决定多图作品截图轮播的自动切换间隔",
+      "新版详情抽屉的截图灯箱可左右翻页，并与抽屉内的截图轮播双向同步；支持放大查看：点击图片按点击位置放大（带放大/缩小动画），放大后可用鼠标或手指拖动查看局部，手机支持双指缩放与双击放大/还原；平移到边缘时图片边框会贴着屏幕边（最多保留 64px 内距），整张图能完整显示时则自动居中并锁定位置；鼠标指针随状态在放大镜＋与放大镜－之间变化，缩小会平滑滑回中央而不瞬移，灯箱打开期间轮播的自动播放暂停"
+    ],
+    features_en: [
+      "The detail drawer now shows a game's logo: when its image folder ships a `logo.*` banner (e.g. `logo.webp`), it is displayed centred under the Description heading. The logo is artwork rather than a screenshot, so it no longer shares the slider with the title screen and showcase shots (works without a title screenshot used to show it as the first slide)",
+      "The redesigned MWR catalog gains a Release source filter: it narrows the list by the site hosting each source (`MW Database`, `YouTube`, …), lists only the sites the catalog actually uses, and keeps a separate \"No source\" bucket",
+      "The redesigned MW catalog gains a `Type` field (mfl / smwl / mfs / smws / smwp) and a five-option, list-style type filter",
+      "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s (3 s by default)",
+      "The screenshot lightbox in the redesigned detail drawer pages left and right and stays in step with the carousel above it in both directions. Its picture can be zoomed as well — a click zooms toward the clicked spot with an animated transition, the enlarged shot can be dragged with the mouse or a finger, and phones pinch or double-tap to zoom. Panning stops at the picture's own borders: an edge that reaches the screen stays flush with it (up to a 64 px inset), and a shot that fits the window whole is centred and held in place. The cursor follows the state as a zoom-in / zoom-out magnifier, shrinking glides back to the centre instead of jumping, and the carousel's autoplay pauses while the lightbox is open"
+    ],
+    improvements: [
+      "新版目录列表的下载按钮改为按需打开详情：当条目实际对应多个资源站文件（如分卷压缩包）或还附带数据包时，点击不再跳到其中某一个文件，而是打开详情抽屉，可在「版本与下载」中逐个选择；只有一个文件的条目仍直接打开资源站链接",
+      "优化搜索：标题与作者搜索优先给出关键词的直接匹配（忽略标点、空格与大小写），仅当没有直接匹配结果时才回退到模糊匹配（容许少量错字），常见关键词的搜索结果因此更精确；文件名搜索仍为精确匹配",
+      "新版 MF 作品、MW 关卡与 MWR 作品目录的「发布来源」筛选补充「无发布页」分组：此前没有发布页的条目不会出现在任何站点选项里，只能清空筛选才能看到；MW Database 的发布页现在也能识别站点名，详情抽屉的发布页按钮会标出它",
+      "新版 MF 作品详情抽屉的日期信息更完整：未勾选「每个版本单独列出」时，多版本作品在「更新日期」下方新增「最初发布于」（所有版本中最早的日期，与更新日期相同时不重复显示）；只有一个版本的作品把「更新日期」改为「发布日期」。勾选后仍是每个版本各自的「发布日期」，不显示「最初发布于」",
+      "新版 MF、MW、MWR 与创作资源的详情抽屉在日期后附上自然语言的时间推算（如「2025-09-28（1 年 2 个月前）」），一眼可见作品距今多久",
+      "MF 作品目录新增自动标签「不活跃」与「Demo」：最后更新（所有版本中最新日期）距今超过 24 个月的作品标为「不活跃」；标题或最新版本（版本名、英文版本名、文件名）含 Demo / 试玩 / 预览 / Trial / Preview 字样的作品标为「Demo」，已手动指定该标签的不重复添加。两者都由前端按作品派生（展开所有版本时随作品而非版本），不写入 YAML、不进入 API，并参与标签筛选",
+      "新版目录「发布时间」的日期范围快捷项改为 30 天内、90 天内、近半年、近 1 年、近 2 年，按月回退并正确处理月末",
+      "新版 MWR 作品目录在列表的标签之前显示作品的关卡分类（关卡 / 场景 / 地图，可同时出现多个），与筛选栏的类型选项一致；卡片视图则在版本号右侧显示同一分类，不再占用日期行",
+      "新版 MW 关卡目录的卡片视图在版本号右侧显示关卡类型（mfl / smwl / mfs / smws / smwp），排在 BGM、自带 MW 等运行时标记之后，与列表行「类型」列的顺序一致",
+      "新版图集（详情抽屉、作品卡片与文档页）的左右箭头按钮略微加大，并按容器宽度分三档：手机保持原尺寸，窄桌面端居中，宽桌面端最大；灯箱内的箭头改为深色圆盘配浅色描边，在亮色截图上同样清晰"
+    ],
+    improvements_en: [
+      "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked from the versions & downloads section; entries with a single file still open the File Hub link directly",
+      "Search now prefers direct keyword matches (ignoring punctuation, spaces and case) and falls back to fuzzy typo-tolerant matching only when nothing matches directly, so common queries return precise results; file-name search stays exact",
+      "The Release source filter in the redesigned MF, MW and MWR catalogs gains a \"No source\" bucket: entries without a post used to match no site option at all, so they were only reachable by clearing the filter. MW Database release pages are now recognised as well, and the drawer's release-post button names that site",
+      "The redesigned MF detail drawer states dates more completely. With \"List each version separately\" unchecked, a multi-version work shows First released (the oldest version date) below Updated, and skips it when both dates are the same; a single-version work labels its only date as Released instead of Updated. With the option checked, every row keeps its own Released date and no First released line is added",
+      "The redesigned MF, MW, MWR and asset drawers now follow each date with its age in plain words (e.g. \"2025-09-28 (1 year 2 months ago)\"), so a work's recency is readable at a glance",
+      "The MF catalog now derives two more tags: Inactive for works whose newest build is more than 24 months old, and Demo for works whose title or newest build (version name, English version name, file name) reads Demo / Trial / Preview (a Demo tag already written by hand is not duplicated). Both are computed in the browser per work — expanding every version keeps them on the work, not on its builds — and neither the YAML nor the API is touched; they take part in the tag filter like the other tags",
+      "The redesigned catalogs' date-range shortcuts are now 30 days, 90 days, 6 months, 1 year and 2 years; month-based ranges step back by calendar months and handle month ends correctly",
+      "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) ahead of the tags in list rows, matching the type filter; card view places the same pills right of the version instead of on the date line",
+      "The redesigned MW catalog's card view now shows the level type (mfl / smwl / mfs / smws / smwp) right of the version, after the BGM and bundled-MW runtime badges, mirroring the order of the list's Type column",
+      "The carousel's previous/next buttons (detail drawer, entry cards and document pages) are slightly larger and follow the container width in three steps: the original size on phones, a middle size on narrow desktop windows and the largest on wide ones; the lightbox's arrows now sit on a dark disc with a light rim so they stay visible over bright screenshots"
+    ],
+    fixes: [
+      "新版详情抽屉的截图灯箱不再因点击图片本身而关闭（该点击改为放大/还原）：只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；详情抽屉中可点击的截图补上了手型指针"
+    ],
+    fixes_en: [
+      "The screenshot lightbox in the redesigned detail drawer no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable screenshots in the drawer now show a pointer cursor"
+    ],
+    misc: [
+      "简体中文站点名改为「社区下载门户」，与其他语言统一"
+    ],
+    misc_en: [
+      "The site name in Simplified Chinese is now Community Download Portal (社区下载门户) to align with other languages"
+    ],
+  },
+  {
     version: "3.0.0-rc.5",
     date: "2026-12-02",
     features: [
