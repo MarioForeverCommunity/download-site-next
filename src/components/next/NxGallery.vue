@@ -161,12 +161,20 @@ function ratioFor(src) {
 // leave too little room to read the screenshot.
 const peekFraction = computed(() => (containerW.value < 640 ? 1 : props.peek));
 
-// Pager tier from the gallery's own width — the same measure the peek layout
-// uses — because the drawer and the document pages give the carousel very
-// different widths at the same window size.
+// Viewport width, tracked separately from the gallery's own width: the pager
+// size follows the window, so a narrow desktop window keeps the middle size even
+// inside the drawer.
+const viewportW = ref(typeof window !== "undefined" ? window.innerWidth : 0);
+
+function onViewportResize() {
+  viewportW.value = window.innerWidth;
+}
+
+// Pager tier from the window width: phones keep the original compact size,
+// narrow desktop windows the middle size, and wide ones the largest.
 const pagerTier = computed(() => {
-  const width = containerW.value;
-  if (width < 640) return "compact";
+  const width = viewportW.value;
+  if (width < 861) return "compact";
   if (width < 1024) return "narrow";
   return "wide";
 });
@@ -501,10 +509,12 @@ watch(() => props.active, (value) => {
 
 onMounted(() => {
   onResize();
+  onViewportResize();
   if (typeof ResizeObserver !== "undefined" && containerRef.value) {
     observer = new ResizeObserver(onResize);
     observer.observe(containerRef.value);
   }
+  window.addEventListener("resize", onViewportResize);
   restartAutoplay();
 });
 
@@ -513,6 +523,7 @@ onBeforeUnmount(() => {
   clearAnimate();
   if (autoplayTimer) clearInterval(autoplayTimer);
   if (observer) observer.disconnect();
+  window.removeEventListener("resize", onViewportResize);
 });
 </script>
 
@@ -751,7 +762,7 @@ onBeforeUnmount(() => {
 
   /* Phones keep the pager at the size it had before the desktop buttons grew;
      narrow desktop windows get a middle size, since the full button crowds the
-     screenshot there. */
+     screenshot there. The tiers follow the window width (see pagerTier). */
   .nx-gallery.is-compact .nx-gallery-arrow {
     width: 28px;
     height: 28px;
