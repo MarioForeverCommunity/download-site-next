@@ -19,7 +19,7 @@ let savedPaddingRight = "";
 // The scrollable element an event should scroll, if any. Overlays put their
 // scroll on an inner container (`.nx-drawer-body`), so matching only the overlay
 // shell would always report "not scrollable" and let the chain through.
-const SCROLLER_SELECTOR = ".nx-drawer-body, .nx-drawer, .nx-pane, .nx-rail, .nx-lightbox-stage";
+const SCROLLER_SELECTOR = ".nx-drawer-body, .nx-drawer, .nx-pane, .nx-rail";
 
 function scrollerFor(target) {
   if (!target || !target.closest) return null;

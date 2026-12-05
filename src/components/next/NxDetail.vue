@@ -55,20 +55,51 @@ const lightbox = ref(false);
 const galleryIndex = ref(0);
 const zoomed = ref(false);
 const zoomedWidth = ref(0);
-// Width the picture had before zooming in — the animation starts from it.
+// Width the picture had before zooming in — the shrink animation ends there.
 const zoomBaseWidth = ref(0);
+// Pan and pinch scale of the zoomed picture (transform `translate(pan) scale()`).
+const panX = ref(0);
+const panY = ref(0);
+const pinchScale = ref(1);
+// True only while the zoomed picture is bigger than the window in some
+// direction: a picture that already fits whole is centred and stays put.
+const pannable = ref(false);
 const lightboxImgEl = ref(null);
 const lightboxStageEl = ref(null);
 // Set while the shrink animation runs: the picture is still laid out zoomed, so
 // clicks and drags must wait until the fit size has been committed.
 let zoomLock = false;
 let zoomTimer = null;
+// Pointers on the picture: one drags, two pinch. Declared up here because
+// resetZoom() runs from an immediate watcher below.
+const pointers = new Map();
+let pinch = null;
+let zoomDrag = null;
+let suppressZoom = false;
+let lastPointerType = "";
+// Timestamp and position of the previous touch tap, for double-tap zooming.
+let lastTap = null;
 const activeVersion = ref(null);
 // The legacy download modal tailored its help text to phones; the drawer keeps
 // that split so a reader on a phone is not told to run an .exe.
 const isMobile = ref(false);
 function updateIsMobile() {
   isMobile.value = window.innerWidth <= 800;
+}
+
+// Resizing can flip a zoomed picture between "overflows, pannable" and "fits
+// whole, frozen in the middle"; keep both the flag and the position in step.
+function onLightboxResize() {
+  updateIsMobile();
+  if (!zoomed.value || zoomLock) return;
+  refreshPannable();
+  if (pannable.value) return;
+  const el = lightboxImgEl.value;
+  if (!el) return;
+  const box = layoutBox(el);
+  const scale = pinchScale.value;
+  panX.value = (window.innerWidth - box.width * scale) / 2 - box.left;
+  panY.value = (window.innerHeight - box.height * scale) / 2 - box.top;
 }
 // The legacy full-screen modal rendered a per-record description file
 // (description.md / .txt from the data folder) on top of the YAML blurb. The
@@ -345,126 +376,291 @@ function pageLightbox(step) {
 function resetZoom() {
   zoomed.value = false;
   zoomedWidth.value = 0;
+  zoomBaseWidth.value = 0;
+  panX.value = 0;
+  panY.value = 0;
+  pinchScale.value = 1;
+  pannable.value = false;
   zoomLock = false;
+  zoomDrag = null;
+  pinch = null;
+  pointers.clear();
+  lastTap = null;
   if (zoomTimer) {
     clearTimeout(zoomTimer);
     zoomTimer = null;
   }
 }
 
-// The picture's layout width changes instantly — that is what makes the zoomed
-// shot scrollable — so the transition is a scale: the element is drawn at its
-// previous size on the new box and grows into it.
 const ZOOM_MS = 260;
 const ZOOM_EASING = "cubic-bezier(0.32, 0.72, 0, 1)";
 
-function animateZoom(el, fromWidth, toWidth) {
-  if (!fromWidth || !toWidth || fromWidth === toWidth) return;
-  el.animate(
-    [{ transform: `scale(${fromWidth / toWidth})` }, { transform: "scale(1)" }],
-    { duration: ZOOM_MS, easing: ZOOM_EASING }
-  );
+// The picture's layout box, with the current transform stripped: it is always
+// `translate(pan) scale(pinch)` pivoting on the box's top-left corner.
+function layoutBox(el) {
+  const rect = el.getBoundingClientRect();
+  const s = pinchScale.value || 1;
+  return {
+    left: rect.left - panX.value,
+    top: rect.top - panY.value,
+    width: rect.width / s,
+    height: rect.height / s,
+  };
 }
 
-// Land on the middle of the enlarged picture instead of its top-left corner.
-function centerStage() {
-  const stage = lightboxStageEl.value;
-  if (!stage) return;
-  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
-  stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
-}
-
-// Clicking the picture toggles between "fit the screen" and its zoomed size.
-//
-// Zooming to the picture's own pixels alone is not enough: an old 640×480
-// screenshot is already displayed 1:1 inside the frame, so the toggle would do
-// nothing visible. Anything much smaller than its pixels therefore doubles the
-// fitted size instead — the click always enlarges the picture.
-function toggleZoom() {
-  if (suppressZoom || zoomLock) return;
-  const el = lightboxImgEl.value;
-  if (!el) return;
-  if (zoomed.value) {
-    // Shrinking animates *before* the layout collapses: the moment the width goes
-    // back to fit, the stage stops overflowing and re-centres the picture. The
-    // animation therefore has to end exactly where the committed picture will
-    // sit — centred in the scroll area — so a shot that was dragged off-centre
-    // slides into place instead of teleporting there.
-    const fromWidth = zoomedWidth.value;
-    const toWidth = zoomBaseWidth.value;
-    const stage = lightboxStageEl.value;
-    if (!fromWidth || !toWidth || !stage || fromWidth === toWidth) {
-      resetZoom();
-      return;
-    }
-    const box = el.getBoundingClientRect();
-    const stageBox = stage.getBoundingClientRect();
-    const dx = stageBox.left + stageBox.width / 2 - (box.left + box.width / 2);
-    const dy = stageBox.top + stageBox.height / 2 - (box.top + box.height / 2);
-    zoomLock = true;
-    const anim = el.animate(
-      [
-        { transform: "translate(0px, 0px) scale(1)" },
-        { transform: `translate(${dx}px, ${dy}px) scale(${toWidth / fromWidth})` }
-      ],
-      { duration: ZOOM_MS, easing: ZOOM_EASING, fill: "forwards" }
-    );
-    const commit = () => {
-      if (!zoomLock) return;
-      anim.cancel();
-      resetZoom();
+// A zoomed picture that still fits in the window is centred and frozen there;
+// only one that actually overflows can be panned, and then it must always cover
+// the window centre so it can never be dragged out of reach.
+function placePan(box, scale, anchorX, anchorY, u, v) {
+  const width = box.width * scale;
+  const height = box.height * scale;
+  if (!overflowsViewport(width, height)) {
+    return {
+      x: (window.innerWidth - width) / 2 - box.left,
+      y: (window.innerHeight - height) / 2 - box.top,
     };
-    anim.onfinish = commit;
-    // A finished animation can go unreported (a throttled background tab, a
-    // cancelled effect); the drawer must never stay locked on the zoomed box.
-    zoomTimer = setTimeout(commit, ZOOM_MS + 80);
+  }
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  return {
+    x: Math.min(Math.max(anchorX - box.left - u * width, cx - box.left - width), cx - box.left),
+    y: Math.min(Math.max(anchorY - box.top - v * height, cy - box.top - height), cy - box.top),
+  };
+}
+
+function overflowsViewport(width, height) {
+  return width > window.innerWidth + 0.5 || height > window.innerHeight + 0.5;
+}
+
+// Keep `pannable` in step with the picture the visitor is looking at.
+function refreshPannable() {
+  const el = lightboxImgEl.value;
+  if (!el || !zoomed.value) {
+    pannable.value = false;
     return;
   }
+  const box = layoutBox(el);
+  pannable.value = overflowsViewport(box.width * pinchScale.value, box.height * pinchScale.value);
+}
+
+function clampPan(x, y, scale) {
+  const el = lightboxImgEl.value;
+  if (!el) return { x, y };
+  const box = layoutBox(el);
+  const width = box.width * scale;
+  const height = box.height * scale;
+  if (!overflowsViewport(width, height)) return { x: 0, y: 0 };
+  return placePan(box, scale, x + box.left + width / 2, y + box.top + height / 2, 0.5, 0.5);
+}
+
+// Grow toward the click: whatever sits under the cursor stays there and simply
+// gets bigger. The transform is affine, so the clicked spot stays pinned for
+// the whole animation.
+function zoomInAt(clientX, clientY) {
+  const el = lightboxImgEl.value;
+  if (!el) return;
+  const fitRect = el.getBoundingClientRect();
   const fitWidth = el.clientWidth;
   const naturalWidth = el.naturalWidth;
-  if (!fitWidth || !naturalWidth) return;
+  if (!fitRect.width || !fitWidth || !naturalWidth) return;
+  const u = (clientX - fitRect.left) / fitRect.width;
+  const v = (clientY - fitRect.top) / fitRect.height;
+  // Zooming to the picture's own pixels alone is not enough: an old 640×480
+  // screenshot is already displayed 1:1 inside the frame, so the toggle would do
+  // nothing visible. Anything much smaller than its pixels therefore doubles the
+  // fitted size instead — the click always enlarges the picture.
   zoomBaseWidth.value = fitWidth;
-  zoomedWidth.value = Math.round(naturalWidth > fitWidth * 1.25 ? naturalWidth : fitWidth * 2);
+  const target = Math.round(naturalWidth > fitWidth * 1.25 ? naturalWidth : fitWidth * 2);
+  zoomedWidth.value = target;
   zoomed.value = true;
-  // Centre first, then grow: the box is already the zoomed one, so the scale
-  // starts from the very place the fitted picture occupied.
   nextTick(() => {
-    centerStage();
-    animateZoom(el, fitWidth, zoomedWidth.value);
+    // The box is the zoomed one now (still at translate 0): aim the transform so
+    // the clicked spot lands under the cursor — or, when the enlarged picture
+    // fits the window whole, centre it and leave it there.
+    const zoomRect = el.getBoundingClientRect();
+    const pos = placePan(
+      { left: zoomRect.left, top: zoomRect.top, width: zoomRect.width, height: zoomRect.height },
+      1,
+      clientX,
+      clientY,
+      u,
+      v
+    );
+    panX.value = pos.x;
+    panY.value = pos.y;
+    refreshPannable();
+    el.animate(
+      [
+        { transform: `translate(${fitRect.left - zoomRect.left}px, ${fitRect.top - zoomRect.top}px) scale(${fitWidth / target})` },
+        { transform: `translate(${pos.x}px, ${pos.y}px) scale(1)` },
+      ],
+      { duration: ZOOM_MS, easing: ZOOM_EASING }
+    );
   });
 }
 
-// Dragging pans the zoomed picture. Only the zoomed state is draggable, and a
-// drag must not be mistaken for the click that zooms back out.
-let zoomDrag = null;
-let suppressZoom = false;
-
-function onZoomPointerDown(event) {
-  if (!zoomed.value || zoomLock) return;
-  if (event.pointerType === "mouse" && event.button !== 0) return;
+// Shrinking animates before the layout collapses and ends exactly where the
+// committed fit box will sit (centred in the frame), so a shot that was dragged
+// off-centre glides into place instead of teleporting there.
+function shrinkToFit() {
+  const el = lightboxImgEl.value;
   const stage = lightboxStageEl.value;
-  if (!stage) return;
+  const fitWidth = zoomBaseWidth.value;
+  const target = zoomedWidth.value;
+  if (!el || !stage || !fitWidth || !target || fitWidth >= target) {
+    resetZoom();
+    return;
+  }
+  const zoomRect = el.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  const fitHeight = el.naturalWidth ? (fitWidth * el.naturalHeight) / el.naturalWidth : zoomRect.height;
+  const endX = stageRect.left + (stageRect.width - fitWidth) / 2 - (zoomRect.left - panX.value);
+  const endY = stageRect.top + (stageRect.height - fitHeight) / 2 - (zoomRect.top - panY.value);
+  zoomLock = true;
+  const anim = el.animate(
+    [
+      { transform: `translate(${panX.value}px, ${panY.value}px) scale(${pinchScale.value})` },
+      { transform: `translate(${endX}px, ${endY}px) scale(${fitWidth / target})` },
+    ],
+    { duration: ZOOM_MS, easing: ZOOM_EASING, fill: "forwards" }
+  );
+  const commit = () => {
+    if (!zoomLock) return;
+    anim.cancel();
+    resetZoom();
+  };
+  anim.onfinish = commit;
+  // A finished animation can go unreported (a throttled background tab); the
+  // lightbox must never stay locked on the zoomed box.
+  zoomTimer = setTimeout(commit, ZOOM_MS + 80);
+}
+
+// Clicking the picture toggles between "fit the screen" and a zoomed size.
+function toggleZoom(event) {
+  if (suppressZoom || zoomLock) return;
+  if (!lightboxImgEl.value) return;
+  if (zoomed.value) {
+    shrinkToFit();
+    return;
+  }
+  zoomInAt(event.clientX, event.clientY);
+}
+
+// Touch zooms on a double tap (or a pinch); a single tap must not flip the zoom
+// level, or every attempt to pan would toggle it instead.
+const DOUBLE_TAP_MS = 320;
+const DOUBLE_TAP_SLOP = 40;
+
+function onZoomClick(event) {
+  if (lastPointerType !== "touch") {
+    toggleZoom(event);
+    return;
+  }
+  const now = Date.now();
+  const tap = { at: now, x: event.clientX, y: event.clientY };
+  const previous = lastTap;
+  lastTap = tap;
+  if (!previous) return;
+  if (now - previous.at > DOUBLE_TAP_MS) return;
+  if (Math.hypot(tap.x - previous.x, tap.y - previous.y) > DOUBLE_TAP_SLOP) return;
+  lastTap = null;
+  toggleZoom(event);
+}
+
+// Dragging pans the zoomed picture; two touch pointers pinch it. A drag must not
+// be mistaken for the click that zooms back out.
+function onZoomPointerDown(event) {
+  if (zoomLock) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  lastPointerType = event.pointerType;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (event.currentTarget.setPointerCapture) {
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+  }
+  if (pointers.size === 2) {
+    startPinch();
+    return;
+  }
+  // A picture that still fits the window whole is frozen in the middle, so a
+  // drag would move nothing — leave the click to the zoom instead.
+  if (pointers.size !== 1 || !zoomed.value || !pannable.value) return;
   zoomDrag = {
     id: event.pointerId,
     x: event.clientX,
     y: event.clientY,
-    left: stage.scrollLeft,
-    top: stage.scrollTop,
+    panX: panX.value,
+    panY: panY.value,
     moved: false,
   };
-  // Mouse: suppress the browser's own image drag. Touch keeps its default so a
-  // tap still produces the click that zooms back out.
+  // Mouse: suppress the browser's own image drag; touch keeps its default so a
+  // tap still produces the click.
   if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
-  if (event.currentTarget.setPointerCapture) {
-    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+}
+
+// The pinch scales a transform overlay — no re-raster per frame — and the
+// settled width is written once, when the fingers lift.
+function startPinch() {
+  const el = lightboxImgEl.value;
+  const pts = [...pointers.values()];
+  if (!el || pts.length < 2) return;
+  const a = pts[0];
+  const b = pts[1];
+  const rect = el.getBoundingClientRect();
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  zoomDrag = null;
+  suppressZoom = true;
+  pinch = {
+    dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+    // The picture spot under the midpoint: it stays put while the pinch scales.
+    u: rect.width ? (mid.x - rect.left) / rect.width : 0.5,
+    v: rect.height ? (mid.y - rect.top) / rect.height : 0.5,
+    mid,
+  };
+  if (!zoomed.value) {
+    // Enter the zoomed state at the fitted width so the pinch has a box to
+    // scale; visually nothing changes until the fingers move.
+    zoomBaseWidth.value = el.clientWidth;
+    zoomedWidth.value = el.clientWidth;
+    zoomed.value = true;
+    refreshPannable();
   }
 }
 
 function onZoomPointerMove(event) {
+  const pt = pointers.get(event.pointerId);
+  if (!pt) return;
+  pt.x = event.clientX;
+  pt.y = event.clientY;
+  const el = lightboxImgEl.value;
+  if (!el) return;
+  if (pinch && pointers.size >= 2) {
+    const pts = [...pointers.values()];
+    const a = pts[0];
+    const b = pts[1];
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const s = Math.min(Math.max(Math.hypot(b.x - a.x, b.y - a.y) / pinch.dist, 0.15), 12);
+    const rect = el.getBoundingClientRect();
+    const w = zoomedWidth.value;
+    const h = el.naturalWidth ? (w * el.naturalHeight) / el.naturalWidth : rect.height / (pinchScale.value || 1);
+    // Pin the picture spot under the midpoint while it scales around it; once it
+    // fits the window whole it simply centres instead.
+    const pos = placePan(
+      { left: rect.left - panX.value, top: rect.top - panY.value, width: w, height: h },
+      s,
+      mid.x,
+      mid.y,
+      pinch.u,
+      pinch.v
+    );
+    panX.value = pos.x;
+    panY.value = pos.y;
+    pinchScale.value = s;
+    pinch.mid = mid;
+    refreshPannable();
+    return;
+  }
   const drag = zoomDrag;
   if (!drag || drag.id !== event.pointerId) return;
-  const stage = lightboxStageEl.value;
-  if (!stage) return;
   const dx = event.clientX - drag.x;
   const dy = event.clientY - drag.y;
   if (!drag.moved) {
@@ -472,23 +668,85 @@ function onZoomPointerMove(event) {
     if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
     drag.moved = true;
   }
-  stage.scrollLeft = drag.left - dx;
-  stage.scrollTop = drag.top - dy;
+  const pos = clampPan(drag.panX + dx, drag.panY + dy, pinchScale.value);
+  panX.value = pos.x;
+  panY.value = pos.y;
 }
 
 function onZoomPointerUp(event) {
+  pointers.delete(event.pointerId);
+  if (pinch && pointers.size < 2) endPinch();
   const drag = zoomDrag;
-  if (!drag || drag.id !== event.pointerId) return;
-  zoomDrag = null;
-  if (!drag.moved) return;
-  // Swallow the click that ends a drag.
-  suppressZoom = true;
-  setTimeout(() => { suppressZoom = false; }, 150);
+  if (drag && drag.id === event.pointerId) {
+    zoomDrag = null;
+    if (drag.moved) {
+      // Swallow the click that ends a drag.
+      suppressZoom = true;
+      setTimeout(() => { suppressZoom = false; }, 150);
+    }
+  }
 }
 
-const lightboxStyle = computed(() => (
-  zoomed.value && zoomedWidth.value ? { width: `${zoomedWidth.value}px` } : null
-));
+function endPinch() {
+  const p = pinch;
+  pinch = null;
+  suppressZoom = true;
+  setTimeout(() => { suppressZoom = false; }, 150);
+  const el = lightboxImgEl.value;
+  if (!p || !el) return;
+  const fitWidth = zoomBaseWidth.value;
+  const width = Math.round(zoomedWidth.value * pinchScale.value);
+  // A pinch that squeezed the picture back to its fitted size settles there.
+  if (!fitWidth || width <= fitWidth * 1.02) {
+    resetZoom();
+    return;
+  }
+  const naturalWidth = el.naturalWidth || width;
+  const max = Math.round(Math.max(naturalWidth, fitWidth * 2) * 2);
+  commitZoomWidth(Math.min(width, max), p.mid.x, p.mid.y, p.u, p.v);
+}
+
+// The pinch settles by writing the width once (with the transform reset) and
+// re-aiming it, so the picture stays where the fingers left it.
+function commitZoomWidth(width, anchorX, anchorY, u, v) {
+  const el = lightboxImgEl.value;
+  if (!el) return;
+  zoomedWidth.value = width;
+  pinchScale.value = 1;
+  panX.value = 0;
+  panY.value = 0;
+  nextTick(() => {
+    const rect = el.getBoundingClientRect();
+    const pos = placePan(
+      { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+      1,
+      anchorX,
+      anchorY,
+      u,
+      v
+    );
+    panX.value = pos.x;
+    panY.value = pos.y;
+    refreshPannable();
+  });
+}
+
+// The wheel pans the zoomed picture like a sheet of paper.
+function onLightboxWheel(event) {
+  if (!zoomed.value || !pannable.value || zoomLock) return;
+  event.preventDefault();
+  const pos = clampPan(panX.value - event.deltaX, panY.value - event.deltaY, pinchScale.value);
+  panX.value = pos.x;
+  panY.value = pos.y;
+}
+
+const lightboxStyle = computed(() => {
+  if (!zoomed.value) return null;
+  const transform = pinchScale.value === 1
+    ? `translate(${panX.value}px, ${panY.value}px)`
+    : `translate(${panX.value}px, ${panY.value}px) scale(${pinchScale.value})`;
+  return { width: `${zoomedWidth.value}px`, transform };
+});
 
 // A different picture always opens at fit size instead of inheriting the zoom.
 watch(galleryIndex, resetZoom);
@@ -1100,7 +1358,7 @@ let themeObserver = null;
 onMounted(() => {
   document.addEventListener("keydown", onKeydown);
   updateIsMobile();
-  window.addEventListener("resize", updateIsMobile);
+  window.addEventListener("resize", onLightboxResize);
   theme.value = document.documentElement.dataset.nxTheme || "light";
   themeObserver = new MutationObserver(() => {
     theme.value = document.documentElement.dataset.nxTheme || "light";
@@ -1110,7 +1368,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.removeEventListener("keydown", onKeydown);
-  window.removeEventListener("resize", updateIsMobile);
+  window.removeEventListener("resize", onLightboxResize);
   if (shareTimer) clearTimeout(shareTimer);
   if (releaseBack) releaseBack();
   releaseScroll();
@@ -1649,15 +1907,16 @@ onBeforeUnmount(() => {
       </aside>
     </Transition>
 
-    <!-- Lightbox. The backdrop closes it, the picture itself toggles between fit
-         and actual size (hence the zoom cursor), and the arrows page through the
-         gallery — `galleryIndex` is shared with the carousel, so both stay on the
-         same shot. -->
+    <!-- Lightbox. The backdrop closes it, the picture zooms on a click toward
+         the cursor (touch pinches instead), the zoomed shot drags to pan, and
+         the arrows page through the gallery — `galleryIndex` is shared with the
+         carousel, so both stay on the same shot. -->
     <Transition name="nx-fade">
       <div
         v-if="lightbox && lightboxImg"
         class="nx-lightbox"
         @click.self="closeLightbox"
+        @wheel="onLightboxWheel"
       >
         <div
           ref="lightboxStageEl"
@@ -1669,13 +1928,13 @@ onBeforeUnmount(() => {
             :src="lightboxImg"
             alt=""
             draggable="false"
-            :class="{ 'is-zoomed': zoomed }"
+            :class="{ 'is-zoomed': zoomed, 'is-pannable': pannable }"
             :style="lightboxStyle"
             @pointerdown="onZoomPointerDown"
             @pointermove="onZoomPointerMove"
             @pointerup="onZoomPointerUp"
             @pointercancel="onZoomPointerUp"
-            @click="toggleZoom"
+            @click="onZoomClick"
           />
         </div>
         <button
