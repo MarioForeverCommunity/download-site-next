@@ -315,6 +315,7 @@ export default {
       source: "Source",
       sourceInvalid: "Invalid",
       sourceBackup: "Tieba Archive",
+      releaseSource: "Release source",
       homepage: "Homepage",
       repo: "Repository",
       wiki: "Wiki",

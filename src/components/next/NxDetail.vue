@@ -185,6 +185,7 @@ const text = computed(() => ({
   years: t("detail.years"),
   variant: t("detail.variant"),
   date: t("detail.date"),
+  releaseSource: t("detail.releaseSource"),
   mw: t("detail.mw"),
   mdw: t("detail.mdw"),
   mwrVersionLabel: t("facet.smwp"),
@@ -863,6 +864,49 @@ function dateValue(date) {
   return contentLang.value === "zh" ? `${iso}（${relative}）` : `${iso} (${relative})`;
 }
 
+// Site a release post lives on, falling back to the bare hostname: a post that
+// config.js's `sourceName` table does not know still deserves to be named,
+// rather than disappearing into a generic "other" bucket.
+function sourceHostname(url) {
+  try {
+    return new URL(String(url).trim()).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+// Every site the work was announced on, newest build first and de-duplicated.
+// A multi-build fangame points at a different thread per build, so the info
+// section lists them all; an expanded row is one build and lists only its own.
+const releaseSources = computed(() => {
+  const record = props.record;
+  if (!record) return [];
+  if (record.kind !== "mf" && record.kind !== "mw" && record.kind !== "mwr" && record.kind !== "asset") {
+    return [];
+  }
+  const builds = isExpandedVersion.value && version.value
+    ? [version.value]
+    : (record.versions || []).slice().sort((a, b) => {
+      const left = a.date instanceof Date ? a.date.getTime() : -Infinity;
+      const right = b.date instanceof Date ? b.date.getTime() : -Infinity;
+      return right - left;
+    });
+  const names = [];
+  // Chinese interfaces lead with the primary post, the Latin ones with the
+  // alternate post — the same order the release-post buttons use.
+  const altFirst = prefersAltLinks(props.locale);
+  for (const build of builds) {
+    const urls = altFirst ? [build.sourceAlt, build.source] : [build.source, build.sourceAlt];
+    for (const url of urls) {
+      if (!url) continue;
+      const name = sourceServiceName(url, props.locale) || sourceHostname(url);
+      if (!name || names.includes(name)) continue;
+      names.push(name);
+    }
+  }
+  return names;
+});
+
 const facts = computed(() => {
   const record = props.record;
   if (!record) return [];
@@ -893,6 +937,7 @@ const facts = computed(() => {
     rows.push({ label: t.type, value: record.assetTypeLabel });
     if (version.value && version.value.label) rows.push({ label: t.variant, value: version.value.label });
     if (record.date) rows.push({ label: t.date, value: dateValue(record.date) });
+    if (releaseSources.value.length) rows.push({ label: t.releaseSource, value: releaseSources.value.join(" · ") });
     return rows;
   }
 
@@ -982,6 +1027,9 @@ const facts = computed(() => {
   const recordDate = record.date instanceof Date ? record.date : null;
   if (firstRelease && (!recordDate || firstRelease.getTime() !== recordDate.getTime())) {
     rows.push({ label: t.firstReleased, value: dateValue(firstRelease) });
+  }
+  if (releaseSources.value.length) {
+    rows.push({ label: t.releaseSource, value: releaseSources.value.join(" · ") });
   }
   return rows;
 });

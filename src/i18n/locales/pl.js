@@ -297,6 +297,7 @@ export default {
       source: "Źródło",
       sourceInvalid: "Niedostępne",
       sourceBackup: "Kopia zapasowa z Baidu Tieba",
+      releaseSource: "Źródło publikacji",
       homepage: "Strona główna",
       repo: "Repozytorium",
       wiki: "Wiki",

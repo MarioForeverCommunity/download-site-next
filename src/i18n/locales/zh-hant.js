@@ -299,6 +299,7 @@ export default {
       source: "發布頁面",
       sourceInvalid: "已失效",
       sourceBackup: "百度貼吧備份",
+      releaseSource: "發布來源",
       homepage: "主頁",
       repo: "原始碼",
       wiki: "Wiki",

@@ -291,6 +291,7 @@ export default {
       source: "发布页",
       sourceInvalid: "已失效",
       sourceBackup: "贴吧备份",
+      releaseSource: "发布来源",
       homepage: "主页",
       repo: "源代码",
       wiki: "百科",
