@@ -82,6 +82,16 @@ const tagPills = computed(() => showTags.value.map((tag) => {
 
 // Softendo games list their languages as separate pills in the type column
 // (never a combined "both languages" pill).
+// MWR works carry their level-format classification (Level / Scenario / Map).
+// Unlike the MW catalog — which prints its raw extensions *after* the tags — the
+// MWR page wants this classification in front of the tags, so it gets its own
+// computed instead of reusing `record.levelTypes`.
+const mwrTypePills = computed(() => {
+  if (props.record.kind !== "mwr") return [];
+  const types = props.record.mwrType || [];
+  return types.map((type) => t(`mwrType.${String(type).toLowerCase()}`));
+});
+
 const languageTags = computed(() => props.record.languageTags || []);
 
 const regionLabel = computed(() => {
@@ -283,6 +293,12 @@ function openLinks(event) {
         class="nx-dot"
         :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
       >{{ regionLabel }}</span>
+      <!-- MWR level-format classification sits *before* the tags. -->
+      <span
+        v-for="type in mwrTypePills"
+        :key="`type-${type}`"
+        class="nx-tag nx-tag-type"
+      >{{ type }}</span>
       <span
         v-for="tag in tagPills"
         :key="tag.key"

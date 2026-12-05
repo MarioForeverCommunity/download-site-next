@@ -58,6 +58,17 @@ const tagPills = computed(() => (props.record.kind === "mw"
   ? decoratedTags.value.filter((tag) => !isRuntimeTag(tag))
   : decoratedTags.value));
 
+// MWR works show their level-format classification ahead of the content tags,
+// matching the list row (the MW catalog keeps its raw extensions after them).
+const mwrTypePills = computed(() => (props.record.kind === "mwr"
+  ? (props.record.mwrType || []).map((type) => t(`mwrType.${String(type).toLowerCase()}`))
+  : []));
+
+// The MW catalog prints its raw level-file extensions right of the version too.
+const mwLevelTypes = computed(() => (props.record.kind === "mw"
+  ? (props.record.levelTypes || [])
+  : []));
+
 // Softendo games list their languages as separate pills beside the genres.
 const languageTags = computed(() => props.record.languageTags || []);
 
@@ -153,19 +164,32 @@ const versionText = computed(() => {
         >{{ regionLabel }}</span>
       </div>
       <div
-        v-if="versionText || versionTags.length"
+        v-if="versionText || versionTags.length || mwrTypePills.length || mwLevelTypes.length"
         class="nx-card-version"
       >
         <span
           v-if="versionText"
           class="nx-card-version-text"
         >{{ versionText }}</span>
+        <!-- MWR puts its level-format classification right after the version
+             string; the MW catalog keeps its raw extensions *after* the runtime
+             badges, matching the list row. -->
+        <span
+          v-for="type in mwrTypePills"
+          :key="`type-${type}`"
+          class="nx-tag nx-tag-type"
+        >{{ type }}</span>
         <span
           v-for="tag in versionTags"
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"
         >{{ tag.label }}</span>
+        <span
+          v-for="levelType in mwLevelTypes"
+          :key="`lvl-${levelType}`"
+          class="nx-tag nx-tag-type"
+        >{{ levelType }}</span>
       </div>
       <div class="nx-card-meta">
         <span v-if="metaDate">{{ metaDate }}</span>
