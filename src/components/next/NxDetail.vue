@@ -1462,17 +1462,16 @@ onBeforeUnmount(() => {
     </Transition>
 
     <Transition name="nx-fade">
-      <button
+      <div
         v-if="lightbox"
         class="nx-lightbox"
-        type="button"
-        @click="lightbox = null"
+        @click.self="lightbox = null"
       >
         <img
           :src="lightbox"
           alt=""
         />
-      </button>
+      </div>
     </Transition>
 
     <!-- Outside the drawer so its overflow cannot clip the popup. -->

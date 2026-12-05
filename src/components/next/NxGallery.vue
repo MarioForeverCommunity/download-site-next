@@ -14,7 +14,7 @@
 // Infinite scrolling is done by rendering a clone of the last image before the
 // list and a clone of the first after it; reaching a clone snaps back to the
 // real slide without a transition, so the loop is seamless in both directions.
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, defineAsyncComponent } from "vue";
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, defineAsyncComponent, getCurrentInstance } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { getLocale, useI18n } from "../../i18n/index.js";
 import { shellConfig } from "../../util/next/shellStore.js";
@@ -80,6 +80,12 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["select"]);
+
+// Only the record drawer listens for `select` (it opens the lightbox). The
+// documentation pages and the entry cards render the gallery as a plain slider,
+// so their pictures must not advertise a click that does nothing.
+const instance = getCurrentInstance();
+const interactive = computed(() => Boolean(instance && instance.vnode.props && instance.vnode.props.onSelect));
 
 const TRANSITION_MS = 320;
 
@@ -468,6 +474,7 @@ onBeforeUnmount(() => {
   <div
     ref="containerRef"
     class="nx-gallery"
+    :class="{ 'is-clickable': interactive }"
   >
     <NxLegacyGallery
       v-if="isLegacy && count > 0"
@@ -620,6 +627,12 @@ onBeforeUnmount(() => {
   .nx-gallery-img {
     display: block;
     object-position: center;
+  }
+
+  /* A clickable picture gets the hand cursor — the picture itself is the
+     control here, so the default arrow was wrong. */
+  .nx-gallery.is-clickable .nx-gallery-img {
+    cursor: pointer;
   }
 
   /* Whole picture, scaled to fill the frame without cropping: small screenshots
