@@ -806,6 +806,12 @@ export function expandMfRecord(record) {
       // Every version now has its own row, so the "N versions" badge would only
       // repeat what the rest of the list already shows.
       versionCount: 1,
+      // Tags describe the work, not the build. An old build of a still-active
+      // work must not pick up the automatic "Inactive" tag just because its own
+      // date is old, and every row of an inactive work keeps that tag. The
+      // spread above already carries `record.tags`; stating it here keeps the
+      // rule explicit so per-version fields added later cannot leak into it.
+      tags: record.tags,
       expandedFrom: record,
       expandedIndex: index,
     };

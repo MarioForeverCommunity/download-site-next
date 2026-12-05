@@ -25,6 +25,7 @@ const TAG_ZH_MAP = {
   "Untagged": "未标签",
   "Cancelled": "已取消",
   "Unfinished": "未完成",
+  "Inactive": "不活跃",
   "Shmup": "STG",
   // Softendo genres
   "Endless": "无尽",
@@ -117,6 +118,7 @@ const TAG_COLOR_MAP = {
   "Single Level": { bg: "#f0e8f5", border: "#a088c0", text: "#7860a0" },
   "Untagged":     { bg: "#f0f0f0", border: "#b8b8b8", text: "#606060" },
   "Cancelled":    { bg: "#e8e8e8", border: "#909090", text: "#606060" },
+  "Inactive":     { bg: "#ececec", border: "#a8a8a8", text: "#6a6a6a" },
   // Softendo genres
   "Endless":          { bg: "#eef5e0", border: "#90b060", text: "#6a8840" },
   "Fighting":         { bg: "#fbe6df", border: "#d26848", text: "#a84626" },
@@ -160,6 +162,7 @@ const TAG_COLOR_MAP_DARK = {
   "Single Level": { bg: "#281830", border: "#B088C0", text: "#B088C0" },
   "Untagged":     { bg: "#2a2a2a", border: "#E5E5E5", text: "#E5E5E5" },
   "Cancelled":    { bg: "#282828", border: "#A7A7A7", text: "#A7A7A7" },
+  "Inactive":     { bg: "#2a2a2a", border: "#8f8f8f", text: "#9a9a9a" },
   // Softendo genres
   "Endless":          { bg: "#1e3020", border: "#A0C072", text: "#A0C072" },
   "Fighting":         { bg: "#38201b", border: "#E07A57", text: "#E07A57" },

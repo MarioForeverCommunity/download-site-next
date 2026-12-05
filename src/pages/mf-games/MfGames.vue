@@ -28,6 +28,7 @@ import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
 import { createGameImageResolver } from "../../util/ImageUtil.js";
+import { withAutoTags } from "../../util/useMfList.js";
 import FullscreenModal from '../../components/FullscreenModal.vue';
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js';
 import { useBackGuard } from '../../util/useBackGuard.js';
@@ -233,6 +234,10 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
       }
     }
     entry.currentVer = parseVer(entry.ver[0]);
+    // 自动派生的标签（「不活跃」与「Demo」，仅前端生成，不写入 YAML）。
+    // 判定按作品进行，标签挂在作品上：展开版本时每个版本行都继承作品标签，
+    // 活跃作品的旧版本不会因为自身日期久远而被单独加「不活跃」。
+    withAutoTags(entry);
     games.value.push(entry);
   }
 

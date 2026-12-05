@@ -85,22 +85,35 @@ const tagState = (tag) => catalog.value.tagStates.value[tag] || null;
 
 const isRangeMode = computed(() => catalog.value.dateMode.value === "range");
 
-const quickRanges = computed(() => {
-  const now = new Date();
-  const thisYear = String(now.getFullYear());
-  const lastYear = String(now.getFullYear() - 1);
-  return [
-    { label: t("filter.thisYear"), from: `${thisYear}-01-01`, to: `${thisYear}-12-31` },
-    { label: t("filter.lastYear"), from: `${lastYear}-01-01`, to: `${lastYear}-12-31` },
-    { label: t("filter.last30"), from: isoDaysAgo(30), to: isoDaysAgo(0) },
-  ];
-});
+const quickRanges = computed(() => [
+  { label: t("filter.last30"), from: isoDaysAgo(30), to: isoDaysAgo(0) },
+  { label: t("filter.last90"), from: isoDaysAgo(90), to: isoDaysAgo(0) },
+  { label: t("filter.last6Months"), from: isoMonthsAgo(6), to: isoDaysAgo(0) },
+  { label: t("filter.last1Year"), from: isoMonthsAgo(12), to: isoDaysAgo(0) },
+  { label: t("filter.last2Years"), from: isoMonthsAgo(24), to: isoDaysAgo(0) },
+]);
+
+function isoDate(date) {
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
 
 function isoDaysAgo(days) {
   const date = new Date();
   date.setDate(date.getDate() - days);
-  const pad = (value) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return isoDate(date);
+}
+
+// 「近半年 / 近 1 年 / 近 2 年」按日历月回退，和月份长度无关。先把日期落到 1 号再
+// 回退月份，避免 31 号减 6 个月时溢出到 3 月（setMonth 会自动进位）。
+function isoMonthsAgo(months) {
+  const date = new Date();
+  const day = date.getDate();
+  date.setDate(1);
+  date.setMonth(date.getMonth() - months);
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  date.setDate(Math.min(day, lastDay));
+  return isoDate(date);
 }
 
 function applyQuick(range) {
