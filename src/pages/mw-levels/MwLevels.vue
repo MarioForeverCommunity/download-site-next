@@ -455,6 +455,7 @@ function clearFilter() {
   filter_option.value.withImages = false;
   showOnlyBundledSmwp.value = false;
   selectedSmwpVer.value = "";
+  selectedLevelTypes.value = "";
 }
 
 function openRandomGame() {
@@ -509,6 +510,21 @@ const smwpVersionOptions = computed(() => {
 });
 const selectedSmwpVer = ref("");
 
+// 关卡类型筛选（旧版仅简中）。YAML 的 Type 可以是单个字符串或数组。
+const LEVEL_TYPE_OPTIONS = [
+  { value: "mfl", label: "mfl" },
+  { value: "smwl", label: "smwl" },
+  { value: "mfs", label: "mfs" },
+  { value: "smws", label: "smws" },
+  { value: "smwp", label: "smwp" },
+];
+const selectedLevelTypes = ref("");
+const matchesLevelType = (a) => {
+  if (!selectedLevelTypes.value) return true;
+  const types = Array.isArray(a.Type) ? a.Type : a.Type ? [a.Type] : [];
+  return types.includes(selectedLevelTypes.value);
+};
+
 const filteredGames = computed(() => {
   const query = filter_option.value.name.trim();
   const matchesSmwpVersion = (a) => {
@@ -552,7 +568,8 @@ const filteredGames = computed(() => {
       && (isNaN(parseInt(filter_option.value.year)) || (parseInt(a.date.toISOString().split('-')[0]) == parseInt(filter_option.value.year)))
       && (!filter_option.value.withImages || imageResolver.resolve(a) !== null)
       && (!showOnlyBundledSmwp.value || a.has_bundled_smwp)
-      && matchesSmwpVersion(a);
+      && matchesSmwpVersion(a)
+      && matchesLevelType(a);
   }, { enabled: query !== "" }).items;
 });
 
@@ -687,6 +704,17 @@ const { floatingStyles } = useFloating(reference, floating,
               :style="opt.bold ? 'font-weight:bold' : ''"
             >{{ opt.label }}</option>
             <option value="unspecified" style="font-weight:bold">未指定</option>
+          </select>&nbsp;
+        </div>
+        <div class="inline-block">
+          关卡类型
+          <select v-model="selectedLevelTypes">
+            <option value="" style="font-weight:bold">全部</option>
+            <option
+              v-for="opt in LEVEL_TYPE_OPTIONS"
+              :key="opt.value"
+              :value="opt.value"
+            >{{ opt.label }}</option>
           </select>&nbsp;
         </div>
         <div class="inline-block">
@@ -1373,6 +1401,14 @@ const { floatingStyles } = useFloating(reference, floating,
     padding: .25em .75em;
     z-index: 1002;
     font-family: Inter, Helvetica, Arial, "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", Tahoma, sans-serif;
+  }
+
+  .level-type-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: 8px;
+    white-space: nowrap;
   }
 
 </style>

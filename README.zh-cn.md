@@ -184,6 +184,7 @@ Super Mario Worker Project 作品目录使用 yaml（这是一种人类便于阅
 | `game` | **是** | 字符串 | 作品名称。 |
 | `alias` | 否 | 字符串列表 | 作品的缩写或别名，便于检索。 |
 | `author` | **是** | 字符串 | 作者名称。支持多作者字符串列表。 |
+| `Type` | 否 | 字符串或字符串列表 | 关卡文件类型，写在 `smwp_ver` 下方。取值为 `mfl`（Level，MW 1.1 / SMWP 0.x）、`smwl`（Level，SMWP 1.x）、`mfs`（Scenario，MW 1.1 / SMWP 0.x）、`smws`（Scenario，SMWP 1.x）、`smwp`（Protected Scenario，SMWP 1.4+）。一个作品含多种类型时用列表。 |
 | `author_alt` | 否 | 字符串或字符串列表 | 作者的英文名（如果作者名称为中文）。合作作品请使用与 `author` 顺序一致的列表；没有翻译的作者留空即可。用于非简体中文界面的英文显示名，并作为额外的作者搜索项。 |
 | `author_alias` | 否 | 字符串 | 资源站链接中使用的作者名称（通常与 `author` 一致，用于英文/特殊字符作者名的资源站路径）。不参与显示，但作为额外的作者搜索项。 |
 | `smwp_ver` | 否 | 字符串 | 作品使用的 SMWP 版本号。若作品中包含使用多个 SMWP 版本等复杂情形，可以留空。 |

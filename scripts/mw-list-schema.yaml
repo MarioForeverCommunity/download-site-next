@@ -28,6 +28,13 @@ definitions:
         anyOf:
           - type: 'null'
           - type: string
+      Type:
+        anyOf:
+          - type: 'null'
+          - type: string
+          - type: array
+            items:
+              enum: ['mfl', 'smwl', 'mfs', 'smws', 'smwp']
       date:
         type: string
         format: date

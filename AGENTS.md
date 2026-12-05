@@ -182,7 +182,8 @@ src/pages/<entry>/main.js
 ### 6.8 验证要点
 
 - 每处 UI 改动都要在 `?design=next` 与 `?design=legacy` 下各走一遍中英文；新版额外验证 `?lang=zh-Hant`（界面与导航标题为繁体、作品数据仍为简体、进入旧版落到简体）与 `?lang=pl`（界面为波兰语、数据与链接规则同英文、进入旧版落到英文），以及：软路由切换不刷新文档、前进/后退同步、抽屉与 Android 返回键、分享与直达链接、分页与「随机游戏」跳页、回到顶部按钮。
-- MWR 目录额外验证：两个 YAML 合并后的条目数；列表 / 卡片显示 `MW Remake v3.0` / `MW Android` / `MCM`，详情「MW 版本」显示完整产品名 `Mario Worker Remake v3.0` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊仍是 `3.0` / `Android` / `MCM`；资源站与网盘按钮并存，以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。MW 目录另验证：列表版本列 / 卡片 / 详情「信息 → MW 版本」把 MW 前缀写成全称——简体的 `MW 4.0` / `MW 4.4` 显示为 `Mario Worker 4.0` / `Mario Worker 4.4`（仍两个独立版本、不合并），非简体的 `MW 1.1` 显示为 `Mario Worker 1.1`，详情「运行环境」同样使用全称；筛选胶囊仍用简短源标签。
+- MWR 目录额外验证：两个 YAML 合并后的条目数；列表 / 卡片显示 `MW Remake v3.0` / `MW Android` / `MCM`，详情「MW 版本」显示完整产品名 `Mario Worker Remake v3.0` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊仍是 `3.0` / `Android` / `MCM`；资源站与网盘按钮并存，以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。
+- MW 目录额外验证：列表版本列 / 卡片 / 详情「信息 → MW 版本」把 MW 前缀写成全称——简体的 `MW 4.0` / `MW 4.4` 显示为 `Mario Worker 4.0` / `Mario Worker 4.4`（仍两个独立版本、不合并），非简体的 `MW 1.1` 显示为 `Mario Worker 1.1`，详情「运行环境」同样使用全称；筛选胶囊仍用简短源标签。Type 筛选是列表式（非胶囊）的五项：Level (mfl) / Level (smwl) / Scenario (mfs) / Scenario (smws) / Protected Scenario (smwp)；列表「类型」列（原标记列）在 BGM / 自带 MW 标记之后显示原始扩展名，详情「信息 → 类型」显示全称（多类型用 ` / ` 连接）；全部 433 条记录均需有合法 Type。
 - 完整清单见 [DESIGN.md](DESIGN.md) 第 8 节。
 
 ## 7. 站点更新履历（changelog）
@@ -215,6 +216,7 @@ src/pages/<entry>/main.js
 | --- | --- | --- |
 | `alias` | `aliases` | 别名 |
 | `author_alias` | —（仅影响链接与搜索） | 资源站路径中使用的作者名；也作为额外的作者搜索项，不参与显示 |
+| `Type` | `levelTypes` | 关卡文件类型，写在 `smwp_ver` 下方；取值为 `mfl`/`smwl`/`mfs`/`smws`/`smwp`，单个类型写标量、多个类型写数组。全部 433 条记录均已填写 |
 | `video` | — | 相关视频列表 |
 | `homepage` | `homepage` | 主页链接 |
 | `data_download_url` / `data_code` / `data_file_name` / `data_file_url` | `dataResource` | 数据包（如音乐）相关 |

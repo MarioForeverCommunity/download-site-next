@@ -3,6 +3,7 @@
   author: 数字1528君
   author_alt: Num1528
   smwp_ver: v0.2.4
+  Type: mfl
   date: 2026-11-29
   source_url: https://www.marioforever.net/thread-4006-1-1.html
   download_url:
@@ -13,6 +14,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-11-14
   source_url: https://www.marioforever.net/thread-4002-1-1.html
   download_url:
@@ -23,6 +25,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.12
+  Type: smws
   date: 2026-10-16
   source_url: https://www.marioforever.net/thread-3978-1-1.html
   download_url: https://helloandrews123.ysepan.com/
@@ -34,6 +37,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.8.0-beta.2
+  Type: smwp
   date: 2026-08-22
   source_url: https://www.marioforever.net/thread-3942-1-1.html
   download_url:
@@ -45,6 +49,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.8.0-beta.1
+  Type: smwl
   date: 2026-08-17
   source_url: https://www.marioforever.net/thread-3930-1-1.html
   download_url:
@@ -60,6 +65,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.8.0-beta.1
+  Type: smwp
   date: 2026-08-17
   source_url: https://www.marioforever.net/thread-3929-1-1.html
   download_url:
@@ -70,6 +76,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-08-15
   source_url: https://www.marioforever.net/thread-3924-1-1.html
   download_url:
@@ -87,6 +94,7 @@
   author: LongZongKuiYan
   author_alt:
   smwp_ver: v1.7.11
+  Type: smwp
   date: 2026-08-14
   source_url: https://www.marioforever.net/thread-2909-1-1.html
   download_url: https://longzongkuiyan.lanzouu.com/iJsjR42cfttc
@@ -100,6 +108,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2026-07-29
   source_url: https://www.marioforever.net/thread-3910-1-1.html
   download_url:
@@ -112,6 +121,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-07-11
   source_url: https://www.marioforever.net/thread-3881-1-1.html
   download_url:
@@ -123,6 +133,7 @@
   author_alt:
   description: 发布帖由Fahlee代发
   smwp_ver: v1.7.11
+  Type: smwp
   date: 2026-06-19
   has_bgm: true
   source_url: https://www.marioforever.net/thread-3865-1-1.html
@@ -135,6 +146,7 @@
   author_alt: YMS
   description: 作品发布在2楼
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-06-18
   source_url: https://www.marioforever.net/thread-3864-1-1.html
   download_url:
@@ -145,6 +157,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwp
   date: 2026-06-10
   source_url: https://www.marioforever.net/thread-3860-1-1.html
   download_url:
@@ -155,6 +168,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-06-09
   source_url: https://www.marioforever.net/thread-3859-1-1.html
   download_url:
@@ -167,6 +181,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在37楼
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-05-25
   source_url: https://www.marioforever.net/thread-3026-2-1.html
   download_url:
@@ -179,6 +194,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在35楼
   smwp_ver: v1.7.2
+  Type: smwl
   date: 2026-05-18
   source_url: https://www.marioforever.net/thread-3026-2-1.html
   download_url:
@@ -191,6 +207,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在34楼
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2026-05-18
   source_url: https://www.marioforever.net/thread-3026-2-1.html
   download_url:
@@ -201,6 +218,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-05-14
   source_url: https://www.marioforever.net/thread-3848-1-1.html
   download_url:
@@ -211,6 +229,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-05-13
   source_url: https://www.marioforever.net/thread-3847-1-1.html
   download_url:
@@ -222,6 +241,7 @@
   author_alt:
   description: 作品发布在31楼
   smwp_ver: v1.7.12
+  Type: smwp
   date: 2026-05-02
   source_url: https://www.marioforever.net/thread-3026-2-1.html
   download_url:
@@ -244,6 +264,7 @@
   - SuperMarioFan01
   - zqh——123
   smwp_ver: v1.7.12
+  Type: smws
   date: 2026-05-01
   source_url: https://www.marioforever.net/thread-3843-1-1.html
   download_url:
@@ -261,6 +282,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.12
+  Type: smwp
   date: 2026-05-01
   source_url: https://www.marioforever.net/thread-3841-1-1.html
   download_url:
@@ -275,6 +297,7 @@
   author_alt: bluesun0505
   description: 作品发布在30楼
   smwp_ver: v1.7.12
+  Type: smwp
   date: 2026-04-11
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -287,6 +310,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在28楼
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-03-23
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -301,6 +325,9 @@
   author_alt: mlaalm
   description: 这是作者 Welcome back to Marioworker Bar 2023 作品的单独发布版；另有所有关卡的 smwl，见发布帖，资源站暂未提供
   smwp_ver: v1.7.10
+  Type:
+  - smwl
+  - smwp
   date: 2026-02-17
   source_url: https://www.marioforever.net/thread-3804-1-1.html
   download_url: https://wwatr.lanzout.com/i3KP33in2abi
@@ -314,6 +341,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-02-16
   source_url: https://www.marioforever.net/thread-3803-1-1.html
   download_url:
@@ -324,6 +352,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-02-15
   source_url: https://www.marioforever.net/thread-3802-1-1.html
   download_url:
@@ -334,6 +363,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2026-02-14
   source_url: https://www.marioforever.net/thread-3799-1-1.html
   download_url:
@@ -345,6 +375,7 @@
   author_alt:
   description: 作品发布在23楼
   smwp_ver: v1.7.10
+  Type: smws
   date: 2025-12-31
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -356,6 +387,7 @@
   author_alt:
   description: 作品发布在22楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-11-30
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -366,6 +398,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2025-10-22
   source_url: https://www.marioforever.net/thread-3732-1-1.html
   download_url:
@@ -376,6 +409,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.12
+  Type: smwp
   date: 2025-10-22
   source_url: https://www.marioforever.net/thread-3731-1-1.html
   download_url:
@@ -394,6 +428,7 @@
   - YMS
   - SuperMarioFan01
   smwp_ver: v1.7.12
+  Type: smwl
   date: 2025-10-02
   source_url: https://www.marioforever.net/thread-3719-1-1.html
   download_url:
@@ -405,6 +440,7 @@
   author: 芝士未名
   author_alt:
   smwp_ver: v1.7.11
+  Type: smwl
   date: 2025-09-28
   source_url: https://www.marioforever.net/thread-3717-1-1.html
   download_url: https://www.123684.com/s/n3L9jv-T2GD3
@@ -415,6 +451,7 @@
   author: torbi
   author_alt:
   smwp_ver: v1.7.11
+  Type: smwl
   date: 2025-09-20
   source_url: https://www.marioforever.net/thread-3711-1-1.html
   download_url:
@@ -427,6 +464,9 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.7.10
+  Type:
+  - smwl
+  - smwp
   date: 2025-09-14
   source_url: https://www.marioforever.net/thread-3705-1-1.html
   download_url: http://nmnmoooh888.ysepan.com/
@@ -439,6 +479,7 @@
   author_alt: YMS
   description: 关卡链接为更新版
   smwp_ver: v1.7.10
+  Type: smws
   date: 2025-07-13
   source_url: https://www.marioforever.net/thread-3627-1-1.html
   download_url:
@@ -454,6 +495,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.11
+  Type: smwp
   date: 2025-07-13
   source_url: https://www.marioforever.net/thread-3626-1-1.html
   download_url: https://pan.baidu.com/s/1XaKAozbCPIL510Z65fLr3Q?pwd=2w4v
@@ -466,6 +508,7 @@
   author_alt:
   description: 作品发布在27楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-06-14
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -485,6 +528,7 @@
   - zqh——123
   - mlaalm
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-06-10
   source_url: https://www.marioforever.net/thread-3595-1-1.html
   download_url: https://wwyd.lanzout.com/iOzuq2yisp7a
@@ -497,6 +541,7 @@
   author_alt: mlaalm
   description: 作品发布在25楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-05-28
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -508,6 +553,7 @@
   author_alt: mlaalm
   description: 作品发布在24楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-05-26
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -519,6 +565,7 @@
   author_alt: mlaalm
   description: 作品发布在22楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-05-08
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -530,6 +577,7 @@
   author_alt:
   description: 作品发布在21楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-05-04
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -555,6 +603,7 @@
   - bluesun0505
   - zqh——123
   smwp_ver: v1.7.10
+  Type: smws
   date: 2025-04-30
   source_url: https://www.marioforever.net/thread-3573-1-1.html
   download_url:
@@ -569,6 +618,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-04-30
   source_url: https://www.marioforever.net/thread-3571-1-1.html
   download_url:
@@ -580,6 +630,7 @@
   author_alt:
   description: 作品发布在20楼；作者注：“去年有个即兴关卡忘记发布了，现在补上”
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-04-21
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -591,6 +642,7 @@
   author_alt:
   description: 作品发布在19楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-04-19
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -601,6 +653,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-03-15
   source_url: https://www.marioforever.net/thread-3545-1-1.html
   download_url:
@@ -611,6 +664,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-12
   source_url: https://www.marioforever.net/thread-3530-1-1.html
   download_url:
@@ -621,6 +675,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-11
   source_url: https://www.marioforever.net/thread-3528-1-1.html
   download_url:
@@ -631,6 +686,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-11
   source_url: https://www.marioforever.net/thread-3527-1-1.html
   download_url:
@@ -641,6 +697,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-09
   source_url: https://www.marioforever.net/thread-3524-1-1.html
   download_url:
@@ -652,6 +709,7 @@
   author_alt: YMS
   description: 帖子标题就是《25年MW杯热身赛》
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-07
   source_url: https://www.marioforever.net/thread-3521-1-1.html
   download_url:
@@ -663,6 +721,7 @@
   author_alt: YMS
   description: 帖子标题为《探索吃补给Q&先天发育之美》
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-02-06
   source_url: https://www.marioforever.net/thread-3517-1-1.html
   download_url:
@@ -674,6 +733,7 @@
   author_alt: mlaalm
   description: 作品发布在17楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-01-30
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -685,6 +745,7 @@
   author_alt:
   description: 作品发布在16楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2025-01-30
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -695,6 +756,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-01-28
   source_url: https://www.marioforever.net/thread-3501-1-1.html
   download_url:
@@ -706,6 +768,7 @@
   author_alt: YMS
   description: 关卡链接为更新版
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-01-27
   source_url: https://www.marioforever.net/thread-3498-1-1.html
   download_url:
@@ -717,6 +780,7 @@
   author_alt: YMS
   description: 关卡《树莓根下》音乐包可选；关卡《危途疑踪》SMWP 版本为 v1.7.9
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2025-01-13
   source_url: https://www.marioforever.net/thread-3480-1-1.html
   download_url:
@@ -733,6 +797,7 @@
   author_alt: Green Sweet
   description: SMWP版本从 v1.4 至 v1.6 之间
   smwp_ver:
+  Type: smwl
   date: 2024-12-15
   source_url: https://www.marioforever.net/thread-3463-1-1.html
   download_url:
@@ -744,6 +809,7 @@
   author_alt: mlaalm
   description: 群内发布，未在社区发布
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-12-09
   source_url:
   download_url:
@@ -755,6 +821,7 @@
   author_alt: mlaalm
   description: 作品发布在15楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-11-27
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -766,6 +833,7 @@
   author_alt: mlaalm
   description: 作品发布在14楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-11-07
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -776,6 +844,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-11-07
   description: 作品发布在14楼；日期为发布于论坛的日期
   source_url: https://www.marioforever.net/thread-3026-1-1.html
@@ -787,6 +856,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-10-12
   source_url: https://www.marioforever.net/thread-3408-1-1.html
   download_url:
@@ -797,6 +867,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-10-11
   source_url: https://www.marioforever.net/thread-3406-1-1.html
   download_url:
@@ -807,6 +878,7 @@
   author: 有名氏
   author_alt: YMS
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-10-10
   description: 更新版于 2025-01-13 发布，见“YMS作品合集”
   source_url: https://www.marioforever.net/thread-3402-1-1.html
@@ -818,6 +890,9 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.10
+  Type:
+  - smwl
+  - smwp
   date: 2024-10-09
   source_url: https://www.marioforever.net/thread-3400-1-1.html
   download_url: https://pan.baidu.com/s/1F93uOjqWByj1FpFGovYNOQ?pwd=a5az
@@ -832,6 +907,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-10-01
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Worker_Maker
   source_url: https://www.marioforever.net/thread-3376-1-1.html
@@ -860,6 +936,7 @@
   - YMS
   - LLX
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-10-01
   source_url: https://www.marioforever.net/thread-3377-1-1.html
   download_url:
@@ -871,6 +948,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-09-16
   description: 作品发布在13楼；日期为发布于论坛的日期
   source_url: https://www.marioforever.net/thread-3026-1-1.html
@@ -884,6 +962,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在12楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-09-11
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -897,6 +976,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2024-08-28
   description: 这是作者 Welcome back to Marioworker Bar 2022 作品的单独发布版；另有所有关卡的 smwl，见发布帖，资源站暂未提供
   source_url: https://www.marioforever.net/thread-3348-1-1.html
@@ -913,6 +993,7 @@
   author_alt: Mldsdt
   description: 作品发布在11楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-08-12
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -924,6 +1005,7 @@
   author_alt: YMS
   description: 已包含在 YMS 作品合集中，关卡文件名为：危途疑踪.smwl
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2024-07-28
   source_url: https://www.marioforever.net/thread-3293-1-1.html
   download_url:
@@ -934,6 +1016,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-07-23
   source_url: https://www.marioforever.net/thread-3285-1-1.html
   download_url:
@@ -944,6 +1027,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-07-23
   source_url: https://www.marioforever.net/thread-3285-1-1.html
   download_url:
@@ -955,6 +1039,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-06-27
   source_url: https://www.marioforever.net/thread-3235-1-1.html
   download_url: https://wwk.lanzoue.com/igQuB22vml4d
@@ -967,6 +1052,7 @@
   author_alt:
   description: 作品发布在10楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-06-10
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -978,16 +1064,18 @@
   author_alt: mlaalm
   description: 更新版，发布于17楼，请使用 Welcome back to Marioworker Bar 2024 自带的 MW 游玩
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-06-10
   source_url: https://www.marioforever.net/thread-3215-1-1.html
   download_url:
   code:
-  file_name: Welcome back to Marioworker Bar 2024.zip
+  file_name: For 6463 - Reply (By mlaalm).zip
   file_url:
 - game: 20XX
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.10
+  Type: smws
   date: 2024-06-09
   homepage: http://20xx.top/
   source_url: https://www.marioforever.net/thread-2000-1-1.html
@@ -1027,6 +1115,10 @@
   - 878yfy
   - zqh——123
   smwp_ver: v1.7.10
+  Type:
+  - smwl
+  - smws
+  - smwp
   date: 2024-06-09
   source_url: https://www.marioforever.net/thread-3215-1-1.html
   download_url: https://wwl.lanzout.com/iBxZX21ixh3a
@@ -1040,6 +1132,9 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.10
+  Type:
+  - smwl
+  - smwp
   date: 2024-05-24
   source_url: https://www.marioforever.net/thread-3188-1-1.html
   download_url: https://pan.baidu.com/s/1Qvr8CRyuxhIwlJUML3cPjw
@@ -1069,6 +1164,7 @@
   - SuperMarioFan01
   - mlaalm
   smwp_ver: v1.7.10
+  Type: smws
   date: 2024-05-04
   source_url: https://www.marioforever.net/thread-3171-1-1.html
   download_url:
@@ -1081,6 +1177,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-05-04
   source_url: https://www.marioforever.net/thread-3170-1-1.html
   download_url:
@@ -1092,6 +1189,7 @@
   author_alt:
   description: 作品发布在21楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-04-11
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -1103,6 +1201,7 @@
   author_alt: mlaalm
   description: 作品发布在9楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-04-10
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -1114,6 +1213,7 @@
   author_alt: mlaalm
   description: 作品发布在9楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-04-10
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -1124,6 +1224,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2024-04-01
   source_url: https://www.marioforever.net/thread-3147-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1134,6 +1235,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-03-30
   source_url: https://www.marioforever.net/thread-3143-1-1.html
   download_url:
@@ -1144,6 +1246,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-03-27
   source_url: https://www.marioforever.net/thread-3140-1-1.html
   download_url:
@@ -1156,6 +1259,7 @@
   alias:
   - MWRL2
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2024-02-15
   source_url: https://www.marioforever.net/thread-3099-1-1.html
   download_url: https://wwb.lanzoul.com/irgJV1oavasf
@@ -1166,6 +1270,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-02-08
   source_url: https://www.marioforever.net/thread-3090-1-1.html
   download_url:
@@ -1178,6 +1283,7 @@
   author_alias: fresh★LAKE
   description: 作品发布在7楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-02-08
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -1189,6 +1295,7 @@
   author_alt:
   description: 作品发布在6楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-02-08
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -1200,6 +1307,7 @@
   author_alt: LLX
   description: 此为第十三届 MW 杯热身赛乱入关卡，未在社区发布
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-02-03
   source_url:
   download_url:
@@ -1210,6 +1318,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2024-01-27
   source_url: https://www.marioforever.net/thread-3071-1-1.html
   download_url:
@@ -1220,6 +1329,7 @@
   author: CivilCode
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-01-15
   source_url: https://www.marioforever.net/thread-3059-1-1.html
   download_url: https://pan.baidu.com/s/1EsZLl_KEBizQJBdK5fwpwQ?pwd=lzpx
@@ -1231,6 +1341,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2024-01-01
   source_url: https://www.marioforever.net/thread-3043-1-1.html
   download_url:
@@ -1241,6 +1352,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2024-01-01
   source_url: https://www.marioforever.net/thread-3042-1-1.html
   download_url:
@@ -1251,6 +1363,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-12-31
   source_url: https://www.marioforever.net/thread-3036-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1263,6 +1376,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smws
   date: 2023-12-24
   source_url: https://www.marioforever.net/thread-3030-1-1.html
   download_url: https://pan.baidu.com/s/1op_F8Y-2YIAsO6_roC3Mew?pwd=jszl
@@ -1274,6 +1388,7 @@
   author_alt:
   description: 作品发布在3楼
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-12-21
   source_url: https://www.marioforever.net/thread-3026-1-1.html
   download_url:
@@ -1284,6 +1399,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-12-17
   source_url: https://www.marioforever.net/thread-3024-1-1.html
   download_url:
@@ -1294,6 +1410,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-12-01
   source_url: https://www.marioforever.net/thread-3013-1-1.html
   download_url:
@@ -1304,6 +1421,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-12-01
   source_url: https://www.marioforever.net/thread-3012-1-1.html
   download_url:
@@ -1315,6 +1433,7 @@
   author_alt:
   description: 作品发布在16楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2023-11-29
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -1325,6 +1444,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-11-01
   source_url: https://www.marioforever.net/thread-3000-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1336,6 +1456,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2023-10-07
   source_url: https://www.marioforever.net/thread-2979-1-1.html
   download_url: http://wyf01234567.ysepan.com/
@@ -1346,6 +1467,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-10-01
   source_url: https://www.marioforever.net/thread-2965-1-1.html
   download_url:
@@ -1368,6 +1490,7 @@
   - SuperMarioFan01
   - mlaalm
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2023-09-29
   source_url: https://www.marioforever.net/thread-2969-1-1.html
   download_url:
@@ -1379,6 +1502,9 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type:
+  - smwl
+  - smwp
   date: 2023-09-02
   source_url: https://www.marioforever.net/thread-2925-1-1.html
   download_url:
@@ -1389,6 +1515,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-08-27
   source_url: https://www.marioforever.net/thread-2910-1-1.html
   download_url:
@@ -1399,6 +1526,7 @@
   author: LongZongKuiYan
   author_alt:
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-08-26
   source_url: https://www.marioforever.net/thread-2909-1-1.html
   download_url: https://longzongkuiyan.lanzouw.com/iNpSQ16j9t9e
@@ -1410,6 +1538,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-08-26
   source_url: https://www.marioforever.net/thread-2904-1-1.html
   download_url: https://wwrl.lanzouw.com/iqqBk16gwduj
@@ -1421,6 +1550,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-08-07
   source_url: https://www.marioforever.net/thread-2835-1-1.html
   download_url:
@@ -1431,6 +1561,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-07-13
   source_url: https://www.marioforever.net/thread-2772-1-1.html
   download_url:
@@ -1441,6 +1572,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2023-07-12
   source_url: https://www.marioforever.net/thread-2763-1-1.html
   download_url:
@@ -1454,6 +1586,7 @@
   author_alt: Mldsdt
   description: 请使用 Welcome back to Marioworker Bar 2022 自带的 MW 游玩
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-07-01
   source_url: https://www.marioforever.net/thread-2748-1-1.html
   download_url: https://pan.baidu.com/s/1NQUXTDr8uOmvK384-WWT-g
@@ -1467,6 +1600,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.10
+  Type: smws
   date: 2023-06-28
   source_url: https://www.marioforever.net/thread-2741-1-1.html
   download_url: https://wwyd.lanzout.com/iC8I010omy7e
@@ -1485,6 +1619,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-06-10
   source_url: https://www.marioforever.net/thread-2720-1-1.html
   download_url: https://wwyd.lanzout.com/iTvrp0ytrh8b
@@ -1498,6 +1633,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-06-02
   source_url: ~https://www.marioforever.net/thread-2711-1-1.html
   download_url:
@@ -1508,6 +1644,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.10
+  Type: smwp
   date: 2023-06-01
   source_url: https://www.marioforever.net/thread-2710-1-1.html
   download_url: https://pan.baidu.com/s/1ogQ769HMDRrmC5IBH7hFjw?pwd=jtiq
@@ -1520,6 +1657,7 @@
   author_alt: dmgvn
   description: 此为作者在群内发布的两个单关，未在社区发布
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2023-05-22
   source_url:
   download_url:
@@ -1544,6 +1682,7 @@
   - Mldsdt
   - ƒresh★LAKE
   smwp_ver: v1.7.10
+  Type: smws
   date: 2023-05-03
   source_url: https://www.marioforever.net/thread-2694-1-1.html
   download_url:
@@ -1554,6 +1693,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-05-03
   source_url: https://www.marioforever.net/thread-2693-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -1565,6 +1705,7 @@
   author_alt:
   description: 作品发布在15楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2023-04-26
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -1576,6 +1717,9 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.9
+  Type:
+  - smwl
+  - smwp
   date: 2023-04-01
   source_url: https://www.marioforever.net/thread-2671-1-1.html
   download_url: http://wyf01234567.ysepan.com/
@@ -1587,6 +1731,7 @@
   author_alt:
   description: 作品发布在13楼
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2023-03-31
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -1597,6 +1742,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-02-11
   source_url: https://www.marioforever.net/thread-2616-1-1.html
   download_url: https://pan.baidu.com/s/1TDUbrshcXr-XPnADTQ8U5w
@@ -1607,6 +1753,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2023-02-03
   source_url: https://www.marioforever.net/thread-2594-1-1.html
   download_url:
@@ -1617,6 +1764,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2023-01-07
   source_url: https://www.marioforever.net/thread-2510-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -1627,6 +1775,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2023-01-07
   source_url: https://www.marioforever.net/thread-2509-1-1.html
   download_url:
@@ -1637,6 +1786,10 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.10
+  Type:
+  - mfl
+  - smwl
+  - smws
   date: 2022-12-31
   source_url: https://www.marioforever.net/thread-2395-1-1.html
   download_url: http://modunlocker.ysepan.com/
@@ -1648,6 +1801,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2022-12-31
   source_url: https://www.marioforever.net/thread-2471-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1658,6 +1812,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2022-11-23
   source_url: https://www.marioforever.net/thread-2426-1-1.html
   download_url:
@@ -1668,6 +1823,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwl
   date: 2022-11-19
   source_url: ~https://www.marioforever.net/thread-2419-1-1.html
   download_url:
@@ -1678,6 +1834,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2022-10-29
   source_url: ~https://www.marioforever.net/thread-2389-1-1.html
   download_url:
@@ -1690,6 +1847,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2022-10-11
   source_url: https://www.marioforever.net/thread-2376-1-1.html
   download_url: http://123568023.ysepan.com/
@@ -1700,6 +1858,7 @@
   author: 叶子的叶子
   author_alt:
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2022-10-10
   source_url: https://www.marioforever.net/thread-2372-1-1.html
   download_url:
@@ -1710,6 +1869,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.9
+  Type: smwp
   date: 2022-10-05
   source_url: https://www.marioforever.net/thread-2368-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -1732,6 +1892,7 @@
   - xfx
   - Fahlee
   smwp_ver: v1.7.10
+  Type: smwl
   date: 2022-10-01
   source_url: https://www.marioforever.net/thread-2350-1-1.html
   download_url:
@@ -1743,6 +1904,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-09-23
   source_url: https://www.marioforever.net/thread-2341-1-1.html
   download_url: https://wwt.lanzouw.com/ivuEO0c8bayb
@@ -1754,6 +1916,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-08-11
   source_url: https://www.marioforever.net/thread-2255-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1764,6 +1927,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-07-18
   source_url: https://www.marioforever.net/thread-2176-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -1774,6 +1938,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-06-26
   source_url: https://www.marioforever.net/thread-2121-1-1.html
   download_url: http://fahlee5.ysepan.com/
@@ -1784,6 +1949,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-06-18
   source_url: https://www.marioforever.net/thread-2109-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -1794,6 +1960,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-06-18
   source_url: https://www.marioforever.net/thread-2108-1-1.html
   download_url:
@@ -1804,6 +1971,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-06-14
   source_url: https://www.marioforever.net/thread-2103-1-1.html
   download_url:
@@ -1832,6 +2000,9 @@
   - '1168438795'
   description: 作品发布在2楼
   smwp_ver: v1.7.8
+  Type:
+  - smws
+  - smwp
   date: 2022-06-09
   source_url: https://www.marioforever.net/thread-2097-1-1.html
   download_url: https://wws.lanzout.com/iW4vy07mf1gh
@@ -1879,6 +2050,7 @@
   - lz
   - WSW
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-06-09
   source_url: https://www.marioforever.net/thread-2097-1-1.html
   download_url:
@@ -1890,6 +2062,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-06-04
   source_url: https://www.marioforever.net/thread-2090-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -1900,6 +2073,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-05-31
   source_url: https://www.marioforever.net/thread-2082-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -1926,6 +2100,7 @@
   - Green Sweet
   - Mldsdt
   smwp_ver: v1.7.8
+  Type: smws
   date: 2022-05-01
   source_url: https://www.marioforever.net/thread-2036-1-1.html
   download_url:
@@ -1936,6 +2111,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-05-01
   source_url: https://www.marioforever.net/thread-2034-1-1.html
   download_url:
@@ -1946,6 +2122,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-04-10
   source_url: ~https://www.marioforever.net/thread-2024-1-1.html
   download_url:
@@ -1956,6 +2133,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-04-09
   source_url: https://www.marioforever.net/thread-2021-1-1.html
   download_url:
@@ -1966,6 +2144,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-04-08
   source_url: https://www.marioforever.net/thread-2019-1-1.html
   download_url:
@@ -1980,6 +2159,7 @@
   author_alt:
   description: 作品发布在12楼
   smwp_ver: v1.7.7
+  Type: smwl
   date: 2022-04-03
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -1993,6 +2173,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-04-01
   source_url: https://www.marioforever.net/thread-2012-1-1.html
   download_url: https://pan.baidu.com/s/1ukHGrG81CwdhbA-pTIQ5NA
@@ -2003,6 +2184,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-03-27
   source_url: ~https://www.marioforever.net/thread-2003-1-1.html
   download_url:
@@ -2014,6 +2196,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-03-20
   source_url: https://www.marioforever.net/thread-1993-1-1.html
   download_url: https://pan.baidu.com/s/1CuOZZ9V0nz1yT9alQMtyhA
@@ -2024,6 +2207,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-03-19
   source_url: https://www.marioforever.net/thread-1990-1-1.html
   download_url:
@@ -2034,6 +2218,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-03-19
   source_url: https://www.marioforever.net/thread-1989-1-1.html
   download_url: https://wwm.lanzouw.com/inKPM01ovh9i
@@ -2045,6 +2230,7 @@
   author: Vitzie629
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-03-18
   source_url: https://www.youtube.com/watch?v=VXtdrM7KV4g
   download_url: https://drive.google.com/file/d/12HjANiawJJswi5HnY5_Iv9PvYYWZ9ILB/view
@@ -2055,6 +2241,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-03-08
   source_url: https://www.marioforever.net/thread-1975-1-1.html
   download_url: https://pan.baidu.com/s/15SQOi_E9PEF9JY3xOvkFPQ
@@ -2068,6 +2255,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.7.8
+  Type: smws
   date: 2022-03-06
   source_url: https://www.marioforever.net/thread-1942-1-1.html
   download_url: http://nmnmoooh888.ysepan.com/
@@ -2078,6 +2266,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-02-27
   source_url: https://www.marioforever.net/thread-1955-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2088,6 +2277,7 @@
   author: Vitzie629
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-02-21
   source_url: https://www.youtube.com/watch?v=jGzCVYUVHTA
   download_url: https://drive.google.com/file/d/1mfBckkdenkCljBUq3Q0GGHPq5tc_NHoF/view
@@ -2100,6 +2290,7 @@
   author: 我懂你不懂的lz
   author_alt: lz
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-02-20
   source_url: https://www.marioforever.net/thread-923-5-1.html
   download_url: https://wwa.lanzouw.com/b0179ff8b
@@ -2114,6 +2305,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-02-20
   source_url: https://www.marioforever.net/thread-1944-1-1.html
   download_url: http://wyf01234567.ysepan.com/
@@ -2126,6 +2318,7 @@
   author: Vitzie629
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-02-19
   source_url: https://www.youtube.com/watch?v=fVNrvXs9F5U
   download_url: https://drive.google.com/file/d/1ZSFtzjr8tVkdtqP17BU2j0eRHwS6PuAB/view
@@ -2136,6 +2329,7 @@
   author: Vitzie629
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-02-18
   source_url: https://www.youtube.com/watch?v=obzuMdUggSM
   download_url: https://drive.google.com/file/d/1-f0-SRH2MO7mSaulsJMHuJ45SXC_jXCv/view
@@ -2146,6 +2340,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-02-17
   source_url: ~https://www.marioforever.net/thread-1940-1-1.html
   download_url:
@@ -2157,6 +2352,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-02-11
   source_url: ~https://www.marioforever.net/thread-1927-1-1.html
   download_url:
@@ -2170,6 +2366,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-02-10
   source_url: ~https://www.marioforever.net/thread-1926-1-1.html
   download_url:
@@ -2182,6 +2379,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-02-09
   source_url: https://www.marioforever.net/thread-1923-1-1.html
   download_url: http://wyf01234567.ysepan.com/
@@ -2193,6 +2391,7 @@
   author_alt: xfx
   description: 作品发布在42楼；本关为作者2022年MW杯热身赛关卡的修改版
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2022-02-08
   source_url: ~https://www.marioforever.net/thread-13-2-1.html
   download_url:
@@ -2203,6 +2402,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-02-01
   source_url: ~https://www.marioforever.net/thread-1915-1-1.html
   download_url:
@@ -2213,6 +2413,9 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.8
+  Type:
+  - smwl
+  - smws
   date: 2022-01-31
   source_url: https://www.marioforever.net/thread-1909-1-1.html
   download_url: http://modunlocker.ysepan.com/
@@ -2224,6 +2427,7 @@
   author: 无视我233
   author_alt: WSW
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-01-29
   source_url: https://www.marioforever.net/thread-1907-1-1.html
   download_url: https://zh.wsw233.com/files/view?f=kgswe0
@@ -2234,6 +2438,9 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.8
+  Type:
+  - smwl
+  - smwp
   date: 2022-01-24
   source_url: https://www.marioforever.net/thread-1901-1-1.html
   download_url: https://wwm.lanzouw.com/idux2za8aud
@@ -2245,6 +2452,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-01-23
   source_url: ~https://www.marioforever.net/thread-1900-1-1.html
   download_url:
@@ -2258,6 +2466,7 @@
   alias:
   - SLSD
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-01-21
   source_url: https://www.marioforever.net/thread-1889-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2268,6 +2477,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-01-20
   source_url: ~https://www.marioforever.net/thread-1888-1-1.html
   download_url:
@@ -2281,6 +2491,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-01-18
   source_url: ~https://www.marioforever.net/thread-1886-1-1.html
   download_url:
@@ -2295,6 +2506,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2022-01-18
   source_url: ~https://www.marioforever.net/thread-1886-1-1.html
   download_url:
@@ -2306,6 +2518,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2022-01-09
   source_url: https://www.marioforever.net/thread-1873-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2316,6 +2529,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2022-01-05
   source_url: https://www.marioforever.net/thread-1870-1-1.html
   download_url:
@@ -2326,6 +2540,9 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type:
+  - smwl
+  - smwp
   date: 2021-12-31
   source_url: https://www.marioforever.net/thread-1852-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2336,6 +2553,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-12-12
   source_url: https://www.marioforever.net/thread-1819-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2346,6 +2564,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-11-15
   source_url: https://www.marioforever.net/thread-1754-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2359,6 +2578,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-11-13
   source_url: https://www.marioforever.net/thread-1746-1-1.html
   download_url: https://wwa.lanzoui.com/is4xnwgxu9a
@@ -2372,6 +2592,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-11-03
   description: 另有 MF 同名作品，最终关需要同时通关 MF 和 SMWP 版本进行游玩。
   source_url: https://www.marioforever.net/thread-1728-1-1.html
@@ -2390,6 +2611,7 @@
   alias:
   - 鱿鱼游戏
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-10-27
   source_url: ~https://www.marioforever.net/thread-13-2-1.html
   download_url:
@@ -2400,6 +2622,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-10-24
   source_url: ~https://www.marioforever.net/thread-1709-1-1.html
   download_url:
@@ -2410,6 +2633,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-10-24
   source_url: https://www.marioforever.net/thread-1708-1-1.html
   download_url: http://fahlee5.ysepan.com/
@@ -2423,6 +2647,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-10-23
   source_url: ~https://www.marioforever.net/thread-1702-1-1.html
   download_url:
@@ -2434,6 +2659,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-10-15
   source_url: https://www.marioforever.net/thread-1675-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2444,6 +2670,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-10-15
   source_url: https://www.marioforever.net/thread-1674-1-1.html
   download_url:
@@ -2454,6 +2681,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-13
   source_url: https://www.youtube.com/watch?v=xPRfBK6H7kw
   download_url: https://www.mediafire.com/file/a5cwccugw74rv1q/Castle-World.rar/file
@@ -2464,6 +2694,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-12
   source_url: https://www.youtube.com/watch?v=9s_UrF4MadY
   download_url: https://www.mediafire.com/file/2jued07pfhyx1we/Tubular-World.rar/file
@@ -2474,6 +2707,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-11
   source_url: https://www.youtube.com/watch?v=7Aspx5BOFq0
   download_url: https://www.mediafire.com/file/sagaccac3jybt1o/Fire-World.rar/file
@@ -2484,6 +2720,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-10
   source_url: https://www.youtube.com/watch?v=k4dYHPSo1jA
   download_url: https://www.mediafire.com/file/fe0zb2h0z6k0fch/Treetop-World.rar/file
@@ -2494,6 +2733,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-09
   source_url: https://www.youtube.com/watch?v=sIVyp8Oob3M
   download_url: https://www.mediafire.com/file/f15smu5qihb0yok/Night-World.rar/file
@@ -2504,6 +2746,9 @@
   author: TheMarioVariable
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2021-10-08
   source_url: https://www.youtube.com/watch?v=UeM1i0tZ5p4
   download_url: https://www.mediafire.com/file/q1yr6fdu1tcsuyr/Hills-World.rar/file
@@ -2514,6 +2759,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-10-01
   source_url: https://www.marioforever.net/thread-1625-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -2531,7 +2777,10 @@
   - xfx
   - lz
   - Num1528
+  alias:
+  - 秘密合战1
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2021-10-01
   source_url: https://www.marioforever.net/thread-1528-1-1.html
   download_url:
@@ -2545,6 +2794,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-09-20
   source_url: ~https://www.marioforever.net/thread-1574-1-1.html
   download_url:
@@ -2557,6 +2807,7 @@
   author_alt:
   description: 作品发布在9楼
   smwp_ver: v1.7.8
+  Type: smwl
   date: 2021-09-12
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -2567,6 +2818,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-08-28
   source_url: https://www.marioforever.net/thread-1492-1-1.html
   download_url: http://mlaalm.ysepan.com/
@@ -2580,6 +2832,9 @@
   author_alt: xfx
   description: 原帖名为《xfx第十届MW杯乱入关卡合集》
   smwp_ver: v1.7.6
+  Type:
+  - smwl
+  - smwp
   date: 2021-08-13
   source_url: ~https://www.marioforever.net/thread-1412-1-1.html
   download_url:
@@ -2592,6 +2847,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-07-18
   source_url: ~https://www.marioforever.net/thread-1307-1-1.html
   download_url:
@@ -2603,6 +2859,9 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
+  Type:
+  - smwl
+  - smwp
   date: 2021-06-30
   source_url: https://www.marioforever.net/thread-1247-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2614,6 +2873,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-06-27
   source_url: https://www.marioforever.net/thread-1243-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2625,6 +2885,7 @@
   author_alt:
   description: 2021 修复版
   smwp_ver: v1.7.7
+  Type: smwp
   date: 2021-06-27
   source_url: https://www.marioforever.net/thread-1242-1-1.html
   download_url: http://fahlee5.ysepan.com/
@@ -2638,6 +2899,7 @@
   author_alt: Dun Zombie
   description: 音乐包可选
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-06-10
   source_url: https://www.marioforever.net/thread-1050-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2654,6 +2916,8 @@
   author_alt:
   description: 此为单关smwl版，请使用Welcome back to Marioworker Bar 2021自带的MW游玩
   smwp_ver: v1.7.6
+  Type:
+  - smwl
   date: 2021-06-09
   source_url: https://www.marioforever.net/thread-1193-1-1.html
   download_url:
@@ -2682,6 +2946,10 @@
   - Mldsdt
   - xfx
   smwp_ver: v1.7.6
+  Type:
+  - smwl
+  - smws
+  - smwp
   date: 2021-06-09
   source_url: https://www.marioforever.net/thread-1193-1-1.html
   download_url: https://wwa.lanzoui.com/iRWjtq06ofg
@@ -2693,6 +2961,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-05-28
   source_url: ~https://www.marioforever.net/thread-1179-1-1.html
   download_url:
@@ -2704,6 +2973,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
+  Type: smwl
   date: 2021-05-26
   source_url: https://www.marioforever.net/thread-1175-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2714,6 +2984,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
+  Type: smwl
   date: 2021-05-23
   source_url: https://www.marioforever.net/thread-1167-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2724,6 +2995,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.7
+  Type: smwp
   date: 2021-05-21
   source_url: https://www.marioforever.net/thread-1164-1-1.html
   download_url:
@@ -2737,6 +3009,7 @@
   author: 数字1528君
   author_alt: Num1528
   smwp_ver: v1.7.7
+  Type: smws
   date: 2021-05-15
   source_url: https://www.marioforever.net/thread-1155-1-1.html
   download_url:
@@ -2748,6 +3021,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-05-14
   source_url: ~https://www.marioforever.net/thread-1153-1-1.html
   download_url:
@@ -2759,6 +3033,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-05-10
   source_url: https://www.marioforever.net/thread-1137-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2769,6 +3044,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
+  Type: smwp
   date: 2021-05-09
   source_url: https://www.marioforever.net/thread-1134-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2779,6 +3055,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-05-05
   source_url: ~https://www.marioforever.net/thread-1131-1-1.html
   download_url:
@@ -2789,6 +3066,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.7
+  Type: smwp
   date: 2021-05-05
   source_url: https://www.marioforever.net/thread-1130-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2799,6 +3077,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-05-04
   source_url: ~https://www.marioforever.net/thread-1121-1-1.html
   download_url:
@@ -2810,6 +3089,7 @@
   author_alt: SuperMarioFan01
   description: W1、W2 SMWP 版本为 v1.7.6，W3~W8 SMWP 版本为 v1.7.8
   smwp_ver: v1.7.8
+  Type: smwp
   date: 2021-04-16
   source_url: https://www.marioforever.net/thread-1075-1-1.html
   download_url: http://chao123.ysepan.com/
@@ -2820,6 +3100,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-04-16
   source_url: ~https://www.marioforever.net/thread-1074-1-1.html
   download_url:
@@ -2830,6 +3111,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-04-11
   source_url: https://www.marioforever.net/thread-1067-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2840,6 +3122,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-04-08
   source_url: https://www.marioforever.net/thread-1061-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2852,6 +3135,9 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.6
+  Type:
+  - smws
+  - smwp
   date: 2021-04-05
   source_url: https://www.marioforever.net/thread-1001-1-1.html
   download_url: http://modunlocker.ysepan.com/
@@ -2867,6 +3153,7 @@
   alias:
   - MWRL1
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-04-04
   source_url: https://www.marioforever.net/thread-1057-1-1.html
   download_url:
@@ -2877,6 +3164,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-04-04
   source_url: ~https://www.marioforever.net/thread-1056-1-1.html
   download_url:
@@ -2887,6 +3175,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-03-14
   source_url: https://www.marioforever.net/thread-1037-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2897,6 +3186,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-03-05
   source_url: ~https://www.marioforever.net/thread-1011-1-1.html
   download_url:
@@ -2910,6 +3200,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-02-28
   source_url: https://www.marioforever.net/thread-994-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2920,6 +3211,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-02-28
   source_url: https://www.marioforever.net/thread-993-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2930,6 +3222,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-02-26
   source_url: ~https://www.marioforever.net/thread-987-1-1.html
   download_url:
@@ -2940,6 +3233,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-02-24
   source_url: https://www.marioforever.net/thread-979-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -2950,6 +3244,7 @@
   author: AS-ChenFeng
   author_alt: AS-ChenFeng
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-02-13
   source_url: https://www.marioforever.net/thread-933-1-1.html
   download_url: http://helloandrews123.ysepan.com/
@@ -2960,6 +3255,7 @@
   author: 哈德萝·戈德纹
   author_alt: BaiBuChuanYangYouFeiJian
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2021-02-12
   source_url: https://www.marioforever.net/thread-931-1-1.html
   download_url:
@@ -2970,6 +3266,7 @@
   author: LongZongKuiYan
   author_alt:
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2021-02-11
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Oracle_of_Elements
   source_url: https://www.marioforever.net/thread-902-1-1.html
@@ -2982,6 +3279,8 @@
   author_alt:
   description: 包含作者2021年MW杯预赛关卡Fix版
   smwp_ver: v1.7.6
+  Type:
+  - smwl
   date: 2021-02-09
   source_url: https://www.marioforever.net/thread-682-1-1.html
   download_url:
@@ -2995,6 +3294,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2021-01-14
   source_url: https://www.marioforever.net/thread-801-1-1.html
   download_url: http://nmnmoooh888.ysepan.com/
@@ -3007,6 +3307,7 @@
   author_alt:
   description: 作品发布在6楼
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2021-01-05
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -3017,6 +3318,9 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.6
+  Type:
+  - smwl
+  - smws
   date: 2021-01-01
   source_url: https://www.marioforever.net/thread-798-1-1.html
   download_url:
@@ -3027,6 +3331,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-12-31
   source_url: ~https://www.marioforever.net/thread-796-1-1.html
   download_url:
@@ -3039,6 +3344,7 @@
   author: 們桃螕
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-12-25
   source_url: https://tieba.baidu.com/p/7167297747
   download_url:
@@ -3051,6 +3357,7 @@
   author: 們桃螕
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-12-13
   source_url: https://tieba.baidu.com/p/7147332634
   download_url:
@@ -3063,6 +3370,7 @@
   author: 們桃螕
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-12-08
   source_url: https://tieba.baidu.com/p/7137406726
   download_url: https://pan.baidu.com/s/1D33Tm-vavA4gDI99bfM0NQ
@@ -3075,6 +3383,7 @@
   author: 們桃螕
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-12-01
   source_url: https://tieba.baidu.com/p/7123588455
   download_url: https://pan.baidu.com/s/1IbV2Fc6s6eZuHmSYT3783w
@@ -3087,6 +3396,7 @@
   alias:
   - SLSC
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-11-24
   source_url: https://www.marioforever.net/thread-784-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -3097,6 +3407,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-11-22
   source_url: https://www.marioforever.net/thread-764-1-1.html
   download_url: http://modunlocker.ysepan.com/
@@ -3111,6 +3422,7 @@
   author_alt: xfx
   description: 作品发布在30楼
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-11-22
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3123,6 +3435,7 @@
   author_alt: David YST
   description: 发布帖为 李泽LXVI 转载
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-11-20
   source_url: https://www.marioforever.net/thread-783-1-1.html
   download_url:
@@ -3133,6 +3446,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-11-18
   source_url: https://www.marioforever.net/thread-782-1-1.html
   download_url:
@@ -3144,6 +3458,7 @@
   author_alt: xfx
   description: 包括「xfx的小型作品」中的部分关卡
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-10-14
   source_url: ~https://www.marioforever.net/thread-739-1-1.html
   download_url:
@@ -3154,6 +3469,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-10-14
   source_url: https://www.marioforever.net/thread-738-1-1.html
   download_url:
@@ -3165,6 +3481,7 @@
   author_alt:
   description: 作品发布在4楼
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-10-12
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -3176,6 +3493,7 @@
   author_alt:
   description: 作品发布在3楼
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-10-11
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -3187,6 +3505,7 @@
   author_alt:
   description: 作品发布在2楼
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-10-11
   source_url: https://www.marioforever.net/thread-729-1-1.html
   download_url:
@@ -3198,6 +3517,9 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.7.6
+  Type:
+  - smwl
+  - smwp
   date: 2020-10-02
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Worker_Maker
   source_url: https://www.marioforever.net/thread-697-1-1.html
@@ -3210,6 +3532,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.5
+  Type: smwp
   date: 2020-10-01
   source_url: https://www.marioforever.net/thread-712-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -3220,6 +3543,7 @@
   author: 张振民66
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-09-11
   source_url: https://tieba.baidu.com/p/6940589916
   download_url: https://pan.baidu.com/s/1pgO4eGfmTqy46QTpfwrTbA
@@ -3230,6 +3554,7 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-09-08
   source_url: https://www.marioforever.net/thread-691-1-1.html
   download_url:
@@ -3240,6 +3565,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-09-01
   source_url: ~https://www.marioforever.net/thread-686-1-1.html
   download_url:
@@ -3250,6 +3576,7 @@
   author: 张振民66
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-30
   source_url: https://tieba.baidu.com/p/6915805971
   download_url: https://pan.baidu.com/s/10VRn2j_MFENWrjNM_Hr8yg
@@ -3260,6 +3587,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-25
   source_url: ~https://www.marioforever.net/thread-675-1-1.html
   download_url:
@@ -3273,6 +3601,7 @@
   author: gaere54
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-23
   source_url: https://www.marioforever.net/thread-670-1-1.html
   download_url: http://hos20110101.ysepan.com/
@@ -3283,6 +3612,7 @@
   author: 张振民66
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-22
   source_url: https://tieba.baidu.com/p/6897971808
   download_url: https://pan.baidu.com/s/170369Y7snB3I6aIl79zYUQ
@@ -3293,6 +3623,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-20
   source_url: https://www.marioforever.net/thread-665-1-1.html
   download_url:
@@ -3305,6 +3636,7 @@
   author: 6463喝喝了
   author_alt: 6463HHL
   smwp_ver: v1.7.6
+  Type: smwp
   date: 2020-08-19
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Worker_Nature_Adventure
   source_url: https://www.marioforever.net/thread-663-1-1.html
@@ -3317,6 +3649,7 @@
   author: 张振民66
   author_alt:
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-08-17
   source_url: https://tieba.baidu.com/p/6888215338
   download_url: https://pan.baidu.com/s/11jK7POL0Wwe2P_jv7rn_YA
@@ -3331,6 +3664,7 @@
   author: 我懂你不懂的lz
   author_alt: lz
   smwp_ver: v1.7.6
+  Type: smwl
   date: 2020-08-03
   source_url: https://www.marioforever.net/thread-624-1-1.html
   download_url: https://wwe.lanzoux.com/b015nxy8f
@@ -3354,6 +3688,9 @@
   - yuyangmiau
   - '1168438795'
   smwp_ver: v1.7.4
+  Type:
+  - smwl
+  - smwp
   date: 2020-07-08
   source_url: https://www.marioforever.net/thread-558-1-1.html
   download_url: https://wwa.lanzoux.com/izv69eg7rsh
@@ -3372,6 +3709,7 @@
   author_alt: LLX
   description: 原作为10th Anniversary Album返场作品
   smwp_ver: v1.7.3
+  Type: smwp
   date: 2020-06-27
   source_url: https://www.marioforever.net/thread-537-1-1.html
   download_url:
@@ -3382,6 +3720,7 @@
   author: 2333ty
   author_alt:
   smwp_ver: v1.7.3
+  Type: smwp
   date: 2020-06-26
   source_url: https://www.marioforever.net/thread-496-1-1.html
   download_url: http://2333ty.ysepan.com/
@@ -3394,6 +3733,9 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.7.3
+  Type:
+  - smwl
+  - smwp
   date: 2020-06-25
   source_url: https://www.marioforever.net/thread-537-1-1.html
   download_url: https://pan.baidu.com/s/1JQCGVyHCarb2diWTJtmoiA
@@ -3408,6 +3750,7 @@
   author_alt: xfx
   description: 另有单世界版
   smwp_ver: v1.7.3
+  Type: smwp
   date: 2020-06-24
   source_url: ~https://www.marioforever.net/thread-534-1-1.html
   download_url:
@@ -3418,6 +3761,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.2
+  Type: smwp
   date: 2020-06-05
   source_url: ~https://www.marioforever.net/thread-497-1-1.html
   download_url:
@@ -3428,6 +3772,7 @@
   author: 2333ty
   author_alt:
   smwp_ver: v1.7.0
+  Type: smwp
   date: 2020-05-31
   source_url: https://www.marioforever.net/thread-496-1-1.html
   download_url: http://2333ty.ysepan.com/
@@ -3439,6 +3784,7 @@
   author_alt: xfx
   description: 作品发布在28楼
   smwp_ver: v1.7.0
+  Type: smwl
   date: 2020-05-28
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3450,6 +3796,7 @@
   author_alt:
   description: 此为作者在群内发布的单关，未在社区发布
   smwp_ver: v1.7.0
+  Type: smwl
   date: 2020-05-24
   source_url:
   download_url:
@@ -3461,6 +3808,7 @@
   author_alt:
   author_alias: fresh★LAKE
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-04-29
   source_url: https://www.marioforever.net/thread-469-1-1.html
   download_url:
@@ -3472,6 +3820,7 @@
   author_alt: xfx
   description: 作品发布在25楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-04-12
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3482,6 +3831,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-04-10
   source_url: https://www.marioforever.net/thread-457-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -3492,6 +3842,7 @@
   author: 我懂你不懂的lz
   author_alt: lz
   smwp_ver: v1.6.5
+  Type: smwl
   date: 2020-03-16
   source_url: https://www.marioforever.net/thread-415-1-1.html
   download_url: https://www.lanzoux.com/b0159repc
@@ -3505,6 +3856,7 @@
   author: 阿伏伽德罗常数
   author_alt:
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-03-01
   source_url: https://www.marioforever.net/thread-392-1-1.html
   download_url:
@@ -3515,6 +3867,7 @@
   author: 阿伏伽德罗常数
   author_alt:
   smwp_ver: v1.6.5
+  Type: smwl
   date: 2020-02-28
   source_url: https://www.marioforever.net/thread-381-1-1.html
   download_url:
@@ -3526,6 +3879,7 @@
   author_alt: xfx
   description: 作品发布在17楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-21
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3536,6 +3890,7 @@
   author: 毒蘑菇vn
   author_alt: dmgvn
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-20
   source_url: https://tieba.baidu.com/p/6502621386
   download_url: http://marioworker.ysepan.com/
@@ -3551,6 +3906,7 @@
   alias:
   - 意境
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-20
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3563,6 +3919,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-19
   source_url: https://www.marioforever.net/thread-352-1-1.html
   download_url: http://123568023.ysepan.com/
@@ -3577,6 +3934,7 @@
   - 燺芾峡风车王国
   - xfx风车王国
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-19
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3588,6 +3946,7 @@
   author_alt: xfx
   description: 作品发布在11楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-18
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3599,6 +3958,7 @@
   author_alt: xfx
   description: 作品发布在9楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-17
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3614,6 +3974,7 @@
   alias:
   - 与xfx一起掘地求升！
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-16
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3625,6 +3986,7 @@
   author_alt: xfx
   description: 作品发布在6楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-15
   source_url: ~https://www.marioforever.net/thread-13-1-1.html
   download_url:
@@ -3635,6 +3997,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-14
   source_url: ~https://www.marioforever.net/thread-342-1-1.html
   download_url:
@@ -3647,6 +4010,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-14
   source_url: https://www.marioforever.net/thread-341-1-1.html
   download_url: ~http://nju161140035.ysepan.com/
@@ -3660,6 +4024,7 @@
   alias:
   - SLSB
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-02-09
   source_url: https://www.marioforever.net/thread-336-1-1.html
   download_url: http://zhaomogu.ysepan.com/
@@ -3673,6 +4038,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.6.5
+  Type: smws
   date: 2020-01-31
   source_url: https://www.marioforever.net/thread-320-1-1.html
   download_url: ~http://nju161140035.ysepan.com/
@@ -3683,6 +4049,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2020-01-20
   source_url: https://www.marioforever.net/thread-297-1-1.html
   download_url: http://nmnmoooh888.ysepan.com/
@@ -3693,6 +4060,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-12-21
   source_url: https://archive.marioforever.net/post/6404443098.html
   download_url:
@@ -3703,6 +4071,9 @@
   author: '1168438795'
   author_alt:
   smwp_ver: v1.6.5
+  Type:
+  - smwl
+  - smwp
   date: 2019-10-15
   source_url: https://www.marioforever.net/thread-137-1-1.html
   download_url: http://modunlocker.ysepan.com/
@@ -3714,6 +4085,7 @@
   author_alt: xfx
   description: 作品发布在27楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-10-02
   source_url: https://archive.marioforever.net/post/6061088836.html
   download_url:
@@ -3726,6 +4098,7 @@
   alias:
   - SLSA
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-10-01
   source_url: https://tieba.baidu.com/p/6281685876
   download_url: http://zhaomogu.ysepan.com/
@@ -3737,6 +4110,7 @@
   author_alt: xfx
   description: 作品发布在25楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-09-28
   source_url: https://archive.marioforever.net/post/6061088836.html
   download_url:
@@ -3748,6 +4122,7 @@
   author_alt: xfx
   description: 作品发布在23楼
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-09-22
   source_url: https://archive.marioforever.net/post/6061088836.html
   download_url:
@@ -3758,6 +4133,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-09-21
   source_url: https://archive.marioforever.net/post/6266133083.html
   download_url:
@@ -3768,6 +4144,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-08-24
   source_url: https://tieba.baidu.com/p/6235445725
   download_url: ~http://nju161140035.ysepan.com/
@@ -3778,6 +4155,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-08-19
   source_url: https://archive.marioforever.net/post/6230701800.html
   download_url:
@@ -3789,6 +4167,7 @@
   author_alt: LLX
   description: 马里奥奥里马庆生之作
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-08-09
   source_url: https://tieba.baidu.com/p/4722161415
   download_url: ~http://nju161140035.ysepan.com/
@@ -3800,6 +4179,7 @@
   author_alt: LLX
   description: 第八届 MW 杯四分之一决赛乱入关卡
   smwp_ver: v1.6.5
+  Type: smwp
   date: 2019-08-02
   source_url: https://tieba.baidu.com/p/6213385129
   download_url: ~http://nju161140035.ysepan.com/
@@ -3813,6 +4193,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: v1.6.2
+  Type: smwp
   date: 2019-06-29
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland_Secret_Worlds
   source_url: https://tieba.baidu.com/p/6179234905
@@ -3826,6 +4207,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.2
+  Type: smwp
   date: 2019-06-14
   source_url: https://archive.marioforever.net/post/6162776487.html
   download_url:
@@ -3836,6 +4218,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.2
+  Type: smwp
   date: 2019-06-12
   source_url: https://archive.marioforever.net/post/6160746687.html
   download_url:
@@ -3859,6 +4242,9 @@
   - mlaalm
   description: For xfx (By zqh) 附带音乐、SMWP 版本为 v1.6.1
   smwp_ver: v1.6.2
+  Type:
+  - smws
+  - smwp
   date: 2019-06-08
   source_url: https://tieba.baidu.com/p/6156681489
   download_url: https://pan.baidu.com/s/1PQMRPA7oGBhq9YxirAsUjw
@@ -3871,6 +4257,7 @@
   author_alt: LLX
   description: 蓝太阳庆生之作，BGM 为 cut 版
   smwp_ver: v1.6.2
+  Type: smwp
   date: 2019-05-04
   source_url:
   download_url: ~http://nju161140035.ysepan.com/
@@ -3883,6 +4270,7 @@
   author_alt: LLX
   description: 纳秘庆生之作
   smwp_ver: v1.6.1
+  Type: smwp
   date: 2019-04-13
   source_url: https://tieba.baidu.com/p/6100206960
   download_url: https://pan.baidu.com/s/1VNH9C4Z4zjqOVmnFSn8jCA
@@ -3894,6 +4282,7 @@
   author_alt: xfx
   description: 作品发布在5楼
   smwp_ver: v1.6.0
+  Type: smwp
   date: 2019-03-09
   source_url: https://archive.marioforever.net/post/6061088836.html
   download_url:
@@ -3904,6 +4293,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.0
+  Type: smwp
   date: 2019-03-02
   source_url: https://archive.marioforever.net/post/6053615096.html
   download_url: https://pan.baidu.com/s/1LvB_-8FwatVYlEicj6eb5g
@@ -3914,6 +4304,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.6.0
+  Type: smwp
   date: 2019-02-23
   source_url: https://archive.marioforever.net/post/6045784527.html
   download_url: https://pan.baidu.com/s/10lv2j3MVAwT_WDzuyA4nNw
@@ -3925,6 +4316,9 @@
   author_alt: xfx
   description: 发布帖为 v1.01
   smwp_ver: v1.5.2
+  Type:
+  - smws
+  - smwp
   date: 2019-02-06
   source_url: https://tieba.baidu.com/p/6027777266
   download_url: https://pan.baidu.com/s/1A4KB98tqE1Yyhnyll4ZXXg
@@ -3935,6 +4329,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.5.2
+  Type: smwp
   date: 2018-11-27
   source_url: https://archive.marioforever.net/post/5953076695.html
   download_url: https://pan.baidu.com/s/18TL5AFtA-xq3x4_puYCU1g
@@ -3951,6 +4346,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.5.2
+  Type: smwp
   date: 2018-08-28
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
   source_url: https://tieba.baidu.com/p/5859039784
@@ -3964,6 +4360,7 @@
   author: 数字1528君
   author_alt: Num1528
   smwp_ver: v1.5.0
+  Type: smwp
   date: 2018-08-22
   source_url: https://tieba.baidu.com/p/5850055970
   download_url: ~http://25861524.ysepan.com/
@@ -3974,6 +4371,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.4.5
+  Type: smwp
   date: 2018-08-16
   source_url: https://archive.marioforever.net/post/5842717135.html
   download_url: https://pan.baidu.com/s/1ecteS0XaPymHPc7nkg4SFA
@@ -3984,6 +4382,7 @@
   author: LongZongKuiYan
   author_alt:
   smwp_ver: v1.4.5
+  Type: smwp
   date: 2018-08-03
   source_url: https://tieba.baidu.com/p/5823614224
   download_url: https://pan.baidu.com/s/1evNfmttChKJ13BBS3XaY9w
@@ -3994,6 +4393,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.3.1
+  Type: smwl
   date: 2018-07-27
   source_url: https://tieba.baidu.com/p/5812095668
   download_url: http://zhaomogu.ysepan.com/
@@ -4004,6 +4404,7 @@
   author: 878yfy
   author_alt:
   smwp_ver: v1.4.4
+  Type: smwp
   date: 2018-07-25
   source_url: https://tieba.baidu.com/p/5810100344
   download_url: http://pan.baidu.com/s/1X_H7ybqoP7SDPhinwGPnoA
@@ -4015,6 +4416,7 @@
   author_alt:
   description: 文件为2021重打包版，难度非常高；本作正式版见Fahlee Album 6修复版
   smwp_ver: v1.4.1
+  Type: smws
   date: 2018-06-15
   source_url: https://tieba.baidu.com/p/5747880576
   download_url: http://fahlee5.ysepan.com/
@@ -4025,6 +4427,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.4.1
+  Type: smwp
   date: 2018-06-10
   source_url: https://archive.marioforever.net/post/5740199140.html
   download_url: https://pan.baidu.com/s/1gBegMtuAVLTvgDxMYY9jDQ
@@ -4035,6 +4438,7 @@
   author: 无视我233
   author_alt: WSW
   smwp_ver: v1.4.1
+  Type: smwp
   date: 2018-06-09
   source_url: https://tieba.baidu.com/p/5738665884
   download_url: http://wsw233.ysepan.com/
@@ -4047,6 +4451,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: v1.4.1
+  Type: smwp
   date: 2018-06-08
   source_url: https://tieba.baidu.com/p/5737130610
   download_url: http://zqh--123.ysepan.com/
@@ -4059,6 +4464,7 @@
   author_alt: lz
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-05-01
   source_url: https://tieba.baidu.com/p/5677491053
   download_url: http://ds--mario.ysepan.com/
@@ -4071,6 +4477,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.4.1
+  Type: smwp
   date: 2018-04-22
   source_url: https://archive.marioforever.net/post/5661366451.html
   download_url:
@@ -4085,6 +4492,7 @@
   author_alt: LLX
   description: 附带存档
   smwp_ver: v0.2.4
+  Type: mfs
   date: 2018-02-12
   source_url: https://tieba.baidu.com/p/5550194904
   download_url: https://pan.baidu.com/s/1nxac3St
@@ -4101,6 +4509,7 @@
   author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-02-09
   source_url:
   download_url: http://fahlee5.ysepan.com/
@@ -4112,6 +4521,7 @@
   author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-02-05
   source_url:
   download_url: http://fahlee5.ysepan.com/
@@ -4123,6 +4533,7 @@
   author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-02-01
   source_url:
   download_url: http://fahlee5.ysepan.com/
@@ -4134,6 +4545,7 @@
   author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-01-29
   source_url:
   download_url: http://fahlee5.ysepan.com/
@@ -4145,6 +4557,7 @@
   author_alt:
   description: 2018 重置版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2018-01-26
   source_url:
   download_url: http://fahlee5.ysepan.com/
@@ -4155,6 +4568,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v0.2.4
+  Type: mfl
   date: 2017-08-19
   source_url: https://archive.marioforever.net/post/5279733975.html
   download_url: https://pan.baidu.com/s/1i5wyW7b
@@ -4165,6 +4579,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.3.0
+  Type: smws
   date: 2017-08-17
   source_url: https://tieba.baidu.com/p/5276991814
   download_url: https://pan.baidu.com/s/1kVxaIbl
@@ -4177,6 +4592,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: v1.2.7
+  Type: smws
   date: 2017-08-15
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland_Secret_Worlds
   source_url: https://tieba.baidu.com/p/5258983737
@@ -4188,6 +4604,9 @@
   author: 番木瓜反抗
   author_alt:
   smwp_ver: v1.2.2
+  Type:
+  - smwl
+  - smws
   date: 2017-08-12
   source_url: https://tieba.baidu.com/p/5269303412
   download_url: https://pan.baidu.com/s/1bo85QyV
@@ -4198,6 +4617,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: v1.2.7
+  Type: smws
   date: 2017-08-03
   source_url: https://archive.marioforever.net/post/5255732090.html
   download_url: https://pan.baidu.com/s/1kVwtUg3
@@ -4211,6 +4631,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2017-08-01
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
   source_url:
@@ -4225,6 +4646,7 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.2.2
+  Type: smws
   date: 2017-08-01
   source_url: https://tieba.baidu.com/p/5253070371
   download_url: https://pan.baidu.com/s/1i5gOM9n
@@ -4236,6 +4658,7 @@
   author_alt:
   description: World 8使用SMWP v0.2版本
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2017-07-05
   source_url: https://tieba.baidu.com/p/5186590287
   download_url: http://zqh--123.ysepan.com/
@@ -4248,6 +4671,7 @@
   author: 878yfy
   author_alt:
   smwp_ver: v0.2.4
+  Type: mfs
   date: 2017-04-22
   source_url: https://tieba.baidu.com/p/5084987143
   download_url: http://pan.baidu.com/s/1mizAjc0
@@ -4273,6 +4697,7 @@
   - Mldsdt
   description: 活动发起人为哈德萝·戈德纹（百步穿杨又飞剑），现在已咕；发布日期取活动开始时间
   smwp_ver: v0.2.4
+  Type: mfl
   date: 2017-04-15
   source_url: https://tieba.baidu.com/p/5074105449
   download_url:
@@ -4284,6 +4709,7 @@
   author_alt: lz
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2017-02-08
   source_url: https://tieba.baidu.com/p/4971521582
   download_url: http://ds--mario.ysepan.com/
@@ -4296,6 +4722,7 @@
   author: 无视我233
   author_alt: WSW
   smwp_ver: v0.2.4
+  Type: mfl
   date: 2017-02-06
   source_url: https://tieba.baidu.com/p/4968389019
   download_url: http://wsw233.ysepan.com/
@@ -4309,6 +4736,9 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2016-08-18
   source_url: https://archive.marioforever.net/post/4737402134.html
   download_url: http://yun.baidu.com/s/1boAUoyz
@@ -4320,6 +4750,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: v0.2.4
+  Type: mfs
   date: 2016-08-15
   source_url: https://tieba.baidu.com/p/4732275649
   download_url: http://marioworker.ysepan.com/
@@ -4334,6 +4765,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2016-07-08
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/The_Adventure_On_The_Islands
   source_url: https://tieba.baidu.com/p/4358100922
@@ -4348,6 +4780,7 @@
   author_alt:
   description: 初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2016-06-16
   source_url: https://tieba.baidu.com/p/4613426208
   download_url:
@@ -4359,6 +4792,7 @@
   author_alt: lz
   description:
   smwp_ver: MW 4.4
+  Type: mfl
   date: 2016-05-02
   source_url: https://tieba.baidu.com/p/4520153009
   download_url: http://ds--mario.ysepan.com/
@@ -4369,6 +4803,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2016-02-14
   source_url: https://tieba.baidu.com/p/4352247051
   download_url: http://zqh--123.ysepan.com/
@@ -4380,6 +4815,7 @@
   author_alt:
   description: 2016 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2016-02-04
   source_url: https://tieba.baidu.com/p/4339452758
   download_url:
@@ -4387,9 +4823,10 @@
   file_name: Fahlee-Worlds Album5.rar
   file_url:
 - game: Grand Theft Auto 1
-  author: 大爷23大买卖吗
+  author: 大爷
   author_alt: Daye
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2016-01-01
   source_url: https://tieba.baidu.com/p/4244349170
   download_url:
@@ -4401,6 +4838,7 @@
   author_alt: lz
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-08-18
   source_url: https://tieba.baidu.com/p/3982016211
   download_url: http://ds--mario.ysepan.com/
@@ -4414,6 +4852,7 @@
   author: 大幽灵王
   author_alt: CivilCode
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-07-13
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Bowser%27s_Empire
   source_url: https://tieba.baidu.com/p/3891761364
@@ -4426,6 +4865,7 @@
   author_alt:
   description: 旧作品整合发布，包含原版Fahlee-Album 5的作品和2014.8.14后发布的一些单关作品
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-06-22
   source_url: https://tieba.baidu.com/p/3842330082
   download_url:
@@ -4436,6 +4876,7 @@
   author: bzshzpm
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-05-01
   source_url: https://tieba.baidu.com/p/3735466369
   download_url: https://bzshzpm.ysepan.com/
@@ -4446,9 +4887,10 @@
   alias:
   - MFML
   description: 半集，后来被作者迁移到MMF平台了
-  author: 大爷23大买卖吗
+  author: 大爷
   author_alt: Daye
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-03-08
   source_url: https://tieba.baidu.com/p/3669123429
   download_url:
@@ -4460,6 +4902,7 @@
   author_alt: lz
   description:
   smwp_ver: MW 4.4
+  Type: mfl
   date: 2015-03-08
   source_url: https://tieba.baidu.com/p/3623595493
   download_url: http://ds--mario.ysepan.com/
@@ -4470,6 +4913,7 @@
   author: wyf01234567
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-02-27
   source_url: https://tieba.baidu.com/p/3606322186
   download_url:
@@ -4482,6 +4926,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2015-01-03
   source_url: https://tieba.baidu.com/p/3505880300
   download_url: http://123568023.ysepan.com/
@@ -4490,10 +4935,11 @@
   file_url:
   video:
   - 马奥里解说: https://www.bilibili.com/video/BV1Vx411h72y/
-- game: Natsy World 残卷
+- game: Nasty World 残卷
   author: 祝贺高考成功
   author_alt: Bostoncake
   smwp_ver: MW 4.4
+  Type: mfl
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3333767560
   download_url:
@@ -4504,6 +4950,7 @@
   author: 祝贺高考成功
   author_alt: Bostoncake
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3333767560
   download_url:
@@ -4514,6 +4961,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-10-05
   source_url: https://tieba.baidu.com/p/3332445770
   download_url: http://zqh--123.ysepan.com/
@@ -4527,6 +4975,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-09-05
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Wonderland
   source_url: https://tieba.baidu.com/p/3277271294
@@ -4540,6 +4989,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-08-19
   source_url: https://tieba.baidu.com/p/3242033248
   download_url: http://zqh--123.ysepan.com/
@@ -4550,6 +5000,7 @@
   author: 祝贺高考成功
   author_alt: Bostoncake
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-08-18
   source_url: https://tieba.baidu.com/p/3239339319
   download_url:
@@ -4563,6 +5014,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-08-12
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Brand-new_Experience_Maps
   source_url: https://tieba.baidu.com/p/3226561304
@@ -4576,6 +5028,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-08-04
   source_url: https://tieba.baidu.com/p/3207815182
   download_url: http://mldsdt.ysepan.com/
@@ -4586,6 +5039,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-06-27
   source_url: https://tieba.baidu.com/p/3131188150
   download_url: http://mlaalm.ysepan.com/
@@ -4598,6 +5052,7 @@
   author: Fahlee
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-03-09
   source_url: https://tieba.baidu.com/p/2909755009
   download_url:
@@ -4608,6 +5063,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: MW 4.4
+  Type: mfl
   date: 2014-03-08
   source_url: https://tieba.baidu.com/p/2908586736
   download_url: http://mlaalm.ysepan.com/
@@ -4621,6 +5077,7 @@
   author_alt:
   description: 旧作品整合发布，包含旧版Fahlee World 5.5中的关卡和Fahlee旧作Perfect World
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2014-02-01
   source_url: https://tieba.baidu.com/p/2843448906
   download_url: http://fahlee5.ysepan.com/
@@ -4631,6 +5088,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-08-24
   source_url: https://tieba.baidu.com/p/2552292603
   download_url: http://zqh--123.ysepan.com/
@@ -4644,6 +5102,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-08-21
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Legend_World
   source_url: https://tieba.baidu.com/p/2545132093
@@ -4657,6 +5116,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-08-13
   source_url: https://tieba.baidu.com/p/2529221207
   download_url: http://zqh--123.ysepan.com/
@@ -4667,6 +5127,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-07-08
   source_url: https://tieba.baidu.com/p/2443879657
   download_url: http://mldsdt.ysepan.com/
@@ -4677,6 +5138,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-04-21
   source_url: https://tieba.baidu.com/p/2283061288
   download_url: http://zqh--123.ysepan.com/
@@ -4691,6 +5153,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-04-20
   source_url: https://tieba.baidu.com/p/2281046000
   download_url: http://123568023.ysepan.com/
@@ -4704,6 +5167,7 @@
   author: 蓝太阳
   author_alt: bluesun0505
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2013-01-25
   source_url: https://tieba.baidu.com/p/2120155715
   download_url: http://bluesun0505.ysepan.com/
@@ -4714,6 +5178,7 @@
   author: 祝贺高考成功
   author_alt: Bostoncake
   smwp_ver: MW 4.4
+  Type: mfl
   date: 2012-11-19
   source_url: https://tieba.baidu.com/p/1995374334
   download_url:
@@ -4724,6 +5189,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-11-06
   source_url: https://tieba.baidu.com/p/1968074351
   download_url: http://zqh--123.ysepan.com/
@@ -4734,6 +5200,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-10-20
   source_url: https://tieba.baidu.com/p/1932688418
   download_url: http://123568023.ysepan.com/
@@ -4746,6 +5213,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-10-08
   source_url: https://tieba.baidu.com/p/1909200453
   download_url: http://zqh--123.ysepan.com/
@@ -4756,6 +5224,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-10-02
   source_url: https://tieba.baidu.com/p/1896113825
   download_url: http://123568023.ysepan.com/
@@ -4766,6 +5235,7 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-09-19
   source_url: https://tieba.baidu.com/p/1862458690
   download_url: http://123568023.ysepan.com/
@@ -4776,6 +5246,7 @@
   author: 毒蘑菇vn
   author_alt: dmgvn
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-09-08
   source_url: https://tieba.baidu.com/p/1848883465
   download_url: http://dmgvn.ysepan.com/
@@ -4789,6 +5260,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-08-31
   source_url: https://tieba.baidu.com/p/1832237165
   download_url: http://nmnmoooh888.ysepan.com/
@@ -4801,6 +5273,7 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-08-11
   source_url: https://tieba.baidu.com/p/1786116035
   download_url: http://zqh--123.ysepan.com/
@@ -4813,6 +5286,7 @@
   author: lahztc1
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-08-10
   source_url: https://tieba.baidu.com/p/1782765494
   download_url: ~http://lahztc1.ysepan.com/
@@ -4824,6 +5298,7 @@
   author_alt:
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-07-25
   source_url: https://tieba.baidu.com/p/1749581442
   download_url: http://nmnmoooh888.ysepan.com/
@@ -4835,6 +5310,7 @@
   author_alt:
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-07-15
   source_url: https://tieba.baidu.com/p/1727482387
   download_url: http://nmnmoooh888.ysepan.com/
@@ -4845,6 +5321,7 @@
   author: lahztc1
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-05-09
   source_url: https://tieba.baidu.com/p/1579624182
   download_url: ~http://lahztc1.ysepan.com/
@@ -4855,6 +5332,7 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-05-06
   source_url: https://tieba.baidu.com/p/1574546779
   download_url: http://mldsdt.ysepan.com/
@@ -4866,6 +5344,7 @@
   author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-04-02
   source_url: https://tieba.baidu.com/p/1489998481
   download_url:
@@ -4877,6 +5356,7 @@
   author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-03-25
   source_url: https://tieba.baidu.com/p/1475603557
   download_url:
@@ -4888,6 +5368,7 @@
   author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-03-18
   source_url: https://tieba.baidu.com/p/1462582044
   download_url:
@@ -4899,6 +5380,7 @@
   author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-03-11
   source_url: https://tieba.baidu.com/p/1451267521
   download_url:
@@ -4909,6 +5391,7 @@
   author: 毒蘑菇vn
   author_alt: dmgvn
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-03-09
   source_url: https://tieba.baidu.com/p/1448243221
   download_url: http://dmgvn.ysepan.com/
@@ -4921,6 +5404,7 @@
   author: shasdo
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-03-01
   source_url: https://tieba.baidu.com/p/1434401396
   download_url: ~http://mariohard.ysepan.com/
@@ -4931,6 +5415,7 @@
   author: shasdo
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-02-26
   source_url: https://tieba.baidu.com/p/1429766393
   download_url: ~http://mariohard.ysepan.com/
@@ -4945,6 +5430,7 @@
   author_alt:
   description: 日期为最初发布时间；此版本为 2013-02-16 更新版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-02-07
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/N%27s_Land
   source_url: https://tieba.baidu.com/p/1403970054
@@ -4957,6 +5443,7 @@
   author_alt:
   description: 2012 更新版，非初版
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-01-23
   source_url: https://tieba.baidu.com/p/1385967789
   download_url:
@@ -4967,6 +5454,7 @@
   author: lahztc1
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2012-01-21
   source_url: https://tieba.baidu.com/p/1382897105
   download_url: ~http://lahztc1.ysepan.com/
@@ -4977,6 +5465,7 @@
   author: shasdo
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2011-11-09
   source_url: https://tieba.baidu.com/p/1276974560
   download_url: ~http://mariohard.ysepan.com/
@@ -4987,6 +5476,7 @@
   author: 祝贺高考成功
   author_alt: Bostoncake
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2011-10-28
   source_url: https://tieba.baidu.com/p/1261366722
   download_url: http://xiongyusheng.ysepan.com/
@@ -4997,6 +5487,7 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2011-10-22
   source_url: https://tieba.baidu.com/p/1254083848
   download_url: http://mlaalm.ysepan.com/
@@ -5008,6 +5499,7 @@
   author_alt:
   description:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2011-09-10
   source_url: https://tieba.baidu.com/p/1206325299
   download_url: http://nmnmoooh888.ysepan.com/
@@ -5018,6 +5510,7 @@
   author: nmnmoooh
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2011-02-05
   source_url: https://tieba.baidu.com/p/993192895
   download_url:
@@ -5028,6 +5521,7 @@
   author: duanKUBOxie
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2010-05-16
   source_url: https://archive.marioforever.net/post/772426008.html
   download_url: ~http://duankuboxie.ysepan.com/
@@ -5038,6 +5532,7 @@
   author: duanKUBOxie
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2010-03-26
   source_url: https://tieba.baidu.com/p/736174620
   download_url:
@@ -5048,6 +5543,9 @@
   author: dd16168
   author_alt:
   smwp_ver: MW 4.4
+  Type:
+  - mfl
+  - mfs
   date: 2009-10-04
   source_url: https://archive.marioforever.net/post/651053614.html
   download_url: ~http://dd16168.ysepan.com/
@@ -5058,6 +5556,7 @@
   author: '551969070'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2009-05-31
   source_url: https://archive.marioforever.net/post/586560014.html
   download_url: https://551969070.ysepan.com/
@@ -5068,6 +5567,7 @@
   author: '551969070'
   author_alt:
   smwp_ver: MW 4.4
+  Type: mfs
   date: 2009-05-15
   source_url: https://archive.marioforever.net/post/578963942.html
   download_url: https://551969070.ysepan.com/
@@ -5078,6 +5578,7 @@
   author: syzxchulun
   author_alt:
   smwp_ver: MW 4.0
+  Type: mfs
   date: 2008-02-01
   source_url: https://tieba.baidu.com/p/318013454
   download_url:
@@ -5089,6 +5590,9 @@
   author: iridi
   author_alt:
   smwp_ver: MW 4.0
+  Type:
+  - mfl
+  - mfs
   date: 2006-12-17
   source_url: https://tieba.baidu.com/p/619079553
   download_url: ~http://www.softendo.com/forum/download/file.php?id=2
@@ -5100,6 +5604,7 @@
   author: HappyLee
   author_alt:
   smwp_ver: MW 4.0
+  Type: mfs
   date: 2006-12-04
   source_url: https://tieba.baidu.com/p/152592328
   download_url:
@@ -5111,6 +5616,7 @@
   author: yule526
   author_alt:
   smwp_ver: MW 4.0
+  Type: mfl
   date: 2006-10-24
   source_url: https://tieba.baidu.com/p/142585074
   download_url:

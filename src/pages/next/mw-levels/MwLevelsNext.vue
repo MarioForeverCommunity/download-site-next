@@ -85,6 +85,21 @@ const facets = computed(() => {
       },
     }),
     makeFacet({
+      key: "levelType",
+      label: t("facet.mwLevelType"),
+      getter: (record) => record.levelTypes || [],
+      options: {
+        records: list,
+        list: [
+          { value: "mfl", label: t("facet.mwTypeMfl") },
+          { value: "smwl", label: t("facet.mwTypeSmwl") },
+          { value: "mfs", label: t("facet.mwTypeMfs") },
+          { value: "smws", label: t("facet.mwTypeSmws") },
+          { value: "smwp", label: t("facet.mwTypeSmwp") },
+        ],
+      },
+    }),
+    makeFacet({
       key: "runtime",
       label: t("facet.runtime"),
       // The MW requirement and the BGM note are independent: a level can ship

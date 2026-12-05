@@ -530,6 +530,8 @@ function buildMw() {
     out.author = entry.author == null ? [] : toArray(entry.author);
     out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
     out.smwpVer = entry.smwp_ver || null;
+    // 关卡文件类型（mfl / smwl / mfs / smws / smwp），来自 YAML 的 Type 字段。
+    out.levelTypes = entry.Type == null ? [] : toArray(entry.Type);
     out.date = normDate(entry.date);
     out.hasBgm = !!entry.has_bgm;
     out.hasBundledSmwp = !!entry.has_bundled_smwp;

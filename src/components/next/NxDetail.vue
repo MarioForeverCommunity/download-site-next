@@ -147,6 +147,17 @@ const text = computed(() => ({
   mdwId: t("detail.mdwId"),
   mwrTypeLabel: t("facet.mwrType"),
   mwrTypeName: (value) => t(`mwrType.${String(value).toLowerCase()}`),
+  levelTypeLabel: t("facet.mwLevelType"),
+  levelTypeName: (value) => {
+    const key = {
+      mfl: "mwTypeMfl",
+      smwl: "mwTypeSmwl",
+      mfs: "mwTypeMfs",
+      smws: "mwTypeSmws",
+      smwp: "mwTypeSmwp",
+    }[String(value)];
+    return key ? t(`facet.${key}`) : String(value);
+  },
   chinese: t("region.chinese"),
   international: t("region.international"),
   latest: t("detail.latest"),
@@ -428,6 +439,13 @@ const facts = computed(() => {
     // Spell the MW prefix out in full in the info section; filter pills and the
     // Runtime section keep their compact source labels.
     rows.push({ label: t.mw, value: mwVersionDisplay(mwVersionLabel(record.versionLabel)) });
+  }
+  if (record.kind === "mw" && record.levelTypes && record.levelTypes.length) {
+    // The list shows the raw extensions; here each one is spelled out in full.
+    rows.push({
+      label: text.value.levelTypeLabel,
+      value: record.levelTypes.map((type) => text.value.levelTypeName(type)).join(" / "),
+    });
   }
   // MWDB records carry their own source metadata: the engine build, the content
   // kind (Level / Map / Scenario) and the id the mirror was taken from, which is

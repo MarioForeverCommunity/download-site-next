@@ -1039,6 +1039,9 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       smwpDataUrl: entry.smwp_data_url ? direct(entry.smwp_data_url) : null,
       bundled: !!entry.has_bundled_smwp,
       hasBgm: !!entry.has_bgm,
+      // Level file types (mfl / smwl / mfs / smws / smwp) from the YAML `Type`
+      // field, used by the dedicated filter. One work may ship several types.
+      levelTypes: (Array.isArray(entry.Type) ? entry.Type : entry.Type ? [entry.Type] : []).filter(Boolean),
       // `file_name` may be a list (multi-file / multi-volume builds), so each
       // name is indexed on its own instead of being stringified as one value.
       titleSearch: searchValues([entry.game, entry.game_alt, ...(Array.isArray(entry.alias) ? entry.alias : entry.alias ? [entry.alias] : [])], lan),

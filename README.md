@@ -186,6 +186,7 @@ The fields are explained below.
 | `game` | **Yes** | String | The name of the level/work. |
 | `alias` | No | String List | Abbreviations or aliases, to make the work easier to find. |
 | `author` | **Yes** | String | The author's name. Multiple authors are supported (string list). |
+| `Type` | No | String or String List | The level file type(s), written directly below `smwp_ver`. One of `mfl` (Level, MW 1.1 / SMWP 0.x), `smwl` (Level, SMWP 1.x), `mfs` (Scenario, MW 1.1 / SMWP 0.x), `smws` (Scenario, SMWP 1.x), `smwp` (Protected Scenario, SMWP 1.4+). Use a list when a work ships several types. |
 | `author_alt` | No | String or String List | The author's English name (if the name is in Chinese). For collaborations, use a list in the same order as `author`; leave blanks for authors without a translation. Used as an alternate display name in non-Simplified interfaces and as an additional author-search term. |
 | `author_alias` | No | String | The author name used in Community File Hub paths (usually same as `author`, for author names containing non-ASCII/special characters). Not used for display, but accepted as an additional author-search term. |
 | `smwp_ver` | No | String | The SMWP version used by the work, e.g. `v1.7.12`. May be left empty for complex cases (e.g. multiple SMWP versions). |

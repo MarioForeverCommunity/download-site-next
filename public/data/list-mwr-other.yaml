@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Ruins
+  author: PB Games
+  date: 2026-12-04
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/hqbt8nytu64m7ej/XXX_Ruins.rar/file
+  file_name: XXX Ruins.rar
 - game: XXX Star V1.2
   author: PB Games
   date: 2026-12-03

@@ -266,7 +266,9 @@ function openLinks(event) {
       class="nx-row-tags nx-row-tags-col"
     >
       <!-- Asset catalogs fill this column with the record's type, marked the way
-           the legacy design did it: a tinted dot carrying the type name. -->
+           the legacy design did it: a tinted dot carrying the type name. MW
+           levels show the raw level-file extensions here; the detail drawer
+           spells the same values out in full. -->
       <span
         v-if="record.assetType"
         class="nx-dot"
@@ -287,6 +289,12 @@ function openLinks(event) {
         class="nx-tag"
         :style="tag.style"
       >{{ tag.label }}</span>
+      <!-- MW level-file extensions come after the BGM / bundled-MW badges. -->
+      <span
+        v-for="levelType in record.levelTypes || []"
+        :key="levelType"
+        class="nx-tag"
+      >{{ levelType }}</span>
       <span
         v-for="tag in languageTags"
         :key="tag.key"
