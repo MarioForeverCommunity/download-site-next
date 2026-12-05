@@ -408,23 +408,41 @@ function layoutBox(el) {
   };
 }
 
-// A zoomed picture that still fits in the window is centred and frozen there;
-// only one that actually overflows can be panned, and then it must always cover
-// the window centre so it can never be dragged out of reach.
+// Placement rules, the same ones a photo viewer uses:
+//
+// - A direction the picture cannot fill (it is narrower than the window, which
+//   is common for screenshots) is centred, so no empty band ever opens up on
+//   one side only.
+// - A direction it does fill is edge-locked: the picture's edge may not come
+//   inside the window, so the top/bottom (or left/right) borders stay flush with
+//   the screen and the shot can never be dragged away from its own edge.
+//
+// The anchor is the picture spot that should land on screen point (anchorX,
+// anchorY) — the click for a zoom, the pinch midpoint for a gesture; it is only
+// honoured in the directions that can actually move.
+//
+// The locked edge may sit up to `EDGE_MARGIN` px inside the window, so the shot
+// keeps a little breathing room against the screen border instead of touching it.
+const EDGE_MARGIN = 64;
+
 function placePan(box, scale, anchorX, anchorY, u, v) {
   const width = box.width * scale;
   const height = box.height * scale;
-  if (!overflowsViewport(width, height)) {
-    return {
-      x: (window.innerWidth - width) / 2 - box.left,
-      y: (window.innerHeight - height) / 2 - box.top,
-    };
-  }
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
   return {
-    x: Math.min(Math.max(anchorX - box.left - u * width, cx - box.left - width), cx - box.left),
-    y: Math.min(Math.max(anchorY - box.top - v * height, cy - box.top - height), cy - box.top),
+    x: width > vw + 0.5
+      ? Math.min(
+        Math.max(anchorX - box.left - u * width, vw - box.left - width - EDGE_MARGIN),
+        -box.left + EDGE_MARGIN
+      )
+      : (vw - width) / 2 - box.left,
+    y: height > vh + 0.5
+      ? Math.min(
+        Math.max(anchorY - box.top - v * height, vh - box.top - height - EDGE_MARGIN),
+        -box.top + EDGE_MARGIN
+      )
+      : (vh - height) / 2 - box.top,
   };
 }
 
