@@ -5,7 +5,7 @@
 // place, and keeps the deep link cheap to maintain. The gallery restores what the
 // first iteration dropped: the title image plus the full showcase slider, with
 // pagination rendered in normal flow beneath the track instead of overlapping it.
-import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 import axios from "axios";
 import MarkdownIt from "markdown-it";
 import NxIcon from "./NxIcon.vue";
@@ -49,7 +49,20 @@ const { t, te } = useI18n(() => props.locale);
 // the written language, not the interface language.
 const contentLang = computed(() => dataLangOf(props.locale));
 
-const lightbox = ref(null);
+// Lightbox state. The picture it shows is `gallery[galleryIndex]`, the same
+// index the carousel above binds, so paging in one pages the other.
+const lightbox = ref(false);
+const galleryIndex = ref(0);
+const zoomed = ref(false);
+const zoomedWidth = ref(0);
+// Width the picture had before zooming in — the animation starts from it.
+const zoomBaseWidth = ref(0);
+const lightboxImgEl = ref(null);
+const lightboxStageEl = ref(null);
+// Set while the shrink animation runs: the picture is still laid out zoomed, so
+// clicks and drags must wait until the fit size has been committed.
+let zoomLock = false;
+let zoomTimer = null;
 const activeVersion = ref(null);
 // The legacy download modal tailored its help text to phones; the drawer keeps
 // that split so a reader on a phone is not told to run an .exe.
@@ -184,6 +197,8 @@ const text = computed(() => ({
   shareCopied: t("detail.shareCopied"),
   esc: t("detail.esc"),
   collab: t("detail.collab"),
+  galleryPrev: t("gallery.prev"),
+  galleryNext: t("gallery.next"),
 }));
 
 // OS badge in the "versions & downloads" line: the brand glyph carries the
@@ -226,7 +241,9 @@ watch([() => props.record, () => props.versionKey], ([next, versionKey]) => {
     ? next.current
     : (requested || versions.find((v) => v.latest) || versions[0] || null);
   activeVersion.value = current ? current.verKey : null;
-  lightbox.value = null;  if (next) {
+  closeLightbox();
+  galleryIndex.value = 0;
+  if (next) {
     requestAnimationFrame(() => {
       const body = document.querySelector(".nx-drawer-body");
       if (body) body.scrollTop = 0;
@@ -305,6 +322,176 @@ const gallery = computed(() => {
   if (!record) return [];
   return record.galleryImages || record.images || [];
 });
+
+const lightboxImg = computed(() => gallery.value[galleryIndex.value] || null);
+
+function openLightbox(src) {
+  const index = gallery.value.indexOf(src);
+  if (index >= 0) galleryIndex.value = index;
+  lightbox.value = true;
+}
+
+function closeLightbox() {
+  lightbox.value = false;
+  resetZoom();
+}
+
+function pageLightbox(step) {
+  const total = gallery.value.length;
+  if (total < 2) return;
+  galleryIndex.value = (galleryIndex.value + step + total) % total;
+}
+
+function resetZoom() {
+  zoomed.value = false;
+  zoomedWidth.value = 0;
+  zoomLock = false;
+  if (zoomTimer) {
+    clearTimeout(zoomTimer);
+    zoomTimer = null;
+  }
+}
+
+// The picture's layout width changes instantly — that is what makes the zoomed
+// shot scrollable — so the transition is a scale: the element is drawn at its
+// previous size on the new box and grows into it.
+const ZOOM_MS = 260;
+const ZOOM_EASING = "cubic-bezier(0.32, 0.72, 0, 1)";
+
+function animateZoom(el, fromWidth, toWidth) {
+  if (!fromWidth || !toWidth || fromWidth === toWidth) return;
+  el.animate(
+    [{ transform: `scale(${fromWidth / toWidth})` }, { transform: "scale(1)" }],
+    { duration: ZOOM_MS, easing: ZOOM_EASING }
+  );
+}
+
+// Land on the middle of the enlarged picture instead of its top-left corner.
+function centerStage() {
+  const stage = lightboxStageEl.value;
+  if (!stage) return;
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+  stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+}
+
+// Clicking the picture toggles between "fit the screen" and its zoomed size.
+//
+// Zooming to the picture's own pixels alone is not enough: an old 640×480
+// screenshot is already displayed 1:1 inside the frame, so the toggle would do
+// nothing visible. Anything much smaller than its pixels therefore doubles the
+// fitted size instead — the click always enlarges the picture.
+function toggleZoom() {
+  if (suppressZoom || zoomLock) return;
+  const el = lightboxImgEl.value;
+  if (!el) return;
+  if (zoomed.value) {
+    // Shrinking animates *before* the layout collapses: the moment the width goes
+    // back to fit, the stage stops overflowing and re-centres the picture. The
+    // animation therefore has to end exactly where the committed picture will
+    // sit — centred in the scroll area — so a shot that was dragged off-centre
+    // slides into place instead of teleporting there.
+    const fromWidth = zoomedWidth.value;
+    const toWidth = zoomBaseWidth.value;
+    const stage = lightboxStageEl.value;
+    if (!fromWidth || !toWidth || !stage || fromWidth === toWidth) {
+      resetZoom();
+      return;
+    }
+    const box = el.getBoundingClientRect();
+    const stageBox = stage.getBoundingClientRect();
+    const dx = stageBox.left + stageBox.width / 2 - (box.left + box.width / 2);
+    const dy = stageBox.top + stageBox.height / 2 - (box.top + box.height / 2);
+    zoomLock = true;
+    const anim = el.animate(
+      [
+        { transform: "translate(0px, 0px) scale(1)" },
+        { transform: `translate(${dx}px, ${dy}px) scale(${toWidth / fromWidth})` }
+      ],
+      { duration: ZOOM_MS, easing: ZOOM_EASING, fill: "forwards" }
+    );
+    const commit = () => {
+      if (!zoomLock) return;
+      anim.cancel();
+      resetZoom();
+    };
+    anim.onfinish = commit;
+    // A finished animation can go unreported (a throttled background tab, a
+    // cancelled effect); the drawer must never stay locked on the zoomed box.
+    zoomTimer = setTimeout(commit, ZOOM_MS + 80);
+    return;
+  }
+  const fitWidth = el.clientWidth;
+  const naturalWidth = el.naturalWidth;
+  if (!fitWidth || !naturalWidth) return;
+  zoomBaseWidth.value = fitWidth;
+  zoomedWidth.value = Math.round(naturalWidth > fitWidth * 1.25 ? naturalWidth : fitWidth * 2);
+  zoomed.value = true;
+  // Centre first, then grow: the box is already the zoomed one, so the scale
+  // starts from the very place the fitted picture occupied.
+  nextTick(() => {
+    centerStage();
+    animateZoom(el, fitWidth, zoomedWidth.value);
+  });
+}
+
+// Dragging pans the zoomed picture. Only the zoomed state is draggable, and a
+// drag must not be mistaken for the click that zooms back out.
+let zoomDrag = null;
+let suppressZoom = false;
+
+function onZoomPointerDown(event) {
+  if (!zoomed.value || zoomLock) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  const stage = lightboxStageEl.value;
+  if (!stage) return;
+  zoomDrag = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    left: stage.scrollLeft,
+    top: stage.scrollTop,
+    moved: false,
+  };
+  // Mouse: suppress the browser's own image drag. Touch keeps its default so a
+  // tap still produces the click that zooms back out.
+  if (event.pointerType === "mouse" && event.cancelable) event.preventDefault();
+  if (event.currentTarget.setPointerCapture) {
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+  }
+}
+
+function onZoomPointerMove(event) {
+  const drag = zoomDrag;
+  if (!drag || drag.id !== event.pointerId) return;
+  const stage = lightboxStageEl.value;
+  if (!stage) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!drag.moved) {
+    // Ignore the jitter of a plain click.
+    if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+    drag.moved = true;
+  }
+  stage.scrollLeft = drag.left - dx;
+  stage.scrollTop = drag.top - dy;
+}
+
+function onZoomPointerUp(event) {
+  const drag = zoomDrag;
+  if (!drag || drag.id !== event.pointerId) return;
+  zoomDrag = null;
+  if (!drag.moved) return;
+  // Swallow the click that ends a drag.
+  suppressZoom = true;
+  setTimeout(() => { suppressZoom = false; }, 150);
+}
+
+const lightboxStyle = computed(() => (
+  zoomed.value && zoomedWidth.value ? { width: `${zoomedWidth.value}px` } : null
+));
+
+// A different picture always opens at fit size instead of inheriting the zoom.
+watch(galleryIndex, resetZoom);
 
 const tagColors = computed(() => (props.record ? props.record.tags.map((tag) => ({
   ...tag,
@@ -880,7 +1067,7 @@ watch([() => props.record, activeVersion], () => {
 function onKeydown(event) {
   if (event.key === "Escape") {
     if (lightbox.value) {
-      lightbox.value = null;
+      closeLightbox();
       return;
     }
     emit("close");
@@ -896,7 +1083,7 @@ watch(isOpen, (open) => {
   if (open) {
     releaseBack = pushBackGuard(() => {
       if (lightbox.value) {
-        lightbox.value = null;
+        closeLightbox();
         return;
       }
       emit("close");
@@ -1022,12 +1209,13 @@ onBeforeUnmount(() => {
             <!-- one shared gallery component, so the drawer, the entry cards
                  and the documentation pages cannot drift apart -->
             <NxGallery
+              v-model:active="galleryIndex"
               :images="gallery"
               :alt="record.name"
               :locale="locale"
               aspect-ratio="16 / 9"
-              :autoplay="3000"
-              @select="lightbox = $event"
+              :autoplay="lightbox ? 0 : 3000"
+              @select="openLightbox"
             />
           </div>
 
@@ -1461,16 +1649,59 @@ onBeforeUnmount(() => {
       </aside>
     </Transition>
 
+    <!-- Lightbox. The backdrop closes it, the picture itself toggles between fit
+         and actual size (hence the zoom cursor), and the arrows page through the
+         gallery — `galleryIndex` is shared with the carousel, so both stay on the
+         same shot. -->
     <Transition name="nx-fade">
       <div
-        v-if="lightbox"
+        v-if="lightbox && lightboxImg"
         class="nx-lightbox"
-        @click.self="lightbox = null"
+        @click.self="closeLightbox"
       >
-        <img
-          :src="lightbox"
-          alt=""
-        />
+        <div
+          ref="lightboxStageEl"
+          class="nx-lightbox-stage"
+          @click.self="closeLightbox"
+        >
+          <img
+            ref="lightboxImgEl"
+            :src="lightboxImg"
+            alt=""
+            draggable="false"
+            :class="{ 'is-zoomed': zoomed }"
+            :style="lightboxStyle"
+            @pointerdown="onZoomPointerDown"
+            @pointermove="onZoomPointerMove"
+            @pointerup="onZoomPointerUp"
+            @pointercancel="onZoomPointerUp"
+            @click="toggleZoom"
+          />
+        </div>
+        <button
+          v-if="gallery.length > 1"
+          type="button"
+          class="nx-lightbox-arrow is-prev"
+          :aria-label="text.galleryPrev"
+          @click="pageLightbox(-1)"
+        >
+          <NxIcon
+            name="chevronLeft"
+            :size="18"
+          />
+        </button>
+        <button
+          v-if="gallery.length > 1"
+          type="button"
+          class="nx-lightbox-arrow is-next"
+          :aria-label="text.galleryNext"
+          @click="pageLightbox(1)"
+        >
+          <NxIcon
+            name="chevronRight"
+            :size="18"
+          />
+        </button>
       </div>
     </Transition>
 

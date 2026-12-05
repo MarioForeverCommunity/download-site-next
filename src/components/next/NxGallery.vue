@@ -69,6 +69,13 @@ const props = defineProps({
     type: String,
     default: "peek"
   },
+  // Controlled active slide (real index, see `v-model:active`). -1 leaves the
+  // slider self-managed, which is what the documents and entry cards want. The
+  // record drawer binds it so the lightbox and the carousel page in step.
+  active: {
+    type: Number,
+    default: -1
+  },
   // Lets the active slide use the whole container width so it can reach
   // `maxHeight`; neighbours are pushed past the edges instead of pinning the
   // middle picture to `peek` of the width. When that width is still too narrow
@@ -79,7 +86,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(["select"]);
+const emit = defineEmits(["select", "update:active"]);
 
 // Only the record drawer listens for `select` (it opens the lightbox). The
 // documentation pages and the entry cards render the gallery as a plain slider,
@@ -147,6 +154,20 @@ function ratioFor(src) {
 // On a phone the active slide takes the whole width: peeking neighbours would
 // leave too little room to read the screenshot.
 const peekFraction = computed(() => (containerW.value < 640 ? 1 : props.peek));
+
+// Pager tier from the gallery's own width — the same measure the peek layout
+// uses — because the drawer and the document pages give the carousel very
+// different widths at the same window size.
+const pagerTier = computed(() => {
+  const width = containerW.value;
+  if (width < 640) return "compact";
+  if (width < 1024) return "narrow";
+  return "wide";
+});
+
+// Glyph size follows the tier: the original 16 on phones, 18 on narrow desktop
+// windows, and the enlarged 20 once the gallery has room.
+const arrowIconSize = computed(() => ({ compact: 16, narrow: 18, wide: 20 })[pagerTier.value]);
 
 // Height of the slide band. Every slide is exactly this tall; its width follows
 // its own ratio, so the carousel never changes height while paging.
@@ -436,8 +457,11 @@ function jumpTo(realIndex) {
 }
 
 function restartAutoplay() {
-  if (!props.autoplay || isSingle.value) return;
+  // Clearing first matters: pausing autoplay (the drawer stops it while the
+  // lightbox is open) must not leave the old interval running.
   if (autoplayTimer) clearInterval(autoplayTimer);
+  autoplayTimer = null;
+  if (!props.autoplay || isSingle.value) return;
   autoplayTimer = setInterval(() => goTo(pos.value + 1), props.autoplay);
 }
 
@@ -452,6 +476,18 @@ watch(() => props.images, () => {
 });
 
 watch(() => props.autoplay, restartAutoplay);
+
+// Two-way link with a controlling parent (`v-model:active`): the record drawer
+// keeps its lightbox index here, so paging in the lightbox moves the carousel,
+// and clicking a neighbour slide moves the lightbox with it.
+watch(activeIndex, (value) => emit("update:active", value));
+
+watch(() => props.active, (value) => {
+  if (!Number.isInteger(value) || value < 0 || value === activeIndex.value) return;
+  if (count.value < 2) return;
+  goTo(value + 2);
+  restartAutoplay();
+});
 
 onMounted(() => {
   onResize();
@@ -474,7 +510,11 @@ onBeforeUnmount(() => {
   <div
     ref="containerRef"
     class="nx-gallery"
-    :class="{ 'is-clickable': interactive }"
+    :class="{
+      'is-clickable': interactive,
+      'is-compact': pagerTier === 'compact',
+      'is-narrow': pagerTier === 'narrow',
+    }"
   >
     <NxLegacyGallery
       v-if="isLegacy && count > 0"
@@ -542,7 +582,7 @@ onBeforeUnmount(() => {
         >
           <NxIcon
             name="chevronLeft"
-            :size="16"
+            :size="arrowIconSize"
           />
         </button>
         <button
@@ -553,7 +593,7 @@ onBeforeUnmount(() => {
         >
           <NxIcon
             name="chevronRight"
-            :size="16"
+            :size="arrowIconSize"
           />
         </button>
       </div>
@@ -662,8 +702,8 @@ onBeforeUnmount(() => {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -697,6 +737,19 @@ onBeforeUnmount(() => {
 
   .nx-gallery-arrow.is-next {
     right: 8px;
+  }
+
+  /* Phones keep the pager at the size it had before the desktop buttons grew;
+     narrow desktop windows get a middle size, since the full button crowds the
+     screenshot there. */
+  .nx-gallery.is-compact .nx-gallery-arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nx-gallery.is-narrow .nx-gallery-arrow {
+    width: 32px;
+    height: 32px;
   }
 
   /* ── pagination ───────────────────────────────────────────── */

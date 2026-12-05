@@ -3533,16 +3533,87 @@ html .nx-doc .carousel .carousel__next {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 32px;
+  /* The picture is the only zoom control; the backdrop keeps the plain cursor
+     and closes the overlay. */
   cursor: default;
   border: 0;
 }
 
+/* Desktop leaves more breathing room around the picture; phones keep the 24px
+   they were designed with, where every pixel of height counts. */
+@media (min-width: 861px) {
+  .nx-lightbox {
+    padding: 54px;
+  }
+}
+
+/* Scroll container for the zoomed picture. `margin: auto` on the image centres
+   it while it still fits, and collapses to zero once it overflows — which keeps
+   the overflowing edges reachable instead of clipping them behind the centre. */
+.nx-lightbox-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
 .nx-lightbox img {
+  display: block;
+  flex: none;
+  margin: auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   border-radius: 3px;
+  user-select: none;
+  /* Zoomable: a click toggles actual size (the glyph flips to a minus). */
+  cursor: zoom-in;
+}
+
+.nx-lightbox img.is-zoomed {
+  max-width: none;
+  max-height: none;
+  /* The pointer handlers pan the enlarged picture, so the browser must not
+     claim the gesture for its own scrolling. */
+  touch-action: none;
+  cursor: zoom-out;
+}
+
+.nx-lightbox img.is-zoomed:active {
+  cursor: grabbing;
+}
+
+/* The pager stays above the picture: a zoomed screenshot can fill the screen. */
+.nx-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.nx-lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.nx-lightbox-arrow.is-prev {
+  left: 12px;
+}
+
+.nx-lightbox-arrow.is-next {
+  right: 12px;
 }
 
 /* Filled accent buttons flip to dark ink in dark mode: the lighter accent tint
