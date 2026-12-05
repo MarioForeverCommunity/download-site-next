@@ -139,6 +139,54 @@ export function formatIsoDate(date) {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * Age of a date in everyday words ("今天", "3 天前", "1 年 2 个月前").
+ *
+ * Comment date rows in the detail drawer print this next to the exact date, so a
+ * reader can tell at a glance whether a work is recent. The span is assembled
+ * from unit messages so each language can inflect them on its own (Polish and
+ * English use the plural machinery `tFor` already provides). Dates in the future
+ * or today read as "today".
+ *
+ * @param {Date|string} date
+ * @param {string} locale - interface locale
+ * @returns {string}
+ */
+export function formatRelativeDate(date, locale) {
+  const target = toDate(date);
+  if (!target) return "";
+  const today = new Date();
+  // Compare calendar days, not elapsed milliseconds: a file saved at 23:50
+  // yesterday must still read "yesterday" this morning.
+  const start = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+  const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const diffDays = Math.round((now - start) / 86400000);
+  if (diffDays <= 0) return tr(locale, "detail.relative.today");
+  if (diffDays === 1) return tr(locale, "detail.relative.yesterday");
+
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+  if (days < 0) {
+    months -= 1;
+    // Borrow from the month that just ended (day 0 of the current month).
+    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const parts = [];
+  if (years > 0) parts.push(tr(locale, "detail.relative.years", { n: years }));
+  if (months > 0) parts.push(tr(locale, "detail.relative.months", { n: months }));
+  // Days are only kept below a year: "1 年 2 个月 3 天前" reads worse than the
+  // coarser span, while "3 个月 5 天前" is what a reader expects mid-year.
+  if (years === 0 && days > 0) parts.push(tr(locale, "detail.relative.days", { n: days }));
+  const span = parts.join(" ").trim();
+  return span ? tr(locale, "detail.relative.ago", { span }) : tr(locale, "detail.relative.today");
+}
+
 function slugify(value) {
   return String(value || "")
     .toLowerCase()

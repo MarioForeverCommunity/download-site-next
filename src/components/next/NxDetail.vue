@@ -10,7 +10,7 @@ import axios from "axios";
 import MarkdownIt from "markdown-it";
 import NxIcon from "./NxIcon.vue";
 import NxGallery from "./NxGallery.vue";
-import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
+import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
@@ -133,6 +133,7 @@ const text = computed(() => ({
   platform: t("detail.platform"),
   released: t("detail.released"),
   updated: t("detail.updated"),
+  firstReleased: t("detail.firstReleased"),
   type: t("detail.type"),
   series: t("detail.series"),
   nonMario: t("facet.nonMario"),
@@ -337,6 +338,35 @@ function authorFolderHref(record, lan) {
   return getAuthorFolderURL(item, author, lan);
 }
 
+// Collapsed multi-version MF works roll every build into one row, so the record's
+// own date is the newest build's update date. The oldest build date is stated
+// next to it as "first released". Single-build works, expanded rows (one build
+// each) and the other catalogues have no use for it.
+const mfFirstReleaseDate = computed(() => {
+  const record = props.record;
+  if (!record || record.kind !== "mf" || isExpandedVersion.value) return null;
+  const versions = record.versions || [];
+  if (versions.length <= 1) return null;
+  let oldest = null;
+  for (const version of versions) {
+    const date = version.date;
+    if (!(date instanceof Date)) continue;
+    if (!oldest || date.getTime() < oldest.getTime()) oldest = date;
+  }
+  return oldest;
+});
+
+// Exact date plus its age in everyday words ("2019-05-03（6 年前）"). The age
+// belongs to the MF / MW / MWR / Assets date rows only; Softendo games are
+// described by their release year and keep the plain year range. Chinese prose
+// brackets the note full-width, Latin scripts half-width.
+function dateValue(date) {
+  const iso = formatIsoDate(date);
+  const relative = formatRelativeDate(date, props.locale);
+  if (!relative) return iso;
+  return contentLang.value === "zh" ? `${iso}（${relative}）` : `${iso} (${relative})`;
+}
+
 const facts = computed(() => {
   const record = props.record;
   if (!record) return [];
@@ -366,7 +396,7 @@ const facts = computed(() => {
     rows.push({ label: t.author, value: record.author });
     rows.push({ label: t.type, value: record.assetTypeLabel });
     if (version.value && version.value.label) rows.push({ label: t.variant, value: version.value.label });
-    if (record.date) rows.push({ label: t.date, value: formatIsoDate(record.date) });
+    if (record.date) rows.push({ label: t.date, value: dateValue(record.date) });
     return rows;
   }
 
@@ -433,11 +463,22 @@ const facts = computed(() => {
   if (record.date) {
     // A fangame's YAML date is the last time its entry/version was updated,
     // while an MW level's and an MWR work's date is the release date. A row that
-    // lists one build on its own shows that build's release date instead.
-    const dateLabel = record.kind === "mw" || record.kind === "mwr" || isExpandedVersion.value
+    // lists one build on its own shows that build's release date instead, and so
+    // does a work that only ever had one build — there is no update history to
+    // tell apart from its release.
+    const isSingleBuildMf = record.kind === "mf" && (record.versions || []).length <= 1;
+    const dateLabel = record.kind === "mw" || record.kind === "mwr"
+      || isExpandedVersion.value || isSingleBuildMf
       ? t.released
       : t.updated;
-    rows.push({ label: dateLabel, value: formatIsoDate(record.date) });
+    rows.push({ label: dateLabel, value: dateValue(record.date) });
+  }
+  // Trails the update date, and only when it says something new: a work whose
+  // oldest build shares the newest build's date has no separate first release.
+  const firstRelease = mfFirstReleaseDate.value;
+  const recordDate = record.date instanceof Date ? record.date : null;
+  if (firstRelease && (!recordDate || firstRelease.getTime() !== recordDate.getTime())) {
+    rows.push({ label: t.firstReleased, value: dateValue(firstRelease) });
   }
   return rows;
 });

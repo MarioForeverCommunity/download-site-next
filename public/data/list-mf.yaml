@@ -1310,7 +1310,7 @@
 - game: Mario Minix for Android
   game_alt:
   tag:
-  - Minigame
+  - Minix
   - Port
   author: Sanyario
   author_alt:
@@ -5732,7 +5732,7 @@
 - game: Super Mario Playgrounds 3
   game_alt:
   tag:
-  - Single Level
+  - Minix
   author: rAgnarok5
   author_alt:
   type: international
@@ -5768,7 +5768,7 @@
 - game: 'Mario Minix: Community Edition'
   game_alt:
   tag:
-  - Minigame
+  - Minix
   author: Meteo Dream
   author_alt:
   type: international
@@ -5800,7 +5800,7 @@
 - game: Mario Minix Extreme Advance
   game_alt:
   tag:
-  - Minigame
+  - Minix
   author: rAgnarok5
   author_alt:
   type: international
@@ -5819,7 +5819,7 @@
 - game: Mario Minix Extreme
   game_alt:
   tag:
-  - Minigame
+  - Minix
   author: rAgnarok5
   author_alt:
   type: international
@@ -6063,7 +6063,7 @@
 - game: Mario Minix Rebirth
   game_alt:
   tag:
-  - Minigame
+  - Minix
   author: CasperTheMarioForeverFan
   author_alt:
   type: international
