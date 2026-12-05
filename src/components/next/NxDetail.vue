@@ -1046,14 +1046,17 @@ const showVersionsSection = computed(() => {
 });
 
 // The MW and MWR drawers state the editor version in the runtime block and never
-// show a version picker, so their section is a plain list of downloads. MF,
-// assets and Softendo keep the longer label that explains the picker above the
-// buttons.
-const versionsLabel = computed(() => (
-  props.record && (props.record.kind === "mw" || props.record.kind === "mwr")
-    ? t("detail.downloads")
-    : text.value.versions
-));
+// show a version picker, so their section is a plain list of downloads. MF and
+// Softendo choose between builds, so their heading names how many there are;
+// assets keep the neutral label.
+const versionsLabel = computed(() => {
+  const record = props.record;
+  if (!record) return text.value.versions;
+  if (record.kind === "mw" || record.kind === "mwr") return t("detail.downloads");
+  if (record.kind !== "mf" && record.kind !== "softendo") return text.value.versions;
+  const total = (record.versions || []).length;
+  return `${t("detail.downloads")} (${t("unit.versions", { n: total })})`;
+});
 
 // The "version" line is only meaningful when it carries information.
 //  - mf-games: platform alone is worth showing, so the row stays;
