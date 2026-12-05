@@ -6,7 +6,7 @@
 // and the hand-off to the legacy design. Mirrors the legacy Global Settings
 // dialog's options, in the new design's idiom.
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { getDefaultSort, setDefaultSort, getUseDirectLink, getPageSize, setPageSize } from "../../util/Language.js";
+import { getDefaultSort, setDefaultSort, getUseDirectLink, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import DesignSwitch from "../DesignSwitch.vue";
 import NxIcon from "./NxIcon.vue";
@@ -31,6 +31,7 @@ const emit = defineEmits(["close"]);
 const { t } = useI18n(() => props.locale);
 
 const PAGE_SIZE_VALUES = [25, 50, 100, 200, 0];
+const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
 
 const text = computed(() => ({
   title: t("settings.title"),
@@ -41,6 +42,12 @@ const text = computed(() => ({
   pageSizes: PAGE_SIZE_VALUES.map((value) => ({
     value,
     label: value === 0 ? t("settings.pageSizeAll") : t("settings.pageSizeUnit", { n: value }),
+  })),
+  galleryAutoplay: t("settings.galleryAutoplay"),
+  galleryAutoplayHint: t("settings.galleryAutoplayHint"),
+  galleryAutoplays: GALLERY_AUTOPLAY_VALUES.map((value) => ({
+    value,
+    label: value === 0 ? t("settings.galleryAutoplayOff") : t("settings.galleryAutoplaySec", { n: value / 1000 }),
   })),
   direct: t("settings.direct"),
   directText: t("settings.directText"),
@@ -61,11 +68,13 @@ const text = computed(() => ({
 const defaultSort = getDefaultSort();
 const useDirectLink = getUseDirectLink();
 const pageSize = getPageSize();
+const galleryAutoplay = getGalleryAutoplay();
 
 // Edited in the drawer, committed on close — same model as the legacy dialog.
 const tempSort = ref("date_desc");
 const tempDirect = ref(false);
 const tempPageSize = ref(50);
+const tempGalleryAutoplay = ref(3000);
 
 // The Android back button closes the drawer instead of leaving the page.
 let releaseBack = null;
@@ -82,11 +91,13 @@ watch(() => props.show, (open) => {
     tempSort.value = defaultSort.value;
     tempDirect.value = useDirectLink.value;
     tempPageSize.value = pageSize.value;
+    tempGalleryAutoplay.value = galleryAutoplay.value;
   } else {
     // commit on close
     setDefaultSort(tempSort.value);
     useDirectLink.value = tempDirect.value;
     setPageSize(tempPageSize.value);
+    setGalleryAutoplay(tempGalleryAutoplay.value);
   }
 });
 
@@ -195,6 +206,35 @@ onBeforeUnmount(() => {
             </div>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.pageSizeHint }}
+            </p>
+          </section>
+
+          <section class="nx-section">
+            <div class="nx-section-label">{{ text.galleryAutoplay }}</div>
+            <div
+              class="nx-checks"
+              role="radiogroup"
+              :aria-label="text.galleryAutoplay"
+            >
+              <button
+                v-for="option in text.galleryAutoplays"
+                :key="option.value"
+                type="button"
+                class="nx-check"
+                :class="{ on: tempGalleryAutoplay === option.value }"
+                role="radio"
+                :aria-checked="tempGalleryAutoplay === option.value"
+                @click="tempGalleryAutoplay = option.value"
+              >
+                <span
+                  class="nx-radio"
+                  :class="{ on: tempGalleryAutoplay === option.value }"
+                />
+                <span>{{ option.label }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.galleryAutoplayHint }}
             </p>
           </section>
 

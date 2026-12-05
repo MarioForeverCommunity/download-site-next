@@ -19,6 +19,7 @@ import NxIcon from "./NxIcon.vue";
 import { getLocale, useI18n } from "../../i18n/index.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 import { isNextDesign } from "../../util/Design.js";
+import { getGalleryAutoplay } from "../../util/Language.js";
 
 // Legacy design only. Lazy so the redesigned UI never downloads vue3-carousel.
 const NxLegacyGallery = defineAsyncComponent(() => import("./NxLegacyGallery.vue"));
@@ -53,6 +54,8 @@ const props = defineProps({
     type: String,
     default: "4 / 3"
   },
+  // Non-zero lets this gallery auto-advance; the interval itself is the
+  // visitor's global setting (0 there turns autoplay off everywhere).
   autoplay: {
     type: Number,
     default: 0
@@ -93,6 +96,9 @@ const emit = defineEmits(["select", "update:active"]);
 // so their pictures must not advertise a click that does nothing.
 const instance = getCurrentInstance();
 const interactive = computed(() => Boolean(instance && instance.vnode.props && instance.vnode.props.onSelect));
+
+// The visitor's global autoplay interval (0 = off, see Language.js).
+const galleryAutoplay = getGalleryAutoplay();
 
 const TRANSITION_MS = 320;
 
@@ -461,8 +467,8 @@ function restartAutoplay() {
   // lightbox is open) must not leave the old interval running.
   if (autoplayTimer) clearInterval(autoplayTimer);
   autoplayTimer = null;
-  if (!props.autoplay || isSingle.value) return;
-  autoplayTimer = setInterval(() => goTo(pos.value + 1), props.autoplay);
+  if (!props.autoplay || isSingle.value || !galleryAutoplay.value) return;
+  autoplayTimer = setInterval(() => goTo(pos.value + 1), galleryAutoplay.value);
 }
 
 function onResize() {
@@ -476,6 +482,7 @@ watch(() => props.images, () => {
 });
 
 watch(() => props.autoplay, restartAutoplay);
+watch(galleryAutoplay, restartAutoplay);
 
 // Two-way link with a controlling parent (`v-model:active`): the record drawer
 // keeps its lightbox index here, so paging in the lightbox moves the carousel,
@@ -485,7 +492,10 @@ watch(activeIndex, (value) => emit("update:active", value));
 watch(() => props.active, (value) => {
   if (!Number.isInteger(value) || value < 0 || value === activeIndex.value) return;
   if (count.value < 2) return;
-  goTo(value + 2);
+  // A parent-driven jump lands instantly: the lightbox swaps its picture
+  // without a transition, and a track sliding behind it would only read as
+  // noise. The carousel's own arrows and dots still animate.
+  snapTo(value + 2);
   restartAutoplay();
 });
 

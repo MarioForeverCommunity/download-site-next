@@ -4,7 +4,7 @@ import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { parseVer } from "../util/Misc.js"
 import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink } from "../util/Language.js"
+import { getUseDirectLink, getGalleryAutoplay } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMfList, findMfByName, resolveVerRaw } from "../util/useMfList.js"
 import { Carousel, Slide, Navigation } from "vue3-carousel"
@@ -49,6 +49,8 @@ const ensureImageIndex = async () => {
 const lan = ref(getLanguage())
 
 const useDirectLink = getUseDirectLink()
+// The legacy design keeps working with the shared autoplay setting (0 = off).
+const galleryAutoplay = getGalleryAutoplay()
 
 const handleLanguageChanged = (event) => {
   const nextLan = event?.detail?.language || getLanguage()
@@ -418,7 +420,7 @@ function hasDataDownload(download) {
         <template v-else-if="gallery.length > 1" #gallery>
           <div class="entry-gallery">
             <Carousel
-              :autoplay="3000"
+              :autoplay="galleryAutoplay"
               v-model="currentImageIndex"
               :items-to-show="itemsToShow"
               :wrap-around="true"

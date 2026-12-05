@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { getLanguage, getUseDirectLink, getDefaultSort, setDefaultSort, getPageSize, setPageSize } from '../util/Language.js';
+import { getLanguage, getUseDirectLink, getDefaultSort, setDefaultSort, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from '../util/Language.js';
 import DesignSwitch from './DesignSwitch.vue';
 import Icon from './icons/Icon.vue';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
@@ -11,11 +11,13 @@ const showSettings = ref(false);
 const useDirectLink = getUseDirectLink();
 const defaultSort = getDefaultSort();
 const pageSize = getPageSize();
+const galleryAutoplay = getGalleryAutoplay();
 
 // 临时值：弹框内编辑，确定后提交，取消则丢弃
 const tempUseDirectLink = ref(false);
 const tempDefaultSort = ref('date_desc');
 const tempPageSize = ref(50);
+const tempGalleryAutoplay = ref(3000);
 
 const sortOptions = [
   { value: "name_asc", labelZh: "名称正序", labelEn: "Name (A to Z)" },
@@ -33,6 +35,14 @@ const pageSizeOptions = [
   { value: 100, labelZh: "100 条", labelEn: "100" },
   { value: 200, labelZh: "200 条", labelEn: "200" },
   { value: 0, labelZh: "全部显示", labelEn: "Show all" },
+];
+
+// 与新版设计的全局设置共用同一项（localStorage 的 galleryAutoplay），0 表示不自动切换
+const galleryAutoplayOptions = [
+  { value: 0, labelZh: "关闭", labelEn: "Off" },
+  { value: 3000, labelZh: "3 秒", labelEn: "3 s" },
+  { value: 5000, labelZh: "5 秒", labelEn: "5 s" },
+  { value: 8000, labelZh: "8 秒", labelEn: "8 s" },
 ];
 
 // 监听语言切换事件
@@ -57,6 +67,7 @@ function toggleSettings() {
     tempUseDirectLink.value = useDirectLink.value;
     tempDefaultSort.value = defaultSort.value;
     tempPageSize.value = pageSize.value;
+    tempGalleryAutoplay.value = galleryAutoplay.value;
     disableScroll();
   } else {
     enableScroll();
@@ -67,6 +78,7 @@ function confirmSettings() {
   useDirectLink.value = tempUseDirectLink.value;
   setDefaultSort(tempDefaultSort.value);
   setPageSize(tempPageSize.value);
+  setGalleryAutoplay(tempGalleryAutoplay.value);
   showSettings.value = false;
   enableScroll();
 }
@@ -104,6 +116,14 @@ useBackGuard(() => showSettings.value, cancelSettings);
             <span>{{ lan === 'zh' ? '每页显示条数' : 'Records per page' }}</span>
             <select v-model="tempPageSize" class="settings-sort-select">
               <option v-for="opt in pageSizeOptions" :key="opt.value" :value="opt.value">
+                {{ lan === 'zh' ? opt.labelZh : opt.labelEn }}
+              </option>
+            </select>
+          </div>
+          <div class="settings-item">
+            <span>{{ lan === 'zh' ? '图集自动播放间隔' : 'Gallery autoplay' }}</span>
+            <select v-model="tempGalleryAutoplay" class="settings-sort-select">
+              <option v-for="opt in galleryAutoplayOptions" :key="opt.value" :value="opt.value">
                 {{ lan === 'zh' ? opt.labelZh : opt.labelEn }}
               </option>
             </select>

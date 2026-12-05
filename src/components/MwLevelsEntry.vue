@@ -3,7 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent 
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink } from "../util/Language.js"
+import { getUseDirectLink, getGalleryAutoplay } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMwList, findMwByName } from "../util/useMwList.js"
 import { Carousel, Slide, Navigation } from "vue3-carousel"
@@ -24,6 +24,8 @@ const props = defineProps({
 
 let imageIndexPromise = null
 const imageIndexLoaded = ref(false)
+// The legacy design keeps working with the shared autoplay setting (0 = off).
+const galleryAutoplay = getGalleryAutoplay()
 
 const ensureImageIndex = async () => {
   if (imageIndexPromise) return imageIndexPromise
@@ -373,7 +375,7 @@ const getGameImage = () => {
         <template v-else-if="gallery.length > 1" #gallery>
           <div class="entry-gallery">
             <Carousel
-              :autoplay="3000"
+              :autoplay="galleryAutoplay"
               v-model="currentImageIndex"
               :items-to-show="itemsToShow"
               :wrap-around="true"

@@ -7,9 +7,10 @@
 // The `:deep` rules below keep the look of the markdown it replaced: dots 12px
 // wide, 24px under the picture, arrows inset by 8px. The pagination row is taken
 // out of the carousel's layout box so the arrows centre on the picture itself.
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { Carousel, Slide, Pagination, Navigation } from "vue3-carousel";
 import "vue3-carousel/dist/carousel.css";
+import { getGalleryAutoplay } from "../../util/Language.js";
 
 // The original markdown showed two 4:3 slides side by side from 800px up and a
 // single full-width slide on phones; keep that switch.
@@ -28,7 +29,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateIsMobile);
 });
 
-defineProps({
+const props = defineProps({
   images: {
     type: Array,
     default: () => []
@@ -42,12 +43,17 @@ defineProps({
     default: 0
   }
 });
+
+// The visitor's global interval sets the speed in both designs; the `autoplay`
+// prop stays a plain on/off switch, so a caller can still hold the carousel.
+const galleryAutoplay = getGalleryAutoplay();
+const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
 </script>
 
 <template>
   <div class="nx-legacy-gallery">
     <Carousel
-      :autoplay="autoplay || 0"
+      :autoplay="autoplayMs"
       :wrap-around="true"
       :items-to-show="isMobile ? 1 : 2"
     >

@@ -149,3 +149,25 @@ export function setPageSize(value) {
   const size = Number(value);
   pageSize.value = PAGE_SIZE_VALUES.includes(size) ? size : 50;
 }
+
+// 图集自动播放的切换间隔（毫秒，0 表示不自动切换、停在第一张），新版图集共用，缺省 3 秒
+const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
+const savedGalleryAutoplay = readSetting("galleryAutoplay");
+const galleryAutoplay = ref(
+  savedGalleryAutoplay != null && GALLERY_AUTOPLAY_VALUES.includes(Number(savedGalleryAutoplay))
+    ? Number(savedGalleryAutoplay)
+    : 3000
+);
+
+watch(galleryAutoplay, (value) => {
+  writeSetting("galleryAutoplay", value);
+});
+
+export function getGalleryAutoplay() {
+  return galleryAutoplay;
+}
+
+export function setGalleryAutoplay(value) {
+  const ms = Number(value);
+  galleryAutoplay.value = GALLERY_AUTOPLAY_VALUES.includes(ms) ? ms : 3000;
+}
