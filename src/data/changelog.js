@@ -13,7 +13,8 @@ export const changelog = [
       "新版 MW 关卡目录新增关卡类型（mfl / smwl / mfs / smws / smwp），可筛选，并在列表「类型」列、卡片与详情中显示",
       "全局设置新增「图集自动播放」：可选关闭、3 秒、5 秒或 8 秒，统一决定图片轮播的切换间隔",
       "图片灯箱可完整浏览图集：左右箭头与键盘方向键翻页，并与抽屉内的轮播保持同步；鼠标滚轮和点击都能以指针位置为中心放大，放大后可拖动查看局部，手机支持双指缩放与双击放大/还原，整图状态下还可单指上下滑动把图片推走以关闭灯箱；平移到边缘时图片边框留在屏幕内（最多 64px 内距），整张图放得下时自动居中并锁定，缩小与归位均平滑过渡，灯箱打开期间轮播暂停",
-      "新版 MF 作品、MW 关卡与 MWR 作品目录，以及旧版 MF 作品页新增「仅显示有多张图片的作品」：列出除 logo 外拥有两张以上图片的作品",
+      "新版 MF 作品、MW 关卡与 MWR 作品目录的图片筛选改为单选组：除全部作品外，还可只看有图片、只有一张图片、有多张图片或没有图片的作品，每项标出对应的作品数，数量为 0 或等于全部作品的选项不再显示，整组没有可选项时也一并隐藏；logo 作为作品标志不计入图片数，旧版 MF 作品页仍用「仅显示有多张图片的作品」勾选项",
+      "新版与旧版目录的分页条都支持手动跳转页码",
       "旧版作品详情的图片预览支持键盘左右方向键切换，并首尾循环（最后一张继续往后回到第一张）",
       "手机上的抽屉手势更顺手：左导航可从页面右滑打开、在导航栏或遮罩上左滑收起；筛选抽屉可从抽屉内或外部右滑收起，滑动不足时回弹；搜索输入、图库与横向可滚动区域不会被误当作打开手势"
     ],
@@ -23,7 +24,8 @@ export const changelog = [
       "The redesigned MW catalog gains a level type (mfl / smwl / mfs / smws / smwp) with a filter, shown in the Type column, on cards and in the drawer",
       "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s — applied to every carousel",
       "The image lightbox browses the whole set: arrows and the left/right arrow keys page through it and stay in step with the carousel above. The mouse wheel and a click both zoom around the pointer, the enlarged shot drags to reveal the rest, phones pinch or double-tap, and a whole picture can be pushed away with one finger to close the lightbox. Panning keeps the picture's edge on screen (up to a 64 px inset), a shot that fits is centred and held, shrinking and settling glide instead of jumping, and the carousel pauses while the lightbox is open",
-      "The redesigned MF, MW and MWR catalogs and the legacy MF page gain a \"entries with multiple images\" switch, listing entries that have more than one picture besides their logo",
+      "The redesigned MF, MW and MWR catalogs turn their image switches into a single-choice group: all entries, entries with images, exactly one image, several images or no images, each showing how many works it keeps, while an answer that keeps nothing or everything is hidden and the whole group disappears when no answer is left. The logo is a work's mark and is not counted as a picture; the legacy MF page keeps its \"entries with multiple images\" checkbox",
+      "Pagination in both designs can jump to a page by number",
       "The legacy fullscreen modal image preview pages with the left and right arrow keys and wraps around, so the last picture leads back to the first",
       "Drawer gestures on phones are handier: the left rail opens with a right swipe on the page and closes with a left swipe on the rail or scrim, and the filter drawer closes with a right swipe from inside or outside it, snapping back when the swipe is too short; search fields, galleries and horizontally scrollable areas are never mistaken for an opening gesture"
     ],
@@ -36,7 +38,8 @@ export const changelog = [
       "新版 MWR 作品目录在列表与卡片中显示关卡分类（关卡 / 场景 / 地图，可同时出现多个），与筛选栏的类型选项一致",
       "新版图集的左右箭头按视口宽度分三档（手机、窄桌面、宽桌面）逐级加大；灯箱箭头改为深色圆盘配浅色描边，在亮色图片上同样清晰",
       "新版详情抽屉的下载区标题改为「下载（x 个版本）」，直接标出作品的版本数量",
-      "英文与波兰语界面中的「平台」「发布来源」会随数量使用单复数"
+      "英文与波兰语界面中的「平台」「发布来源」会随数量使用单复数",
+      "单选的筛选组（如地区、语言）最上方补上「全部」"
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
@@ -47,18 +50,21 @@ export const changelog = [
       "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) in both list rows and cards, matching the type filter",
       "The carousel arrows in the redesigned UI grow in three steps with the viewport — phones, narrow desktop windows and wide ones — and the lightbox arrows now sit on a dark disc with a light rim so they stay visible over bright images",
       "The download section of the redesigned detail drawer is titled Downloads (N versions), so the number of builds is visible at a glance",
-      "In English and Polish the Platform and Release source labels now follow the count: singular for one entry and plural for several (Platforms / Release sources)"
+      "In English and Polish the Platform and Release source labels now follow the count: singular for one entry and plural for several (Platforms / Release sources)",
+      "Single-choice facets such as Region and Language gain an All row at the top"
     ],
     fixes: [
       "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",
       "移动端灯箱的捏合缩放不再抖动，贴边时也不再晃动：手势期间不再实时夹紧图片，位置调整统一在松手后平滑完成；缩到最小尺寸后继续双指捏合也不会再拖动图片",
-      "面板或抽屉打开时恢复移动端下拉刷新：抽屉内容在顶部即可刷出刷新，即使打开前页面已经向下滚动；页面本身仍保持不动，关闭抽屉后回到原来的阅读位置",
+      "面板、抽屉或手机左导航打开时恢复移动端下拉刷新：只要页面回到顶部，在浮层上继续下拉就能刷出刷新；全屏抽屉会把背后的页面停在顶部，因此即使打开前已经向下滚动，也能第一下拉出刷新，关闭后回到原来的阅读位置",
+      "手机左导航不再被长按卡住：长按唤出菜单、选区或应用切到后台拿走手指后，下一次手势不会再被上一次未完成的拖动拦住；导航面板及其遮罩上也不会再选中文字或弹出浏览器的长按菜单",
       "深色模式下刷新或首次打开页面不再先闪一下白屏：页面底色与主题在样式加载前就已按保存的设置绘制好"
     ],
     fixes_en: [
       "The lightbox no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable images in the drawer show a pointer cursor",
       "Pinch-zooming the lightbox on a phone no longer trembles, and a pinch against a locked edge no longer wobbles: the gesture no longer clamps the picture frame by frame and the placement is settled smoothly once the fingers lift; pinching at the smallest size no longer drags the picture at all",
-      "Pull-to-refresh works again while a panel or drawer is open: a pull at the top of the drawer content refreshes, even when the page was scrolled before it opened; the page itself stays still and the reading position returns when the drawer closes",
+      "Pull-to-refresh works again while a panel, drawer or the phone's navigation rail is open: as soon as the page is at its top, a pull on the overlay refreshes; a full-window drawer keeps the page behind it at the top, so a pull refreshes even when the page was scrolled before it opened, and the reading position returns on close",
+      "The phone's navigation rail no longer gets stuck after a long press: when the browser takes the finger away for its context menu or a selection handle, or the app goes to the background, the unfinished drag is dropped so the next swipe still opens or closes the drawer; the rail and its scrim no longer start a text selection or the browser's long-press callout",
       "Reloading in dark mode no longer flashes a white page first: the background and theme are painted from the saved setting before any stylesheet loads"
     ],
     misc: [

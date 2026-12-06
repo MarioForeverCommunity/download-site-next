@@ -86,12 +86,9 @@ export function useCatalog({
   // ── date filter ────────────────────────────────────────────
   // mode: "year" | "range". Year picks one or more whole years; range takes two
   // ISO dates (inclusive). Only one mode is ever active.
-  // When on, only records that actually have images are listed.
-  const onlyWithImage = ref(false);
-  // When on, only records with more than one picture are listed. The logo banner
-  // does not count: the records keep it out of `images` / `galleryImages`
-  // already, and it is filtered out here as well in case one slips in.
-  const onlyMultiImage = ref(false);
+  // Image-count filter, single choice: "all" | "with" | "single" | "multi" |
+  // "none". The logo banner is artwork, not a screenshot, so it never counts.
+  const imageFilter = ref("all");
   const dateMode = ref("year");
   const filterYears = ref([]);
   const rangeFrom = ref("");
@@ -298,23 +295,31 @@ export function useCatalog({
     return false;
   }
 
-  // A record "has an image" when it carries at least one picture path.
-  function hasImage(record) {
-    if (!record) return false;
-    if (record.image) return true;
-    return Array.isArray(record.images) && record.images.some(Boolean);
-  }
-
-  // More than one screenshot. `galleryImages` is the work's full set (every
-  // version's title screen plus the showcases) and is preferred over `images`,
-  // which a multi-version record keeps for the selected build only.
-  function hasMultipleImages(record) {
-    if (!record) return false;
+  // Every picture a record ships, its logo banner excluded. `galleryImages` is
+  // the work's full set (every version's title screen plus the showcases) and is
+  // preferred over `images`, which a multi-version record keeps for the selected
+  // build only.
+  function imageList(record) {
+    if (!record) return [];
     const list = Array.isArray(record.galleryImages) && record.galleryImages.length
       ? record.galleryImages
       : (Array.isArray(record.images) ? record.images : []);
     const logo = record.logoImage || null;
-    return list.filter((url) => url && url !== logo).length > 1;
+    const urls = list.filter((url) => url && url !== logo);
+    if (!urls.length && record.image && record.image !== logo) urls.push(record.image);
+    return urls;
+  }
+
+  // One switch for "has pictures / exactly one / several / none", as a single
+  // choice so the four states cannot contradict each other.
+  function matchesImageFilter(record) {
+    const mode = imageFilter.value;
+    if (mode === "all") return true;
+    const count = imageList(record).length;
+    if (mode === "none") return count === 0;
+    if (mode === "single") return count === 1;
+    if (mode === "multi") return count > 1;
+    return count > 0;
   }
 
   const filtered = computed(() => {
@@ -334,8 +339,7 @@ export function useCatalog({
         const values = facetValues.value[facet.key];
         if (!values.some((value) => facet.test(record, value))) return false;
       }
-      if (onlyWithImage.value && !hasImage(record)) return false;
-      if (onlyMultiImage.value && !hasMultipleImages(record)) return false;
+      if (!matchesImageFilter(record)) return false;
       if (resolveTags() && !matchesTags(record.tags)) return false;
       if (!matchesDate(record)) return false;
       return true;
@@ -400,6 +404,7 @@ export function useCatalog({
     for (const facet of facetDefs.value) cleared[facet.key] = [];
     facetValues.value = cleared;
     tagStates.value = {};
+    imageFilter.value = "all";
     clearDate();
   }
 
@@ -452,8 +457,7 @@ export function useCatalog({
 
   const isFiltered = computed(() => !!query.value.trim()
     || !!authorQuery.value.trim()
-    || onlyWithImage.value
-    || onlyMultiImage.value
+    || imageFilter.value !== "all"
     || activeFacets.value.length > 0
     || hasDateFilter.value);
 
@@ -540,8 +544,8 @@ export function useCatalog({
     clearTags,
     clearFacets,
     // date
-    onlyWithImage,
-    onlyMultiImage,
+    imageFilter,
+    imageCount: (record) => imageList(record).length,
     dateFilter,
     dateMode,
     filterYears,

@@ -194,6 +194,7 @@ const text = computed(() => ({
   tagHint: t("filter.tagHint"),
   anyYear: t("filter.anyYear"),
   title: t("filter.title"),
+  image: t("filter.image"),
 }));
 
 const catalog = computed(() => props.catalog);
@@ -213,6 +214,40 @@ function toggleSection(key) {
 }
 
 const choiceFacets = computed(() => props.facets.filter((facet) => facet.kind !== "tags"));
+
+// Single-choice image filter, ordered from the loosest question to the strictest.
+const imageOptions = computed(() => [
+  { value: "with", label: t("filter.imageWith") },
+  { value: "single", label: t("filter.imageSingle") },
+  { value: "multi", label: t("filter.imageMulti") },
+  { value: "none", label: t("filter.imageNone") },
+]);
+
+// How many records each answer would keep, counted over the whole catalog like
+// the other facet counts (not narrowed by the active filters).
+const imageCounts = computed(() => {
+  const counts = { all: 0, with: 0, single: 0, multi: 0, none: 0 };
+  for (const record of catalog.value.allRecords.value) {
+    const n = catalog.value.imageCount(record);
+    counts.all += 1;
+    if (n === 0) counts.none += 1;
+    else {
+      counts.with += 1;
+      if (n === 1) counts.single += 1;
+      else counts.multi += 1;
+    }
+  }
+  return counts;
+});
+
+// An answer that matches nothing, or everything, would not narrow the list at all:
+// the first would only ever show an empty catalog and the second changes nothing,
+// so neither is offered. When no answer is left the whole section disappears — a
+// catalog whose works all ship the same number of pictures has nothing to ask.
+const visibleImageOptions = computed(() => imageOptions.value.filter((option) => {
+  const count = imageCounts.value[option.value] || 0;
+  return count > 0 && count < imageCounts.value.all;
+}));
 
 const tagList = computed(() => catalog.value.tagList.value);
 const tagState = (tag) => catalog.value.tagStates.value[tag] || null;
@@ -349,13 +384,23 @@ function selectSingle(facet, value) {
           class="nx-checks"
         >
           <button
-            v-if="!facet.single"
             type="button"
             class="nx-check"
             :class="{ on: !facetCount(facet.key) }"
             @click="catalog.clearFacet(facet.key)"
           >
-            <span class="nx-check-box">
+            <!-- Single-choice facets get an explicit "All" radio as well, so the
+                 group can be cleared from inside it instead of only by clicking
+                 the active option a second time. -->
+            <span
+              v-if="facet.single"
+              class="nx-radio"
+              :class="{ on: !facetCount(facet.key) }"
+            />
+            <span
+              v-else
+              class="nx-check-box"
+            >
               <NxIcon
                 v-if="!facetCount(facet.key)"
                 name="check"
@@ -574,5 +619,73 @@ function selectSingle(facet, value) {
 
     <!-- page-specific extras (e.g. "list every version separately") -->
     <slot name="extras" />
+
+    <!-- image count: any / exactly one / several / none, as a single choice so the
+         answers cannot contradict each other. It follows the page's list options,
+         which is where it belongs in reading order. -->
+    <section
+      v-if="visibleImageOptions.length"
+      class="nx-pane-section"
+      :class="{ 'is-collapsed': isCollapsed('image') }"
+    >
+      <h4>
+        <button
+          type="button"
+          class="nx-pane-toggle"
+          :aria-expanded="!isCollapsed('image')"
+          @click="toggleSection('image')"
+        >
+          <span>{{ text.image }}</span>
+          <NxIcon
+            class="nx-pane-caret"
+            :class="{ 'is-collapsed': isCollapsed('image') }"
+            name="chevronDown"
+            :size="9"
+          />
+        </button>
+        <button
+          v-if="catalog.imageFilter.value !== 'all'"
+          type="button"
+          class="nx-pane-reset"
+          @click="catalog.imageFilter.value = 'all'"
+        >{{ text.reset }}</button>
+      </h4>
+
+      <div
+        v-show="!isCollapsed('image')"
+        class="nx-pane-body"
+      >
+        <div class="nx-checks">
+          <button
+            type="button"
+            class="nx-check"
+            :class="{ on: catalog.imageFilter.value === 'all' }"
+            @click="catalog.imageFilter.value = 'all'"
+          >
+            <span
+              class="nx-radio"
+              :class="{ on: catalog.imageFilter.value === 'all' }"
+            />
+            <span>{{ text.all }}</span>
+            <span class="nx-check-count">{{ imageCounts.all }}</span>
+          </button>
+          <button
+            v-for="option in visibleImageOptions"
+            :key="option.value"
+            type="button"
+            class="nx-check"
+            :class="{ on: catalog.imageFilter.value === option.value }"
+            @click="catalog.imageFilter.value = option.value"
+          >
+            <span
+              class="nx-radio"
+              :class="{ on: catalog.imageFilter.value === option.value }"
+            />
+            <span>{{ option.label }}</span>
+            <span class="nx-check-count">{{ imageCounts[option.value] }}</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </aside>
 </template>

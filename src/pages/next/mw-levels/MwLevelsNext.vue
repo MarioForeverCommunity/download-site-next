@@ -8,7 +8,6 @@
 // the 运行要求 facet already expresses, so a second tag filter would duplicate it.
 import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
-import NxIcon from "../../../components/next/NxIcon.vue";
 import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
 import { isConversionReady, prepareConversion } from "../../../i18n/convert.js";
 import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
@@ -261,47 +260,6 @@ publishShellHandlers({
       tags: t('catalog.colMarks'),
     }"
   >
-    <template #pane-extras>
-      <section class="nx-pane-section">
-        <h4><span>{{ t("page.mwLevelsListOptions") }}</span></h4>
-        <div class="nx-checks">
-          <button
-            type="button"
-            class="nx-check"
-            :class="{ on: catalog.onlyWithImage.value }"
-            :aria-pressed="catalog.onlyWithImage.value"
-            @click="catalog.onlyWithImage.value = !catalog.onlyWithImage.value"
-          >
-            <span
-              class="nx-check-box"
-              aria-hidden="true"
-            ><NxIcon
-              v-if="catalog.onlyWithImage.value"
-              name="check"
-              :size="9"
-            /></span>
-            <span>{{ t("page.mwLevelsOnlyWithImage") }}</span>
-          </button>
-          <button
-            type="button"
-            class="nx-check"
-            :class="{ on: catalog.onlyMultiImage.value }"
-            :aria-pressed="catalog.onlyMultiImage.value"
-            @click="catalog.onlyMultiImage.value = !catalog.onlyMultiImage.value"
-          >
-            <span
-              class="nx-check-box"
-              aria-hidden="true"
-            ><NxIcon
-              v-if="catalog.onlyMultiImage.value"
-              name="check"
-              :size="9"
-            /></span>
-            <span>{{ t("page.onlyMultiImage") }}</span>
-          </button>
-        </div>
-      </section>
-    </template>
   </NxCatalog>
   <div
     v-else
