@@ -89,6 +89,25 @@ let zoomDrag = null;
 const dismissOffset = ref(0);
 let dismissDrag = null;
 let dismissFrame = 0;
+// Swipe-to-page: a fitted picture cannot be panned either, so a sideways drag
+// moves it toward the neighbouring picture and, released far enough, turns the
+// page. Zoomed pictures keep that drag for panning, so paging stays available only
+// at the fitted size.
+const swipeOffset = ref(0);
+// True during the short glide that puts a picture back after a swipe that stopped
+// short; a page turn drops the offset instead of animating it.
+const swipeReleasing = ref(false);
+let swipeReleaseTimer = null;
+// The picture being paged in and the direction of that turn. Both pictures are
+// drawn while the turn runs, so they travel together like one strip.
+const swipeIncoming = ref(null);
+const swipeDir = ref(1);
+// The page turn owns the offset while it runs. Its timer and flag are declared up
+// here with the rest of the gesture state: `resetZoom()` runs from an immediate
+// watcher during setup and has to see them already initialised.
+const SWIPE_SLIDE_MS = 200;
+let swipePageTimer = null;
+let swipePaging = false;
 let suppressZoom = false;
 let lastPointerType = "";
 // Timestamp and position of the previous touch tap, for double-tap zooming.
@@ -380,6 +399,9 @@ function openLightbox(src) {
 }
 
 function closeLightbox() {
+  // Closing mid-turn must not leave a timer that swaps a picture in a lightbox
+  // that is already gone.
+  cancelSwipePage();
   lightbox.value = false;
   resetZoom();
 }
@@ -427,6 +449,78 @@ function dismissThreshold() {
   return Math.min(DISMISS_LIMIT, window.innerHeight * 0.12);
 }
 
+// How far a sideways swipe has to travel before it turns the page: scaled to the
+// window, so a narrow phone needs a short flick rather than a full-width drag. Kept
+// low on purpose — while dragging, the picture already follows the finger, so a
+// short travel is enough of an intent signal.
+function swipeThreshold() {
+  return Math.min(60, window.innerWidth * 0.08);
+}
+
+// A swipe that stopped short glides back instead of snapping. The glide is a CSS
+// transition on the offset, so there is no frame loop to cancel on close.
+function releaseSwipe() {
+  if (swipeReleaseTimer) clearTimeout(swipeReleaseTimer);
+  swipeReleasing.value = true;
+  swipeOffset.value = 0;
+  swipeReleaseTimer = setTimeout(() => {
+    swipeReleaseTimer = null;
+    swipeReleasing.value = false;
+  }, 200);
+}
+
+// The page turn itself. Both pictures are on screen at once so they move as one
+// strip — leaving and arriving overlap; letting the old one clear the frame first
+// reads as two separate slides rather than one page change. The arriving picture
+// is a second <img> (the main one keeps the gesture and the zoom) that is dropped
+// once the index has swapped under it.
+function swipeToPage(step) {
+  if (swipePageTimer) clearTimeout(swipePageTimer);
+  const total = gallery.value.length;
+  if (total < 2) return;
+  swipePaging = true;
+  swipeDir.value = step;
+  swipeIncoming.value = gallery.value[(galleryIndex.value + step + total) % total] || null;
+  // Let the arriving picture render just outside the frame first: an element that
+  // is inserted already carrying the transition would start at its end position
+  // instead of sliding in from the edge.
+  nextTick(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        swipeReleasing.value = true;
+        swipeOffset.value = step > 0 ? -window.innerWidth : window.innerWidth;
+        swipePageTimer = setTimeout(() => finishSwipePage(step), SWIPE_SLIDE_MS);
+      });
+    });
+  });
+}
+
+function finishSwipePage(step) {
+  swipePageTimer = null;
+  // The arriving picture now sits exactly where the next one belongs, so swapping
+  // the index under it is invisible. The second <img> is removed a frame later so
+  // the real one has already painted in its place.
+  pageLightbox(step);
+  swipeOffset.value = 0;
+  swipeReleasing.value = false;
+  swipePaging = false;
+  requestAnimationFrame(() => { swipeIncoming.value = null; });
+}
+
+// A touch that lands mid-turn stops it where it is, so the gesture owns the
+// picture again; closing the lightbox takes the same path.
+function cancelSwipePage() {
+  if (swipePageTimer) {
+    clearTimeout(swipePageTimer);
+    swipePageTimer = null;
+  }
+  swipeIncoming.value = null;
+  if (!swipePaging) return;
+  swipePaging = false;
+  swipeReleasing.value = false;
+  swipeOffset.value = 0;
+}
+
 function animateDismiss(targetY, onDone) {
   if (dismissFrame) cancelAnimationFrame(dismissFrame);
   const start = dismissOffset.value;
@@ -458,6 +552,17 @@ function resetZoom() {
   pinch = null;
   dismissDrag = null;
   dismissOffset.value = 0;
+  // A page turn is mid-flight: the index change that brought this reset along is
+  // its own middle step, so the incoming picture must keep the offset its glide
+  // starts from instead of being yanked to the centre.
+  if (!swipePaging) {
+    swipeOffset.value = 0;
+    swipeReleasing.value = false;
+    if (swipeReleaseTimer) {
+      clearTimeout(swipeReleaseTimer);
+      swipeReleaseTimer = null;
+    }
+  }
   if (dismissFrame) {
     cancelAnimationFrame(dismissFrame);
     dismissFrame = 0;
@@ -699,6 +804,9 @@ function onZoomPointerDown(event) {
   // from the committed position, so the animation must not outlive it.
   cancelSettle();
   cancelWheelZoom();
+  // The same goes for a page turn that is still sliding: the new touch owns the
+  // picture again, wherever the turn had got to.
+  if (event.pointerType !== "mouse") cancelSwipePage();
   lastPointerType = event.pointerType;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   if (event.currentTarget.setPointerCapture) {
@@ -709,9 +817,16 @@ function onZoomPointerDown(event) {
     return;
   }
   // A picture that cannot be panned is dismissed instead: a phone drag moves it
-  // with the finger and, past the threshold, out of the lightbox.
+  // with the finger and, past the threshold, out of the lightbox. The same drag
+  // sideways turns the page when the picture is at its fitted size.
   if (pointers.size === 1 && event.pointerType !== "mouse" && !pannable.value) {
-    dismissDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    // A new touch takes over from any glide that is still returning a picture.
+    if (swipeReleaseTimer) {
+      clearTimeout(swipeReleaseTimer);
+      swipeReleaseTimer = null;
+    }
+    swipeReleasing.value = false;
+    dismissDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, axis: null };
     return;
   }
   // A picture that still fits the window whole is frozen in the middle, so a
@@ -831,16 +946,22 @@ function onZoomPointerMove(event) {
     const dx = event.clientX - dismissDrag.x;
     const dy = event.clientY - dismissDrag.y;
     if (!dismissDrag.moved) {
-      // Wait until the gesture has a direction: a sideways drag is not a dismiss,
-      // and a few pixels of jitter is still a tap.
+      // Wait until the gesture has a direction: a few pixels of jitter is still a
+      // tap. Sideways paging only exists at the fitted size — while zoomed, the
+      // same drag belongs to panning — and only when another picture is there.
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      if (Math.abs(dx) > Math.abs(dy)) {
+      const sideways = Math.abs(dx) > Math.abs(dy);
+      dismissDrag.axis = sideways
+        ? (gallery.value.length > 1 && !zoomed.value ? "x" : null)
+        : "y";
+      if (!dismissDrag.axis) {
         dismissDrag = null;
         return;
       }
       dismissDrag.moved = true;
     }
-    dismissOffset.value = dy;
+    if (dismissDrag.axis === "x") swipeOffset.value = dx;
+    else dismissOffset.value = dy;
     return;
   }
   const drag = zoomDrag;
@@ -861,13 +982,19 @@ function onZoomPointerUp(event) {
   pointers.delete(event.pointerId);
   if (pinch && pointers.size < 2) endPinch();
   if (dismissDrag && dismissDrag.id === event.pointerId) {
-    const moved = dismissDrag.moved;
+    const drag = dismissDrag;
     dismissDrag = null;
-    if (moved) {
+    if (drag.moved) {
       // Swallow the click that ends a drag, like the pan gesture does.
       suppressZoom = true;
       setTimeout(() => { suppressZoom = false; }, 150);
-      if (Math.abs(dismissOffset.value) >= dismissThreshold()) {
+      if (drag.axis === "x") {
+        if (Math.abs(swipeOffset.value) >= swipeThreshold()) {
+          swipeToPage(swipeOffset.value < 0 ? 1 : -1);
+        } else {
+          releaseSwipe();
+        }
+      } else if (Math.abs(dismissOffset.value) >= dismissThreshold()) {
         // Past the threshold: carry the picture off-screen, then close.
         const away = dismissOffset.value > 0 ? window.innerHeight : -window.innerHeight;
         animateDismiss(away, closeLightbox);
@@ -1041,22 +1168,32 @@ function onLightboxWheel(event) {
 }
 
 const lightboxStyle = computed(() => {
-  // A dismiss swipe moves a fitted picture on its own, without a zoom transform.
+  // A dismiss swipe moves a fitted picture on its own, without a zoom transform;
+  // a sideways swipe slides it toward the neighbouring picture.
   const offset = dismissOffset.value;
   if (!zoomed.value) {
-    if (!offset) return null;
-    return {
-      transform: `translateY(${offset}px)`,
-      // Fading as it leaves reads as "putting the picture away" rather than as a
-      // broken layout.
-      opacity: String(Math.max(0.2, 1 - Math.abs(offset) / (window.innerHeight * 0.6))),
-    };
+    const x = swipeOffset.value;
+    if (!offset && !x) return null;
+    const style = { transform: `translate(${x}px, ${offset}px)` };
+    // Fading as the picture leaves reads as "putting it away" rather than as a
+    // broken layout; a sideways swipe keeps full colour, since that picture is
+    // about to be replaced, not dismissed.
+    if (offset) style.opacity = String(Math.max(0.2, 1 - Math.abs(offset) / (window.innerHeight * 0.6)));
+    return style;
   }
   const y = panY.value + offset;
   const transform = pinchScale.value === 1
     ? `translate(${panX.value}px, ${y}px)`
     : `translate(${panX.value}px, ${y}px) scale(${pinchScale.value})`;
   return { width: `${zoomedWidth.value}px`, transform };
+});
+
+// The arriving picture is offset by exactly one window from the one on screen, so
+// the two form a strip that the same `swipeOffset` carries across.
+const swipeIncomingStyle = computed(() => {
+  if (!swipeIncoming.value) return null;
+  const shift = swipeDir.value > 0 ? window.innerWidth : -window.innerWidth;
+  return { transform: `translate(${swipeOffset.value + shift}px, 0px)` };
 });
 
 // A different picture always opens at fit size instead of inheriting the zoom.
@@ -1763,6 +1900,7 @@ onBeforeUnmount(() => {
   document.removeEventListener("keydown", onKeydown);
   window.removeEventListener("resize", onLightboxResize);
   if (shareTimer) clearTimeout(shareTimer);
+  cancelSwipePage();
   if (releaseBack) releaseBack();
   releaseScroll();
   if (themeObserver) {
@@ -2303,9 +2441,10 @@ onBeforeUnmount(() => {
 
     <!-- Lightbox. The backdrop closes it, the picture zooms on a click toward
          the cursor (touch pinches, a mouse wheel zooms at the pointer), the
-         zoomed shot drags to pan, and the arrows — or the arrow keys — page
-         through the gallery. `galleryIndex` is shared with the carousel, so both
-         stay on the same shot. -->
+         zoomed shot drags to pan, and the arrow keys — or, on a desktop, the
+         arrows — page through the gallery; on a phone a sideways swipe on the
+         fitted picture does the same. `galleryIndex` is shared with the carousel,
+         so both stay on the same shot. -->
     <Transition name="nx-fade">
       <div
         v-if="lightbox && lightboxImg"
@@ -2323,13 +2462,24 @@ onBeforeUnmount(() => {
             :src="lightboxImg"
             alt=""
             draggable="false"
-            :class="{ 'is-zoomed': zoomed, 'is-pannable': pannable }"
+            :class="{ 'is-zoomed': zoomed, 'is-pannable': pannable, 'is-swipe-release': swipeReleasing }"
             :style="lightboxStyle"
             @pointerdown="onZoomPointerDown"
             @pointermove="onZoomPointerMove"
             @pointerup="onZoomPointerUp"
             @pointercancel="onZoomPointerUp"
             @click="onZoomClick"
+          />
+          <!-- The arriving picture of a swipe page turn: drawn beside the one on
+               screen so both slide together; it never takes pointer events. -->
+          <img
+            v-if="swipeIncoming"
+            class="nx-lightbox-incoming"
+            :class="{ 'is-swipe-release': swipeReleasing }"
+            :src="swipeIncoming"
+            :style="swipeIncomingStyle"
+            alt=""
+            draggable="false"
           />
         </div>
         <button
