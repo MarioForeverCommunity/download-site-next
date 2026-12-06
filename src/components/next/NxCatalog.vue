@@ -398,9 +398,10 @@ function goPage(value) {
   if (typeof window !== "undefined") window.scrollTo({ top: 0 });
 }
 
-// "Jump to page": the field mirrors the current page, and Enter or leaving it
-// commits a clamped value. A number outside the range is corrected rather than
-// ignored, so a typo never looks like a dead control.
+// "Jump to page": the field mirrors the current page and only a deliberate Enter
+// moves the reader. A number outside the range is corrected rather than ignored,
+// so a typo never looks like a dead control; leaving the field changes nothing —
+// neither the page nor the typed digits.
 const pageJump = ref("");
 watch(() => props.catalog.page.value, (value) => { pageJump.value = String(value); }, { immediate: true });
 
@@ -740,7 +741,6 @@ defineExpose({ randomRecord, open });
               :aria-label="text.pageJump"
               @input="onPageJumpInput"
               @keydown.enter.prevent="submitPageJump"
-              @blur="submitPageJump"
             >
             <span>{{ text.pageTotal(catalog.pageCount.value) }}</span>
           </label>

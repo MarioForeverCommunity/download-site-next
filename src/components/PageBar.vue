@@ -50,8 +50,9 @@ function go(value) {
   if (typeof window !== "undefined") window.scrollTo({ top: 0 });
 }
 
-// "Jump to page": the field mirrors the current page, and Enter or leaving it
-// commits a clamped value, so a typo is corrected instead of ignored.
+// "Jump to page": the field mirrors the current page and only a deliberate Enter
+// moves the reader, so a typo is corrected instead of ignored. Leaving the field
+// changes nothing — neither the page nor the typed digits.
 const jumpValue = ref(String(props.page));
 watch(() => props.page, (value) => { jumpValue.value = String(value); });
 
@@ -127,7 +128,6 @@ function submitJump() {
         :aria-label="text.jump"
         @input="onJumpInput"
         @keydown.enter.prevent="submitJump"
-        @blur="submitJump"
       >
       <span>{{ text.total(pageCount) }}</span>
     </label>
