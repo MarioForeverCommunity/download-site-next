@@ -135,8 +135,8 @@ body.nx-body {
    Scrolling is instead blocked by wheel / touch / key listeners in
    util/next/scrollLock.js, which leave the scroller intact.
    No `overscroll-behavior: none` either: cancelling overscroll on the root also
-   cancels the browser's pull-to-refresh, which is meant to stay available while
-   an overlay is open. */
+   cancels the browser's pull-to-refresh, which remains available for full-window
+   overlays (the partial-width navigation rail intentionally keeps its own edge). */
 html.nx-locked {
   /* Hide the document scrollbar while an overlay is open. A classic Windows
      scrollbar is painted *outside* `position: fixed` overlays, so the page
@@ -157,8 +157,7 @@ html.nx-locked::-webkit-scrollbar {
    to the listener anyway, and stopping the chain here also swallows the
    document's pull-to-refresh: let a pull at the very top reach the browser. */
 html.nx-locked .nx-drawer,
-html.nx-locked .nx-drawer-body,
-html.nx-locked .nx-rail {
+html.nx-locked .nx-drawer-body {
   overscroll-behavior-y: auto;
 }
 
@@ -2116,6 +2115,39 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   font-size: 11.5px;
 }
 
+/* Jump straight to a page: a bare number field in the pager's own metrics, so it
+   reads as one more control rather than a form pasted under the list. */
+.nx-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  color: var(--nx-faint);
+  font-size: 11px;
+}
+
+.nx-page-input {
+  width: 46px;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--nx-line);
+  border-radius: 4px;
+  background: var(--nx-canvas);
+  color: var(--nx-ink);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.nx-page-input:hover {
+  border-color: var(--nx-line-2);
+}
+
+.nx-page-input:focus {
+  outline: none;
+  border-color: var(--nx-accent);
+}
+
 /* ── empty state ──────────────────────────────────────────── */
 .nx-empty {
   padding: 60px 24px;
@@ -3911,6 +3943,18 @@ html .nx-doc .carousel .carousel__next {
     /* Leaving horizontal touch gestures to the shell lets a left swipe drag the
        drawer with the finger; vertical panning still scrolls the rail. */
     touch-action: pan-y;
+    /* A long press must not select the label or raise the browser's callout: that
+       answer takes the pointer away mid-swipe, which left the drawer stuck and let
+       the gesture fall through to the page. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .nx-rail-scrim {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
   .nx-root.rail-open .nx-rail {

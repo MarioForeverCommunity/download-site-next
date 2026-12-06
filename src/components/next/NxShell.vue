@@ -357,7 +357,12 @@ function onRailPointerDown(event) {
 }
 
 function onMainPointerDown(event) {
-  if (!isNarrow.value || railOpen.value || railDrag) return;
+  // A new touch means any earlier gesture is over. A drag can otherwise be left
+  // behind when the browser swallows the sequence — a long press opens the
+  // context menu or a selection handle, and no pointerup follows — which froze
+  // the swipe-to-open gesture until the page was reloaded.
+  if (railDrag) resetRailDrag();
+  if (!isNarrow.value || railOpen.value) return;
   // The filter drawer owns the interaction while it is open; its scrim and pane
   // live inside the main area, so a right swipe there must not open the rail.
   if (document.querySelector(".nx-filter-scrim")) return;
@@ -455,6 +460,17 @@ function onRailPointerCancel(event) {
   // If the browser interrupts an opening gesture after its commit threshold,
   // honour the distance already travelled; a cancelled close still snaps back.
   if (drag.direction === "open") railOpen.value = shouldCompleteRailDrag(drag, offset);
+}
+
+// A long press is answered by the browser (context menu, selection handle), which
+// can take the pointer away without a pointerup; drop the gesture instead of
+// leaving the drawer half-dragged and the next swipe ignored.
+function onRailGestureInterrupted() {
+  resetRailDrag();
+}
+
+function onVisibilityChange() {
+  if (document.visibilityState === "hidden") resetRailDrag();
 }
 
 // Rows and cards are clickable role=button containers. A swipe that began on
@@ -687,6 +703,11 @@ onMounted(() => {
   document.addEventListener("pointermove", onRailPointerMove);
   document.addEventListener("pointerup", endRailDrag);
   document.addEventListener("pointercancel", onRailPointerCancel);
+  // Interruptions that never deliver a pointerup: a long press opening the
+  // context menu, a selection, or the app going to the background.
+  document.addEventListener("contextmenu", onRailGestureInterrupted);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  window.addEventListener("blur", onRailGestureInterrupted);
   updateNarrow();
   window.addEventListener("resize", updateNarrow);
   window.addEventListener("scroll", updateBackToTop, { passive: true });
@@ -706,6 +727,9 @@ onBeforeUnmount(() => {
   document.removeEventListener("pointermove", onRailPointerMove);
   document.removeEventListener("pointerup", endRailDrag);
   document.removeEventListener("pointercancel", onRailPointerCancel);
+  document.removeEventListener("contextmenu", onRailGestureInterrupted);
+  document.removeEventListener("visibilitychange", onVisibilityChange);
+  window.removeEventListener("blur", onRailGestureInterrupted);
   window.removeEventListener("resize", updateNarrow);
   window.removeEventListener("scroll", updateBackToTop);
   if (topbarObserver) topbarObserver.disconnect();

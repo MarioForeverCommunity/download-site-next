@@ -3,7 +3,7 @@
 //
 // The page size itself is a global setting (see usePagination), so this
 // component only renders the controls and reports the requested page.
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 
 const props = defineProps({
   page: {
@@ -23,8 +23,8 @@ const props = defineProps({
 const emit = defineEmits(["change"]);
 
 const text = computed(() => (props.lan === "zh"
-  ? { nav: "分页", prev: "上一页", next: "下一页" }
-  : { nav: "Pagination", prev: "Previous", next: "Next" }));
+  ? { nav: "分页", prev: "上一页", next: "下一页", jump: "跳转至", total: (n) => `共 ${n} 页` }
+  : { nav: "Pagination", prev: "Previous", next: "Next", jump: "Go to", total: (n) => `of ${n}` }));
 
 // First and last are always reachable, with a window around the current page
 // and an ellipsis where the sequence skips.
@@ -48,6 +48,31 @@ function go(value) {
   // The controls sit under the list, so a new page would otherwise open below
   // the fold with the previous page's last rows in view.
   if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+}
+
+// "Jump to page": the field mirrors the current page, and Enter or leaving it
+// commits a clamped value, so a typo is corrected instead of ignored.
+const jumpValue = ref(String(props.page));
+watch(() => props.page, (value) => { jumpValue.value = String(value); });
+
+// Only digits, at most three of them: anything else (letters, signs, pasted
+// punctuation) is dropped, and the field is rewritten so the visible text always
+// matches the value that will be committed.
+function onJumpInput(event) {
+  const digits = String(event.target.value).replace(/\D/g, "").slice(0, 3);
+  jumpValue.value = digits;
+  if (event.target.value !== digits) event.target.value = digits;
+}
+
+function submitJump() {
+  const value = Math.round(Number(jumpValue.value));
+  if (!Number.isFinite(value) || !jumpValue.value) {
+    jumpValue.value = String(props.page);
+    return;
+  }
+  const clamped = Math.min(Math.max(1, value), props.pageCount);
+  jumpValue.value = String(clamped);
+  if (clamped !== props.page) go(clamped);
 }
 </script>
 
@@ -89,6 +114,23 @@ function go(value) {
       :disabled="page >= pageCount"
       @click="go(page + 1)"
     >{{ text.next }}</button>
+
+    <label class="page-jump">
+      <span>{{ text.jump }}</span>
+      <input
+        :value="jumpValue"
+        class="page-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="3"
+        pattern="[0-9]*"
+        :aria-label="text.jump"
+        @input="onJumpInput"
+        @keydown.enter.prevent="submitJump"
+        @blur="submitJump"
+      >
+      <span>{{ text.total(pageCount) }}</span>
+    </label>
   </nav>
 </template>
 
@@ -136,6 +178,53 @@ function go(value) {
   .page-gap {
     padding: 0 .2em;
     opacity: .6;
+  }
+
+  /* Jump straight to a page: a bare number field in the same metrics as the
+     buttons, so the pager still reads as one row of controls. */
+  .page-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    margin-left: .4em;
+    color: #666;
+    font-size: .9em;
+  }
+
+  /* Wide enough for three digits (页数最多三位), no wider. */
+  .page-input {
+    width: 3em;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: #fff;
+    color: inherit;
+    padding: .2em .3em;
+    border-radius: .25em;
+    line-height: 1.5em;
+    font: inherit;
+    text-align: center;
+  }
+
+  .page-input:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .page-input:focus {
+    outline: none;
+    border-color: #008cff;
+  }
+
+  body.dark .page-jump {
+    color: #999;
+  }
+
+  body.dark .page-input {
+    background: #222222;
+    border-color: #444;
+    color: #ddd;
+  }
+
+  body.dark .page-input:hover {
+    border-color: #666;
   }
 
   body.dark .page-btn {

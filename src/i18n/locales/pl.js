@@ -76,6 +76,8 @@ export default {
       pagination: "Stronicowanie",
       prevPage: "Poprzednia strona",
       nextPage: "Następna strona",
+      pageJump: "Przejdź do",
+      pageTotal: "z {n}",
       filters: "Filtry",
       closeFilters: "Zamknij filtry",
       lastUpdated: "Ostatnia aktualizacja: ",

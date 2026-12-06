@@ -107,6 +107,8 @@ const text = computed(() => ({
   pages: t("catalog.pagination"),
   prevPage: t("catalog.prevPage"),
   nextPage: t("catalog.nextPage"),
+  pageJump: t("catalog.pageJump"),
+  pageTotal: (n) => t("catalog.pageTotal", { n }),
   filters: t("catalog.filters"),
   close: t("catalog.closeFilters"),
   lastUpdated: t("catalog.lastUpdated"),
@@ -394,6 +396,32 @@ function goPage(value) {
   // The controls sit under the list, so a new page would otherwise open below
   // the fold with the previous page's last rows in view.
   if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+}
+
+// "Jump to page": the field mirrors the current page, and Enter or leaving it
+// commits a clamped value. A number outside the range is corrected rather than
+// ignored, so a typo never looks like a dead control.
+const pageJump = ref("");
+watch(() => props.catalog.page.value, (value) => { pageJump.value = String(value); }, { immediate: true });
+
+// The field only ever holds up to three digits: digits are kept, everything else
+// (letters, signs, pasted punctuation) is dropped, and the bound value is written
+// back so the visible text always matches what will be committed.
+function onPageJumpInput(event) {
+  const digits = String(event.target.value).replace(/\D/g, "").slice(0, 3);
+  pageJump.value = digits;
+  if (event.target.value !== digits) event.target.value = digits;
+}
+
+function submitPageJump() {
+  const value = Math.round(Number(pageJump.value));
+  if (!Number.isFinite(value) || !pageJump.value) {
+    pageJump.value = String(props.catalog.page.value);
+    return;
+  }
+  const clamped = Math.min(Math.max(1, value), props.catalog.pageCount.value || 1);
+  pageJump.value = String(clamped);
+  if (clamped !== props.catalog.page.value) goPage(clamped);
 }
 
 defineExpose({ randomRecord, open });
@@ -699,6 +727,23 @@ defineExpose({ randomRecord, open });
               :size="13"
             />
           </button>
+
+          <label class="nx-page-jump">
+            <span>{{ text.pageJump }}</span>
+            <input
+              :value="pageJump"
+              class="nx-page-input nx-num"
+              type="text"
+              inputmode="numeric"
+              maxlength="3"
+              pattern="[0-9]*"
+              :aria-label="text.pageJump"
+              @input="onPageJumpInput"
+              @keydown.enter.prevent="submitPageJump"
+              @blur="submitPageJump"
+            >
+            <span>{{ text.pageTotal(catalog.pageCount.value) }}</span>
+          </label>
         </nav>
       </div>
 

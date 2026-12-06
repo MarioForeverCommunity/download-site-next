@@ -78,6 +78,8 @@ export default {
       pagination: "分頁",
       prevPage: "上一頁",
       nextPage: "下一頁",
+      pageJump: "跳轉至",
+      pageTotal: "共 {n} 頁",
       filters: "篩選",
       closeFilters: "關閉篩選",
       lastUpdated: "最後更新：",

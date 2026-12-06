@@ -90,6 +90,8 @@ export default {
       pagination: "Pagination",
       prevPage: "Previous page",
       nextPage: "Next page",
+      pageJump: "Go to",
+      pageTotal: "of {n}",
       filters: "Filters",
       closeFilters: "Close the filters",
       lastUpdated: "Last updated: ",

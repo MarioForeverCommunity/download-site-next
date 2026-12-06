@@ -53,6 +53,12 @@ function blockWheel(event) {
 // True for a downward pull that has nothing left to scroll: the overlay's own
 // content is at its top and so is the page. That is exactly the gesture the
 // browser turns into a pull-to-refresh, and the page cannot move for it.
+//
+// Every overlay counts — the detail and documentation drawers, the changelog and
+// settings panels, and the phone's navigation rail — because the page behind is
+// dimmed while any of them is open. A partial-width rail keeps the page visible,
+// so it cannot be sent to the top behind the panel; there the gesture simply only
+// works when the page is already at its top (the `scrollY` check below).
 function isRefreshPull(target) {
   if (lastTouchDelta > 0) return false;
   if ((window.scrollY || window.pageYOffset || 0) > 0) return false;

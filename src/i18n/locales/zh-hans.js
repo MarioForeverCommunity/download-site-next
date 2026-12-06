@@ -70,6 +70,8 @@ export default {
       pagination: "分页",
       prevPage: "上一页",
       nextPage: "下一页",
+      pageJump: "跳转至",
+      pageTotal: "共 {n} 页",
       filters: "筛选",
       closeFilters: "关闭筛选",
       lastUpdated: "最后更新：",
