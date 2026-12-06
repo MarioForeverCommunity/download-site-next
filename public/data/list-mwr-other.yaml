@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Beach V1.7
+  author: PB Games
+  date: 2026-12-05
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/cmluddl67zq9ep8/XXX_Beach_V1.7.rar/file
+  file_name: XXX Beach V1.7.rar
 - game: XXX Ruins
   author: PB Games
   date: 2026-12-04

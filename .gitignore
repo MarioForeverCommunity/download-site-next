@@ -16,6 +16,7 @@ monthly-report-*
 __pycache__
 scripts/capture-game-screenshot.py
 scripts/fetch-mw-levels.py
+scripts/fetch-youtube-cover.py
 /.docs
 .workbuddy-ai/*
 .screenshots
