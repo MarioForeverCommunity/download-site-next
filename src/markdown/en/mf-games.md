@@ -24,6 +24,7 @@ The fangames are distinguished by:
 - Platform (the operating system(s) the fangames play on)
 - Software (the game engine(s) the fangames are built on)
 - Tags (such as Collab, April Fools, Hardcore, Christmas etc. Multi-tag selection is also supported.)
+- Release sources (sources where the fangame was first released or updated)
 
 Some old versions of these fangames are available on the [Community File Hub](https://file.marioforever.net/mario-forever/games/).
 

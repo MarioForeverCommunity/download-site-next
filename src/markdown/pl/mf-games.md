@@ -25,6 +25,7 @@ Gry fanowskie można filtrować według następujących kategorii:
 - Platforma (systemy operacyjne, na których można uruchomić grę)
 - Oprogramowanie (silnik lub silniki, na których oparto grę)
 - Tagi (np. Współpraca, Prima aprilis, Hardcore, Boże Narodzenie itp.; dostępne jest również wybieranie wielu tagów jednocześnie).
+- Źródło publikacji (miejsca, w których fangame został po raz pierwszy opublikowany lub zaktualizowany)
 
 Niektóre starsze wersje tych gier są dostępne w [Community File Hub](https://file.marioforever.net/mario-forever/games/).
 
