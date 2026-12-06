@@ -133,9 +133,11 @@ body.nx-body {
    (which `overflow: hidden` on the root does) drops them out of view — they
    jumped upwards by exactly the scroll offset whenever an overlay opened.
    Scrolling is instead blocked by wheel / touch / key listeners in
-   util/next/scrollLock.js, which leave the scroller intact. */
+   util/next/scrollLock.js, which leave the scroller intact.
+   No `overscroll-behavior: none` either: cancelling overscroll on the root also
+   cancels the browser's pull-to-refresh, which is meant to stay available while
+   an overlay is open. */
 html.nx-locked {
-  overscroll-behavior: none;
   /* Hide the document scrollbar while an overlay is open. A classic Windows
      scrollbar is painted *outside* `position: fixed` overlays, so the page
      behind an open drawer kept a grabbable thumb at the window edge — the
@@ -148,6 +150,16 @@ html.nx-locked {
 html.nx-locked::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+/* The overlay shells stop the scroll chain on purpose, so that scrolling their
+   content never drags the page behind. While the page is locked that job belongs
+   to the listener anyway, and stopping the chain here also swallows the
+   document's pull-to-refresh: let a pull at the very top reach the browser. */
+html.nx-locked .nx-drawer,
+html.nx-locked .nx-drawer-body,
+html.nx-locked .nx-rail {
+  overscroll-behavior-y: auto;
 }
 
 img {

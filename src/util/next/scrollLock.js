@@ -12,6 +12,11 @@
 // scroller away, which dropped the two bars out of view by exactly the scroll
 // offset whenever an overlay opened. Scrolling is blocked with listeners
 // instead, which leave the scroller intact.
+//
+// The browser's own pull-to-refresh is the one gesture that is let through: it
+// lives at the top of the document scroller, so the page cannot move for it, and
+// swallowing it left phones without a refresh gesture whenever an overlay was
+// open.
 let lockCount = 0;
 let savedScrollY = 0;
 let savedPaddingRight = "";
@@ -45,11 +50,21 @@ function blockWheel(event) {
   event.preventDefault();
 }
 
+// True for a downward pull that has nothing left to scroll: the overlay's own
+// content is at its top and so is the page. That is exactly the gesture the
+// browser turns into a pull-to-refresh, and the page cannot move for it.
+function isRefreshPull(target) {
+  if (lastTouchDelta > 0) return false;
+  if ((window.scrollY || window.pageYOffset || 0) > 0) return false;
+  return !canScrollFurther(scrollerFor(target), lastTouchDelta);
+}
+
 function blockTouchMove(event) {
   const scroller = scrollerFor(event.target);
   // Touch deltas come from the gesture, not the event; use the last known
   // direction so an edge swipe is still consumed.
   if (canScrollFurther(scroller, lastTouchDelta)) return;
+  if (isRefreshPull(event.target)) return;
   if (event.cancelable) event.preventDefault();
 }
 

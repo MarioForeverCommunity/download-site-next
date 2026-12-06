@@ -79,6 +79,13 @@ const props = defineProps({
     type: Number,
     default: -1
   },
+  // Opt-in arrow-key paging. Pages that show several galleries at once (the
+  // documents, the entry cards) must not all react to the same key press, so
+  // only the record drawer asks for it — and only while its lightbox is shut.
+  keyboard: {
+    type: Boolean,
+    default: false
+  },
   // Lets the active slide use the whole container width so it can reach
   // `maxHeight`; neighbours are pushed past the edges instead of pinning the
   // middle picture to `peek` of the width. When that width is still too narrow
@@ -389,6 +396,20 @@ function prev() {
   restartAutoplay();
 }
 
+// Arrow keys page the slides — the same step the arrows take — but only where
+// the host opted in. Nothing has cancelled the event by the time it arrives here:
+// the overlay scroll lock only claims the vertical keys.
+function onKeydown(event) {
+  if (!props.keyboard || count.value < 2) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const target = event.target;
+  if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) return;
+  event.preventDefault();
+  if (event.key === "ArrowLeft") prev();
+  else next();
+}
+
 // Touch swiping. Pointer events cover finger, pen and mouse drag in one path, so
 // the gallery can be swiped on a phone and dragged on a desktop trackpad-less
 // device without a second code path.
@@ -515,6 +536,7 @@ onMounted(() => {
     observer.observe(containerRef.value);
   }
   window.addEventListener("resize", onViewportResize);
+  window.addEventListener("keydown", onKeydown);
   restartAutoplay();
 });
 
@@ -524,6 +546,7 @@ onBeforeUnmount(() => {
   if (autoplayTimer) clearInterval(autoplayTimer);
   if (observer) observer.disconnect();
   window.removeEventListener("resize", onViewportResize);
+  window.removeEventListener("keydown", onKeydown);
 });
 </script>
 

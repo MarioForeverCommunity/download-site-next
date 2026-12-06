@@ -12,14 +12,16 @@ export const changelog = [
       "新版 MWR 作品目录的筛选栏新增「发布来源」：按发布页所在站点（`MW Database`、`YouTube` 等）筛选，只列出目录中实际用到的站点，并单列「无发布页」分组",
       "新版 MW 关卡目录新增 `Type` 关卡类型字段（mfl / smwl / mfs / smws / smwp），并支持筛选",
       "全局设置新增「图集自动播放」：可选关闭、3 秒、5 秒、8 秒（默认 3 秒），决定多图作品截图轮播的自动切换间隔",
-      "新版详情抽屉的截图灯箱可左右翻页，并与抽屉内的截图轮播双向同步；支持放大查看：点击图片按点击位置放大（带放大/缩小动画），放大后可用鼠标或手指拖动查看局部，手机支持双指缩放与双击放大/还原；平移到边缘时图片边框会贴着屏幕边（最多保留 64px 内距），整张图能完整显示时则自动居中并锁定位置；鼠标指针随状态在放大镜＋与放大镜－之间变化，缩小会平滑滑回中央而不瞬移，灯箱打开期间轮播的自动播放暂停"
+      "新版详情抽屉的截图灯箱可左右翻页，支持键盘左右方向键翻页，并与抽屉内的截图轮播双向同步；支持放大查看：点击图片或滚轮滚动按指针位置放大（带放大/缩小动画），放大后可用鼠标或手指拖动查看局部，手机支持双指缩放与双击放大/还原；平移到边缘时图片边框会贴着屏幕边（最多保留 64px 内距），整张图能完整显示时则自动居中并锁定位置；鼠标指针随状态在放大镜＋与放大镜－之间变化，缩小会平滑滑回中央而不瞬移，灯箱打开期间轮播的自动播放暂停",
+      "新版 MF、MW、MWR 与创作资源的详情抽屉新增「发布来源」：列出作品发布页所在的站点；多版本作品汇总所有版本的来源（从新到旧、去重），勾选「每个版本单独列出」后只显示该版本的来源，站点无法识别时直接显示其域名"
     ],
     features_en: [
       "The detail drawer now shows a game's logo: when its image folder ships a `logo.*` banner (e.g. `logo.webp`), it is displayed centred under the Description heading. The logo is artwork rather than a screenshot, so it no longer shares the slider with the title screen and showcase shots (works without a title screenshot used to show it as the first slide)",
       "The redesigned MWR catalog gains a Release source filter: it narrows the list by the site hosting each source (`MW Database`, `YouTube`, …), lists only the sites the catalog actually uses, and keeps a separate \"No source\" bucket",
       "The redesigned MW catalog gains a `Type` field (mfl / smwl / mfs / smws / smwp) and a five-option, list-style type filter",
       "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s (3 s by default)",
-      "The screenshot lightbox in the redesigned detail drawer pages left and right and stays in step with the carousel above it in both directions. Its picture can be zoomed as well — a click zooms toward the clicked spot with an animated transition, the enlarged shot can be dragged with the mouse or a finger, and phones pinch or double-tap to zoom. Panning stops at the picture's own borders: an edge that reaches the screen stays flush with it (up to a 64 px inset), and a shot that fits the window whole is centred and held in place. The cursor follows the state as a zoom-in / zoom-out magnifier, shrinking glides back to the centre instead of jumping, and the carousel's autoplay pauses while the lightbox is open"
+      "The screenshot lightbox in the redesigned detail drawer pages left and right and stays in step with the carousel above it in both directions. Its picture can be zoomed as well — click or mouse wheel zooms toward the spot with an animated transition, the enlarged shot can be dragged with the mouse or a finger, and phones pinch or double-tap to zoom. Panning stops at the picture's own borders: an edge that reaches the screen stays flush with it (up to a 64 px inset), and a shot that fits the window whole is centred and held in place. The cursor follows the state as a zoom-in / zoom-out magnifier, shrinking glides back to the centre instead of jumping, and the carousel's autoplay pauses while the lightbox is open",
+      "The MF, MW, MWR and asset drawers gain a Release source row naming the sites that host each release post; a multi-version work collects every version's source (newest to oldest, de-duplicated), a version listed on its own shows only that build's source, and an unrecognised site falls back to its bare domain"
     ],
     improvements: [
       "新版目录列表的下载按钮改为按需打开详情：当条目实际对应多个资源站文件（如分卷压缩包）或还附带数据包时，点击不再跳到其中某一个文件，而是打开详情抽屉，可在「版本与下载」中逐个选择；只有一个文件的条目仍直接打开资源站链接",
@@ -31,7 +33,9 @@ export const changelog = [
       "新版目录「发布时间」的日期范围快捷项改为 30 天内、90 天内、近半年、近 1 年、近 2 年，按月回退并正确处理月末",
       "新版 MWR 作品目录在列表的标签之前显示作品的关卡分类（关卡 / 场景 / 地图，可同时出现多个），与筛选栏的类型选项一致；卡片视图则在版本号右侧显示同一分类，不再占用日期行",
       "新版 MW 关卡目录的卡片视图在版本号右侧显示关卡类型（mfl / smwl / mfs / smws / smwp），排在 BGM、自带 MW 等运行时标记之后，与列表行「类型」列的顺序一致",
-      "新版图集（详情抽屉、作品卡片与文档页）的左右箭头按钮略微加大，并按容器宽度分三档：手机保持原尺寸，窄桌面端居中，宽桌面端最大；灯箱内的箭头改为深色圆盘配浅色描边，在亮色截图上同样清晰"
+      "新版图集（详情抽屉、作品卡片与文档页）的左右箭头按钮略微加大，并按容器宽度分三档：手机保持原尺寸，窄桌面端居中，宽桌面端最大；灯箱内的箭头改为深色圆盘配浅色描边，在亮色截图上同样清晰",
+      "新版详情抽屉的下载区标题改为「下载（x 个版本）」，直接标出该作品的版本数量；MW 关卡与 MWR 作品仍只显示「下载」",
+      "英文与波兰语界面中，「平台」与「发布来源」标签随数量使用单复数：单条为 Platform / Release source，多条为 Platforms / Release sources；波兰语按 CLDR 的 one / few / many 分类取词"
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked from the versions & downloads section; entries with a single file still open the File Hub link directly",
@@ -43,13 +47,19 @@ export const changelog = [
       "The redesigned catalogs' date-range shortcuts are now 30 days, 90 days, 6 months, 1 year and 2 years; month-based ranges step back by calendar months and handle month ends correctly",
       "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) ahead of the tags in list rows, matching the type filter; card view places the same pills right of the version instead of on the date line",
       "The redesigned MW catalog's card view now shows the level type (mfl / smwl / mfs / smws / smwp) right of the version, after the BGM and bundled-MW runtime badges, mirroring the order of the list's Type column",
-      "The carousel's previous/next buttons (detail drawer, entry cards and document pages) are slightly larger and follow the container width in three steps: the original size on phones, a middle size on narrow desktop windows and the largest on wide ones; the lightbox's arrows now sit on a dark disc with a light rim so they stay visible over bright screenshots"
+      "The carousel's previous/next buttons (detail drawer, entry cards and document pages) are slightly larger and follow the container width in three steps: the original size on phones, a middle size on narrow desktop windows and the largest on wide ones; the lightbox's arrows now sit on a dark disc with a light rim so they stay visible over bright screenshots",
+      "The download section of the redesigned detail drawer is now titled Downloads (N versions), so the number of builds is visible at a glance; MW levels and MWR works keep the plain Downloads heading",
+      "In English and Polish the Platform and Release source labels now agree with their value: singular for one entry (Platform / Release source) and plural for several (Platforms / Release sources), with Polish following its CLDR one / few / many categories"
     ],
     fixes: [
-      "新版详情抽屉的截图灯箱不再因点击图片本身而关闭（该点击改为放大/还原）：只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；详情抽屉中可点击的截图补上了手型指针"
+      "新版详情抽屉的截图灯箱不再因点击图片本身而关闭（该点击改为放大/还原）：只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；详情抽屉中可点击的截图补上了手型指针",
+      "移动端灯箱的捏合缩放不再抖动、贴边时也不再晃动：手势进行期间不再按尺寸实时变化的边缘留白反复夹紧图片，位置调整统一改到松手后再缓动完成；缩到最小尺寸后继续双指捏合不会再拖动图片",
+      "面板或抽屉打开时，移动端的下拉刷新恢复可用：滚动锁定不再拦截页面顶部的下拽手势，也不再在根元素与抽屉容器上取消 overscroll，其余方向与滚动位置仍照旧锁定"
     ],
     fixes_en: [
-      "The screenshot lightbox in the redesigned detail drawer no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable screenshots in the drawer now show a pointer cursor"
+      "The screenshot lightbox in the redesigned detail drawer no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable screenshots in the drawer now show a pointer cursor",
+      "Pinch-zooming the lightbox on a phone no longer trembles, and a pinch against a locked edge no longer wobbles: the gesture stops re-applying the size-dependent edge allowance every frame, the placement is adjusted once the fingers lift, and a pinch at the smallest size no longer drags the picture at all",
+      "Pull-to-refresh works again while a panel or drawer is open: the scroll lock lets the downward pull at the very top of the page through and no longer cancels overscroll on the root element or the drawer, while every other direction and the page position stay locked"
     ],
     misc: [
       "简体中文站点名改为「社区下载门户」，与其他语言统一"

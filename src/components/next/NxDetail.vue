@@ -70,6 +70,14 @@ const lightboxStageEl = ref(null);
 // clicks and drags must wait until the fit size has been committed.
 let zoomLock = false;
 let zoomTimer = null;
+// A pinch is settled after the fingers lift: the picture glides into the place
+// the placement rules give it. The glide writes the same pan refs the gesture
+// does — no second transform source — so a touch that lands mid-glide simply
+// takes over from wherever the picture has got to.
+let settleFrame = 0;
+// Active wheel zoom: the target transform, the layout box it was measured on
+// (constant while the committed width is), and the frame easing toward it.
+let wheelZoom = null;
 // Pointers on the picture: one drags, two pinch. Declared up here because
 // resetZoom() runs from an immediate watcher below.
 const pointers = new Map();
@@ -91,6 +99,8 @@ function updateIsMobile() {
 // whole, frozen in the middle"; keep both the flag and the position in step.
 function onLightboxResize() {
   updateIsMobile();
+  // The cached wheel box and the easing frame both belong to the old window.
+  cancelWheelZoom();
   if (!zoomed.value || zoomLock) return;
   refreshPannable();
   if (pannable.value) return;
@@ -174,7 +184,7 @@ const text = computed(() => ({
   authorFolder: t("detail.authorFolder"),
   region: t("detail.region"),
   madeWith: t("detail.madeWith"),
-  platform: t("detail.platform"),
+  platform: (n) => t("detail.platform", { n }),
   released: t("detail.released"),
   updated: t("detail.updated"),
   firstReleased: t("detail.firstReleased"),
@@ -185,7 +195,7 @@ const text = computed(() => ({
   years: t("detail.years"),
   variant: t("detail.variant"),
   date: t("detail.date"),
-  releaseSource: t("detail.releaseSource"),
+  releaseSource: (n) => t("detail.releaseSource", { n }),
   mw: t("detail.mw"),
   mdw: t("detail.mdw"),
   mwrVersionLabel: t("facet.smwp"),
@@ -371,7 +381,36 @@ function closeLightbox() {
 function pageLightbox(step) {
   const total = gallery.value.length;
   if (total < 2) return;
+  // The next picture has its own layout, so a settle still gliding would place
+  // it by the previous shot's geometry.
+  cancelSettle();
+  cancelWheelZoom();
   galleryIndex.value = (galleryIndex.value + step + total) % total;
+}
+
+// Stopping the glide leaves the pan right where it is, which is exactly where
+// the picture is drawn.
+function cancelSettle() {
+  if (!settleFrame) return;
+  cancelAnimationFrame(settleFrame);
+  settleFrame = 0;
+}
+
+// Move the pan to (targetX, targetY) over the zoom duration, easing out like the
+// zoom animations do.
+function settlePan(targetX, targetY) {
+  cancelSettle();
+  const startX = panX.value;
+  const startY = panY.value;
+  const started = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - started) / ZOOM_MS);
+    const eased = 1 - Math.pow(1 - t, 3);
+    panX.value = startX + (targetX - startX) * eased;
+    panY.value = startY + (targetY - startY) * eased;
+    settleFrame = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  settleFrame = requestAnimationFrame(step);
 }
 
 function resetZoom() {
@@ -387,6 +426,8 @@ function resetZoom() {
   pinch = null;
   pointers.clear();
   lastTap = null;
+  cancelSettle();
+  cancelWheelZoom();
   if (zoomTimer) {
     clearTimeout(zoomTimer);
     zoomTimer = null;
@@ -426,20 +467,27 @@ function layoutBox(el) {
 // keeps a little breathing room against the screen border instead of touching it.
 const EDGE_MARGIN = 64;
 
+// How far inside the window the locked edge may sit: nothing while the picture
+// still fits, then the full allowance once it overflows by half a viewport. The
+// gradual start is what keeps a slow pinch smooth — at the exact moment the
+// picture becomes as wide as the screen the allowance is still zero, so the
+// picture cannot snap to a new spot.
+function edgeMargin(size, viewport) {
+  return EDGE_MARGIN * Math.min(1, Math.max(0, (size - viewport) / (viewport * 0.5)));
+}
+
 // One axis of the placement. `target` is the transform offset the anchored spot
 // asks for (not a screen coordinate), and the result is the offset to use.
 //
 // Both the "cannot fill the window, stay centred" and the "fills it, stay
-// edge-locked" cases come out of the same expression, and the movable range is
-// grown from the centre as the picture passes the window size. That is what
-// keeps a slow pinch smooth: at the exact moment the picture becomes as wide as
-// the screen the range is still zero, so the picture cannot snap to a new spot.
+// edge-locked" cases come out of the same expression, and the movable range grows
+// out of the centre as the picture passes the window size (see edgeMargin).
 function axisPan(target, start, size, viewport) {
   const center = (viewport - size) / 2 - start;
   if (size <= viewport) return center;
-  const margin = EDGE_MARGIN * Math.min(1, (size - viewport) / (viewport * 0.5));
-  const min = viewport - size - margin - start;
-  const max = margin - start;
+  const edge = edgeMargin(size, viewport);
+  const min = viewport - size - edge - start;
+  const max = edge - start;
   const reached = Math.min(Math.max(target - center, min - center), max - center);
   return center + reached;
 }
@@ -526,26 +574,38 @@ function zoomInAt(clientX, clientY) {
 
 // Shrinking animates before the layout collapses and ends exactly where the
 // committed fit box will sit (centred in the frame), so a shot that was dragged
-// off-centre glides into place instead of teleporting there.
+// off-centre glides into place instead of teleporting there. A pinch that ends
+// at the fitted size comes back through here too.
 function shrinkToFit() {
+  cancelWheelZoom();
   const el = lightboxImgEl.value;
   const stage = lightboxStageEl.value;
   const fitWidth = zoomBaseWidth.value;
   const target = zoomedWidth.value;
-  if (!el || !stage || !fitWidth || !target || fitWidth >= target) {
+  if (!el || !stage || !fitWidth || !target) {
     resetZoom();
     return;
   }
+  const endScale = fitWidth / target;
   const zoomRect = el.getBoundingClientRect();
   const stageRect = stage.getBoundingClientRect();
   const fitHeight = el.naturalWidth ? (fitWidth * el.naturalHeight) / el.naturalWidth : zoomRect.height;
   const endX = stageRect.left + (stageRect.width - fitWidth) / 2 - (zoomRect.left - panX.value);
   const endY = stageRect.top + (stageRect.height - fitHeight) / 2 - (zoomRect.top - panY.value);
+  // Already in the fitted box: a pinch that never left it has nothing to glide.
+  if (
+    Math.abs(panX.value - endX) < 1
+    && Math.abs(panY.value - endY) < 1
+    && Math.abs(pinchScale.value - endScale) < 0.004
+  ) {
+    resetZoom();
+    return;
+  }
   zoomLock = true;
   const anim = el.animate(
     [
       { transform: `translate(${panX.value}px, ${panY.value}px) scale(${pinchScale.value})` },
-      { transform: `translate(${endX}px, ${endY}px) scale(${fitWidth / target})` },
+      { transform: `translate(${endX}px, ${endY}px) scale(${endScale})` },
     ],
     { duration: ZOOM_MS, easing: ZOOM_EASING, fill: "forwards" }
   );
@@ -597,6 +657,10 @@ function onZoomClick(event) {
 function onZoomPointerDown(event) {
   if (zoomLock) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
+  // A touch that lands while the previous pinch is still settling takes over
+  // from the committed position, so the animation must not outlive it.
+  cancelSettle();
+  cancelWheelZoom();
   lastPointerType = event.pointerType;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   if (event.currentTarget.setPointerCapture) {
@@ -630,30 +694,40 @@ function startPinch() {
   if (!el || pts.length < 2) return;
   const a = pts[0];
   const b = pts[1];
-  const rect = el.getBoundingClientRect();
-  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-  zoomDrag = null;
-  suppressZoom = true;
-  pinch = {
-    dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
-    // The picture spot under the midpoint: it stays put while the pinch scales.
-    u: rect.width ? (mid.x - rect.left) / rect.width : 0.5,
-    v: rect.height ? (mid.y - rect.top) / rect.height : 0.5,
-    mid,
-  };
+  // The layout box is frozen for the whole gesture: re-deriving it per frame
+  // reads a transform that may not have been applied yet, which shows up as a
+  // tremor under the fingers.
+  const box = layoutBox(el);
   if (!zoomed.value) {
     // Enter the zoomed state at the fitted width so the pinch has a box to
     // scale; visually nothing changes until the fingers move.
-    zoomBaseWidth.value = el.clientWidth;
-    zoomedWidth.value = el.clientWidth;
+    zoomBaseWidth.value = box.width;
+    zoomedWidth.value = box.width;
     zoomed.value = true;
-    refreshPannable();
   }
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  zoomDrag = null;
+  suppressZoom = true;
+  // A picture the wheel has already scaled keeps that scale as the gesture's
+  // starting point, so the fingers take over from what is on screen.
+  const base = pinchScale.value || 1;
+  pinch = {
+    dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+    // The picture spot under the midpoint, measured on the visible picture: it
+    // stays put while the pinch scales.
+    u: box.width ? (mid.x - box.left - panX.value) / (box.width * base) : 0.5,
+    v: box.height ? (mid.y - box.top - panY.value) / (box.height * base) : 0.5,
+    base,
+    mid,
+    box,
+  };
 }
 
 // Pinch bounds. The smallest is the fitted width — squeezing further would just
-// be the fitted picture — and the largest is the same cap the click zoom uses,
-// so lifting the fingers never has to correct the size and make it jump.
+// be the fitted picture. The largest is twice the size the click zoom aims for
+// (see zoomInAt), which leaves room to enlarge a picture the click already sized;
+// both ends are exact values, so lifting the fingers never has to correct the
+// size and make it jump.
 function pinchLimits() {
   const el = lightboxImgEl.value;
   const base = zoomedWidth.value;
@@ -681,22 +755,26 @@ function onZoomPointerMove(event) {
     const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     const limits = pinchLimits();
     const raw = Math.hypot(b.x - a.x, b.y - a.y) / pinch.dist;
-    const s = Math.min(Math.max(raw, limits.min), limits.max);
-    const rect = el.getBoundingClientRect();
-    const w = zoomedWidth.value;
-    const h = el.naturalWidth ? (w * el.naturalHeight) / el.naturalWidth : rect.height / (pinchScale.value || 1);
-    // Pin the picture spot under the midpoint while it scales around it; once it
-    // fits the window whole it simply centres instead.
-    const pos = placePan(
-      { left: rect.left - panX.value, top: rect.top - panY.value, width: w, height: h },
-      s,
-      mid.x,
-      mid.y,
-      pinch.u,
-      pinch.v
-    );
-    panX.value = pos.x;
-    panY.value = pos.y;
+    const s = Math.min(Math.max(raw * pinch.base, limits.min), limits.max);
+    // Already at the smallest size: there is nothing left to zoom out of, so the
+    // pinch must not drag the shot around either. Write the size and leave the
+    // position alone, re-grabbing the spot under the fingers at it — spreading
+    // them again then continues from here instead of jumping.
+    if (s <= limits.min + 1e-6) {
+      pinchScale.value = s;
+      if (pinch.box.width && pinch.box.height) {
+        pinch.u = (mid.x - pinch.box.left - panX.value) / (pinch.box.width * s);
+        pinch.v = (mid.y - pinch.box.top - panY.value) / (pinch.box.height * s);
+      }
+      pinch.mid = mid;
+      return;
+    }
+    // The midpoint drags its picture spot along and the shot scales around it,
+    // with no placement rule applied: whether the picture ends up filling the
+    // window is settled when the fingers lift, and the settle glides there.
+    // Clamping mid-gesture is what made a pinch near the edge wobble.
+    panX.value = mid.x - pinch.box.left - pinch.u * pinch.box.width * s;
+    panY.value = mid.y - pinch.box.top - pinch.v * pinch.box.height * s;
     pinchScale.value = s;
     pinch.mid = mid;
     return;
@@ -738,20 +816,24 @@ function endPinch() {
   if (!p || !el) return;
   const fitWidth = zoomBaseWidth.value;
   const width = zoomedWidth.value * pinchScale.value;
-  // The pinch bounds already stop at the fitted size, so settling there is a
-  // no-op visually: the committed fitted picture matches what the fingers left.
+  // The gesture applied no placement rule, so a pinch that comes back to the
+  // fitted width may sit off-centre: glide into the fitted box instead of
+  // snapping to it.
   if (!fitWidth || width <= fitWidth + 1) {
-    resetZoom();
+    shrinkToFit();
     return;
   }
   commitZoomWidth(Math.round(width), p.mid.x, p.mid.y, p.u, p.v);
 }
 
 // The pinch settles by writing the width once (with the transform reset) and
-// re-aiming it, so the picture stays where the fingers left it.
+// re-aiming it. Whether the picture now fills the window — and where its edges
+// may therefore rest — is decided here, at the moment the fingers lift, and the
+// correction glides over instead of snapping.
 function commitZoomWidth(width, anchorX, anchorY, u, v) {
   const el = lightboxImgEl.value;
   if (!el) return;
+  const before = el.getBoundingClientRect();
   zoomedWidth.value = width;
   pinchScale.value = 1;
   panX.value = 0;
@@ -769,16 +851,113 @@ function commitZoomWidth(width, anchorX, anchorY, u, v) {
     panX.value = pos.x;
     panY.value = pos.y;
     refreshPannable();
+    const fromX = before.left - rect.left;
+    const fromY = before.top - rect.top;
+    if (Math.abs(fromX - pos.x) < 1 && Math.abs(fromY - pos.y) < 1) return;
+    panX.value = fromX;
+    panY.value = fromY;
+    settlePan(pos.x, pos.y);
   });
 }
 
-// The wheel pans the zoomed picture like a sheet of paper.
+// The wheel zooms, anchored on the pointer: the picture spot under the cursor
+// stays under it. Only the transform changes, so each event is a style write
+// rather than a reflow. The bounds are the pinch's own, so neither input can ask
+// for a size the other refuses, and a notch that reaches a limit does nothing at
+// all instead of nudging the picture.
+//
+// The size is reached through a short smoothing step rather than jumping once
+// per notch: the transform chases the size the wheel asked for, so a mouse notch
+// glides and a trackpad flick (many small deltas) eases through the sizes in
+// between instead of stepping through them.
+const WHEEL_ZOOM_RATE = 0.0015;
+const WHEEL_ZOOM_TAU = 55;
+
+function cancelWheelZoom() {
+  if (!wheelZoom) return;
+  if (wheelZoom.frame) cancelAnimationFrame(wheelZoom.frame);
+  wheelZoom = null;
+}
+
+function stepWheelZoom(now) {
+  const w = wheelZoom;
+  if (!w) return;
+  // A stalled frame must not teleport: dt is capped so one long gap only takes
+  // the usual step.
+  const dt = Math.max(1, Math.min(64, now - w.last));
+  w.last = now;
+  const k = 1 - Math.exp(-dt / WHEEL_ZOOM_TAU);
+  const scale = pinchScale.value + (w.scale - pinchScale.value) * k;
+  const x = panX.value + (w.panX - panX.value) * k;
+  const y = panY.value + (w.panY - panY.value) * k;
+  const settled = Math.abs(w.scale - scale) < 0.002
+    && Math.abs(w.panX - x) < 0.5
+    && Math.abs(w.panY - y) < 0.5;
+  pinchScale.value = settled ? w.scale : scale;
+  panX.value = settled ? w.panX : x;
+  panY.value = settled ? w.panY : y;
+  pannable.value = overflowsViewport(w.box.width * pinchScale.value, w.box.height * pinchScale.value);
+  if (!settled) {
+    w.frame = requestAnimationFrame(stepWheelZoom);
+    return;
+  }
+  w.frame = 0;
+  wheelZoom = null;
+  // Scrolled all the way down to the fitted size: leave the zoomed state through
+  // the glide, so the picture ends up centred instead of teleporting there.
+  if (w.toFit) shrinkToFit();
+}
+
 function onLightboxWheel(event) {
-  if (!zoomed.value || !pannable.value || zoomLock) return;
+  if (zoomLock || pinch || zoomDrag) return;
+  const el = lightboxImgEl.value;
+  if (!el) return;
   event.preventDefault();
-  const pos = clampPan(panX.value - event.deltaX, panY.value - event.deltaY, pinchScale.value);
-  panX.value = pos.x;
-  panY.value = pos.y;
+  // Delta modes are lines or pages for some mice; normalise to pixels so every
+  // device zooms by a comparable step.
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+  const delta = Math.max(-320, Math.min(320, event.deltaY * unit));
+  if (!delta) return;
+  // The fitted picture is the floor: scrolling down at it has nothing to shrink.
+  if (!zoomed.value && delta > 0) return;
+
+  // A pinch that is still gliding to its committed position would keep writing
+  // the pan under this one.
+  cancelSettle();
+  const box = wheelZoom ? wheelZoom.box : layoutBox(el);
+  if (!box.width || !box.height) return;
+  if (!zoomed.value) {
+    // Start from the fitted picture, exactly like a pinch does.
+    zoomBaseWidth.value = box.width;
+    zoomedWidth.value = box.width;
+    zoomed.value = true;
+  }
+  // Measured against the target, not the picture on screen: a second notch while
+  // the first is still easing must accumulate on the size it asked for.
+  const from = wheelZoom ? wheelZoom.scale : (pinchScale.value || 1);
+  const fromX = wheelZoom ? wheelZoom.panX : panX.value;
+  const fromY = wheelZoom ? wheelZoom.panY : panY.value;
+  const limits = pinchLimits();
+  const scale = Math.min(Math.max(from * Math.exp(-delta * WHEEL_ZOOM_RATE), limits.min), limits.max);
+  if (Math.abs(scale - from) < 1e-4) return;
+  const width = box.width * scale;
+  const height = box.height * scale;
+  // Where the pointer sits on the picture right now, in layout units.
+  const u = (event.clientX - box.left - fromX) / (box.width * from);
+  const v = (event.clientY - box.top - fromY) / (box.height * from);
+  if (!wheelZoom) {
+    // Just the box and the frame slot: the target transform and the timestamp
+    // are written by the lines below, before the frame can run.
+    wheelZoom = { box, frame: 0 };
+  }
+  wheelZoom.scale = scale;
+  wheelZoom.panX = axisPan(event.clientX - box.left - u * width, box.left, width, window.innerWidth);
+  wheelZoom.panY = axisPan(event.clientY - box.top - v * height, box.top, height, window.innerHeight);
+  wheelZoom.toFit = width <= zoomBaseWidth.value + 1;
+  if (!wheelZoom.frame) {
+    wheelZoom.last = performance.now();
+    wheelZoom.frame = requestAnimationFrame(stepWheelZoom);
+  }
 }
 
 const lightboxStyle = computed(() => {
@@ -937,7 +1116,9 @@ const facts = computed(() => {
     rows.push({ label: t.type, value: record.assetTypeLabel });
     if (version.value && version.value.label) rows.push({ label: t.variant, value: version.value.label });
     if (record.date) rows.push({ label: t.date, value: dateValue(record.date) });
-    if (releaseSources.value.length) rows.push({ label: t.releaseSource, value: releaseSources.value.join(" · ") });
+    if (releaseSources.value.length) {
+      rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" · ") });
+    }
     return rows;
   }
 
@@ -1006,7 +1187,7 @@ const facts = computed(() => {
       ? record.platforms
       : (record.platform ? [record.platform] : []));
   if (platforms.length) {
-    rows.push({ label: t.platform, value: platforms.join(" · ") });
+    rows.push({ label: t.platform(platforms.length), value: platforms.join(" · ") });
   }
   if (record.date) {
     // A fangame's YAML date is the last time its entry/version was updated,
@@ -1029,7 +1210,7 @@ const facts = computed(() => {
     rows.push({ label: t.firstReleased, value: dateValue(firstRelease) });
   }
   if (releaseSources.value.length) {
-    rows.push({ label: t.releaseSource, value: releaseSources.value.join(" · ") });
+    rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" · ") });
   }
   return rows;
 });
@@ -1413,6 +1594,11 @@ watch([() => props.record, activeVersion], () => {
   fetchDataSizes(version.value);
 }, { immediate: false });
 
+// Typing must never be hijacked by a shortcut that acts on the record.
+function isTypingTarget(target) {
+  return !!(target && target.closest && target.closest("input, textarea, select, [contenteditable='true']"));
+}
+
 function onKeydown(event) {
   if (event.key === "Escape") {
     if (lightbox.value) {
@@ -1420,7 +1606,19 @@ function onKeydown(event) {
       return;
     }
     emit("close");
+    return;
   }
+  // The full-screen picture pages with the arrow keys exactly like its arrows
+  // do. The carousel behind it hands the keys over while the lightbox is open
+  // (see the `keyboard` prop), so one press moves one step either way.
+  if (!lightbox.value) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (isTypingTarget(event.target)) return;
+  pageLightbox(event.key === "ArrowRight" ? 1 : -1);
+  // The scroll lock's key set only covers the vertical keys, so the sideways
+  // default (horizontal scrolling of whatever is behind) is cancelled here.
+  event.preventDefault();
 }
 
 // The Android back button closes the drawer — or the image lightbox first, when
@@ -1564,6 +1762,7 @@ onBeforeUnmount(() => {
               :locale="locale"
               aspect-ratio="16 / 9"
               :autoplay="lightbox ? 0 : 3000"
+              :keyboard="!lightbox"
               @select="openLightbox"
             />
           </div>
@@ -1999,9 +2198,10 @@ onBeforeUnmount(() => {
     </Transition>
 
     <!-- Lightbox. The backdrop closes it, the picture zooms on a click toward
-         the cursor (touch pinches instead), the zoomed shot drags to pan, and
-         the arrows page through the gallery — `galleryIndex` is shared with the
-         carousel, so both stay on the same shot. -->
+         the cursor (touch pinches, a mouse wheel zooms at the pointer), the
+         zoomed shot drags to pan, and the arrows — or the arrow keys — page
+         through the gallery. `galleryIndex` is shared with the carousel, so both
+         stay on the same shot. -->
     <Transition name="nx-fade">
       <div
         v-if="lightbox && lightboxImg"
