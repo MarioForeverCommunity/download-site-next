@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import axios from 'axios';
 import { getName, getAuthorList, processFileNamesWithVolumes, toResourceDirectUrl } from '../util/GameUtil.js';
 import { getShowcaseImagesSync, getModalImageSync, getTitleImageSync, hasLogoImageSync, getGameImageSync, getDescriptionSync } from '../util/ImageUtil.js';
@@ -934,18 +934,50 @@ useBackGuard(() => showImagePreview.value, closeImagePreview);
 useBackGuard(() => props.show, () => emit('close'));
 
 const prevImage = () => {
-  if (previewImageIndex.value > 0) {
-    previewImageIndex.value--;
-    previewImageUrl.value = showcaseImages.value[previewImageIndex.value].url;
-  }
+  const total = showcaseImages.value.length;
+  if (total < 2) return;
+  // 首尾相接：第一张再往前回到最后一张
+  previewImageIndex.value = (previewImageIndex.value - 1 + total) % total;
+  previewImageUrl.value = showcaseImages.value[previewImageIndex.value].url;
 };
 
 const nextImage = () => {
-  if (previewImageIndex.value < showcaseImages.value.length - 1) {
-    previewImageIndex.value++;
-    previewImageUrl.value = showcaseImages.value[previewImageIndex.value].url;
-  }
+  const total = showcaseImages.value.length;
+  if (total < 2) return;
+  // 首尾相接：最后一张再往后回到第一张
+  previewImageIndex.value = (previewImageIndex.value + 1) % total;
+  previewImageUrl.value = showcaseImages.value[previewImageIndex.value].url;
 };
+
+// 预览层打开时，左右方向键与界面上的箭头按钮一致：切换上一张 / 下一张
+// 长按方向键时每 150ms 才走一步——系统的按键重复每秒几十次，会让图片一闪而过
+const KEY_REPEAT_MS = 150;
+let lastKeyStepAt = 0;
+
+function onPreviewKeydown(event) {
+  if (!showImagePreview.value) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const target = event.target;
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  const now = performance.now();
+  if (event.repeat && now - lastKeyStepAt < KEY_REPEAT_MS) return;
+  lastKeyStepAt = now;
+  event.preventDefault();
+  if (event.key === 'ArrowLeft') {
+    prevImage();
+  } else {
+    nextImage();
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onPreviewKeydown);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onPreviewKeydown);
+});
 </script>
 
 <template>
@@ -1225,7 +1257,7 @@ const nextImage = () => {
           </svg>
         </button>
         <button
-          v-if="previewImageIndex > 0"
+          v-if="showcaseImages.length > 1"
           class="nav-button prev-button"
           @click.stop="prevImage"
         >
@@ -1245,7 +1277,7 @@ const nextImage = () => {
         </button>
         <img :src="previewImageUrl" :alt="lan === 'zh' ? '预览图片' : 'Preview image'" class="preview-image" />
         <button
-          v-if="previewImageIndex < showcaseImages.length - 1"
+          v-if="showcaseImages.length > 1"
           class="nav-button next-button"
           @click.stop="nextImage"
         >

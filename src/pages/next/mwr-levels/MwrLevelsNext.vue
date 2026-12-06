@@ -253,6 +253,23 @@ watch(locale, () => {
             /></span>
             <span>{{ t("page.mwrOnlyWithImage") }}</span>
           </button>
+          <button
+            type="button"
+            class="nx-check"
+            :class="{ on: catalog.onlyMultiImage.value }"
+            :aria-pressed="catalog.onlyMultiImage.value"
+            @click="catalog.onlyMultiImage.value = !catalog.onlyMultiImage.value"
+          >
+            <span
+              class="nx-check-box"
+              aria-hidden="true"
+            ><NxIcon
+              v-if="catalog.onlyMultiImage.value"
+              name="check"
+              :size="9"
+            /></span>
+            <span>{{ t("page.onlyMultiImage") }}</span>
+          </button>
         </div>
       </section>
     </template>

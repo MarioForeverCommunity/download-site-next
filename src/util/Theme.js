@@ -31,6 +31,9 @@ function applyTheme(value) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
   root.dataset.nxTheme = value;
+  // The boot snippet in each entry HTML (see vite.config.js) paints the first
+  // frame from this attribute; keep it in step so a toggle repaints with it.
+  root.dataset.nxBoot = value;
   root.style.colorScheme = value;
   // Keep the legacy `body.dark` contract in sync so a visitor who switches
   // designs keeps the same light/dark preference across both UIs.

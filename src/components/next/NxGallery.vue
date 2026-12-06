@@ -399,12 +399,21 @@ function prev() {
 // Arrow keys page the slides — the same step the arrows take — but only where
 // the host opted in. Nothing has cancelled the event by the time it arrives here:
 // the overlay scroll lock only claims the vertical keys.
+//
+// A held key is throttled: auto-repeat fires dozens of times a second and ran the
+// slides together, so one step is taken every 150 ms while the key stays down.
+const KEY_REPEAT_MS = 150;
+let lastKeyStepAt = 0;
+
 function onKeydown(event) {
   if (!props.keyboard || count.value < 2) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   const target = event.target;
   if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) return;
+  const now = performance.now();
+  if (event.repeat && now - lastKeyStepAt < KEY_REPEAT_MS) return;
+  lastKeyStepAt = now;
   event.preventDefault();
   if (event.key === "ArrowLeft") prev();
   else next();

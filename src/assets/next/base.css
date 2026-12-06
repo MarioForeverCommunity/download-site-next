@@ -3878,6 +3878,16 @@ html .nx-doc .carousel .carousel__next {
     grid-template-columns: 0 minmax(0, 1fr);
   }
 
+  /* The shell handles horizontal drawer swipes; keep vertical page scroll and
+     browser pinch zoom native, instead of letting a horizontal pan cancel the
+     pointer stream midway through an opening drag. */
+  .nx-page-body,
+  .nx-topbar,
+  .nx-topbar input[type="search"] {
+    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
+  }
+
   /* The rail collapses into an off-canvas panel opened from the topbar menu
      button — a horizontally scrolling strip hid the page list on phones. */
   .nx-rail {
@@ -3891,7 +3901,7 @@ html .nx-doc .carousel .carousel__next {
     z-index: 90;
     transform: translateX(-100%);
     /* Dismissing is the quick, decisive move: a tap on the scrim has to feel
-       immediate. Opening keeps the slower, softer curve below. */
+       immediate. Button opens and swipe settles use the softer curve. */
     transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
     box-shadow: var(--nx-shadow-3);
@@ -3904,16 +3914,20 @@ html .nx-doc .carousel .carousel__next {
   }
 
   .nx-root.rail-open .nx-rail {
-    /* A left swipe sets --nx-rail-drag so the drawer tracks the finger; without
-       a gesture the variable is absent and the panel sits flush at 0. */
+    /* Either swipe sets --nx-rail-drag while active; without a gesture the
+       variable is absent and the panel sits flush at 0. */
     transform: translateX(var(--nx-rail-drag, 0px));
     transition: transform 0.2s ease;
   }
 
   /* The finger, not the transition curve, drives the panel while it is being
-     dragged; text selection and native link dragging are suppressed at once. */
+     dragged; text selection is suppressed on the panel and the page beneath it. */
   .nx-root.rail-dragging .nx-rail {
     transition: none;
+  }
+
+  .nx-root.rail-dragging .nx-rail,
+  .nx-root.rail-dragging .nx-main {
     user-select: none;
     -webkit-user-select: none;
   }
@@ -4044,13 +4058,26 @@ html .nx-doc .carousel .carousel__next {
     overflow-y: auto;
     box-shadow: var(--nx-shadow-3);
     transform: translateX(100%);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
     visibility: hidden;
   }
 
   .nx-pane.is-open {
     transform: translateX(0);
+    transition: transform 0.2s ease, visibility 0s;
     visibility: visible;
+  }
+
+  .nx-pane {
+    /* Horizontal pointer gestures close the pane; vertical scrolling remains
+       native so long filter lists keep their usual scroll behavior. */
+    touch-action: pan-y;
+  }
+
+  .nx-pane.is-dragging {
+    transition: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .nx-icon-btn.nx-filter-toggle {
@@ -4059,6 +4086,7 @@ html .nx-doc .carousel .carousel__next {
 
   .nx-filter-scrim {
     display: block;
+    touch-action: pan-y;
   }
 
   .nx-rail-scrim {

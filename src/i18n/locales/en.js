@@ -413,6 +413,7 @@ export default {
       mfGamesLoading: "Loading the catalog…",
       mwLevelsListOptions: "List options",
       mwLevelsOnlyWithImage: "Only entries with images",
+      onlyMultiImage: "Only entries with multiple images",
       mwLevelsLoading: "Loading the level catalog…",
       mwrListOptions: "List options",
       mwrOnlyWithImage: "Only entries with images",

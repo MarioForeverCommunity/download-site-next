@@ -19,6 +19,45 @@ function readCommitHash() {
   }
 }
 
+// Paint the page in the visitor's theme before any stylesheet or bundle loads.
+// The palette itself is applied by util/Theme.js once the app boots; this only
+// seeds the document attributes and a matching background, so reloading in dark
+// mode no longer paints a white page first — a jarring flicker, and worse for
+// visitors sensitive to flashing light.
+function themeBoot() {
+  // Only the storage read is guarded: a browser that blocks localStorage (private
+  // mode, third-party cookie rules) must still fall back to the system preference,
+  // exactly like Theme.js's readTheme() does, or the first frame stays white.
+  const script = '(function(){var s=null;'
+    + 'try{s=localStorage.getItem("darkMode");}catch(e){}'
+    + 'var d=s==="1"||(s!=="0"&&!!window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);'
+    + 'var r=document.documentElement;'
+    + 'r.setAttribute("data-nx-boot",d?"dark":"light");'
+    + 'r.setAttribute("data-nx-theme",d?"dark":"light");'
+    + 'r.style.colorScheme=d?"dark":"light";})();'
+  // The legacy shells are painted too: their own dark rules arrive with a
+  // lazily imported stylesheet, so without this the white content box would
+  // still flash over the dark page. `body:not(.nx-body)` keeps the redesigned
+  // UI out of it — it paints itself from its own canvas tokens.
+  const style = [
+    'html{background-color:#fff}',
+    'html[data-nx-boot="dark"]{background-color:#16181a}',
+    'html[data-nx-boot="dark"] body:not(.nx-body){background-color:#111;color:#bbb}',
+    'html[data-nx-boot="dark"] body:not(.nx-body) .container,',
+    'html[data-nx-boot="dark"] body:not(.nx-body) .md-container{background-color:#333;border-color:#222;color:#bbb}',
+    'html[data-nx-boot="dark"] body:not(.nx-body) .topbar{background-color:#222;color:#bbb}',
+  ].join('')
+  return {
+    name: 'theme-boot',
+    transformIndexHtml() {
+      return [
+        { tag: 'script', children: script, injectTo: 'head-prepend' },
+        { tag: 'style', children: style, injectTo: 'head-prepend' }
+      ]
+    }
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   define: {
@@ -26,6 +65,7 @@ export default defineConfig({
     COMMIT_HASH: JSON.stringify(readCommitHash())
   },
   plugins: [
+    themeBoot(),
     vue({
       include: [/\.vue$/, /\.md$/]
     }),

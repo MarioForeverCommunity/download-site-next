@@ -27,7 +27,7 @@ import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
 import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
-import { createGameImageResolver } from "../../util/ImageUtil.js";
+import { createGameImageResolver, getShowcaseImagesSync, getLogoImageSync, getGameImageSync } from "../../util/ImageUtil.js";
 import { withAutoTags } from "../../util/useMfList.js";
 import FullscreenModal from '../../components/FullscreenModal.vue';
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js';
@@ -433,6 +433,7 @@ const filter_option = ref({
   platform : "",
   software : "",
   tags : {},
+  multiImage : false,
 });
 
 const availableTags = computed(() => {
@@ -497,6 +498,7 @@ function clearFilter() {
   filter_option.value.platform = "";
   filter_option.value.software = "";
   filter_option.value.tags = {};
+  filter_option.value.multiImage = false;
 }
 
 function openRandomGame() {
@@ -567,6 +569,28 @@ function removeTagState(tag) {
 
 const expandAllVersions = ref(false);
 
+// 「有多张图片」：统计除 logo 外的全部图片（各版本的标题图与 showcase 截图）是否超过 1 张
+function hasMultipleImages(game) {
+  const logoImage = getLogoImageSync(game, "mf-games");
+  const verKeys = Array.isArray(game.ver)
+    ? game.ver.map((verRaw) => Object.keys(verRaw)[0])
+    : [];
+  const probes = [game.currentVerStr || null, ...verKeys].filter(Boolean);
+  const urls = new Set();
+  for (const verKey of probes.length ? probes : [null]) {
+    const probe = verKey ? { ...game, currentVerStr: verKey } : game;
+    const images = [
+      getGameImageSync(probe, "mf-games"),
+      ...getShowcaseImagesSync(probe, "mf-games").map((img) => img.url),
+    ];
+    for (const url of images) {
+      if (url && url !== logoImage) urls.add(url);
+    }
+    if (urls.size > 1) return true;
+  }
+  return false;
+}
+
 const filteredGames = computed(() => {
   const year = filter_option.value.year;
   const platform = filter_option.value.platform;
@@ -604,6 +628,8 @@ const filteredGames = computed(() => {
         }
         return matchTagStates(aTags, filter_option.value.tags);
       })())
+      // Pre-check: entry must have more than one picture besides its logo
+      && (!filter_option.value.multiImage || hasMultipleImages(a))
       // Pre-check: entry must have at least one version matching year
       && (!hasYearFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
         const verObj = verRaw[Object.keys(verRaw)[0]];
@@ -1164,6 +1190,10 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
               </span>
             </template>
           </Tooltip>
+        </div>
+        <div class="inline-block">
+          <input v-model="filter_option.multiImage" type="checkbox" id="multiImage">
+          <label for="multiImage">{{ lan == "en" ? "With multi images" : "有多张图片" }}</label>
         </div>
         <div class="toolbar-buttons">
           <div class="inline-block">

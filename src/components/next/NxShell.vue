@@ -286,12 +286,16 @@ watch(railOpen, (open) => {
   if (!open) resetRailDrag();
 });
 
-// ── phone rail: flick it away ────────────────────────────────
-// Tapping the scrim closes the drawer, but the familiar phone gesture is to grab
-// the panel and pull it left. The rail follows the finger while the scrim fades
-// with it; letting go either snaps back or finishes the slide, depending on how
-// far (or how fast) the panel travelled. A mostly vertical gesture is left to
-// the browser so the rail can still be scrolled.
+// ── phone rail: swipe it open or closed ──────────────────────
+// A left swipe on the open panel (or its scrim) pulls it away. A right swipe on
+// the page pulls it in; the browser's left-edge history gesture keeps its own
+// narrow start zone. The rail follows the finger and the scrim fades with it;
+// release either snaps back or completes the slide. Vertical intent is left to
+// the browser so the page and rail can still scroll.
+const RAIL_OPEN_EDGE_GUARD = 32;
+// Links and buttons can be swipe origins too; the capture-phase handler below
+// swallows their click only after a horizontal drag has actually begun.
+const RAIL_OPEN_IGNORE_SELECTOR = "input:not([type='search']), textarea, select, [contenteditable='true'], .nx-gallery, .nx-entry-media";
 const railRef = ref(null);
 const railDragX = ref(0);
 const railDragging = ref(false);
@@ -320,11 +324,27 @@ function resetRailDrag() {
   railDragX.value = 0;
 }
 
+function canStartRailOpen(event) {
+  if (event.clientX <= RAIL_OPEN_EDGE_GUARD) return false;
+  const target = event.target;
+  if (!target || !target.closest || target.closest(RAIL_OPEN_IGNORE_SELECTOR)) return false;
+
+  // A documentation table can have its own horizontal scroll. Let that gesture
+  // reach the scroller rather than turning it into a navigation gesture.
+  for (let node = target; node && node !== rootRef.value; node = node.parentElement) {
+    if (node.scrollWidth <= node.clientWidth + 1) continue;
+    const overflowX = window.getComputedStyle(node).overflowX;
+    if (overflowX === "auto" || overflowX === "scroll") return false;
+  }
+  return true;
+}
+
 function onRailPointerDown(event) {
   if (!isNarrow.value || !railOpen.value) return;
   if (!event.isPrimary) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   railDrag = {
+    direction: "close",
     id: event.pointerId,
     startX: event.clientX,
     startY: event.clientY,
@@ -336,30 +356,80 @@ function onRailPointerDown(event) {
   };
 }
 
+function onMainPointerDown(event) {
+  if (!isNarrow.value || railOpen.value || railDrag) return;
+  // The filter drawer owns the interaction while it is open; its scrim and pane
+  // live inside the main area, so a right swipe there must not open the rail.
+  if (document.querySelector(".nx-filter-scrim")) return;
+  // Keep a focused search field in text-entry mode: horizontal gestures there
+  // should not pull the navigation over the keyboard or interrupt editing.
+  const activeElement = document.activeElement;
+  if (activeElement && activeElement.matches(".nx-topbar input[type='search']")) return;
+  if (!event.isPrimary) return;
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  if (openMenu.value || settingsOpen.value || docOpen.value || showChangelog.value) return;
+  if (!canStartRailOpen(event)) return;
+  const width = railRef.value ? railRef.value.getBoundingClientRect().width : 0;
+  if (!width) return;
+  railDrag = {
+    direction: "open",
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    lastX: event.clientX,
+    lastAt: event.timeStamp,
+    velocity: 0,
+    width,
+    active: false
+  };
+}
+
 function onRailPointerMove(event) {
   const drag = railDrag;
   if (!drag || event.pointerId !== drag.id) return;
+  if (!isNarrow.value) {
+    resetRailDrag();
+    return;
+  }
   const dx = event.clientX - drag.startX;
   const dy = event.clientY - drag.startY;
+  const opening = drag.direction === "open";
   if (!drag.active) {
-    // Vertical intent: hand the gesture back to the browser (the rail scrolls).
+    // Vertical intent: hand the gesture back to the browser (page or rail scroll).
     if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
       resetRailDrag();
       return;
     }
-    if (dx > -6) return;
+    if (opening ? (dx < 10 || dx <= Math.abs(dy)) : dx > -6) return;
     drag.active = true;
-    railWidth.value = drag.width || 1;
-    railDragging.value = true;
+    railWidth.value = drag.width;
+    if (opening) {
+      // Begin exactly off-canvas, then let the drawer and scrim follow the finger.
+      railDragX.value = -drag.width;
+      railDragging.value = true;
+      railOpen.value = true;
+    } else {
+      railDragging.value = true;
+    }
   }
-  // The drawer only ever moves left from its resting position: dragging back
-  // past the start (or beyond the panel's own width) is clamped.
-  railDragX.value = Math.max(-drag.width, Math.min(0, dx));
+  // Opening moves from -width toward zero; closing moves from zero toward
+  // -width. Clamp both at their resting positions so neither gesture can drag
+  // the panel past either end.
+  railDragX.value = Math.max(-drag.width, Math.min(0, opening ? -drag.width + dx : dx));
   const elapsed = event.timeStamp - drag.lastAt;
   if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed;
   drag.lastX = event.clientX;
   drag.lastAt = event.timeStamp;
   if (event.cancelable) event.preventDefault();
+}
+
+function shouldCompleteRailDrag(drag, offset) {
+  const opening = drag.direction === "open";
+  const distance = opening ? offset + drag.width : -offset;
+  // A quick flick completes the gesture even when it has not travelled far; a
+  // slow drag has to cross a quarter of the panel's width.
+  const flicked = (opening ? drag.velocity > 0.5 : drag.velocity < -0.5) && distance > 24;
+  return flicked || distance > drag.width / 4;
 }
 
 function endRailDrag(event) {
@@ -370,15 +440,31 @@ function endRailDrag(event) {
   resetRailDrag();
   if (!dragged) return;
   railClickBlockedUntil = performance.now() + 350;
-  // A quick flick dismisses the drawer even when it has not travelled far; a
-  // slow drag has to pass a quarter of the panel's width.
-  const flicked = drag.velocity < -0.5 && offset < -24;
-  if (flicked || offset < -drag.width / 4) railOpen.value = false;
+  const completed = shouldCompleteRailDrag(drag, offset);
+  if (drag.direction === "open") railOpen.value = completed;
+  else if (completed) railOpen.value = false;
 }
 
-function onRailPointerCancel() {
-  if (railDrag && railDrag.active) railClickBlockedUntil = performance.now() + 350;
+function onRailPointerCancel(event) {
+  const drag = railDrag;
+  if (!drag || (event && event.pointerId !== drag.id)) return;
+  const offset = railDragX.value;
   resetRailDrag();
+  if (!drag.active) return;
+  railClickBlockedUntil = performance.now() + 350;
+  // If the browser interrupts an opening gesture after its commit threshold,
+  // honour the distance already travelled; a cancelled close still snaps back.
+  if (drag.direction === "open") railOpen.value = shouldCompleteRailDrag(drag, offset);
+}
+
+// Rows and cards are clickable role=button containers. A swipe that began on
+// one must consume the click in the capture phase, before its own @click opens
+// the detail drawer; the document bubble handler is too late for that.
+function onMainClickCapture(event) {
+  if (performance.now() >= railClickBlockedUntil) return;
+  railClickBlockedUntil = 0;
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 function toggleMenu(name) {
@@ -652,8 +738,8 @@ watch(showChangelog, (open) => {
       />
     </Transition>
 
-    <!-- left navigation rail; on narrow screens it collapses behind the
-         topbar's menu button and can be flicked left to dismiss it -->
+    <!-- left navigation rail; on narrow screens it opens from the topbar button
+         or a right swipe on the page, and can be flicked left to dismiss it -->
     <aside
       ref="railRef"
       class="nx-rail"
@@ -821,7 +907,11 @@ watch(showChangelog, (open) => {
       </Transition>
     </Teleport>
 
-    <div class="nx-main">
+    <div
+      class="nx-main"
+      @pointerdown="onMainPointerDown"
+      @click.capture="onMainClickCapture"
+    >
       <!-- topbar: page title | two searches | actions -->
       <header
         ref="topbarRef"

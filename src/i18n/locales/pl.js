@@ -395,6 +395,7 @@ export default {
       mfGamesLoading: "Wczytywanie katalogu…",
       mwLevelsListOptions: "Opcje listy",
       mwLevelsOnlyWithImage: "Tylko pozycje z obrazkami",
+      onlyMultiImage: "Tylko pozycje z wieloma obrazkami",
       mwLevelsLoading: "Wczytywanie katalogu poziomów…",
       mwrListOptions: "Opcje listy",
       mwrOnlyWithImage: "Tylko pozycje z obrazkami",

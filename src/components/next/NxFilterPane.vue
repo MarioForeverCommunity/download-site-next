@@ -8,7 +8,7 @@
 // Facets are multi-select (values inside one facet are OR-ed) because narrowing
 // a large catalog is rarely a single choice. Tags stay tri-state because
 // "has any of" / "has all of" / "excludes" are genuinely different questions.
-import { computed, ref } from "vue";
+import { computed, ref, onMounted, onBeforeUnmount, watch } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { useI18n } from "../../i18n/index.js";
 
@@ -45,7 +45,141 @@ const props = defineProps({
   }
 });
 
+const emit = defineEmits(["close"]);
 const { t } = useI18n(() => props.locale);
+
+const paneRef = ref(null);
+const filterDragX = ref(0);
+const filterDragging = ref(false);
+let filterDrag = null;
+let clickBlockedUntil = 0;
+let clickBlockTimer = null;
+
+const filterDragStyle = computed(() => (filterDragging.value
+  ? { transform: `translateX(${filterDragX.value}px)` }
+  : undefined));
+
+function resetFilterDrag() {
+  filterDrag = null;
+  filterDragX.value = 0;
+  filterDragging.value = false;
+}
+
+function startFilterDrag(event, captureElement, fromOutside = false) {
+  if (!props.open || !window.matchMedia("(max-width: 860px)").matches) return;
+  if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+  const target = event.target;
+  if (!fromOutside && target && target.closest && target.closest("input, textarea, select, [contenteditable='true']")) return;
+  const element = paneRef.value;
+  if (!element) return;
+  filterDrag = {
+    id: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    width: element.getBoundingClientRect().width,
+    element,
+    captureElement: captureElement || element,
+    active: false,
+    captured: false
+  };
+}
+
+function onPointerDown(event) {
+  startFilterDrag(event, event.currentTarget);
+}
+
+function startExternalDrag(event) {
+  startFilterDrag(event, event.currentTarget, true);
+}
+
+function onPointerMove(event) {
+  const drag = filterDrag;
+  if (!drag || event.pointerId !== drag.id) return;
+  const dx = event.clientX - drag.startX;
+  const dy = event.clientY - drag.startY;
+  if (!drag.active) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+      resetFilterDrag();
+      return;
+    }
+    if (dx < 8 || dx <= Math.abs(dy)) return;
+    drag.active = true;
+    filterDragging.value = true;
+  }
+  filterDragX.value = Math.max(0, Math.min(drag.width, dx));
+  if (!drag.captured && drag.captureElement.setPointerCapture) {
+    try {
+      drag.captureElement.setPointerCapture(event.pointerId);
+      drag.captured = true;
+    } catch {
+      // The document listeners remain a fallback if capture is unavailable.
+    }
+  }
+  if (event.cancelable) event.preventDefault();
+}
+
+function shouldCloseFilter(drag, offset) {
+  return offset > drag.width / 4;
+}
+
+function blockGestureClick() {
+  clickBlockedUntil = performance.now() + 350;
+  if (clickBlockTimer) clearTimeout(clickBlockTimer);
+  clickBlockTimer = setTimeout(() => {
+    clickBlockedUntil = 0;
+    clickBlockTimer = null;
+  }, 350);
+}
+
+function onPointerUp(event) {
+  const drag = filterDrag;
+  if (!drag || event.pointerId !== drag.id) return;
+  const active = drag.active;
+  const offset = filterDragX.value;
+  resetFilterDrag();
+  if (!active) return;
+  blockGestureClick();
+  if (shouldCloseFilter(drag, offset)) emit("close");
+}
+
+function onPointerCancel(event) {
+  const drag = filterDrag;
+  if (!drag || event.pointerId !== drag.id) return;
+  const offset = filterDragX.value;
+  resetFilterDrag();
+  if (!drag.active) return;
+  blockGestureClick();
+  if (shouldCloseFilter(drag, offset)) emit("close");
+}
+
+function onDocumentClickCapture(event) {
+  if (performance.now() >= clickBlockedUntil) return;
+  clickBlockedUntil = 0;
+  if (clickBlockTimer) clearTimeout(clickBlockTimer);
+  clickBlockTimer = null;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+watch(() => props.open, (open) => {
+  if (!open) resetFilterDrag();
+});
+
+onMounted(() => {
+  document.addEventListener("click", onDocumentClickCapture, true);
+  document.addEventListener("pointermove", onPointerMove);
+  document.addEventListener("pointerup", onPointerUp);
+  document.addEventListener("pointercancel", onPointerCancel);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("click", onDocumentClickCapture, true);
+  document.removeEventListener("pointermove", onPointerMove);
+  document.removeEventListener("pointerup", onPointerUp);
+  document.removeEventListener("pointercancel", onPointerCancel);
+  if (clickBlockTimer) clearTimeout(clickBlockTimer);
+});
+
+defineExpose({ startExternalDrag });
 
 const text = computed(() => ({
   tags: t("filter.tags"),
@@ -146,9 +280,12 @@ function selectSingle(facet, value) {
 
 <template>
   <aside
+    ref="paneRef"
     class="nx-pane"
-    :class="{ 'is-open': open }"
+    :class="{ 'is-open': open, 'is-dragging': filterDragging }"
+    :style="filterDragStyle"
     :aria-label="text.title"
+    @pointerdown="onPointerDown"
   >
     <!-- single-choice facets: region, platform/engine, classification.
          `as: "chips"` renders a compact pill list instead of a checkbox column —

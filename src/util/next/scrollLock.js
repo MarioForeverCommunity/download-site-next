@@ -13,13 +13,13 @@
 // offset whenever an overlay opened. Scrolling is blocked with listeners
 // instead, which leave the scroller intact.
 //
-// The browser's own pull-to-refresh is the one gesture that is let through: it
-// lives at the top of the document scroller, so the page cannot move for it, and
-// swallowing it left phones without a refresh gesture whenever an overlay was
-// open.
+// The browser's own pull-to-refresh is the one gesture that is let through, but
+// it only exists while the *document* scroller sits at its top. See
+// resetHiddenScroll() for how a full-window overlay makes that true again.
 let lockCount = 0;
 let savedScrollY = 0;
 let savedPaddingRight = "";
+let hiddenScrollTimer = null;
 
 // The scrollable element an event should scroll, if any. Overlays put their
 // scroll on an inner container (`.nx-drawer-body`), so matching only the overlay
@@ -57,6 +57,38 @@ function isRefreshPull(target) {
   if (lastTouchDelta > 0) return false;
   if ((window.scrollY || window.pageYOffset || 0) > 0) return false;
   return !canScrollFurther(scrollerFor(target), lastTouchDelta);
+}
+
+// Does an open overlay hide the page completely? Phones give the drawer the whole
+// window (`--nx-drawer-w: min(600px, 100vw)`); a wide window shows a 600px side
+// panel with the page still visible beside it.
+function overlayCoversWindow() {
+  const drawers = document.querySelectorAll(".nx-drawer");
+  for (const drawer of drawers) {
+    const rect = drawer.getBoundingClientRect();
+    if (rect.width >= window.innerWidth - 1 && rect.height >= window.innerHeight - 1) return true;
+  }
+  return false;
+}
+
+// How long the drawer's entrance takes (`nx-slide`: 0.2s). The page is put back
+// at its top only after that, so the move is never seen through the fading-in
+// panel.
+const DRAWER_ENTER_MS = 240;
+
+// Bring the hidden document back to its top.
+//
+// The browser's pull-to-refresh only fires while the document scroller is at its
+// own top, so a record opened from halfway down a page had no refresh gesture at
+// all — entry cards in the documentation are always far down, which made this the
+// normal case rather than an edge one. When the overlay covers the window the page
+// behind cannot be seen, so it can be scrolled back to the top for the rest of the
+// session and `removeLock()` returns to the reading position on close.
+function resetHiddenScroll() {
+  hiddenScrollTimer = null;
+  if (!overlayCoversWindow()) return;
+  if ((window.scrollY || window.pageYOffset || 0) <= 0) return;
+  window.scrollTo(0, 0);
 }
 
 function blockTouchMove(event) {
@@ -118,6 +150,10 @@ function applyLock() {
   window.addEventListener("touchstart", onTouchStart, { passive: true });
   window.addEventListener("touchmove", onTouchMove, { passive: false });
   window.addEventListener("keydown", blockKeys, { capture: true });
+
+  // Sleep the hidden page at its top once the drawer has arrived, so the refresh
+  // gesture exists from the first pull (see resetHiddenScroll).
+  hiddenScrollTimer = setTimeout(resetHiddenScroll, DRAWER_ENTER_MS);
 }
 
 function removeLock() {
@@ -129,10 +165,15 @@ function removeLock() {
   window.removeEventListener("touchstart", onTouchStart);
   window.removeEventListener("touchmove", onTouchMove);
   window.removeEventListener("keydown", blockKeys, { capture: true });
+  if (hiddenScrollTimer) {
+    clearTimeout(hiddenScrollTimer);
+    hiddenScrollTimer = null;
+  }
   lastTouchY = null;
   lastTouchDelta = 0;
-  // The lock never moved the page, so the reading position is untouched; this
-  // is only a safety net for engines that scrolled anyway.
+  // The page may have been sent to its top behind a full-window drawer, so the
+  // reading position has to be handed back. This runs while the panel is still
+  // covering the window during its exit, which keeps the jump out of sight.
   if (Math.abs((window.scrollY || 0) - savedScrollY) > 1) {
     window.scrollTo(0, savedScrollY);
   }

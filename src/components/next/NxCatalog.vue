@@ -322,6 +322,11 @@ const allPills = computed(() => [...searchPills.value, ...props.catalog.activeFa
 // above the results: a full-width column of facets pushed the catalog itself
 // below the fold. The toggle lives in the results bar and is phone-only.
 const filtersOpen = ref(false);
+const filterPaneRef = ref(null);
+
+function onFilterScrimPointerDown(event) {
+  filterPaneRef.value?.startExternalDrag(event);
+}
 
 function toggleFilters() {
   filtersOpen.value = !filtersOpen.value;
@@ -517,15 +522,18 @@ defineExpose({ randomRecord, open });
         type="button"
         class="nx-scrim nx-filter-scrim"
         :aria-label="text.close"
+        @pointerdown="onFilterScrimPointerDown"
         @click="closeFilters()"
       />
       <NxFilterPane
+        ref="filterPaneRef"
         :open="filtersOpen"
         :catalog="catalog"
         :facets="facets"
         :locale="locale"
         :show-tags="showTags"
         :show-date="showDate"
+        @close="closeFilters"
       >
         <template #extras>
           <slot name="pane-extras" />

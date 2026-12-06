@@ -83,6 +83,12 @@ let wheelZoom = null;
 const pointers = new Map();
 let pinch = null;
 let zoomDrag = null;
+// Swipe-to-dismiss: a fitted picture cannot be panned, so on a phone a vertical
+// drag moves it away instead and lets go of the lightbox. `dismissOffset` is the
+// distance it has followed the finger.
+const dismissOffset = ref(0);
+let dismissDrag = null;
+let dismissFrame = 0;
 let suppressZoom = false;
 let lastPointerType = "";
 // Timestamp and position of the previous touch tap, for double-tap zooming.
@@ -413,6 +419,32 @@ function settlePan(targetX, targetY) {
   settleFrame = requestAnimationFrame(step);
 }
 
+// Swipe-to-dismiss: how far the picture has to travel before letting go closes
+// the lightbox, and the short slide that finishes (or undoes) the gesture.
+const DISMISS_LIMIT = 120;
+
+function dismissThreshold() {
+  return Math.min(DISMISS_LIMIT, window.innerHeight * 0.16);
+}
+
+function animateDismiss(targetY, onDone) {
+  if (dismissFrame) cancelAnimationFrame(dismissFrame);
+  const start = dismissOffset.value;
+  const started = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - started) / ZOOM_MS);
+    const eased = 1 - Math.pow(1 - t, 3);
+    dismissOffset.value = start + (targetY - start) * eased;
+    if (t < 1) {
+      dismissFrame = requestAnimationFrame(step);
+      return;
+    }
+    dismissFrame = 0;
+    if (onDone) onDone();
+  };
+  dismissFrame = requestAnimationFrame(step);
+}
+
 function resetZoom() {
   zoomed.value = false;
   zoomedWidth.value = 0;
@@ -424,6 +456,12 @@ function resetZoom() {
   zoomLock = false;
   zoomDrag = null;
   pinch = null;
+  dismissDrag = null;
+  dismissOffset.value = 0;
+  if (dismissFrame) {
+    cancelAnimationFrame(dismissFrame);
+    dismissFrame = 0;
+  }
   pointers.clear();
   lastTap = null;
   cancelSettle();
@@ -670,6 +708,12 @@ function onZoomPointerDown(event) {
     startPinch();
     return;
   }
+  // A picture that cannot be panned is dismissed instead: a phone drag moves it
+  // with the finger and, past the threshold, out of the lightbox.
+  if (pointers.size === 1 && event.pointerType !== "mouse" && !pannable.value) {
+    dismissDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    return;
+  }
   // A picture that still fits the window whole is frozen in the middle, so a
   // drag would move nothing — leave the click to the zoom instead.
   if (pointers.size !== 1 || !zoomed.value || !pannable.value) return;
@@ -707,6 +751,9 @@ function startPinch() {
   }
   const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
   zoomDrag = null;
+  // A second finger takes over from the dismiss swipe.
+  dismissDrag = null;
+  dismissOffset.value = 0;
   suppressZoom = true;
   // A picture the wheel has already scaled keeps that scale as the gesture's
   // starting point, so the fingers take over from what is on screen.
@@ -779,6 +826,23 @@ function onZoomPointerMove(event) {
     pinch.mid = mid;
     return;
   }
+  if (dismissDrag) {
+    if (dismissDrag.id !== event.pointerId) return;
+    const dx = event.clientX - dismissDrag.x;
+    const dy = event.clientY - dismissDrag.y;
+    if (!dismissDrag.moved) {
+      // Wait until the gesture has a direction: a sideways drag is not a dismiss,
+      // and a few pixels of jitter is still a tap.
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        dismissDrag = null;
+        return;
+      }
+      dismissDrag.moved = true;
+    }
+    dismissOffset.value = dy;
+    return;
+  }
   const drag = zoomDrag;
   if (!drag || drag.id !== event.pointerId) return;
   const dx = event.clientX - drag.x;
@@ -796,6 +860,22 @@ function onZoomPointerMove(event) {
 function onZoomPointerUp(event) {
   pointers.delete(event.pointerId);
   if (pinch && pointers.size < 2) endPinch();
+  if (dismissDrag && dismissDrag.id === event.pointerId) {
+    const moved = dismissDrag.moved;
+    dismissDrag = null;
+    if (moved) {
+      // Swallow the click that ends a drag, like the pan gesture does.
+      suppressZoom = true;
+      setTimeout(() => { suppressZoom = false; }, 150);
+      if (Math.abs(dismissOffset.value) >= dismissThreshold()) {
+        // Past the threshold: carry the picture off-screen, then close.
+        const away = dismissOffset.value > 0 ? window.innerHeight : -window.innerHeight;
+        animateDismiss(away, closeLightbox);
+      } else {
+        animateDismiss(0);
+      }
+    }
+  }
   const drag = zoomDrag;
   if (drag && drag.id === event.pointerId) {
     zoomDrag = null;
@@ -961,10 +1041,21 @@ function onLightboxWheel(event) {
 }
 
 const lightboxStyle = computed(() => {
-  if (!zoomed.value) return null;
+  // A dismiss swipe moves a fitted picture on its own, without a zoom transform.
+  const offset = dismissOffset.value;
+  if (!zoomed.value) {
+    if (!offset) return null;
+    return {
+      transform: `translateY(${offset}px)`,
+      // Fading as it leaves reads as "putting the picture away" rather than as a
+      // broken layout.
+      opacity: String(Math.max(0.2, 1 - Math.abs(offset) / (window.innerHeight * 0.6))),
+    };
+  }
+  const y = panY.value + offset;
   const transform = pinchScale.value === 1
-    ? `translate(${panX.value}px, ${panY.value}px)`
-    : `translate(${panX.value}px, ${panY.value}px) scale(${pinchScale.value})`;
+    ? `translate(${panX.value}px, ${y}px)`
+    : `translate(${panX.value}px, ${y}px) scale(${pinchScale.value})`;
   return { width: `${zoomedWidth.value}px`, transform };
 });
 
@@ -1599,6 +1690,12 @@ function isTypingTarget(target) {
   return !!(target && target.closest && target.closest("input, textarea, select, [contenteditable='true']"));
 }
 
+// Holding an arrow key pages at a readable pace. Key auto-repeat fires dozens of
+// times a second, which turned a held arrow into a blur of screenshots; one step
+// every 150 ms is faster than anyone reads and still feels responsive.
+const KEY_REPEAT_MS = 150;
+let lastKeyStepAt = 0;
+
 function onKeydown(event) {
   if (event.key === "Escape") {
     if (lightbox.value) {
@@ -1615,6 +1712,9 @@ function onKeydown(event) {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (isTypingTarget(event.target)) return;
+  const now = performance.now();
+  if (event.repeat && now - lastKeyStepAt < KEY_REPEAT_MS) return;
+  lastKeyStepAt = now;
   pageLightbox(event.key === "ArrowRight" ? 1 : -1);
   // The scroll lock's key set only covers the vertical keys, so the sideways
   // default (horizontal scrolling of whatever is behind) is cancelled here.

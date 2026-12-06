@@ -88,6 +88,10 @@ export function useCatalog({
   // ISO dates (inclusive). Only one mode is ever active.
   // When on, only records that actually have images are listed.
   const onlyWithImage = ref(false);
+  // When on, only records with more than one picture are listed. The logo banner
+  // does not count: the records keep it out of `images` / `galleryImages`
+  // already, and it is filtered out here as well in case one slips in.
+  const onlyMultiImage = ref(false);
   const dateMode = ref("year");
   const filterYears = ref([]);
   const rangeFrom = ref("");
@@ -301,6 +305,18 @@ export function useCatalog({
     return Array.isArray(record.images) && record.images.some(Boolean);
   }
 
+  // More than one screenshot. `galleryImages` is the work's full set (every
+  // version's title screen plus the showcases) and is preferred over `images`,
+  // which a multi-version record keeps for the selected build only.
+  function hasMultipleImages(record) {
+    if (!record) return false;
+    const list = Array.isArray(record.galleryImages) && record.galleryImages.length
+      ? record.galleryImages
+      : (Array.isArray(record.images) ? record.images : []);
+    const logo = record.logoImage || null;
+    return list.filter((url) => url && url !== logo).length > 1;
+  }
+
   const filtered = computed(() => {
     const titleNeedle = query.value.trim();
     const authorNeedle = authorQuery.value.trim();
@@ -319,6 +335,7 @@ export function useCatalog({
         if (!values.some((value) => facet.test(record, value))) return false;
       }
       if (onlyWithImage.value && !hasImage(record)) return false;
+      if (onlyMultiImage.value && !hasMultipleImages(record)) return false;
       if (resolveTags() && !matchesTags(record.tags)) return false;
       if (!matchesDate(record)) return false;
       return true;
@@ -436,6 +453,7 @@ export function useCatalog({
   const isFiltered = computed(() => !!query.value.trim()
     || !!authorQuery.value.trim()
     || onlyWithImage.value
+    || onlyMultiImage.value
     || activeFacets.value.length > 0
     || hasDateFilter.value);
 
@@ -523,6 +541,7 @@ export function useCatalog({
     clearFacets,
     // date
     onlyWithImage,
+    onlyMultiImage,
     dateFilter,
     dateMode,
     filterYears,

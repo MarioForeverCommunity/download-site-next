@@ -400,6 +400,7 @@ export default {
       mfGamesLoading: "正在载入作品目录…",
       mwLevelsListOptions: "列表选项",
       mwLevelsOnlyWithImage: "仅显示有图片的作品",
+      onlyMultiImage: "仅显示有多张图片的作品",
       mwLevelsLoading: "正在载入关卡目录…",
       mwrListOptions: "列表选项",
       mwrOnlyWithImage: "仅显示有图片的作品",

@@ -8,58 +8,58 @@ export const changelog = [
     version: "3.0.0-rc.6",
     date: "2026-12-06",
     features: [
-      "新版详情抽屉支持显示作品 logo：作品图片目录中如有 `logo.*`（如 `logo.webp`），「简介」标题下方居中展示该 logo；logo 是作品标志而非截图，不再与标题图、showcase 截图混在同一个轮播里（没有标题截图的作品此前会把 logo 当作首张截图）",
-      "新版 MWR 作品目录的筛选栏新增「发布来源」：按发布页所在站点（`MW Database`、`YouTube` 等）筛选，只列出目录中实际用到的站点，并单列「无发布页」分组",
-      "新版 MW 关卡目录新增 `Type` 关卡类型字段（mfl / smwl / mfs / smws / smwp），并支持筛选",
-      "全局设置新增「图集自动播放」：可选关闭、3 秒、5 秒、8 秒（默认 3 秒），决定多图作品截图轮播的自动切换间隔",
-      "新版详情抽屉的截图灯箱可左右翻页，支持键盘左右方向键翻页，并与抽屉内的截图轮播双向同步；支持放大查看：点击图片或滚轮滚动按指针位置放大（带放大/缩小动画），放大后可用鼠标或手指拖动查看局部，手机支持双指缩放与双击放大/还原；平移到边缘时图片边框会贴着屏幕边（最多保留 64px 内距），整张图能完整显示时则自动居中并锁定位置；鼠标指针随状态在放大镜＋与放大镜－之间变化，缩小会平滑滑回中央而不瞬移，灯箱打开期间轮播的自动播放暂停",
-      "新版 MF、MW、MWR 与创作资源的详情抽屉新增「发布来源」：列出作品发布页所在的站点；多版本作品汇总所有版本的来源（从新到旧、去重），勾选「每个版本单独列出」后只显示该版本的来源，站点无法识别时直接显示其域名"
+      "新版详情抽屉会展示作品 logo：作品图片目录中有 logo 时，它作为标志单独居中显示在简介上方",
+      "「发布来源」贯穿目录与详情：新版 MF、MW、MWR 作品目录可按发布页所在站点筛选，只列出目录中实际用到的站点，并单列「无发布页」；详情抽屉会列出该作品发布页所属的站点，多版本作品汇总全部来源并去重，单独列出某个版本时只显示它的来源，站点无法识别时直接显示域名",
+      "新版 MW 关卡目录新增关卡类型（mfl / smwl / mfs / smws / smwp），可筛选，并在列表「类型」列、卡片与详情中显示",
+      "全局设置新增「图集自动播放」：可选关闭、3 秒、5 秒或 8 秒，统一决定图片轮播的切换间隔",
+      "图片灯箱可完整浏览图集：左右箭头与键盘方向键翻页，并与抽屉内的轮播保持同步；鼠标滚轮和点击都能以指针位置为中心放大，放大后可拖动查看局部，手机支持双指缩放与双击放大/还原，整图状态下还可单指上下滑动把图片推走以关闭灯箱；平移到边缘时图片边框留在屏幕内（最多 64px 内距），整张图放得下时自动居中并锁定，缩小与归位均平滑过渡，灯箱打开期间轮播暂停",
+      "新版 MF 作品、MW 关卡与 MWR 作品目录，以及旧版 MF 作品页新增「仅显示有多张图片的作品」：列出除 logo 外拥有两张以上图片的作品",
+      "旧版作品详情的图片预览支持键盘左右方向键切换，并首尾循环（最后一张继续往后回到第一张）",
+      "手机上的抽屉手势更顺手：左导航可从页面右滑打开、在导航栏或遮罩上左滑收起；筛选抽屉可从抽屉内或外部右滑收起，滑动不足时回弹；搜索输入、图库与横向可滚动区域不会被误当作打开手势"
     ],
     features_en: [
-      "The detail drawer now shows a game's logo: when its image folder ships a `logo.*` banner (e.g. `logo.webp`), it is displayed centred under the Description heading. The logo is artwork rather than a screenshot, so it no longer shares the slider with the title screen and showcase shots (works without a title screenshot used to show it as the first slide)",
-      "The redesigned MWR catalog gains a Release source filter: it narrows the list by the site hosting each source (`MW Database`, `YouTube`, …), lists only the sites the catalog actually uses, and keeps a separate \"No source\" bucket",
-      "The redesigned MW catalog gains a `Type` field (mfl / smwl / mfs / smws / smwp) and a five-option, list-style type filter",
-      "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s (3 s by default)",
-      "The screenshot lightbox in the redesigned detail drawer pages left and right and stays in step with the carousel above it in both directions. Its picture can be zoomed as well — click or mouse wheel zooms toward the spot with an animated transition, the enlarged shot can be dragged with the mouse or a finger, and phones pinch or double-tap to zoom. Panning stops at the picture's own borders: an edge that reaches the screen stays flush with it (up to a 64 px inset), and a shot that fits the window whole is centred and held in place. The cursor follows the state as a zoom-in / zoom-out magnifier, shrinking glides back to the centre instead of jumping, and the carousel's autoplay pauses while the lightbox is open",
-      "The MF, MW, MWR and asset drawers gain a Release source row naming the sites that host each release post; a multi-version work collects every version's source (newest to oldest, de-duplicated), a version listed on its own shows only that build's source, and an unrecognised site falls back to its bare domain"
+      "The detail drawer now shows a game's logo: when its image folder ships one, the logo is displayed centred above the description as artwork of its own",
+      "Release source now runs through both the catalogs and the drawer: the redesigned MF, MW and MWR catalogs can be narrowed by the site hosting each release post, listing only the sites actually in use with a separate No source bucket, while the drawer names the sites a work was released on — every version's source for a multi-version work (de-duplicated), only that build's source when versions are listed separately, and the bare domain when a site is unknown",
+      "The redesigned MW catalog gains a level type (mfl / smwl / mfs / smws / smwp) with a filter, shown in the Type column, on cards and in the drawer",
+      "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s — applied to every carousel",
+      "The image lightbox browses the whole set: arrows and the left/right arrow keys page through it and stay in step with the carousel above. The mouse wheel and a click both zoom around the pointer, the enlarged shot drags to reveal the rest, phones pinch or double-tap, and a whole picture can be pushed away with one finger to close the lightbox. Panning keeps the picture's edge on screen (up to a 64 px inset), a shot that fits is centred and held, shrinking and settling glide instead of jumping, and the carousel pauses while the lightbox is open",
+      "The redesigned MF, MW and MWR catalogs and the legacy MF page gain a \"entries with multiple images\" switch, listing entries that have more than one picture besides their logo",
+      "The legacy fullscreen modal image preview pages with the left and right arrow keys and wraps around, so the last picture leads back to the first",
+      "Drawer gestures on phones are handier: the left rail opens with a right swipe on the page and closes with a left swipe on the rail or scrim, and the filter drawer closes with a right swipe from inside or outside it, snapping back when the swipe is too short; search fields, galleries and horizontally scrollable areas are never mistaken for an opening gesture"
     ],
     improvements: [
-      "新版目录列表的下载按钮改为按需打开详情：当条目实际对应多个资源站文件（如分卷压缩包）或还附带数据包时，点击不再跳到其中某一个文件，而是打开详情抽屉，可在「版本与下载」中逐个选择；只有一个文件的条目仍直接打开资源站链接",
-      "优化搜索：标题与作者搜索优先给出关键词的直接匹配（忽略标点、空格与大小写），仅当没有直接匹配结果时才回退到模糊匹配（容许少量错字），常见关键词的搜索结果因此更精确；文件名搜索仍为精确匹配",
-      "新版 MF 作品、MW 关卡与 MWR 作品目录的「发布来源」筛选补充「无发布页」分组：此前没有发布页的条目不会出现在任何站点选项里，只能清空筛选才能看到；MW Database 的发布页现在也能识别站点名，详情抽屉的发布页按钮会标出它",
-      "新版 MF 作品详情抽屉的日期信息更完整：未勾选「每个版本单独列出」时，多版本作品在「更新日期」下方新增「最初发布于」（所有版本中最早的日期，与更新日期相同时不重复显示）；只有一个版本的作品把「更新日期」改为「发布日期」。勾选后仍是每个版本各自的「发布日期」，不显示「最初发布于」",
-      "新版 MF、MW、MWR 与创作资源的详情抽屉在日期后附上自然语言的时间推算（如「2025-09-28（1 年 2 个月前）」），一眼可见作品距今多久",
-      "MF 作品目录新增自动标签「不活跃」与「Demo」：最后更新（所有版本中最新日期）距今超过 24 个月的作品标为「不活跃」；标题或最新版本（版本名、英文版本名、文件名）含 Demo / 试玩 / 预览 / Trial / Preview 字样的作品标为「Demo」，已手动指定该标签的不重复添加。两者都由前端按作品派生（展开所有版本时随作品而非版本），不写入 YAML、不进入 API，并参与标签筛选",
-      "新版目录「发布时间」的日期范围快捷项改为 30 天内、90 天内、近半年、近 1 年、近 2 年，按月回退并正确处理月末",
-      "新版 MWR 作品目录在列表的标签之前显示作品的关卡分类（关卡 / 场景 / 地图，可同时出现多个），与筛选栏的类型选项一致；卡片视图则在版本号右侧显示同一分类，不再占用日期行",
-      "新版 MW 关卡目录的卡片视图在版本号右侧显示关卡类型（mfl / smwl / mfs / smws / smwp），排在 BGM、自带 MW 等运行时标记之后，与列表行「类型」列的顺序一致",
-      "新版图集（详情抽屉、作品卡片与文档页）的左右箭头按钮略微加大，并按容器宽度分三档：手机保持原尺寸，窄桌面端居中，宽桌面端最大；灯箱内的箭头改为深色圆盘配浅色描边，在亮色截图上同样清晰",
-      "新版详情抽屉的下载区标题改为「下载（x 个版本）」，直接标出该作品的版本数量；MW 关卡与 MWR 作品仍只显示「下载」",
-      "英文与波兰语界面中，「平台」与「发布来源」标签随数量使用单复数：单条为 Platform / Release source，多条为 Platforms / Release sources；波兰语按 CLDR 的 one / few / many 分类取词"
+      "新版目录列表的下载按钮改为按需打开详情：条目对应多个资源站文件（如分卷压缩包）或还附带数据包时，点击打开详情抽屉逐个选择，只有一个文件时仍直接打开资源站链接",
+      "优化搜索：标题与作者搜索优先给出忽略标点、空格与大小写的直接匹配，没有结果时才回退到容许少量错字的模糊匹配；文件名仍按精确规则匹配",
+      "详情抽屉的日期信息更完整：多版本作品在「更新日期」下方补上「最初发布于」（与更新日期相同时不显示），单版本作品直接标为「发布日期」；每条日期后还附上自然语言的时间推算",
+      "MF 作品目录新增自动标签「不活跃」与「Demo」：两年以上没有更新的作品标为不活跃，标题或最新版本名含 Demo / 试玩 / 预览 / Trial / Preview 的标为 Demo；标签按作品派生，不写入数据，参与标签筛选",
+      "新版目录「发布时间」的快捷项改为 30 天内、90 天内、近半年、近 1 年与近 2 年，按月回退并正确处理月末",
+      "新版 MWR 作品目录在列表与卡片中显示关卡分类（关卡 / 场景 / 地图，可同时出现多个），与筛选栏的类型选项一致",
+      "新版图集的左右箭头按视口宽度分三档（手机、窄桌面、宽桌面）逐级加大；灯箱箭头改为深色圆盘配浅色描边，在亮色图片上同样清晰",
+      "新版详情抽屉的下载区标题改为「下载（x 个版本）」，直接标出作品的版本数量",
+      "英文与波兰语界面中的「平台」「发布来源」会随数量使用单复数"
     ],
     improvements_en: [
-      "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked from the versions & downloads section; entries with a single file still open the File Hub link directly",
-      "Search now prefers direct keyword matches (ignoring punctuation, spaces and case) and falls back to fuzzy typo-tolerant matching only when nothing matches directly, so common queries return precise results; file-name search stays exact",
-      "The Release source filter in the redesigned MF, MW and MWR catalogs gains a \"No source\" bucket: entries without a post used to match no site option at all, so they were only reachable by clearing the filter. MW Database release pages are now recognised as well, and the drawer's release-post button names that site",
-      "The redesigned MF detail drawer states dates more completely. With \"List each version separately\" unchecked, a multi-version work shows First released (the oldest version date) below Updated, and skips it when both dates are the same; a single-version work labels its only date as Released instead of Updated. With the option checked, every row keeps its own Released date and no First released line is added",
-      "The redesigned MF, MW, MWR and asset drawers now follow each date with its age in plain words (e.g. \"2025-09-28 (1 year 2 months ago)\"), so a work's recency is readable at a glance",
-      "The MF catalog now derives two more tags: Inactive for works whose newest build is more than 24 months old, and Demo for works whose title or newest build (version name, English version name, file name) reads Demo / Trial / Preview (a Demo tag already written by hand is not duplicated). Both are computed in the browser per work — expanding every version keeps them on the work, not on its builds — and neither the YAML nor the API is touched; they take part in the tag filter like the other tags",
-      "The redesigned catalogs' date-range shortcuts are now 30 days, 90 days, 6 months, 1 year and 2 years; month-based ranges step back by calendar months and handle month ends correctly",
-      "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) ahead of the tags in list rows, matching the type filter; card view places the same pills right of the version instead of on the date line",
-      "The redesigned MW catalog's card view now shows the level type (mfl / smwl / mfs / smws / smwp) right of the version, after the BGM and bundled-MW runtime badges, mirroring the order of the list's Type column",
-      "The carousel's previous/next buttons (detail drawer, entry cards and document pages) are slightly larger and follow the container width in three steps: the original size on phones, a middle size on narrow desktop windows and the largest on wide ones; the lightbox's arrows now sit on a dark disc with a light rim so they stay visible over bright screenshots",
-      "The download section of the redesigned detail drawer is now titled Downloads (N versions), so the number of builds is visible at a glance; MW levels and MWR works keep the plain Downloads heading",
-      "In English and Polish the Platform and Release source labels now agree with their value: singular for one entry (Platform / Release source) and plural for several (Platforms / Release sources), with Polish following its CLDR one / few / many categories"
+      "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
+      "Optimized search: title and author matches that ignore punctuation, spaces and case come first, and typo-tolerant fuzzy matching is only used when nothing matches directly; file names stay exact",
+      "Dates in the drawer are more complete: a multi-version work gains a First released line below Updated (hidden when both are the same), a single-version work labels its date Released, and every date is followed by its age in plain words",
+      "The MF catalog derives two more tags: Inactive for works without an update in over two years, and Demo for works whose title or newest build reads Demo / Trial / Preview. They are computed per work, not stored in the data, and take part in the tag filter like the others",
+      "The redesigned catalogs' date shortcuts are now 30 days, 90 days, 6 months, 1 year and 2 years, stepping back by calendar months and handling month ends correctly",
+      "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) in both list rows and cards, matching the type filter",
+      "The carousel arrows in the redesigned UI grow in three steps with the viewport — phones, narrow desktop windows and wide ones — and the lightbox arrows now sit on a dark disc with a light rim so they stay visible over bright images",
+      "The download section of the redesigned detail drawer is titled Downloads (N versions), so the number of builds is visible at a glance",
+      "In English and Polish the Platform and Release source labels now follow the count: singular for one entry and plural for several (Platforms / Release sources)"
     ],
     fixes: [
-      "新版详情抽屉的截图灯箱不再因点击图片本身而关闭（该点击改为放大/还原）：只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；详情抽屉中可点击的截图补上了手型指针",
-      "移动端灯箱的捏合缩放不再抖动、贴边时也不再晃动：手势进行期间不再按尺寸实时变化的边缘留白反复夹紧图片，位置调整统一改到松手后再缓动完成；缩到最小尺寸后继续双指捏合不会再拖动图片",
-      "面板或抽屉打开时，移动端的下拉刷新恢复可用：滚动锁定不再拦截页面顶部的下拽手势，也不再在根元素与抽屉容器上取消 overscroll，其余方向与滚动位置仍照旧锁定"
+      "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",
+      "移动端灯箱的捏合缩放不再抖动，贴边时也不再晃动：手势期间不再实时夹紧图片，位置调整统一在松手后平滑完成；缩到最小尺寸后继续双指捏合也不会再拖动图片",
+      "面板或抽屉打开时恢复移动端下拉刷新：抽屉内容在顶部即可刷出刷新，即使打开前页面已经向下滚动；页面本身仍保持不动，关闭抽屉后回到原来的阅读位置",
+      "深色模式下刷新或首次打开页面不再先闪一下白屏：页面底色与主题在样式加载前就已按保存的设置绘制好"
     ],
     fixes_en: [
-      "The screenshot lightbox in the redesigned detail drawer no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable screenshots in the drawer now show a pointer cursor",
-      "Pinch-zooming the lightbox on a phone no longer trembles, and a pinch against a locked edge no longer wobbles: the gesture stops re-applying the size-dependent edge allowance every frame, the placement is adjusted once the fingers lift, and a pinch at the smallest size no longer drags the picture at all",
-      "Pull-to-refresh works again while a panel or drawer is open: the scroll lock lets the downward pull at the very top of the page through and no longer cancels overscroll on the root element or the drawer, while every other direction and the page position stay locked"
+      "The lightbox no longer closes when the picture itself is clicked — that click now zooms — only the backdrop around it does, while Esc and the back button keep working; clickable images in the drawer show a pointer cursor",
+      "Pinch-zooming the lightbox on a phone no longer trembles, and a pinch against a locked edge no longer wobbles: the gesture no longer clamps the picture frame by frame and the placement is settled smoothly once the fingers lift; pinching at the smallest size no longer drags the picture at all",
+      "Pull-to-refresh works again while a panel or drawer is open: a pull at the top of the drawer content refreshes, even when the page was scrolled before it opened; the page itself stays still and the reading position returns when the drawer closes",
+      "Reloading in dark mode no longer flashes a white page first: the background and theme are painted from the saved setting before any stylesheet loads"
     ],
     misc: [
       "简体中文站点名改为「社区下载门户」，与其他语言统一"
@@ -80,32 +80,22 @@ export const changelog = [
       "The static JSON API gains an `mwr.json` endpoint"
     ],
     improvements: [
-      "新版手机端的左栏抽屉支持左滑收起：拖动时面板跟随手指移动、遮罩同步变淡，松手后按位移（超过面板宽度四分之一）或甩动速度决定收起还是回弹；垂直方向的滑动仍用于滚动抽屉，窄窗口下用鼠标拖拽同样有效",
+      "新版手机端的左栏抽屉支持左滑收起：拖动时面板跟随手指、遮罩同步变淡，松手后按位移或甩动速度决定收起还是回弹；垂直滑动仍用于滚动抽屉",
       "网盘与下载服务的识别补充 Box、Google Drive 与 Mail.ru Cloud，Yandex 同时识别 `disk.yandex.ru` / `disk.yandex.com`",
-      "新版 MW 关卡目录新增繁体中文、英文与波兰语说明和界面；旧版设计仍保持仅中文",
-      "MW 目录在侧栏与非简中语言页面标题中改称「MW 1.1 & SMWP 作品目录」，以免与新的 MWR 目录混淆",
-      "新版 MW 关卡目录在非简体中文界面将 MW 4.0 / MW 4.4 的筛选项、作品版本和运行要求统一显示为 MW 1.1；英文与波兰文的编辑器下载链接改用英文资源站地址，简体中文保持原样",
-      "新版 MW 关卡的繁体中文界面按 MF 目录相同范围转换作品名、作者名、版本显示、描述、视频标题与作品长描述",
-      "新版 MW 关卡目录在英文 / 波兰文界面改用压平的英文资源站路径，数据包按钮的「社区资源站」文案与链接也随界面语言切换；繁中仍用中文路径",
+      "新版 MW 关卡目录新增繁体中文、英文与波兰语：说明与界面全部按语言提供，繁中按 MF 目录的范围转换作品名、作者名、版本、描述与视频标题；非简体界面把 MW 4.0 / MW 4.4 统一显示为 MW 1.1、资源站改用压平的英文路径（含数据包按钮），简体中文保持原样。为免与新的 MWR 目录混淆，该目录在侧栏与页面标题中改称「MW 1.1 & SMWP 作品目录」",
       "左栏「Level Editors」改用立方体图标",
-      "新版 MW 与 MWR 目录的版本列统一加宽以容纳 `SMWP v1.8.0-beta.2`；MWR 列表 / 卡片显示 `MW Remake vx.x` / `MW Android` / `MCM`，详情「信息 → MW 版本」改为完整产品名 `Mario Worker Remake vx.x` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊不变",
-      "新版 MW 关卡目录的列表、卡片与详情「信息 → MW 版本」把 MW 前缀写成全称：简体中文的 `MW 4.0` / `MW 4.4` 写作 `Mario Worker 4.0` / `Mario Worker 4.4`（仍是两个独立版本，不合并），非简体中文的 `MW 1.1` 写作 `Mario Worker 1.1`；详情「运行环境」的编辑器版本同样使用全称，筛选胶囊仍显示原来的简短标签",
-      "mw-levels 顶栏标题在窄桌面端（861–1024px）的非简体界面也改用侧栏短标签，避免过长标题挤占顶栏；其它页面与简体中文不受影响",
-      "mw-levels 作者搜索支持 YAML 的 `author_alt` 英文作者名：新版通过作者搜索索引包含英文名，旧版在搜索里也显式匹配 `author_alt`，因此用中英文作者名都能检索到作品；新版 MF / MW 的合作作品把每个作者（中文与 `author_alt`）分别作为搜索项，可按其中任一作者检索；`author_alias`（资源站路径中的作者名）也作为额外的作者搜索项，不参与显示"
+      "MW 与 MWR 目录共用加宽的版本列，MW 关卡在列表、卡片与详情中把 MW 前缀写成全称（简体为 `Mario Worker 4.0` / `Mario Worker 4.4`，仍按两个版本列出；其它语言为 `Mario Worker 1.1`），MWR 则使用完整产品名（`Mario Worker Remake v3.0`、`Mario Worker Android`、`Mario Constructor Master`）；筛选胶囊仍保留简短标签",
+      "mw-levels 顶栏标题在窄桌面端（861–1024px）的非简体界面改用侧栏短标签，避免过长标题挤占顶栏",
+      "作者搜索支持 YAML 中的英文作者名：新版 MF / MW 目录把 `author`、`author_alt` 与资源站用的 `author_alias` 分别作为搜索项，合作作品可按任一作者（中英文均可）检索，旧版 MW 页同样匹配 `author_alt`"
     ],
     improvements_en: [
-      "The redesigned phone drawer can now be swiped left to dismiss: the panel follows the finger while the scrim fades with it, and releasing either closes it (past a third of its width, or a quick flick) or lets it snap back. Vertical gestures still scroll the rail, and dragging with a mouse works in narrow windows too",
+      "The redesigned phone drawer can be swiped left to dismiss: the panel follows the finger while the scrim fades with it, and releasing either closes it (past a quarter of its width, or a quick flick) or lets it snap back; vertical gestures still scroll the rail",
       "Download-service detection now covers Box, Google Drive and Mail.ru Cloud, and Yandex is recognised on `disk.yandex.ru` / `disk.yandex.com` as well",
-      "The redesigned MW catalog now offers Traditional Chinese, English and Polish write-ups and interface text; the legacy design remains Chinese-only",
-      "The MW catalog is now called \"MW 1.1 & SMWP Catalog\" in the rail and in every page title, so it is not confused with the new MWR catalog",
-      "In non-Simplified interfaces, the redesigned MW catalog shows MW 4.0 and MW 4.4 as MW 1.1 in filters, records and runtime requirements; English and Polish editor links use the English File Hub path while Simplified Chinese remains unchanged",
-      "The Traditional Chinese MW catalog now converts level names, authors, version labels, descriptions, video titles and long descriptions using the same field scope as MF",
-      "The redesigned MW catalog now uses the flat English File Hub path in English and Polish, and the data-package button follows the interface language for both its label and its link; Traditional Chinese keeps the Chinese paths",
+      "The redesigned MW catalog now offers Traditional Chinese, English and Polish: write-ups and interface text come in each language, Traditional Chinese converts level names, authors, versions, descriptions and video titles with the same field scope as MF, and non-Simplified interfaces show MW 4.0 / MW 4.4 as MW 1.1 and use the flat English File Hub path (data package included), while Simplified Chinese is unchanged. To keep it apart from the new MWR catalog it is called \"MW 1.1 & SMWP Catalog\" in the rail and page titles",
       "The rail's Level Editors entry is now a cube icon",
-      "The MW and MWR catalogs now share a wider version column that fits `SMWP v1.8.0-beta.2`; MWR rows and cards read `MW Remake vx.x` / `MW Android` / `MCM`, while the detail drawer's MW version field uses full product names `Mario Worker Remake vx.x` / `Mario Worker Android` / `Mario Constructor Master`; filter pills keep the source values",
-      "MW catalog rows, cards and the detail drawer's MW version field now spell out the editor prefix: Simplified Chinese shows `Mario Worker 4.0` / `Mario Worker 4.4` as two distinct versions (not merged), while non-Simplified interfaces show `Mario Worker 1.1`; the detail drawer's Runtime section uses the full name too, while filter pills keep their compact source labels",
-      "The mw-levels topbar title now uses the compact sidebar label on narrow desktops (861–1024px) in non-Simplified interfaces, avoiding an overlong title crowding the bar; other pages and Simplified Chinese are unaffected",
-      "mw-levels author search now supports the `author_alt` English names from the YAML: the redesigned catalog includes them in its author search index, and the legacy page matches `author_alt` in its filter, so works can be found by either the Chinese or English author name. The redesigned MF and MW catalogs index every collaborator (Chinese and `author_alt`) as a separate term, so a multi-author work can be found by any one of its authors. `author_alias` (the File Hub folder spelling) is now accepted as an additional author-search term as well, without being displayed"
+      "MW and MWR share a wider version column, MW levels spell the editor prefix out in rows, cards and the drawer (Simplified Chinese shows `Mario Worker 4.0` / `Mario Worker 4.4` as two versions; other languages show `Mario Worker 1.1`), and MWR uses full product names (`Mario Worker Remake v3.0`, `Mario Worker Android`, `Mario Constructor Master`); filter pills keep their compact labels",
+      "The mw-levels topbar title uses the compact sidebar label on narrow desktops (861–1024px) in non-Simplified interfaces, so an overlong title no longer crowds the bar",
+      "Author search understands the English names in the data: the redesigned MF and MW catalogs index `author`, `author_alt` and the File Hub spelling `author_alias` separately, so a multi-author work is found by any of its authors in either language, and the legacy MW page matches `author_alt` too"
     ],
     misc: [
       "YAML 校验（CI）从 MF / MW 扩展到 MWR 的两份列表、创作资源与 Softendo：补齐对应的 JSON Schema，修改这些文件时同样触发校验"
@@ -154,7 +144,7 @@ export const changelog = [
     version: "3.0.0-rc.3",
     date: "2026-11-20",
     features: [
-      "旧版设计的各类弹框与窗口支持 Android 返回键：设置、更新履历、更新历史、详情窗口及其截图预览、下载 / 数据包 / 视频 / 贴吧 / SMWP 弹框、标签与类型筛选弹框都会先关闭，不再直接离开页面；详情窗口上的截图预览会逐层关闭",
+      "旧版设计的各类弹框与窗口支持 Android 返回键：设置、更新履历、更新历史、详情窗口及其图片预览、下载 / 数据包 / 视频 / 贴吧 / SMWP 弹框、标签与类型筛选弹框都会先关闭，不再直接离开页面；详情窗口上的图片预览会逐层关闭",
       "说明文档改为按语言分目录存放：`src/markdown/<locale>/<page>.md`（`zh-hans` / `zh-hant` / `en` / `pl`），文件名不再带语言后缀，首页与 MW 资源页的文档更名为 `mf-index.md` / `mw-index.md`；语言菜单、文档选择与「最后更新」全部按目录识别，往某个语言目录放入文件即自动生效",
       "新版目录搜索接入模糊匹配：忽略标点与空格差异，并对 4 个字符以上的查询容忍少量错字（相邻字符交换算一次编辑），文件名仍按精确规则匹配"
     ],
@@ -164,22 +154,22 @@ export const changelog = [
       "The redesigned catalog search adopts the fuzzy matcher: punctuation and spaces are ignored, and queries of four or more characters tolerate a few typos (an adjacent swap counts as one edit), while file names keep exact matching"
     ],
     improvements: [
-      "新版图集的左右箭头默认不再显示底色与边框，仅在悬停时出现；未悬停时图标改为白色并带柔和暗色描边，在浅色与深色截图上都清晰可见",
+      "新版图集的左右箭头默认不再显示底色与边框，仅在悬停时出现；未悬停时图标改为白色并带柔和暗色描边，在浅色与深色图片上都清晰可见",
       "新版目录顶栏的两个搜索框在桌面端占用更多宽度，与右侧操作按钮之间的空档明显收窄；移动端两个搜索框始终并排同一行，不再在较宽的移动视口下一个在上一个在下",
       "新版目录结果栏的「最后更新」紧跟排序按钮：桌面端与 512px 以上的手机保持同样顺序（计数 → 排序 → 最后更新 → 筛选胶囊 → 视图按钮，放不下时才换行），512px 以内与筛选 / 随机 / 视图按钮位于同一行并左对齐，筛选胶囊独占一行"
     ],
     improvements_en: [
-      "Gallery arrows in the redesigned UI no longer draw a background or border until hovered; the idle glyph is now white with a soft dark halo, so it stays legible on bright and dark screenshots alike",
+      "Gallery arrows in the redesigned UI no longer draw a background or border until hovered; the idle glyph is now white with a soft dark halo, so it stays legible on bright and dark images alike",
       "The two search fields in the redesigned catalog topbar now claim more width on desktop, leaving a noticeably narrower gap before the action buttons; on mobile the pair always shares one row instead of splitting up on wider viewports",
       "The \"last updated\" stamp in the redesigned results bar now sits right after the sort buttons: desktop and phones above 512px keep the same order (count → sort → last updated → filter pills → view controls, wrapping only when they run out of room), while at 512px and below the stamp shares one left-aligned row with the filter / random / view buttons and the filter pills take a line of their own"
     ],
     fixes: [
       "修复默认排序正好为降序时（如默认日期倒序），点击当前排序所在的排序按钮没有任何反应的问题：现在每次点击都会切换方向或回到默认排序",
-      "修复旧版设计中的截图轮播（首页与 Mario Worker 说明、MF 与 MW 条目卡片）盖住右下角返回顶部、深色模式与设置按钮的问题"
+      "修复旧版设计中的图片轮播（首页与 Mario Worker 说明、MF 与 MW 条目卡片）盖住右下角返回顶部、深色模式与设置按钮的问题"
     ],
     fixes_en: [
       "Fixed the sort button doing nothing when the current order already matched a descending default (such as date_desc); each click now changes the direction or returns to the default order",
-      "Fixed screenshot carousels in the legacy design (home and Mario Worker write-ups, MF and MW entry cards) painting over the back-to-top, dark-mode and settings buttons in the bottom-right corner"
+      "Fixed carousels in the legacy design (home and Mario Worker write-ups, MF and MW entry cards) painting over the back-to-top, dark-mode and settings buttons in the bottom-right corner"
     ]
   },
   {
@@ -192,29 +182,27 @@ export const changelog = [
       "Legacy MF cards and rows now show Linux, macOS and J2ME (Java) platform badges"
     ],
     improvements: [
-      "新版文档页的条目卡片轮播尽量占满可用高度：中间截图最高 480px，卡片宽度不足时整图按比例缩小而不裁切；轮播高度以第一张截图的比例为准，切换图片时不再改变高度",
-      "新版 MF 作品详情抽屉在未展开全部版本时，轮播会列出所有版本的标题截图（从新到旧）以及共享的 showcase 截图；展开全部版本后，每个版本仍只显示自己的图片",
-      "新版与旧版界面统一改用 Font Awesome 图标，在小尺寸下更清晰；旧版原有的 24 个独立图标组件合并为单个 Icon 组件，新旧版共用一份图标映射，并补充许可署名",
+      "新版文档页的条目卡片轮播尽量占满可用高度：中间图片最高 480px，卡片宽度不足时整图按比例缩小而不裁切；轮播高度以第一张图片的比例为准，切换图片时不再改变高度",
+      "新版 MF 作品详情抽屉在未展开全部版本时，轮播会列出所有版本的标题图片（从新到旧）以及共享的 showcase 图片；展开全部版本后，每个版本仍只显示自己的图片",
+      "新版与旧版界面统一改用 Font Awesome 图标，小尺寸下更清晰：旧版原有的 24 个独立图标组件合并为一个，新旧版共用同一份图标映射，图标代码拆分为独立缓存块，并补充许可署名",
       "新版详情抽屉「版本与下载」的操作系统标识改为品牌图标（Windows、Linux、macOS、Android、J2ME）并移除图标外框",
-      "新版目录列表右侧的下载、来源、仓库等操作按钮图标略微提亮，更容易辨认",
-      "Font Awesome 拆分为独立可缓存的构建块，图标代码不再混在页面块中"
+      "新版目录列表右侧的下载、来源、仓库等操作按钮图标略微提亮，更容易辨认"
     ],
     improvements_en: [
-      "Documentation entry cards in the redesigned UI let the active screenshot use the available height (up to 480px) and scale the whole picture down (never cropped) when the card is narrower. The carousel height now follows the first screenshot, so switching images no longer resizes it",
+      "Documentation entry cards in the redesigned UI let the active image use the available height (up to 480px) and scale the whole picture down (never cropped) when the card is narrower. The carousel height now follows the first image, so switching images no longer resizes it",
       "The redesigned MF detail drawer now lists every build's title screens (newest to oldest) plus the shared showcase shots when versions are not expanded; expanded version rows still show only their own images",
-      "Both interfaces now use Font Awesome Free icons, which stay legible at the small sizes the catalogs rely on. The legacy design's 24 per-icon components collapse into a single Icon component with one shared name map",
-      "In the redesigned detail drawer the OS badge under \"versions & downloads\" is now a brand icon (Windows, Linux, macOS, Android, J2ME) without its outer frame",
-      "The download, source and repository buttons at the right of catalog rows are slightly brighter",
-      "Font Awesome is split into its own cacheable chunk instead of being bundled with each page chunk"
+      "Both interfaces now use Font Awesome Free icons, which stay legible at the small sizes the catalogs rely on: the legacy design's 24 per-icon components collapse into one shared with the redesigned UI, the icon code is split into its own cacheable chunk, and the licence is credited",
+      "In the redesigned detail drawer the OS badge under versions & downloads is now a brand icon (Windows, Linux, macOS, Android, J2ME) without its outer frame",
+      "The download, source and repository buttons at the right of catalog rows are slightly brighter"
     ],
     fixes: [
       "修复新版详情抽屉与文档页条目卡片的 description 区域中长链接不换行、撑宽容器的问题",
-      "修复旧版设计中首页与 Mario Worker 页面的截图轮播丢失原有样式（下方指示器不可见、箭头居中偏移）的问题：旧版重新渲染原 vue3-carousel 组件，恢复左右箭头、指示器、自动播放与宽屏双图布局",
+      "修复旧版设计中首页与 Mario Worker 页面的图片轮播丢失原有样式（下方指示器不可见、箭头居中偏移）的问题：旧版重新渲染原 vue3-carousel 组件，恢复左右箭头、指示器、自动播放与宽屏双图布局",
       "修复新版 Softendo 游戏目录缺少「随机游戏」按钮的问题"
     ],
     fixes_en: [
       "Fixed long links in the redesigned detail drawer and documentation entry cards not wrapping and widening their container",
-      "Fixed the screenshot carousels on the legacy index and Mario Worker pages losing their original styling (invisible pagination dots, off-centre arrows): the legacy design renders the original vue3-carousel again, restoring the arrows, dots, autoplay and the two-up layout on wide screens",
+      "Fixed the carousels on the legacy index and Mario Worker pages losing their original styling (invisible pagination dots, off-centre arrows): the legacy design renders the original vue3-carousel again, restoring the arrows, dots, autoplay and the two-up layout on wide screens",
       "Fixed the missing random-game button on the redesigned Softendo catalog"
     ]
   },
@@ -232,16 +220,14 @@ export const changelog = [
       "Traditional Chinese search accepts Traditional characters: MF title and author indexes keep the original Simplified values and append converted variants, so either script finds the same records"
     ],
     improvements: [
-      "简繁转换采用 OpenCC `s2twp`（`cn → twp`），除字形外还转换繁体常用词；字典只在繁体中文打开更新履历或浏览 MF 作品 / 创作资源时按需加载，其它语言不再下载",
+      "简繁转换采用 OpenCC（`s2twp`），除字形外还转换繁体常用词，字典只在繁体界面用到时按需加载；界面与文档文案均为人工编写，新增语言无需修改页面逻辑——语言菜单、文档选择与页面语言都由实际存在的文档决定",
       "MF 作品与创作资源的作品名、作者名、版本号和描述在繁体中文显示繁体，而版本键、深链与搜索原值保持原文，切换语言不影响版本选择、分享链接与筛选",
-      "更新履历、首页、引擎页与 MW 资源页的「最后更新」按各自语言文档分别检测：繁体使用独立文档与繁体文案，缺失日期时不再借用其它语言的日期",
-      "新增语言无需修改页面逻辑：语言菜单、文档选择与页面语言均由实际存在的文档决定，非中文文案全部人工编写，机器转换只用于少数没有繁体原文的内容"
+      "更新履历、首页、引擎页与 MW 资源页的「最后更新」按各自语言文档分别检测，缺失日期时不再借用其它语言的日期"
     ],
     improvements_en: [
-      "Conversion now uses OpenCC `s2twp` (`cn → twp`), adding Traditional Chinese wording on top of the character conversion. The dictionary is loaded on demand — only when a Traditional visitor opens the changelog or browses MF works / assets — and is never downloaded in other languages",
+      "Conversion uses OpenCC (`s2twp`), which swaps in Traditional Chinese wording besides the characters, and the dictionary is only fetched when a Traditional interface needs it; all interface text and write-ups are authored, so adding a language needs no page logic — the menu, document choice and page language all follow the files that exist",
       "MF works and assets show Traditional Chinese titles, authors, version labels and descriptions, while version keys, deep links and search values stay in their original script, so selection, sharing and filtering are unchanged by a language switch",
-      "The \"Last updated\" line is tracked per document and locale on the changelog, home, engines and Mario Worker pages: Traditional Chinese uses its own files and wording, and never borrows another language's date",
-      "Adding a language needs no code change: the menu, document choice and page locale all come from the files that actually exist; prose is authored, and machine conversion is reserved for the few texts without a Traditional original"
+      "The last-updated date on the changelog, home, engines and Mario Worker pages is tracked per document and locale, and never borrows another language's date"
     ],
     fixes: [
       "修复繁体中文下载按钮与卡片仍显示简体站点名 / 中文 Logo，以及侧栏缺少版权说明的问题",
@@ -260,43 +246,33 @@ export const changelog = [
     version: "3.0.0-rc.0",
     date: "2026-11-17",
     features: [
-      "新版 MF 作品与 MW 作品目录新增「发布来源」筛选：以多选框列表列出发布页所在站点并显示数量；`config.js` 未收录的站点统一归入「其他」，选项按站点英文名字母顺序排列",
-      "新版列表视图的发布页按钮新增可用性判断：两个发布页均无效或缺失时隐藏按钮，其中一个失效时自动指向仍有效的发布页",
-      "新版详情抽屉的贴吧发布页新增「发布页 (贴吧备份)」按钮",
-      "恢复了新版详情抽屉中的失效下载链接可点击"
+      "新版 MF 作品与 MW 作品目录新增「发布来源」筛选：以多选框列出发布页所在站点并显示数量，未收录的站点统一归入「其他」",
+      "发布页与下载链接更可靠：列表的发布页按钮在两个发布页都失效或缺失时隐藏，只失效一个时自动指向仍可用的那个；详情抽屉为贴吧发布页提供「发布页 (贴吧备份)」按钮，失效的下载链接也仍可点击查看链接内容"
     ],
     features_en: [
-      "The redesigned MF fangames and MW level catalogs gain a release-source filter: a checkbox list of the sites hosting source links with per-site counts. Sites missing from `config.js` are grouped into \"Other\", and the options are sorted alphabetically by their English site name",
-      "The redesigned list view's release-post button now checks availability: it is hidden when both posts are missing or invalid, and points at the remaining valid post when only one is usable",
-      "The redesigned detail drawer adds a \"Source (Tieba Archive)\" button next to Tieba links",
-      "Invalid download links in the redesigned detail drawer stay clickable, so the URL can still be inspected"
+      "The redesigned MF and MW catalogs gain a release-source filter: a checkbox list of the sites hosting source links with per-site counts, with unknown sites grouped into Other",
+      "Release posts and download links behave more reliably: the list's source button hides when both posts are dead or missing and points at the remaining valid one when only one is usable; the drawer offers a Source (Tieba Archive) button next to Tieba posts, and dead download links stay clickable so the URL can still be inspected"
     ],
     improvements: [
-      "旧版界面移除 OverlayScrollbars 依赖，弹窗滚动锁定改用原生实现：打开弹窗时锁定背景滚动并补偿滚动条宽度，深色模式滚动条使用浏览器原生配色，页面不再额外加载第三方滚动条库",
+      "旧版弹窗改用原生滚动锁定：打开时锁住背景滚动并补偿滚动条宽度，深色模式滚动条跟随系统配色，页面不再加载第三方滚动条库",
       "旧版卡片与列表的发布页图标在链接失效时，悬停提示会标注「(站点, 已失效)」",
       "新版英文界面的地区标记由 CN / INT 改为全称 Chinese / International",
-      "月报生成脚本的发布来源名称优先使用 `config.js` 的 `desc_zh_abbr`（如「B 站」「MF 社区」）"
+      "月报生成脚本的发布来源名称优先使用站点简称（如「B 站」「MF 社区」）"
     ],
     improvements_en: [
-      "The legacy design drops the OverlayScrollbars dependency: modal scroll locking is now implemented natively, locking the background scroll and compensating for the scrollbar width, dark-mode scrollbars use the browser's native colours, and pages no longer load an extra third-party scrollbar library",
-      "Legacy cards and list rows now annotate an invalid source link in the source tooltip as \"(site, Invalid)\"",
+      "Legacy modals now use native scroll locking: the background is held still with its scrollbar width compensated, dark-mode scrollbars follow the system colours, and pages no longer load a third-party scrollbar library",
+      "Legacy cards and list rows annotate an invalid source link in the source tooltip as \"(site, Invalid)\"",
       "The redesigned English interface spells out the region badges as Chinese / International instead of CN / INT",
-      "The monthly-report generator prefers `desc_zh_abbr` from `config.js` for release-source names"
+      "The monthly-report generator prefers the short site names for release sources"
     ],
     fixes: [
-      "修复旧版 Softendo 作品目录的标签筛选弹窗与作品详情弹窗打开时背景仍可滚动的问题",
-      "修复旧版原版 Mario Forever 下载弹框打开时背景仍可滚动的问题",
-      "修复新版设计中文界面中失效下载链接未显示删除线的问题",
-      "修复新版详情抽屉的失效发布页没有任何标注的问题，现在显示为「发布页 (站点, 已失效)」并带删除线",
-      "修复新版详情抽屉中失效的贴吧发布页仍会生成贴吧备份按钮的问题",
+      "修复旧版多类弹窗打开时背景仍可滚动的问题（Softendo 目录的标签筛选与详情、原版 Mario Forever 下载弹框）",
+      "修复新版界面中失效链接与失效发布页缺乏提示的问题：失效链接显示删除线但仍可点击查看，失效的发布页标注「(站点, 已失效)」，失效的贴吧发布页也不再生成备份按钮",
       "修复旧版 MF 作品目录勾选「展开全部版本」后「有图片」筛选失效的问题"
     ],
     fixes_en: [
-      "Fixed the legacy Softendo catalog letting the page scroll behind the genre filter and record detail modals",
-      "Fixed the legacy original Mario Forever download modal letting the page scroll behind it",
-      "Fixed invalid download links not being struck through in the redesigned Chinese interface",
-      "Fixed dead source links in the redesigned detail drawer carrying no annotation; they now read \"Source (site, Invalid)\" with a strikethrough",
-      "Fixed the redesigned detail drawer still offering a Tieba archive button when the Tieba post itself is invalid",
+      "Fixed the page scrolling behind several legacy modals (the Softendo genre filter and record detail, and the original Mario Forever download modal)",
+      "Fixed dead links in the redesigned UI carrying no indication: invalid links are struck through but stay clickable, a dead source post reads \"(site, Invalid)\", and an invalid Tieba post no longer offers an archive button",
       "Fixed the legacy MF catalog ignoring the \"With images\" filter after \"Expand all versions\" was enabled"
     ]
   },
@@ -305,13 +281,11 @@ export const changelog = [
     date: "2026-11-17",
     features: [
       "新版作品详情面板右上角新增分享按钮（位于关闭按钮左侧）：点击即复制该作品在所属目录中的链接，并在页面底部弹出「作品链接已复制」提示",
-      "新版与旧版的作品目录（MF、MW、创作资源、Softendo）新增分页，每页条数可在全局设置中选择 25 / 50 / 100 / 200 或全部显示，列表与卡片视图共用；通过分享链接或「随机游戏」打开的记录会自动翻到其所在页",
-      "目录分页的当前页码会同步到地址栏（`?page=`）：刷新页面或复制链接后可回到同一页，第 1 页不写该参数，并与 `design`、`id` 等其他参数共存"
+      "新版与旧版的作品目录（MF、MW、创作资源、Softendo）新增分页：每页可选 25 / 50 / 100 / 200 条或全部显示，列表与卡片共用，选择会被记住；当前页码同步到地址栏，刷新或分享链接后回到同一页，通过分享链接或「随机游戏」打开的记录会自动翻到所在页"
     ],
     features_en: [
       "A share button at the top right of the redesigned record drawer, just left of close: it copies the record's link in its own catalog and shows a \"Link copied\" popup at the bottom of the page",
-      "The catalogs (MF, MW, assets, Softendo) are paginated in both designs, with the page size chosen in Global settings (25 / 50 / 100 / 200 or show all) shared by the list and card views; records opened from a shared link or the random button jump to their page",
-      "The current catalog page is mirrored in the address bar (`?page=`), so reloading or sharing the link returns to the same page; the parameter is omitted on the first page and coexists with `design`, `id` and other parameters in both designs"
+      "The catalogs (MF, MW, assets, Softendo) are paginated in both designs — 25 / 50 / 100 / 200 per page or all, shared by the list and card views and remembered. The current page is kept in the address bar so a reload or a shared link returns to it, and records opened from a link or the random button jump to their page"
     ],
     improvements: [
       "分页按钮配色统一：新版当前页使用主题色填充，旧版页码按钮与该版筛选栏的「标签筛选」按钮一致（浅色白底、深色深灰底）",
@@ -326,22 +300,20 @@ export const changelog = [
     fixes: [
       "修复打开带版本参数的作品链接时无法展开对应版本面板的问题：从某个版本行分享出去的链接现在会打开该作品，并自动选中链接中的版本",
       "修复创作资源目录中同名变体被合并为同一条记录、无法分别打开的问题",
-      "修复作品卡片与作品详情中的截图轮播不自动播放的问题：多图轮播每 3 秒切换到下一张，手动翻页后重新计时",
-      "修复勾选「每个版本单独列出」后平台与制作软件筛选未精确到版本的问题：筛选 Windows 不再带出同一作品的 Linux 版本，版本级的制作软件也单独生效",
-      "修复展开带截图轮播的作品详情时会播放一次「最后一张滑到第一张」入场动画的问题：轮播现在瞬时定位，只有手动翻页与自动播放带动画"
+      "修复图片轮播的两处问题：作品卡片与详情中的多图轮播不自动播放（现每 3 秒切换，手动翻页后重新计时），以及打开带轮播的详情时会先播放一次「最后一张滑到第一张」的入场动画（现改为瞬时定位，只有手动翻页与自动播放带动画）",
+      "修复勾选「每个版本单独列出」后平台与制作软件筛选未精确到版本的问题：筛选 Windows 不再带出同一作品的 Linux 版本，版本级的制作软件也单独生效"
     ],
     fixes_en: [
       "Fixed version-scoped record links opening without expanding the matching build: a link shared from a version row now opens the record with that version selected",
       "Fixed same-named asset variants being merged into one record and unable to open individually",
-      "Fixed the screenshot carousel not autoplaying in entry cards and the record drawer: multi-image sliders now advance every 3 seconds, restarting the timer after a manual change",
-      "Fixed the platform and made-with filters matching every build of a game once versions were listed separately: filtering Windows no longer brings up the Linux build, and a version-level engine filters on its own",
-      "Fixed the screenshot carousel playing a last-to-first entrance animation when a record drawer with a slider opened: the strip now positions itself instantly, animating only deliberate page changes and autoplay"
+      "Fixed two carousel issues: multi-image sliders in entry cards and the drawer did not autoplay (they now advance every three seconds, restarting after a manual change), and opening a record with a slider played a last-to-first entrance animation (the strip now positions itself instantly, animating only deliberate changes)",
+      "Fixed the platform and made-with filters matching every build of a game once versions were listed separately: filtering Windows no longer brings up the Linux build, and a version-level engine filters on its own"
     ],
     misc: [
       "补齐了大部分 Mario Forever 和 Mario Worker 作品的图片和介绍"
     ],
     misc_en: [
-      "Added screenshots and descriptions for most Mario Forever and Mario Worker works"
+      "Added images and descriptions for most Mario Forever and Mario Worker works"
     ]
   },
   {
@@ -371,7 +343,7 @@ export const changelog = [
       "补齐了绝大部分 Mario Forever 作品的图片"
     ],
     misc_en: [
-      "Added screenshots for the vast majority of Mario Forever fangames"
+      "Added images for the vast majority of Mario Forever fangames"
     ]
   },
   {
@@ -384,88 +356,54 @@ export const changelog = [
       "A back-to-top button in the bottom-right corner of the redesigned UI: it appears once the page is scrolled and returns smoothly to the top, staying out of the way while overlays are open"
     ],
     improvements: [
-      "抽屉与侧栏改用动态视口高度并留出底部安全间距，底栏展开时不再遮挡内容；抽屉内滚动不再带动主区域",
-      "作品列表：中文界面不再显示英文副标题；移动端把作者、版本、日期合并为标题下的小字（MW 版本带 SMWP 前缀）；勾选「每个版本单独列出」时不再重复显示「N 个版本」",
-      "作品列表与卡片视图的图片统一为 4:3，卡片轮播支持触控左右滑动，并按容器宽度缩放以完整显示当前图片",
-      "侧边栏加宽：桌面端由 208px 调整为 244px，与移动端抽屉一致；861–1024px 区间由 176px 调整为 208px",
-      "中文版侧边栏换用新版 Logo，并在 Logo 旁显示「作品目录站 / Download Portal」；侧栏较窄时缩小 Logo 而不挤压文字",
-      "原版 MF 下载表格的推荐度改用站点主题色，安装版 / 绿色版按钮增加悬停底色",
-      "MW 作品的占位图改用 MarioWorker 标识，并放大占位图在缩略图中的比例",
-      "列表 / 卡片视图的选择会被记住，切换目录、刷新页面或在新旧版界面之间切换后保持",
+      "抽屉与侧栏改用动态视口高度并留出底部安全间距，浏览器底栏不再遮住内容；抽屉内滚动不再带动主区域",
+      "列表与卡片更紧凑：中文界面不再显示英文副标题，手机端把作者、版本与日期合并为标题下的小字；图片统一 4:3，卡片轮播支持触控滑动并完整显示当前图片；列表 / 卡片的选择会被记住，切换目录、刷新或更换界面后保持",
+      "侧栏加宽（桌面 244px、861–1024px 为 208px），换用新版 Logo 并显示「作品目录站 / Download Portal」，较窄时缩小 Logo 而不挤压文字；底部新增「关于本站」页面",
+      "原版 MF 下载表格的推荐度改用主题色，安装版 / 绿色版按钮增加悬停底色",
       "全局设置中的默认排序与资源站直链开关改为即时生效，无需刷新页面",
-      "MW 关卡目录恢复「标记」列；卡片与详情抽屉中的「自带 MW / BGM」标记改用与列表一致的配色",
-      "创作资源目录恢复「类型」列：以彩色标识区分引擎 / 拓展 / 特效 / 素材 / 工具 / MW 工具，列表与卡片同步显示，卡片中标识位于日期右侧",
-      "Softendo 目录的「系列」列改用彩色标识（Mario / MFF / Flash / Non-Mario / Banesoft），列表与卡片一致",
-      "Softendo 目录新增「制作软件」筛选，可按 Flash、Clickteam Fusion、GameMaker、其他筛选，并与系列、语言筛选叠加",
-      "Softendo 作品详情的「系列」改用正式名称（如 Mario Forever Flash），不再显示内部标识",
-      "作品详情：「版本与下载」与「数据包」合并为同一外框，文件名后逐个标注文件大小，MF、MW、创作资源保持一致",
-      "作品详情：发布页移入「版本与下载」并随版本切换，按钮标注来源站点，中英文分别优先显示主发布页 / 备用发布页；列表的发布页图标同样按版本与语言取链接",
-      "勾选「每个版本单独列出」时，详情只展示该版本的下载与发布页，列表、卡片与详情优先使用对应版本的 title 截图，顶部显示版本号，日期标签改为「发布日期」",
-      "MW 目录恢复发布页、MW 下载、音乐包与数据包按钮（改用与旧版一致的归一化数据）；MW 详情标题对多作者作品显示「合作作品」，信息区仍列出全部作者",
-      "MW「运行环境」的 SMWP 版本下载改为按钮，BGM 提示移至按钮下方；版本信息行只显示数值，不再出现「日期 / 文件名 / 文件大小」等文字标签",
-      "MW 作品详情：「MW 版本」前加注 SMWP（MW 4.0 / 4.4 除外），不再显示「标签」一节；自带 MW 的作品，运行环境提示改为「本作品自带」",
-      "MF 作品详情（中文）恢复旧版下载弹框的「游玩说明」：按安装程序 / .exe / .apk / macOS / Linux / 压缩包给出运行提示，手机端另有对应说明",
-      "作品详情：作者信息旁新增「查看该作者的全部作品」，点击后用第一作者名筛选目录（国内 MF 作品由此也能查看同作者作品）；有资源站作者目录的作品另提供「浏览作者资源站目录」链接，MW 多作者作品则改为筛选「合作作品」",
-      "MW 目录的作者搜索支持「合作作品」，输入该词即可一次筛出全部多作者关卡",
-      "侧边栏底部新增「关于本站」页面"
+      "分类标识统一配色：MW 关卡恢复「标记」列，卡片与详情中的「自带 MW / BGM」与列表一致；创作资源恢复「类型」列并以彩色标识区分引擎 / 拓展 / 特效 / 素材 / 工具；Softendo 的「系列」列改用彩色标识，详情显示系列正式名称；Softendo 目录另新增「制作软件」筛选，可与系列、语言筛选叠加",
+      "详情抽屉的「版本与下载」中：与「数据包」合并为同一外框并逐个标注文件大小；发布页移入其中并随版本切换，按语言优先主发布页或备用发布页；勾选「每个版本单独列出」时只显示该版本的下载与发布页，同时优先使用该版本的标题图片、顶部显示版本号、日期改称「发布日期」",
+      "MW 目录恢复发布页、MW 下载、音乐包与数据包按钮，多作者关卡在详情中标为「合作作品」；运行环境里的 SMWP 版本改为按钮、BGM 提示移到按钮下方、版本信息行只显示数值；「MW 版本」前加注 SMWP（MW 4.0 / 4.4 除外），不再单列标签",
+      "详情作者区新增「查看该作者的全部作品」（按第一作者筛选，国内 MF 作品同样可用），有资源站目录的作品另提供「浏览作者资源站目录」，MW 多作者关卡则改为筛选「合作作品」；MW 作者搜索也接受输入「合作作品」一次筛出全部多作者关卡",
+      "MF 作品详情（中文）恢复旧版下载弹框的「游玩说明」：按安装程序 / .exe / .apk / macOS / Linux / 压缩包给出运行提示，手机端另有说明"
     ],
     improvements_en: [
       "Drawers and the rail size to the dynamic viewport and reserve bottom safe-area space, so a browser's bottom bar no longer covers content; scrolling inside a drawer no longer moves the page behind it",
-      "Catalog list: the Chinese interface no longer shows the English secondary title; on phones the author, version and date collapse into one small line under the title (MW versions carry the SMWP prefix); the \"N versions\" badge is gone once every version is listed separately",
-      "Catalog list and card images are now 4:3; the card slider supports touch swiping and scales to the container so the current picture is always fully visible",
-      "The rail is wider: 244px on desktop (was 208px), matching the phone drawer, and 208px in the 861-1024px range (was 176px)",
-      "The logo now appears with \"Download Portal\" beside it; at the narrowest rail the mark shrinks instead of squeezing the wording",
+      "List and cards are tighter: the Chinese interface drops the English secondary title, phones fold the author, version and date into one small line, images are 4:3 with a swipeable card slider that keeps the current picture whole, and the chosen list/card view survives catalog changes, reloads and design switches",
+      "The rail is wider (244px on desktop, 208px between 861 and 1024px), carries the new logo with the Download Portal wording, shrinks the mark instead of squeezing text when narrow, and gains an About & Contact page at the bottom",
       "The original MF download table's rating uses the site accent colour, and the installer and portable buttons gain a hover tint",
-      "MW records without image now use the MarioWorker mark as their placeholder, drawn larger inside the tile",
-      "The chosen list/card view is remembered across catalogs, reloads and the two interface designs",
-      "The default sort and the File Hub direct-link switch in Global settings now apply immediately, without reloading the page",
-      "The MW levels catalog shows its Mark column again, and the bundled-MW / BGM pills in cards and the detail drawer now use the same colours as the list",
-      "The assets catalog shows its Type column again, with a coloured marker per type (engine, addon, effect, sprite, tool, MW tool) in both the list and cards; on cards the marker sits to the right of the date",
-      "The Softendo catalog's Series column now uses the same coloured markers (Mario / MFF / Flash / Non-Mario / Banesoft) in the list and on cards",
-      "The Softendo catalog gains a Made with filter for Flash, Clickteam Fusion, GameMaker and Other, which stacks with the series and language filters",
-      "In a Softendo record's drawer, Series now shows the formal name (e.g. Mario Forever Flash) instead of the internal slug",
-      "The detail drawer's Versions & downloads and Data package blocks share one frame, with each file name followed by its own size across MF, MW, assets",
-      "The source link moved into Versions & downloads and follows the selected version; buttons name the hosting site, the primary or alternate post leads according to the language, and the list icon uses the same per-version, per-language link",
-      "With \"list every version separately\" on, the drawer shows only that build's downloads and source link, while list, cards and drawer prefer that version's title screenshot, the version number appears at the top and the date label becomes Released",
-      "The MW catalog regains its source link, MW download, music pack and data package buttons by using the same normalised data as the legacy design; the drawer labels multi-author levels as a collaboration while the facts section still lists every author",
-      "In MW's Runtime block the SMWP version download is a button and the BGM note follows the buttons; the version line shows values only, without Date / File name / File size labels",
-      "MW details now prefix the MW version with SMWP (MW 4.0 / 4.4 excepted), no longer show the Tags section, and say the level \"Comes with\" its MW when one is bundled",
-      "The MF detail drawer restores the legacy download modal's play instructions for Chinese readers, with notes for installers, .exe, .apk, macOS, Linux and archives plus a phone-specific hint",
-      "Detail drawers offer \"View all their works\" beside the author, filtering the catalog by the first author's name (now including domestic MF works); records with a File Hub author folder also link \"Open the author's folder (File Hub)\", while multi-author MW levels filter the collaboration label instead",
-      "The MW catalog's author search accepts 合作作品, listing every multi-author level in one step",
-      "A new About & Contact page at the bottom of the rail"
+      "The default sort and the File Hub direct-link switch in Global settings apply immediately, without reloading the page",
+      "Column markers share one colour language: MW levels show their Mark column again and the bundled-MW / BGM pills match the list; assets show their Type column with a coloured marker per type; Softendo's Series column uses coloured markers and the drawer shows the formal series name, plus a new Made with filter that stacks with series and language",
+      "Versions & downloads is one block again: the data package shares its frame and every file carries its own size; the source link moved inside and follows the selected version, leading with the primary or alternate post according to the language; with every version listed separately the drawer shows only that build's downloads and source, prefers its title image, prints the version at the top and labels the date Released",
+      "The MW catalog regains its source link, MW download, music pack and data package buttons, and multi-author levels are labelled a collaboration in the drawer; in Runtime the SMWP download is a button, the BGM note follows it and the version line shows values only; the MW version is prefixed with SMWP (MW 4.0 / 4.4 excepted) and the Tags section is gone",
+      "Detail drawers offer View all their works by the first author (domestic MF works included), plus Open the author's folder for works with a File Hub folder, while multi-author MW levels filter the collaboration label instead; the MW author search accepts 合作作品 to list every multi-author level at once",
+      "The Chinese MF drawer restores the legacy download modal's play instructions, with notes for installers, .exe, .apk, macOS, Linux and archives plus a phone-specific hint"
     ],
     fixes: [
-      "修复有简介的作品在文档页不显示截图的问题：简介与图片原先互斥，导致带简介的条目（如 Mario Forever v4.4 Fixed Speedrun Edition、Spectrum Engine）只剩文字",
-      "修复窄屏侧栏抽屉打开时切换页面偶尔被弹回原页面的问题：抽屉收起与路由跳转争用同一条浏览器历史记录，目标页打开后随即被撤销",
-      "修复收回作品详情后地址栏仍保留 ?id= 参数的问题：关闭抽屉时的历史回退会恢复打开时写入的地址",
-      "修复新版各页「最后更新」在数据更新后不刷新的问题：改为与旧版一致，运行时查询 GitHub 最新提交，数据单独部署、不重新构建时也能显示正确日期",
-      "修复原版 MF 下载表格把 3.5 星显示成 3 星的问题：末尾的半星现在以较淡的主题色单独显示",
-      "修复作品详情中下载按钮重复显示提取码的问题，并在提取码徽标前标注「提取码 / Code」",
-      "修复 MW 工具类创作资源的占位图：改用 MarioWorker 标识",
-      "修复桌面端详情抽屉打开时页面滚动条仍可见、可被拖动从而滚动背后列表的问题：抽屉展开期间隐藏页面滚动条并保留等宽留白，布局不会发生位移",
-      "修复带 ?id= 的分享链接打开时不展开作品详情的问题：新版路由启动时替换地址会丢弃查询参数，现在只在真正切换页面时清理",
-      "修复 Softendo 详情中自定义颜色下载按钮没有悬停反馈的问题：悬停时保持原色相并加深背景与边框",
-      "修复 MW 详情「版本与下载」按钮上方出现空白的问题：空的版本名与信息行不再占位",
-      "修复 MW「运行要求」筛选未纳入同时自带 MW 与需替换 BGM 的作品的问题：这两项要求现在可以同时命中",
-      "修复标题搜索无法匹配下载文件名的问题：文件名改按单个文件加入索引，多文件 / 分卷版本同样可搜",
-      "修复 Softendo 详情在作品同时使用多个制作软件时显示原始标识的问题：现改为显示软件全称（如 Flash, Clickteam Fusion）"
+      "修复有简介的作品在文档页不显示图片的问题：简介与图片原先互斥，带简介的条目只剩文字",
+      "修复手机侧栏抽屉打开时切换页面偶尔被弹回原页面、以及关闭详情后地址栏仍残留 ?id= 的问题：抽屉的历史记录与路由跳转不再互相撤销",
+      "修复新版各页「最后更新」在数据单独更新后不刷新的问题：改为运行时查询最新提交，与旧版一致",
+      "修复原版 MF 下载表格把 3.5 星显示成 3 星的问题：末尾半星以较淡的主题色单独显示",
+      "修复作品详情中下载按钮重复显示提取码的问题，并在徽标前标注「提取码 / Code」",
+      "修复桌面端详情抽屉打开时页面滚动条仍可见、可拖动从而滚动背后列表的问题：抽屉展开期间隐藏滚动条并保留等宽留白，布局不位移",
+      "修复带 ?id= 的分享链接打开时不展开作品详情的问题：页面启动时不再丢弃查询参数，只有真正切换页面时才清理",
+      "修复 MW 详情「版本与下载」上方出现空白、以及「运行要求」筛选漏掉同时自带 MW 与需替换 BGM 的作品的问题",
+      "修复 MW 工具类创作资源与无图 MW 作品的占位图：统一改用 MarioWorker Logo",
+      "修复标题搜索无法匹配下载文件名的问题：文件名按单个文件加入索引，多文件 / 分卷版本同样可搜",
+      "修复 Softendo 详情的两处显示问题：自定义颜色的下载按钮没有悬停反馈，同时使用多个制作软件时显示原始标识（现显示软件全称）"
     ],
     fixes_en: [
-      "Fixed missing screenshots on documentation entry cards that have a description: the description and the image were mutually exclusive, so described entries (such as Mario Forever v4.4 Fixed Speedrun Edition and Spectrum Engine) rendered only their text",
-      "Fixed pages occasionally bouncing back to the one being left when switching tabs from the phone rail drawer: closing the drawer and the route change raced over the same history entry, so the new page was opened and then undone right away",
-      "Fixed the ?id= parameter staying in the address bar after closing a record's detail drawer: unwinding the drawer's history entry restored the address written when it opened",
-      "Fixed the redesigned pages showing a stale \"Last updated\" date after data-only deployments: the newest GitHub commit is now queried at runtime, like the legacy design",
-      "Fixed the original MF download table rendering a 3.5-star rating as 3 stars: the trailing half star is now drawn in a lighter shade of the accent colour",
-      "Fixed download buttons in the detail drawer showing the extraction code twice, and labelled the code badge with 提取码 / Code",
-      "Fixed the placeholder for MW-tool assets: they now use the MarioWorker mark",
-      "Fixed the page scrollbar staying visible beside an open detail drawer on desktop, where dragging its thumb still scrolled the catalog behind; the scrollbar is hidden while an overlay is open, with its width reserved so the layout does not shift",
-      "Fixed shared ?id= links opening without the record's detail drawer: the redesigned router's startup URL normalisation dropped the query string, which is now kept unless the page really changes",
-      "Fixed tone-coloured download buttons in Softendo details having no hover feedback: they now deepen their background and border while keeping their hue",
-      "Fixed the empty strip above the downloads in MW details: empty version-name and meta lines no longer take up space",
-      "Fixed the MW Runtime filter leaving out levels that both bundle their MW and need a custom BGM: the two requirements can now match together",
+      "Fixed documentation entry cards with a description showing no image: the description and the image were mutually exclusive, leaving such entries with text only",
+      "Fixed two history races: switching pages from the phone rail drawer could bounce back to the page being left, and closing a record's drawer left ?id= in the address bar",
+      "Fixed the redesigned pages showing a stale Last updated date after data-only deployments: the newest commit is now queried at runtime, like the legacy design",
+      "Fixed the original MF download table rendering a 3.5-star rating as 3 stars: the trailing half star is drawn in a lighter shade of the accent colour",
+      "Fixed download buttons in the drawer showing the extraction code twice, and labelled the code badge",
+      "Fixed the page scrollbar staying visible beside an open drawer on desktop, where dragging its thumb scrolled the catalog behind; the scrollbar is hidden while an overlay is open, with its width reserved so the layout does not shift",
+      "Fixed shared ?id= links opening without the record's drawer: the router's startup normalisation no longer drops the query string unless the page really changes",
+      "Fixed the empty strip above the downloads in MW details, and the Runtime filter missing levels that both bundle their MW and need a custom BGM",
+      "Fixed the placeholder images for MW-tool assets and for MW records without a picture: both now use the MarioWorker logo",
       "Fixed the title search ignoring download file names: each file is indexed on its own, including multi-file and multi-volume builds",
-      "Fixed Softendo details showing raw slugs when a game lists several makers; the full names are now shown (e.g. Flash, Clickteam Fusion)"
+      "Fixed two Softendo drawer problems: tone-coloured download buttons had no hover feedback, and games with several makers showed raw slugs instead of full names"
     ],
     misc: [
       "英文版侧栏的站点名称补全为完整称呼（如 Mario Forever Community File Hub、Cloud Lounge Discord Server），中文版 B 站 / 抖音条目改用 Mario Forever 全称"
@@ -731,12 +669,12 @@ export const changelog = [
     features: [
       "Softendo 页新增图文介绍，支持多软件标签显示",
       "筛选收起时仍可按操作系统筛选",
-      "支持按版本加载作品截图"
+      "支持按版本加载作品图片"
     ],
     features_en: [
       "The Softendo page gained illustrated introductions and multi-software label display",
       "Operating system filters now remain available while the filter panel is collapsed",
-      "Showcase screenshots can now be loaded per version"
+      "Showcase images can now be loaded per version"
     ],
     improvements: [
       "Softendo 列表与详情页重构",
@@ -1066,10 +1004,10 @@ export const changelog = [
     version: "2.1.0-beta.2",
     date: "2026-03-09",
     features: [
-      "详情弹窗截图支持左右切换浏览"
+      "详情弹窗图片支持左右切换浏览"
     ],
     features_en: [
-      "Details modal screenshots can now be browsed with prev/next navigation"
+      "Details modal images can now be browsed with prev/next navigation"
     ],
     improvements: [
       "移动端「展开全部版本」按钮更易点选",
@@ -1081,11 +1019,11 @@ export const changelog = [
     ],
     fixes: [
       "修复简介中 Markdown 换行显示异常",
-      "修复截图未按编号排序的问题"
+      "修复图集图片未按编号排序的问题"
     ],
     fixes_en: [
       "Fixed broken Markdown line breaks in descriptions",
-      "Fixed showcase screenshots not being sorted by number"
+      "Fixed showcase images not being sorted by number"
     ],
     misc: [],
     misc_en: []

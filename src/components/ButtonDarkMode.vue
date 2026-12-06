@@ -6,6 +6,13 @@ const isDark = ref(false);
 
 function updateDark(val) {
   isDark.value = val;
+  // The boot snippet in each entry HTML paints the page from these two before
+  // any stylesheet loads (see vite.config.js). `color-scheme` matters on its own:
+  // it decides the browser's default text colour, so leaving it on `dark` while
+  // the page turns light keeps every unstyled label white.
+  const root = document.documentElement;
+  root.dataset.nxBoot = val ? 'dark' : 'light';
+  root.style.colorScheme = val ? 'dark' : 'light';
   if (val) {
     document.body.classList.add('dark');
     localStorage.setItem('darkMode', '1');
