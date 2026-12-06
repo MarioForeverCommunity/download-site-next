@@ -50,6 +50,19 @@ const SORT_MAP = {
   author_desc: { field: "author", asc: false },
 };
 
+const compareByName = (a, b) => String(a.name).localeCompare(String(b.name));
+const compareByAuthor = (a, b) => String(a.author).localeCompare(String(b.author));
+const compareByDate = (a, b) => (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0);
+const COMPARATORS = { name: compareByName, author: compareByAuthor, date: compareByDate };
+
+// The default order (the visitor's setting, newest first out of the box) used to
+// order works that tie on the column being sorted.
+function defaultOrderCompare(a, b) {
+  const fallback = SORT_MAP[getDefaultSort().value] || SORT_MAP.date_desc;
+  const compare = COMPARATORS[fallback.field] || compareByDate;
+  return (fallback.asc ? 1 : -1) * compare(a, b);
+}
+
 const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: false };
 
 const records = computed(() => {
@@ -118,9 +131,23 @@ const facets = computed(() => {
 });
 
 const sorters = [
-  { field: "name", compare: (a, b) => String(a.name).localeCompare(String(b.name)) },
-  { field: "author", compare: (a, b) => String(a.author).localeCompare(String(b.author)) },
-  { field: "date", compare: (a, b) => (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0) },
+  { field: "name", compare: compareByName },
+  { field: "author", compare: compareByAuthor },
+  {
+    field: "versionCount",
+    // "Which work has the most builds" is the question this column answers, so it
+    // opens on many→few and the second click reverses it.
+    firstAsc: false,
+    // The count belongs to the work, not to one build: a row from "list every
+    // version separately" carries its work's total, so that view keeps the same
+    // order instead of collapsing into a tie of ones.
+    compare: (a, b) => (a.workVersionCount || a.versionCount || 0)
+      - (b.workVersionCount || b.versionCount || 0),
+    // Works with the same number of builds keep the visitor's default order;
+    // flipping this column over must not also flip the ties.
+    tiebreak: defaultOrderCompare,
+  },
+  { field: "date", compare: compareByDate },
 ];
 
 const catalog = useCatalog({
@@ -237,6 +264,9 @@ publishShellHandlers({
       // Collapsed rows show the newest version only, so the column is labelled
       // accordingly; expanding every version makes it a plain version column.
       version: expandVersions ? t('catalog.colVersion') : t('catalog.colLatest'),
+      // Sort-bar label only: the version column itself is not a table header the
+      // visitor can click.
+      versionCount: t('catalog.colVersionCount'),
       date: t('catalog.colDate'),
       tags: t('catalog.colTags'),
     }"

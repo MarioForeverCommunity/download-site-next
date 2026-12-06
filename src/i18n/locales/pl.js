@@ -58,6 +58,7 @@ export default {
       colAuthor: "Autor",
       colVersion: "Wersja",
       colLatest: "Najnowsza",
+      colVersionCount: "Liczba wersji",
       colDate: "Data",
       colTags: "Kategoria",
       colMarks: "Oznaczenia",
@@ -250,6 +251,12 @@ export default {
     },
     unit: {
       versions: "wersje: {n}",
+      moreVersions: {
+        one: "jeszcze {n} wersja",
+        few: "jeszcze {n} wersje",
+        many: "jeszcze {n} wersji",
+        other: "jeszcze {n} wersji",
+      },
     },
     detail: {
       screenshots: "Zrzuty ekranu",

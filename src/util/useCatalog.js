@@ -350,7 +350,14 @@ export function useCatalog({
       const sorter = sorters.find((s) => s.field === field);
       if (sorter) {
         const direction = sort.value.asc ? 1 : -1;
-        list = [...list].sort((a, b) => direction * sorter.compare(a, b));
+        list = [...list].sort((a, b) => {
+          const primary = direction * sorter.compare(a, b);
+          if (primary !== 0) return primary;
+          // A sorter may name its own tie-break (e.g. "keep the default order
+          // inside a group"). It runs in its own direction, not the toggled one:
+          // flipping the primary column must not also flip the ties.
+          return sorter.tiebreak ? sorter.tiebreak(a, b) : 0;
+        });
       }
     }
     return list;
@@ -415,23 +422,29 @@ export function useCatalog({
   }
 
   function toggleSort(field) {
+    const sorter = sorters.find((s) => s.field === field);
+    // Most columns read best smallest-first (A→Z, oldest→newest). A sorter can ask
+    // for the opposite with `firstAsc: false`, which the version-count column does:
+    // "which work has the most builds" is the question it answers. The cycle is
+    // still the same three steps — first direction, reversed, back to the default.
+    const firstAsc = !(sorter && sorter.firstAsc === false);
     if (sort.value.field !== field) {
-      sort.value = { field, asc: true };
+      sort.value = { field, asc: firstAsc };
       return;
     }
-    if (sort.value.asc) {
-      sort.value = { field, asc: false };
+    if (sort.value.asc === firstAsc) {
+      sort.value = { field, asc: !firstAsc };
       return;
     }
     // Third click returns to the default order. When the current order already
     // *is* the default (the default setting can be a descending sort such as
-    // date_desc), that would be a no-op, so the click falls back to ascending
-    // instead of appearing dead.
+    // date_desc), that would be a no-op, so the click falls back to the first
+    // direction instead of appearing dead.
     const fallback = defaultSort
       ? { field: defaultSort.field, asc: defaultSort.asc }
       : { field: null, asc: true };
     const onDefault = fallback.field === sort.value.field && fallback.asc === sort.value.asc;
-    sort.value = onDefault ? { field, asc: true } : fallback;
+    sort.value = onDefault ? { field, asc: firstAsc } : fallback;
   }
 
   function cycleTag(tag) {

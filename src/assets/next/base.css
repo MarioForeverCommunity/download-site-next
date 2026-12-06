@@ -1724,6 +1724,29 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   color: var(--nx-muted);
 }
 
+/* A work whose several builds are all current lists one version per line, like
+   the author column; the row grows instead of truncating them into one string. */
+.nx-cell-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.nx-cell-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "N more versions" under the three printed ones; the full list is in its title. */
+.nx-cell-more {
+  color: var(--nx-muted);
+  opacity: 0.85;
+}
+
 .nx-row-variant {
   color: var(--nx-muted);
   font-weight: 400;

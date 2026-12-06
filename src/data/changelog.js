@@ -6,7 +6,7 @@
 export const changelog = [
   {
     version: "3.0.0-rc.6",
-    date: "2026-12-06",
+    date: "2026-12-07",
     features: [
       "新版详情抽屉会展示作品 logo：作品图片目录中有 logo 时，它作为标志单独居中显示在简介上方",
       "「发布来源」贯穿目录与详情：新版 MF、MW、MWR 作品目录可按发布页所在站点筛选，只列出目录中实际用到的站点，并单列「无发布页」；详情抽屉会列出该作品发布页所属的站点，多版本作品汇总全部来源并去重，单独列出某个版本时只显示它的来源，站点无法识别时直接显示域名",
@@ -15,17 +15,21 @@ export const changelog = [
       "图片灯箱可完整浏览图集：左右箭头与键盘方向键翻页，并与抽屉内的轮播保持同步；鼠标滚轮和点击都能以指针位置为中心放大，放大后可拖动查看局部，手机支持双指缩放与双击放大/还原，整图状态下还可单指上下滑动把图片推走以关闭灯箱；平移到边缘时图片边框留在屏幕内（最多 64px 内距），整张图放得下时自动居中并锁定，缩小与归位均平滑过渡，灯箱打开期间轮播暂停",
       "新版 MF 作品、MW 关卡与 MWR 作品目录的图片筛选改为单选组：除全部作品外，还可只看有图片、只有一张图片、有多张图片或没有图片的作品，每项标出对应的作品数，数量为 0 或等于全部作品的选项不再显示，整组没有可选项时也一并隐藏；logo 作为作品标志不计入图片数，旧版 MF 作品页仍用「仅显示有多张图片的作品」勾选项",
       "新版与旧版目录的分页条都支持手动跳转页码",
+      "新版 MF 作品目录的「最新版本」列会列出作品所有最新版本，按日期从新到旧每行一个；超过三个时只列前三个，并提示还有多少个版本，完整列表见该提示的悬停说明",
+      "新版 MF 作品目录新增「版本数」排序，位于作者与日期之间；版本数相同的作品按当前默认排序排列",
       "旧版作品详情的图片预览支持键盘左右方向键切换，并首尾循环（最后一张继续往后回到第一张）",
       "手机上的抽屉手势更顺手：左导航可从页面右滑打开、在导航栏或遮罩上左滑收起；筛选抽屉可从抽屉内或外部右滑收起，滑动不足时回弹；搜索输入、图库与横向可滚动区域不会被误当作打开手势"
     ],
     features_en: [
       "The detail drawer now shows a game's logo: when its image folder ships one, the logo is displayed centred above the description as artwork of its own",
-      "Release source now runs through both the catalogs and the drawer: the redesigned MF, MW and MWR catalogs can be narrowed by the site hosting each release post, listing only the sites actually in use with a separate No source bucket, while the drawer names the sites a work was released on — every version's source for a multi-version work (de-duplicated), only that build's source when versions are listed separately, and the bare domain when a site is unknown",
+      "Release source now runs through both the catalogs and the drawer: the redesigned MF, MW and MWR catalogs can be narrowed by the site hosting each release post, listing only the sites actually in use with a separate No source bucket, while the drawer names the sites a game was released on — every version's source for a multi-version game (de-duplicated), only that build's source when versions are listed separately, and the bare domain when a site is unknown",
       "The redesigned MW catalog gains a level type (mfl / smwl / mfs / smws / smwp) with a filter, shown in the Type column, on cards and in the drawer",
       "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s — applied to every carousel",
       "The image lightbox browses the whole set: arrows and the left/right arrow keys page through it and stay in step with the carousel above. The mouse wheel and a click both zoom around the pointer, the enlarged shot drags to reveal the rest, phones pinch or double-tap, and a whole picture can be pushed away with one finger to close the lightbox. Panning keeps the picture's edge on screen (up to a 64 px inset), a shot that fits is centred and held, shrinking and settling glide instead of jumping, and the carousel pauses while the lightbox is open",
-      "The redesigned MF, MW and MWR catalogs turn their image switches into a single-choice group: all entries, entries with images, exactly one image, several images or no images, each showing how many works it keeps, while an answer that keeps nothing or everything is hidden and the whole group disappears when no answer is left. The logo is a work's mark and is not counted as a picture; the legacy MF page keeps its \"entries with multiple images\" checkbox",
+      "The redesigned MF, MW and MWR catalogs turn their image switches into a single-choice group: all entries, entries with images, exactly one image, several images or no images, each showing how many games it keeps, while an answer that keeps nothing or everything is hidden and the whole group disappears when no answer is left. The logo is a game's mark and is not counted as a picture; the legacy MF page keeps its \"entries with multiple images\" checkbox",
       "Pagination in both designs can jump to a page by number",
+      "The Latest column of the redesigned MF catalog now lists every current version of a game, newest first and one per line; past three lines the rest is counted in a hint line whose tooltip carries the full list",
+      "The redesigned MF catalog adds a version-count sort between Author and Date; games with the same count keep the current default order",
       "The legacy fullscreen modal image preview pages with the left and right arrow keys and wraps around, so the last picture leads back to the first",
       "Drawer gestures on phones are handier: the left rail opens with a right swipe on the page and closes with a left swipe on the rail or scrim, and the filter drawer closes with a right swipe from inside or outside it, snapping back when the swipe is too short; search fields, galleries and horizontally scrollable areas are never mistaken for an opening gesture"
     ],
@@ -39,19 +43,21 @@ export const changelog = [
       "新版图集的左右箭头按视口宽度分三档（手机、窄桌面、宽桌面）逐级加大；灯箱箭头改为深色圆盘配浅色描边，在亮色图片上同样清晰",
       "新版详情抽屉的下载区标题改为「下载（x 个版本）」，直接标出作品的版本数量",
       "英文与波兰语界面中的「平台」「发布来源」会随数量使用单复数",
-      "单选的筛选组（如地区、语言）最上方补上「全部」"
+      "单选的筛选组（如地区、语言）最上方补上「全部」",
+      "多个当前版本的 MF 作品，列表的下载按钮也改为打开详情抽屉",
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
       "Optimized search: title and author matches that ignore punctuation, spaces and case come first, and typo-tolerant fuzzy matching is only used when nothing matches directly; file names stay exact",
-      "Dates in the drawer are more complete: a multi-version work gains a First released line below Updated (hidden when both are the same), a single-version work labels its date Released, and every date is followed by its age in plain words",
-      "The MF catalog derives two more tags: Inactive for works without an update in over two years, and Demo for works whose title or newest build reads Demo / Trial / Preview. They are computed per work, not stored in the data, and take part in the tag filter like the others",
+      "Dates in the drawer are more complete: a multi-version game gains a First released line below Updated (hidden when both are the same), a single-version game labels its date Released, and every date is followed by its age in plain words",
+      "The MF catalog derives two more tags: Inactive for games without an update in over two years, and Demo for games whose title or newest build reads Demo / Trial / Preview. They are computed per game, not stored in the data, and take part in the tag filter like the others",
       "The redesigned catalogs' date shortcuts are now 30 days, 90 days, 6 months, 1 year and 2 years, stepping back by calendar months and handling month ends correctly",
-      "The redesigned MWR catalog shows each work's level format (Level / Scenario / Map, several at once when the package holds more than one) in both list rows and cards, matching the type filter",
+      "The redesigned MWR catalog shows each game's level format (Level / Scenario / Map, several at once when the package holds more than one) in both list rows and cards, matching the type filter",
       "The carousel arrows in the redesigned UI grow in three steps with the viewport — phones, narrow desktop windows and wide ones — and the lightbox arrows now sit on a dark disc with a light rim so they stay visible over bright images",
       "The download section of the redesigned detail drawer is titled Downloads (N versions), so the number of builds is visible at a glance",
       "In English and Polish the Platform and Release source labels now follow the count: singular for one entry and plural for several (Platforms / Release sources)",
-      "Single-choice facets such as Region and Language gain an All row at the top"
+      "Single-choice facets such as Region and Language gain an All row at the top",
+      "A game with several current builds now opens the detail drawer from its row's download button too",
     ],
     fixes: [
       "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",
@@ -101,7 +107,7 @@ export const changelog = [
       "The rail's Level Editors entry is now a cube icon",
       "MW and MWR share a wider version column, MW levels spell the editor prefix out in rows, cards and the drawer (Simplified Chinese shows `Mario Worker 4.0` / `Mario Worker 4.4` as two versions; other languages show `Mario Worker 1.1`), and MWR uses full product names (`Mario Worker Remake v3.0`, `Mario Worker Android`, `Mario Constructor Master`); filter pills keep their compact labels",
       "The mw-levels topbar title uses the compact sidebar label on narrow desktops (861–1024px) in non-Simplified interfaces, so an overlong title no longer crowds the bar",
-      "Author search understands the English names in the data: the redesigned MF and MW catalogs index `author`, `author_alt` and the File Hub spelling `author_alias` separately, so a multi-author work is found by any of its authors in either language, and the legacy MW page matches `author_alt` too"
+      "Author search understands the English names in the data: the redesigned MF and MW catalogs index `author`, `author_alt` and the File Hub spelling `author_alias` separately, so a multi-author game is found by any of its authors in either language, and the legacy MW page matches `author_alt` too"
     ],
     misc: [
       "YAML 校验（CI）从 MF / MW 扩展到 MWR 的两份列表、创作资源与 Softendo：补齐对应的 JSON Schema，修改这些文件时同样触发校验"
@@ -232,7 +238,7 @@ export const changelog = [
     ],
     improvements_en: [
       "Conversion uses OpenCC (`s2twp`), which swaps in Traditional Chinese wording besides the characters, and the dictionary is only fetched when a Traditional interface needs it; all interface text and write-ups are authored, so adding a language needs no page logic — the menu, document choice and page language all follow the files that exist",
-      "MF works and assets show Traditional Chinese titles, authors, version labels and descriptions, while version keys, deep links and search values stay in their original script, so selection, sharing and filtering are unchanged by a language switch",
+      "MF games and assets show Traditional Chinese titles, authors, version labels and descriptions, while version keys, deep links and search values stay in their original script, so selection, sharing and filtering are unchanged by a language switch",
       "The last-updated date on the changelog, home, engines and Mario Worker pages is tracked per document and locale, and never borrows another language's date"
     ],
     fixes: [
@@ -370,7 +376,7 @@ export const changelog = [
       "分类标识统一配色：MW 关卡恢复「标记」列，卡片与详情中的「自带 MW / BGM」与列表一致；创作资源恢复「类型」列并以彩色标识区分引擎 / 拓展 / 特效 / 素材 / 工具；Softendo 的「系列」列改用彩色标识，详情显示系列正式名称；Softendo 目录另新增「制作软件」筛选，可与系列、语言筛选叠加",
       "详情抽屉的「版本与下载」中：与「数据包」合并为同一外框并逐个标注文件大小；发布页移入其中并随版本切换，按语言优先主发布页或备用发布页；勾选「每个版本单独列出」时只显示该版本的下载与发布页，同时优先使用该版本的标题图片、顶部显示版本号、日期改称「发布日期」",
       "MW 目录恢复发布页、MW 下载、音乐包与数据包按钮，多作者关卡在详情中标为「合作作品」；运行环境里的 SMWP 版本改为按钮、BGM 提示移到按钮下方、版本信息行只显示数值；「MW 版本」前加注 SMWP（MW 4.0 / 4.4 除外），不再单列标签",
-      "详情作者区新增「查看该作者的全部作品」（按第一作者筛选，国内 MF 作品同样可用），有资源站目录的作品另提供「浏览作者资源站目录」，MW 多作者关卡则改为筛选「合作作品」；MW 作者搜索也接受输入「合作作品」一次筛出全部多作者关卡",
+      "详情作者区新增「查看该作者的全部作品」（按第一作者筛选），有资源站目录的作品另提供「浏览作者资源站目录」，MW 多作者关卡则改为筛选「合作作品」；MW 作者搜索也接受输入「合作作品」一次筛出全部多作者关卡",
       "MF 作品详情（中文）恢复旧版下载弹框的「游玩说明」：按安装程序 / .exe / .apk / macOS / Linux / 压缩包给出运行提示，手机端另有说明"
     ],
     improvements_en: [
@@ -382,7 +388,7 @@ export const changelog = [
       "Column markers share one colour language: MW levels show their Mark column again and the bundled-MW / BGM pills match the list; assets show their Type column with a coloured marker per type; Softendo's Series column uses coloured markers and the drawer shows the formal series name, plus a new Made with filter that stacks with series and language",
       "Versions & downloads is one block again: the data package shares its frame and every file carries its own size; the source link moved inside and follows the selected version, leading with the primary or alternate post according to the language; with every version listed separately the drawer shows only that build's downloads and source, prefers its title image, prints the version at the top and labels the date Released",
       "The MW catalog regains its source link, MW download, music pack and data package buttons, and multi-author levels are labelled a collaboration in the drawer; in Runtime the SMWP download is a button, the BGM note follows it and the version line shows values only; the MW version is prefixed with SMWP (MW 4.0 / 4.4 excepted) and the Tags section is gone",
-      "Detail drawers offer View all their works by the first author (domestic MF works included), plus Open the author's folder for works with a File Hub folder, while multi-author MW levels filter the collaboration label instead; the MW author search accepts 合作作品 to list every multi-author level at once",
+      "Detail drawers offer View all their games by the first author, plus Open the author's folder for games with a File Hub folder, while multi-author MW levels filter the collaboration label instead; the MW author search accepts 合作作品 to list every multi-author level at once",
       "The Chinese MF drawer restores the legacy download modal's play instructions, with notes for installers, .exe, .apk, macOS, Linux and archives plus a phone-specific hint"
     ],
     fixes: [

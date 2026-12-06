@@ -169,11 +169,33 @@ const versionText = computed(() => {
   return raw;
 });
 
+// A work can keep several builds current at once (parallel release lines), so the
+// Latest column prints each of them on its own line instead of hiding all but one.
+// Past three lines the row would grow taller than the list can afford, so the rest
+// is counted in a hint line.
+const VERSION_LINES_MAX = 3;
+
+const currentVersions = computed(() => {
+  const labels = props.record.versionLabels;
+  return Array.isArray(labels) && labels.length > 1 ? labels : null;
+});
+
+const versionLines = computed(() => (currentVersions.value
+  ? currentVersions.value.slice(0, VERSION_LINES_MAX)
+  : null));
+
+const hiddenVersions = computed(() => Math.max(0,
+  (currentVersions.value ? currentVersions.value.length : 0) - VERSION_LINES_MAX));
+
 const mobileMeta = computed(() => {
   const parts = [];
   const authors = displayAuthors.value.join(", ");
   if (authors) parts.push(authors);
-  if (versionText.value && !props.hideVersion) parts.push(versionText.value);
+  // One line on a phone, so several current builds read as "4.4 / 4.5".
+  if (!props.hideVersion) {
+    if (currentVersions.value) parts.push(currentVersions.value.join(" / "));
+    else if (versionText.value) parts.push(versionText.value);
+  }
   if (props.record.kind !== "softendo" && dateText.value) parts.push(dateText.value);
   return parts.join(" \u00b7 ");
 });
@@ -259,8 +281,23 @@ function openLinks(event) {
       <template v-else>{{ displayAuthors[0] || "—" }}</template>
     </div>
 
-    <div class="nx-cell nx-num">
+    <div
+      class="nx-cell nx-num"
+      :class="{ 'nx-cell-lines': versionLines }"
+    >
       <template v-if="record.kind === 'softendo'">{{ record.yearLabel || "—" }}</template>
+      <template v-else-if="versionLines">
+        <span
+          v-for="label in versionLines"
+          :key="label"
+          class="nx-cell-line"
+        >{{ label }}</span>
+        <span
+          v-if="hiddenVersions"
+          class="nx-cell-line nx-cell-more"
+          :title="record.versionLabels.join(' / ')"
+        >{{ t("unit.moreVersions", { n: hiddenVersions }) }}</span>
+      </template>
       <template v-else>{{ versionText || "—" }}</template>
     </div>
 

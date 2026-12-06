@@ -72,6 +72,7 @@ export default {
       colAuthor: "Author",
       colVersion: "Version",
       colLatest: "Latest",
+      colVersionCount: "Versions",
       colDate: "Date",
       colTags: "Class",
       colMarks: "Marks",
@@ -267,6 +268,10 @@ export default {
       versions: {
         one: "{n} version",
         other: "{n} versions",
+      },
+      moreVersions: {
+        one: "{n} more version",
+        other: "{n} more versions",
       },
     },
     detail: {

@@ -1374,6 +1374,10 @@ const versionsLabel = computed(() => {
   if (!record) return text.value.versions;
   if (record.kind === "mw" || record.kind === "mwr") return t("detail.downloads");
   if (record.kind !== "mf" && record.kind !== "softendo") return text.value.versions;
+  // A row from "list every version separately" stands for one build and hides the
+  // picker, so its list holds only that build's files: naming the work's total
+  // version count there would promise more than the panel shows.
+  if (isExpandedVersion.value) return t("detail.downloads");
   const total = (record.versions || []).length;
   return `${t("detail.downloads")} (${t("unit.versions", { n: total })})`;
 });

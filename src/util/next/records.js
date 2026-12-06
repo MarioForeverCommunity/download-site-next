@@ -650,12 +650,27 @@ function mfVersions(entry, lan) {
   }));
 }
 
+// Newest dated build first; builds without a date sink to the bottom and keep
+// their catalog order.
+function byDateDesc(a, b) {
+  const time = (version) => (version.date ? version.date.getTime() : -Infinity);
+  const left = time(a);
+  const right = time(b);
+  if (left === right) return 0;
+  return left < right ? 1 : -1;
+}
+
 export function buildMfRecords(entries, lan) {
   return entries.map((entry) => {
     const versions = mfVersions(entry, lan);
     const currentVerStr = entry.currentVerStr || (versions[0] && versions[0].verKey) || "";
-    // Prefer the resolved "latest" version as the one shown on the row.
-    const current = versions.find((v) => v.latest)
+    // Every build that counts as current, newest first. A work may keep several
+    // parallel release lines current at once (a Windows and an Android build, for
+    // instance), and the catalog's Latest column lists each of them rather than
+    // hiding all but one.
+    const latestVersions = versions.filter((v) => v.latest).sort(byDateDesc);
+    // Prefer the newest current build as the one that stands for the record.
+    const current = latestVersions[0]
       || versions.find((v) => v.verKey === currentVerStr)
       || versions[0] || null;
     // Display names are converted for zh-Hant; `authorZh` and `authorSearch`
@@ -690,6 +705,9 @@ export function buildMfRecords(entries, lan) {
       authorZh: authorText(entry, "zh"),
       date: current ? current.date : null,
       versionLabel: current ? current.label : "",
+      // Every current build's version text, newest first; the row prints one per
+      // line. A build written without a version ("-") contributes nothing.
+      versionLabels: latestVersions.map((version) => version.label).filter(Boolean),
       versionCount: versions.length,
       region: entry.type || null,
       platform: current ? current.platform : null,
@@ -713,9 +731,12 @@ export function buildMfRecords(entries, lan) {
       description,
       downloads: current ? current.downloads : [],
       dataDownloads: current ? current.dataDownloads : [],
-      // See `needsDownloadChoice`: several archives or a data package means the
-      // row's download button opens the drawer instead of one file.
-      downloadChoice: !!current && needsDownloadChoice(current.files.length, current.dataDownloads.length),
+      // See `needsDownloadChoice`: several archives, a data package or several
+      // current builds all mean the row's download button opens the drawer, where
+      // the visitor picks the build and then the file.
+      downloadChoice: !!current
+        && (latestVersions.length > 1
+          || needsDownloadChoice(current.files.length, current.dataDownloads.length)),
       versions,
       links: {
         home: localizedField(entry, "homepage", lan) || null,
@@ -776,6 +797,9 @@ export function expandMfRecord(record) {
       id: `${record.id}::${version.verKey}`,
       date: version.date,
       versionLabel: version.displayLabel || version.label,
+      // One row is one build, so it lists only its own version even when the work
+      // keeps several builds current.
+      versionLabels: [version.displayLabel || version.label].filter(Boolean),
       platform: version.platform,
       software: version.software,
       // An expanded row is a single build, so the faceted values must be that
@@ -787,6 +811,10 @@ export function expandMfRecord(record) {
       sources: version.sources || [],
       downloads: version.downloads,
       dataDownloads: version.dataDownloads,
+      // The record-wide flag can be true because another build is split or because
+      // several builds are current; this row is one build, so only its own files
+      // decide whether the download button can go straight to a file.
+      downloadChoice: needsDownloadChoice(version.files.length, version.dataDownloads.length),
       // The release post is version-scoped, so the row's link icon must point at
       // this build's thread instead of the record's first version.
       links: {
@@ -804,8 +832,10 @@ export function expandMfRecord(record) {
       current: version,
       isLatestVersion: version.latest,
       // Every version now has its own row, so the "N versions" badge would only
-      // repeat what the rest of the list already shows.
+      // repeat what the rest of the list already shows. The work's total stays on
+      // the row for the version-count sort, which ranks works, not builds.
       versionCount: 1,
+      workVersionCount: record.versionCount,
       // Tags describe the work, not the build. An old build of a still-active
       // work must not pick up the automatic "Inactive" tag just because its own
       // date is old, and every row of an inactive work keeps that tag. The

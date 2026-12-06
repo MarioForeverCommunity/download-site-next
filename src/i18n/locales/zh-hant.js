@@ -60,6 +60,7 @@ export default {
       colAuthor: "作者",
       colVersion: "版本",
       colLatest: "最新版本",
+      colVersionCount: "版本數",
       colDate: "日期",
       colTags: "分類",
       colMarks: "標記",
@@ -252,6 +253,7 @@ export default {
     },
     unit: {
       versions: "{n} 個版本",
+      moreVersions: "另有 {n} 個版本",
     },
     detail: {
       screenshots: "截圖",
