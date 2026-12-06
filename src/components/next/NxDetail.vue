@@ -421,10 +421,10 @@ function settlePan(targetX, targetY) {
 
 // Swipe-to-dismiss: how far the picture has to travel before letting go closes
 // the lightbox, and the short slide that finishes (or undoes) the gesture.
-const DISMISS_LIMIT = 120;
+const DISMISS_LIMIT = 90;
 
 function dismissThreshold() {
-  return Math.min(DISMISS_LIMIT, window.innerHeight * 0.16);
+  return Math.min(DISMISS_LIMIT, window.innerHeight * 0.12);
 }
 
 function animateDismiss(targetY, onDone) {
