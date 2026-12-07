@@ -24,7 +24,7 @@ export const changelog = [
     ],
     features_en: [
       "The detail drawer now shows a game's logo: when its image folder ships one, the logo is displayed centred above the description as artwork of its own",
-      "Release source now runs through both the catalogs and the drawer: the redesigned MF, MW and MWR catalogs can be narrowed by the site hosting each release post, listing only the sites actually in use with a separate No source bucket, while the drawer names the sites a game was released on — every version's source for a multi-version game (de-duplicated), only that build's source when versions are listed separately, and the bare domain when a site is unknown",
+      "Release source now runs through both the catalogs and the drawer: the redesigned MF, MW and MWR catalogs can be narrowed by the site hosting each release link, listing only the sites actually in use with a separate No source bucket, while the drawer names the sites a game was released on — every version's source for a multi-version game (de-duplicated), only that build's source when versions are listed separately, and the bare domain when a site is unknown",
       "The redesigned MW catalog gains a level type (mfl / smwl / mfs / smws / smwp) with a filter, shown in the Type column, on cards and in the drawer",
       "The global settings gain a Gallery autoplay interval — Off, 3 s, 5 s or 8 s — applied to every carousel",
       "The image lightbox browses the whole set: arrows and the left/right arrow keys page through it and stay in step with the carousel above. The mouse wheel and a click both zoom around the pointer, the enlarged shot drags to reveal the rest, phones pinch or double-tap, and a whole picture can be pushed away with one finger to close the lightbox. Panning keeps the picture's edge on screen (up to a 64 px inset), a shot that fits is centred and held, shrinking and settling glide instead of jumping, and the carousel pauses while the lightbox is open",
@@ -50,6 +50,7 @@ export const changelog = [
       "单选的筛选组（如地区、语言）最上方补上「全部」",
       "多个当前版本的 MF 作品，列表的下载按钮也改为打开详情抽屉",
       "新版灯箱翻页和平移更跟手：桌面端切图即时显示，手机可连续滑动浏览图集，放大图片拖动时更流畅",
+      "发布页链接改为按来源显示品牌图标：YouTube、哔哩哔哩与 X 的发布页在目录列表、详情抽屉下载区和旧版作品卡片与列表中显示对应图标，其余来源仍用原链接图标",
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
@@ -64,6 +65,7 @@ export const changelog = [
       "Single-choice facets such as Region and Language gain an All row at the top",
       "A game with several current builds now opens the detail drawer from its row's download button too",
       "The redesigned lightbox feels more responsive when paging and panning: desktop image changes are immediate, phones can swipe continuously through the gallery, and enlarged pictures pan more smoothly",
+      "Source link's icons now carry the brand mark of their site: YouTube, Bilibili and X posts show the matching icon in catalog rows, in the drawer's download section and on the legacy game cards and rows, while other sites keep the link icon",
     ],
     fixes: [
       "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",
@@ -269,7 +271,7 @@ export const changelog = [
     ],
     features_en: [
       "The redesigned MF and MW catalogs gain a release-source filter: a checkbox list of the sites hosting source links with per-site counts, with unknown sites grouped into Other",
-      "Release posts and download links behave more reliably: the list's source button hides when both posts are dead or missing and points at the remaining valid one when only one is usable; the drawer offers a Source (Tieba Archive) button next to Tieba posts, and dead download links stay clickable so the URL can still be inspected"
+      "Release links and download links behave more reliably: the list's source button hides when both links are dead or missing and points at the remaining valid one when only one is usable; the drawer offers a Source (Tieba Archive) button next to the regular Tieba link, and dead download links stay clickable so the URL can still be inspected"
     ],
     improvements: [
       "旧版弹窗改用原生滚动锁定：打开时锁住背景滚动并补偿滚动条宽度，深色模式滚动条跟随系统配色，页面不再加载第三方滚动条库",
@@ -290,7 +292,7 @@ export const changelog = [
     ],
     fixes_en: [
       "Fixed the page scrolling behind several legacy modals (the Softendo genre filter and record detail, and the original Mario Forever download modal)",
-      "Fixed dead links in the redesigned UI carrying no indication: invalid links are struck through but stay clickable, a dead source post reads \"(site, Invalid)\", and an invalid Tieba post no longer offers an archive button",
+      "Fixed dead links in the redesigned UI carrying no indication: invalid links are struck through but stay clickable, a dead source link reads \"(site, Invalid)\", and an invalid Tieba link no longer offers an archive button",
       "Fixed the legacy MF catalog ignoring the \"With images\" filter after \"Expand all versions\" was enabled"
     ]
   },
@@ -392,7 +394,7 @@ export const changelog = [
       "The original MF download table's rating uses the site accent colour, and the installer and portable buttons gain a hover tint",
       "The default sort and the File Hub direct-link switch in Global settings apply immediately, without reloading the page",
       "Column markers share one colour language: MW levels show their Mark column again and the bundled-MW / BGM pills match the list; assets show their Type column with a coloured marker per type; Softendo's Series column uses coloured markers and the drawer shows the formal series name, plus a new Made with filter that stacks with series and language",
-      "Versions & downloads is one block again: the data package shares its frame and every file carries its own size; the source link moved inside and follows the selected version, leading with the primary or alternate post according to the language; with every version listed separately the drawer shows only that build's downloads and source, prefers its title image, prints the version at the top and labels the date Released",
+      "Versions & downloads is one block again: the data package shares its frame and every file carries its own size; the source link moved inside and follows the selected version, leading with the primary or alternate link according to the language; with every version listed separately the drawer shows only that build's downloads and source, prefers its title image, prints the version at the top and labels the date Released",
       "The MW catalog regains its source link, MW download, music pack and data package buttons, and multi-author levels are labelled a collaboration in the drawer; in Runtime the SMWP download is a button, the BGM note follows it and the version line shows values only; the MW version is prefixed with SMWP (MW 4.0 / 4.4 excepted) and the Tags section is gone",
       "Detail drawers offer View all their games by the first author, plus Open the author's folder for games with a File Hub folder, while multi-author MW levels filter the collaboration label instead; the MW author search accepts 合作作品 to list every multi-author level at once",
       "The Chinese MF drawer restores the legacy download modal's play instructions, with notes for installers, .exe, .apk, macOS, Linux and archives plus a phone-specific hint"
