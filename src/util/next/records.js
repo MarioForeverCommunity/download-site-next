@@ -104,6 +104,16 @@ export function softendoSoftwareLabel(software, locale) {
   return softwareLabel(software, locale);
 }
 
+// Short "made with" pills for the Softendo catalog's type column. MMF is the
+// abbreviation the community actually uses; GameMaker and Flash are short
+// enough to print in full. `other` carries no information in a column that is
+// already full of labels, so it never becomes a pill.
+const SOFTENDO_SOFTWARE_TAGS = {
+  mmf: "MMF",
+  gamemaker: "GameMaker",
+  flash: "Flash",
+};
+
 /**
  * Display name of an asset type slug (`engine`, `addon`, …).
  *
@@ -1357,6 +1367,16 @@ export function buildSoftendoRecords(entries, lan) {
       // (`nx-dot-lang-en` / `nx-dot-lang-pl`).
       .map((code) => ({ key: code, label: tr(lan, LANGUAGE_TAG_KEYS[code]) }));
     const image = getGameImageSync(entry, "softendo");
+    // The tool a game was made with leads the type column, so it is built here
+    // rather than in the row: the card view reuses exactly the same pills.
+    const softwareList = entry.software
+      ? (Array.isArray(entry.software) ? entry.software : [entry.software])
+      : [];
+    const softwareTags = [...new Set(softwareList)]
+      // A Flash-series game already says "Flash" in the series column, so that
+      // one pill is dropped there; other tools it shipped with (MMF) remain.
+      .filter((code) => SOFTENDO_SOFTWARE_TAGS[code] && !(code === "flash" && entry.type === "flash"))
+      .map((code) => ({ key: code, label: SOFTENDO_SOFTWARE_TAGS[code] }));
     // "Non-Mario" describes a category, so it follows the interface language;
     // the other series names (Mario, MFF, Flash, Banesoft) are proper nouns and
     // stay as they are.
@@ -1384,6 +1404,7 @@ export function buildSoftendoRecords(entries, lan) {
       platform: null,
       software: entry.software || null,
       softendoType: entry.type,
+      softwareTags,
       tags: genres.map((genre) => ({ key: genre, label: tagLabel(genre, lan) })),
       // Language pills sit in the type column next to the genres, but stay out
       // of `tags` so the tag filter keeps listing genres only.

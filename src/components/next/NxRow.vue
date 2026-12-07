@@ -94,6 +94,10 @@ const mwrTypePills = computed(() => {
 
 const languageTags = computed(() => props.record.languageTags || []);
 
+// Softendo games print the tool they were made with first in the type column,
+// ahead of the genre tags (see buildSoftendoRecords).
+const softwareTags = computed(() => props.record.softwareTags || []);
+
 const regionLabel = computed(() => {
   const region = props.record.region;
   if (region === "chinese") return t("region.chinese");
@@ -312,6 +316,13 @@ function openLinks(event) {
       v-if="showTags"
       class="nx-row-tags nx-row-tags-col"
     >
+      <!-- The tool a Softendo game was made with comes before every other tag. -->
+      <span
+        v-for="soft in softwareTags"
+        :key="`soft-${soft.key}`"
+        class="nx-tag"
+        :class="`nx-tag-soft-${soft.key}`"
+      >{{ soft.label }}</span>
       <!-- Asset catalogs fill this column with the record's type, marked the way
            the legacy design did it: a tinted dot carrying the type name. MW
            levels show the raw level-file extensions here; the detail drawer

@@ -72,6 +72,10 @@ const mwLevelTypes = computed(() => (props.record.kind === "mw"
 // Softendo games list their languages as separate pills beside the genres.
 const languageTags = computed(() => props.record.languageTags || []);
 
+// The tool a Softendo game was made with leads the tag line, matching the list
+// row's type column.
+const softwareTags = computed(() => props.record.softwareTags || []);
+
 const regionLabel = computed(() => {
   const region = props.record.region;
   if (region === "chinese") return t("region.chinese");
@@ -199,6 +203,12 @@ const versionText = computed(() => {
           class="nx-dot"
           :class="`nx-type-${record.assetType}`"
         >{{ record.assetTypeLabel }}</span>
+        <span
+          v-for="soft in softwareTags"
+          :key="`soft-${soft.key}`"
+          class="nx-tag"
+          :class="`nx-tag-soft-${soft.key}`"
+        >{{ soft.label }}</span>
         <span
           v-for="tag in tagPills"
           :key="tag.key"

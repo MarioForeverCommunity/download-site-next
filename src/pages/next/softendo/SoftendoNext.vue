@@ -97,12 +97,24 @@ const facets = computed(() => {
   ];
 });
 
+const compareByName = (a, b) => String(a.name).localeCompare(String(b.name));
+
 const sorters = [
-  { field: "name", compare: (a, b) => String(a.name).localeCompare(String(b.name)) },
+  { field: "name", compare: compareByName },
   // The "系列" column shows `author` (the series a game belongs to), so the
   // header can be made sortable with a matching comparator. Sorting by series
   // groups the catalog by family, which is how visitors browse it.
   { field: "author", compare: (a, b) => String(a.author || "").localeCompare(String(b.author || "")) },
+  {
+    field: "versionCount",
+    // Same behaviour as the MF catalog: "which game has the most builds" opens
+    // on many→few and the second click reverses it.
+    firstAsc: false,
+    compare: (a, b) => (a.versionCount || 0) - (b.versionCount || 0),
+    // Games with the same number of builds always read A→Z, so flipping the
+    // column never scrambles the groups it creates.
+    tiebreak: compareByName,
+  },
   // No date sorter: Softendo entries have no release date, only year ranges,
   // which the "年份" column already shows.
 ];
@@ -203,6 +215,8 @@ publishShellHandlers({
       name: t('catalog.colGame'),
       author: t('catalog.colSeries'),
       version: t('catalog.colYears'),
+      // Sort-bar label only: the years column itself is not a sortable header.
+      versionCount: t('catalog.colVersionCount'),
       tags: t('catalog.colGenres'),
     }"
     :updated="docUpdated"

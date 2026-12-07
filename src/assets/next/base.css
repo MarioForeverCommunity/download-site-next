@@ -41,6 +41,11 @@
   /* game languages: borrowed from the flags they stand for */
   --nx-lang-en: #012168;
   --nx-lang-pl: #db133c;
+  /* "made with" pill hues: GameMaker's icon green, Clickteam Fusion's orange,
+     and the same purple the Flash series dot uses */
+  --nx-soft-gamemaker: #3f8f1f;
+  --nx-soft-mmf: #c2410c;
+  --nx-soft-flash: #a855f7;
   --nx-warn: #8a5a00;
   --nx-warn-bg: #fdf4e0;
   --nx-warn-border: #f0e0b8;
@@ -95,6 +100,9 @@
   /* Same hues, lifted for dark surfaces so the small type stays legible. */
   --nx-lang-en: #8fb2e8;
   --nx-lang-pl: #f2809a;
+  --nx-soft-gamemaker: #9ed55a;
+  --nx-soft-mmf: #fb923c;
+  /* Flash keeps one hue in both themes, like the series dot it mirrors. */
   --nx-warn: #d9a94a;
   --nx-warn-bg: #2a2416;
   --nx-warn-border: #3d341f;
@@ -1956,6 +1964,26 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   color: var(--nx-lang-pl);
   border-color: color-mix(in srgb, var(--nx-lang-pl) 30%, transparent);
   background: color-mix(in srgb, var(--nx-lang-pl) 7%, transparent);
+}
+
+/* "Made with" pills in the Softendo catalog: the hue identifies the tool, the
+   fill stays as quiet as a tag so the genre pills beside them still lead. */
+.nx-tag-soft-gamemaker {
+  color: var(--nx-soft-gamemaker);
+  border-color: color-mix(in srgb, var(--nx-soft-gamemaker) 30%, transparent);
+  background: color-mix(in srgb, var(--nx-soft-gamemaker) 7%, transparent);
+}
+
+.nx-tag-soft-mmf {
+  color: var(--nx-soft-mmf);
+  border-color: color-mix(in srgb, var(--nx-soft-mmf) 30%, transparent);
+  background: color-mix(in srgb, var(--nx-soft-mmf) 7%, transparent);
+}
+
+.nx-tag-soft-flash {
+  color: var(--nx-soft-flash);
+  border-color: color-mix(in srgb, var(--nx-soft-flash) 30%, transparent);
+  background: color-mix(in srgb, var(--nx-soft-flash) 7%, transparent);
 }
 
 /* Platform badge in the detail drawer is an icon rather than text: no chip
