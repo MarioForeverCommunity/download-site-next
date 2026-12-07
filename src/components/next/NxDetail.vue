@@ -537,11 +537,11 @@ function pageLightbox(step) {
   galleryIndex.value = (galleryIndex.value + step + total) % total;
 }
 
-function shouldAnimatePageChange() {
-  return window.innerWidth <= 860;
-}
-
-function navigateLightbox(step) {
+// The single entry for every page change. What decides the presentation is the input
+// source, not the viewport: a finger swipe already has the neighbouring picture under
+// it, so it slides the strip (on phones, tablets and touch laptops alike), while the
+// arrows and the arrow keys swap the picture at once everywhere.
+function navigateLightbox(step, { slide = false } = {}) {
   if (!lightbox.value || dismissClosing || gallery.value.length < 2) return;
   // The in-flight turn already represents a page change. Commit it and consume
   // this input rather than applying a second step on the same gesture/key event.
@@ -549,9 +549,9 @@ function navigateLightbox(step) {
     commitSwipeTurn();
     return;
   }
-  // The mobile strip transition is designed for a fitted picture. A zoomed or
-  // currently shrinking image keeps the established instant-change behavior.
-  if (!shouldAnimatePageChange() || zoomed.value || zoomLock) {
+  // The strip transition is designed for a fitted picture. A zoomed or currently
+  // shrinking image keeps the established instant-change behavior.
+  if (!slide || zoomed.value || zoomLock) {
     resetSwipeStrip();
     pageLightbox(step);
     return;
@@ -1367,7 +1367,7 @@ function onZoomPointerUp(event) {
         const distance = Math.abs(swipeOffset.value);
         const velocity = distance / Math.max(1, performance.now() - drag.startedAt);
         if (distance >= swipeThreshold() || (distance > 12 && velocity >= SWIPE_FLICK)) {
-          navigateLightbox(swipeOffset.value < 0 ? 1 : -1);
+          navigateLightbox(swipeOffset.value < 0 ? 1 : -1, { slide: true });
         } else {
           settleSwipe();
         }
