@@ -42,6 +42,13 @@ const props = defineProps({
   showDate: {
     type: Boolean,
     default: true
+  },
+  // Wording for the image answers when a catalog calls its rows something other
+  // than works (Assets: 项目). Answers left out keep the shared `filter.image*`
+  // text; keys match the answer values (with / single / multi / none).
+  imageLabels: {
+    type: Object,
+    default: () => ({})
   }
 });
 
@@ -217,10 +224,10 @@ const choiceFacets = computed(() => props.facets.filter((facet) => facet.kind !=
 
 // Single-choice image filter, ordered from the loosest question to the strictest.
 const imageOptions = computed(() => [
-  { value: "with", label: t("filter.imageWith") },
-  { value: "single", label: t("filter.imageSingle") },
-  { value: "multi", label: t("filter.imageMulti") },
-  { value: "none", label: t("filter.imageNone") },
+  { value: "with", label: props.imageLabels.with || t("filter.imageWith") },
+  { value: "single", label: props.imageLabels.single || t("filter.imageSingle") },
+  { value: "multi", label: props.imageLabels.multi || t("filter.imageMulti") },
+  { value: "none", label: props.imageLabels.none || t("filter.imageNone") },
 ]);
 
 // How many records each answer would keep, counted over the whole catalog like
@@ -242,11 +249,16 @@ const imageCounts = computed(() => {
 
 // An answer that matches nothing, or everything, would not narrow the list at all:
 // the first would only ever show an empty catalog and the second changes nothing,
-// so neither is offered. When no answer is left the whole section disappears — a
-// catalog whose works all ship the same number of pictures has nothing to ask.
+// so neither is offered. "Exactly one" and "several" only split "has images" in
+// two: when no record ships several, "exactly one" asks what "has images" already
+// asks, so it is dropped as well — Assets cap every entry at a single picture.
+// When no answer is left the whole section disappears — a catalog whose works all
+// ship the same number of pictures has nothing to ask.
 const visibleImageOptions = computed(() => imageOptions.value.filter((option) => {
   const count = imageCounts.value[option.value] || 0;
-  return count > 0 && count < imageCounts.value.all;
+  if (count <= 0 || count >= imageCounts.value.all) return false;
+  if (option.value === "single" && imageCounts.value.multi === 0) return false;
+  return true;
 }));
 
 const tagList = computed(() => catalog.value.tagList.value);

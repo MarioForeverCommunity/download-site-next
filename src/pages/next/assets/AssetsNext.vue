@@ -33,6 +33,15 @@ const { t } = useI18n(() => locale.value);
 
 const title = computed(() => pageTitleFor(pageEntry, locale.value));
 
+// Assets are 项目 rather than 作品, so the image filter names them that way. Only
+// the two answers it can offer are reworded: every asset ships at most one
+// picture, which leaves "has images" and "none" (the pane drops the redundant
+// "exactly one" and never shows "several").
+const imageLabels = computed(() => ({
+  with: t("filter.imageWithItem"),
+  none: t("filter.imageNoneItem"),
+}));
+
 const rawRecords = ref([]);
 const loading = ref(true);
 
@@ -152,6 +161,7 @@ publishShellHandlers({ changeLocale });
     :facets="facets"
     :sorters="sorters"
     :locale="locale"
+    :image-labels="imageLabels"
     :columns="{
       name: t('catalog.colAssetName'),
       author: t('catalog.colAuthor'),

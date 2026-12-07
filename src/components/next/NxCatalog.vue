@@ -83,6 +83,12 @@ const props = defineProps({
   rowClass: {
     type: String,
     default: ""
+  },
+  // Per-answer wording for the image filter, for a catalog that names its rows
+  // something other than works (Assets: 项目). See NxFilterPane's prop.
+  imageLabels: {
+    type: Object,
+    default: () => ({})
   }
 });
 
@@ -562,6 +568,7 @@ defineExpose({ randomRecord, open });
         :locale="locale"
         :show-tags="showTags"
         :show-date="showDate"
+        :image-labels="imageLabels"
         @close="closeFilters"
       >
         <template #extras>
