@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Rainbow V1.7
+  author: PB Games
+  date: 2026-12-06
+  mwr_ver: '3.0'
+  type: Level
+  source_url:
+  download_url: https://www.mediafire.com/file/4rxbohua68v3qfo/XXX_Rainbow_V1.7.rar/file
+  file_name: XXX Rainbow V1.7.rar
 - game: XXX Beach V1.7
   author: PB Games
   date: 2026-12-05
