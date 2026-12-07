@@ -178,7 +178,7 @@ src/pages/<entry>/main.js
 - 全站图标来自 **Font Awesome Free**，以 SVG 按需引入（`@fortawesome/free-solid-svg-icons` / `free-brands-svg-icons` + `@fortawesome/vue-fontawesome`）。名称表统一在 `src/components/icons/iconMap.js`，两套界面共用。
 - 旧版用 `<Icon name="download" class="icon" />`（`src/components/icons/Icon.vue`），尺寸与颜色由调用处的 `.icon` 等作用域样式控制；新版用 `<NxIcon name="download" :size="14" />`（`src/components/next/NxIcon.vue`），`size` 是显式像素值。**新增图标先登记名称再用**，不要再建单图标 `.vue`。
 - `src/components/icons/fa.js` 关闭了 FA 的自动 CSS 注入，避免 `.svg-inline--fa` 的全局规则污染旧版。代价是 FA 自带的 `overflow: visible` 也不会生成，因此 `Icon.vue` / `NxIcon.vue` 必须保留该样式：多个 FA 路径超出 `viewBox`，默认 `overflow: hidden` 会裁边并让图标看起来没有居中。
-- 平台标识使用品牌图标：`android` / `apple` / `linux` / `windows` / `java`。旧版卡片与列表的平台角标由 `GameUtil.js` 的 `getMfPlatform()` 按**当前展示的版本**判定（规则与目录页的 `detectPlatform` 一致，切换版本后图标随之变化）；新版详情抽屉通过 `NxDetail.vue` 的 `PLATFORM_ICONS` 映射。
+- 平台标识使用品牌图标：`android` / `apple` / `linux` / `windows` / `java` / `ios`（FA Free 无独立 iOS 图标，用 App Store 标识与 macOS 的 Apple 图标区分）。旧版卡片与列表的平台角标由 `GameUtil.js` 的 `getMfPlatform()` 按**当前展示的版本**判定（规则与目录页的 `detectPlatform` 一致，切换版本后图标随之变化）；新版详情抽屉通过 `NxDetail.vue` 的 `PLATFORM_ICONS` 映射。平台判定同时识别 `iOS`（版本号 / 文件名含 `ios` / `ipados`，或 `.ipa` 安装包），目前尚无 iOS 作品，规则为后续收录预留。
 - Font Awesome Free 图标为 CC BY 4.0：新版关于页技术栈与旧版页脚保留许可署名，不要删除。
 - 构建时 `vite.config.js` 把 `@fortawesome` 单独拆成 `fontawesome` 可缓存 chunk；不要把图标重新并入页面 chunk。
 
@@ -377,7 +377,7 @@ src/pages/<entry>/main.js
 - YAML 键名**不要重复**（后者会覆盖前者）
 - 所有日期用 `YYYY-MM-DD`（YAML 解析需 `YAML11_SCHEMA` 才会得到 Date）
 - 所有端点的资源站链接都**不做 URL 编码**（含中文/空格，由客户端处理）；修改链接规则时需同时改 `src/util/*` 与 `scripts/generate-api.js`
-- `file_name` 以 `.apk` 结尾视为安卓包（路径不同）；带 `repacker` 的版本归入重打包目录
+- `file_name` 以 `.apk` 结尾视为安卓包（路径不同）；`iOS` 的 `.ipa` 暂时与普通作品同目录（国内 / 国外 / 重打包），**不并入** `mobile-fangames`，`GameUtil.js` 与 `scripts/generate-api.js` 两处一致；带 `repacker` 的版本归入重打包目录
 - 国际作品旧版本会加 `old-versions/` 前缀（`useMfList.js` 与 API 脚本各自实现，规则必须一致）
 - `manualChunks` 用函数形式（Rolldown）
 - `scripts/` 使用 Node.js 全局，`src/` 使用浏览器全局

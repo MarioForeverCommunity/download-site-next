@@ -322,6 +322,11 @@ function selectSingle(facet, value) {
     :aria-label="text.title"
     @pointerdown="onPointerDown"
   >
+    <!-- page-specific extras (e.g. "list every version separately") lead the
+         pane: they change what a row *is*, so they read before the facets that
+         only decide which rows match. -->
+    <slot name="extras" />
+
     <!-- single-choice facets: region, platform/engine, classification.
          `as: "chips"` renders a compact pill list instead of a checkbox column —
          used for long option sets such as MW versions. -->
@@ -617,12 +622,8 @@ function selectSingle(facet, value) {
       </div>
     </section>
 
-    <!-- page-specific extras (e.g. "list every version separately") -->
-    <slot name="extras" />
-
     <!-- image count: any / exactly one / several / none, as a single choice so the
-         answers cannot contradict each other. It follows the page's list options,
-         which is where it belongs in reading order. -->
+         answers cannot contradict each other. -->
     <section
       v-if="visibleImageOptions.length"
       class="nx-pane-section"

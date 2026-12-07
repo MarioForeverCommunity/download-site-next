@@ -343,6 +343,10 @@ function getTooltipType(download) {
     return "apk"
   }
   const verKey = (download.currentVerStr || "").toLowerCase()
+  // iOS 版以未签名 .ipa 分发，提示需自行签名；版本号标记与平台判定同一套词边界规则。
+  if (/(^|[^a-z])(ios|ipados)([^a-z]|$)/.test(verKey) || fileName.endsWith(".ipa")) {
+    return "ios"
+  }
   if (verKey.includes("linux") || fileName.includes("linux") ||
       fileName.endsWith(".tar.xz") || fileName.endsWith(".tar.gz") || fileName.endsWith(".tgz")) {
     return "linux"
@@ -460,6 +464,10 @@ function hasDataDownload(download) {
                   本作品为 .apk 文件，可在安卓手机上直接安装运行。<br>
                   安装前请确保设备允许安装“未知来源”的应用。
                 </span>
+                <span v-else-if="isMobile && getTooltipType(selectedDownload) === 'ios'" style="text-align: left; display: block;">
+                  本作品为 iOS 版，提供 .ipa 文件，需使用 AltStore、Sideloadly 等工具配合 Apple ID 自行签名后侧载；免费账号的签名 7 天后失效，需重新签名才能继续游玩（付费开发者账号的有效期更长）。<br>
+                  请从可信渠道获取签名工具，并妥善保管 Apple ID 与描述文件。
+                </span>
                 <span v-else-if="isMobile" style="text-align: left; display: block;">
                   您当前正在使用手机浏览本页面。本作品为电脑平台设计，通常无法在手机上直接运行。<br>
                   如需游玩，请将下载的文件传输至电脑并在电脑上操作。
@@ -476,6 +484,10 @@ function hasDataDownload(download) {
                   <span v-else-if="getTooltipType(selectedDownload) === 'apk'" style="text-align: left; display: block;">
                     本作品为 .apk 文件，为安卓设备专用，电脑无法直接运行。<br>
                     请在安卓设备上安装后游玩。
+                  </span>
+                  <span v-else-if="getTooltipType(selectedDownload) === 'ios'" style="text-align: left; display: block;">
+                    本作品为 iOS 版，提供 .ipa 文件，需使用 AltStore、Sideloadly 等工具配合 Apple ID 自行签名后侧载；免费账号的签名 7 天后失效，需重新签名才能继续游玩（付费开发者账号的有效期更长）。<br>
+                    请从可信渠道获取签名工具，并妥善保管 Apple ID 与描述文件。
                   </span>
                   <span v-else-if="getTooltipType(selectedDownload) === 'macos'" style="text-align: left; display: block;">
                     本作品为 macOS 版，提供 .dmg 镜像文件。<br>

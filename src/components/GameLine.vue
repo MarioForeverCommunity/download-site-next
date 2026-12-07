@@ -142,6 +142,10 @@ const getHomepageUrl = () => {
         <Icon name="apple" class="icon platform-icon"></Icon>
         <template #popper>{{ lan === 'en' ? 'macOS' : 'macOS 版' }}</template>
       </Tooltip>
+      <Tooltip v-if="getMfPlatform(game) === 'ios'">
+        <Icon name="ios" class="icon platform-icon"></Icon>
+        <template #popper>{{ lan === 'en' ? 'iOS' : 'iOS 版' }}</template>
+      </Tooltip>
       <Tooltip v-if="getMfPlatform(game) === 'j2me'">
         <Icon name="java" class="icon platform-icon"></Icon>
         <template #popper>{{ lan === 'en' ? 'J2ME' : 'J2ME 版' }}</template>

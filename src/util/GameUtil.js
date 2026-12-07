@@ -259,11 +259,15 @@ export function getVersion(item, lan) {
 
 // 平台判定（版本级），全站唯一实现：旧版目录页的平台筛选、新版记录模型
 // （src/util/next/records.js）与卡片 / 列表的平台角标都调用它，避免规则漂移。
-// 版本号或文件名含 linux / macOS / android，或对应的压缩包 / 镜像 / 安装包扩展名。
+// 版本号或文件名含 linux / macOS / android / ios（含 ipados），或对应的压缩包 /
+// 镜像 / 移动端安装包扩展名。iOS 作品尚未收录，规则先留好，后续放上 .ipa 即可识别。
 export function detectPlatform(verKey, fileName) {
   const verLower = String(verKey || "").toLowerCase();
   const rawName = Array.isArray(fileName) ? fileName[0] : fileName;
   const fileLower = String(rawName || "").toLowerCase();
+  // iOS 标记必须是独立词（"iOS"、"iOS 版"、"(iOS)"）：文件名里的 "Marios"、
+  // "studios" 只是恰好含 ios 三个字母，不能算 iOS 作品。
+  const iosWord = /(^|[^a-z])(ios|ipados)([^a-z]|$)/;
   if (verLower.includes("linux") || fileLower.includes("linux") ||
       fileLower.endsWith(".tar.xz") || fileLower.endsWith(".tar.gz") || fileLower.endsWith(".tgz")) {
     return "Linux";
@@ -273,6 +277,10 @@ export function detectPlatform(verKey, fileName) {
   }
   if (verLower.includes("android") || fileLower.includes("android") || fileLower.endsWith(".apk")) {
     return "Android";
+  }
+  // iOS / iPadOS：版本号或文件名带独立标记，或 App Store 安装包（.ipa）。
+  if (iosWord.test(verLower) || iosWord.test(fileLower) || fileLower.endsWith(".ipa")) {
+    return "iOS";
   }
   if (fileLower.endsWith(".jar")) {
     return "J2ME";
@@ -373,6 +381,9 @@ export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
     ? (fileName.toLowerCase().endsWith(".apk") || (ver.file_name && ver.file_name.toLowerCase().endsWith(".apk")))
     : fileName.toLowerCase().endsWith(".apk")
 
+  // 只有 .apk 走移动端目录。.ipa（iOS）暂时与普通作品放在同一套国内 / 国外 /
+  // 重打包目录，不并入 mobile-fangames；以后要迁移时前端与
+  // scripts/generate-api.js 必须同步修改，否则网页与 API 会给出不同链接。
   const paths = lan === "zh" ? MF_FILE_BASE_PATHS_ZH : MF_FILE_BASE_PATHS_EN
 
   if (isApk) {

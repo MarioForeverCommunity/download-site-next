@@ -18,7 +18,9 @@ export const changelog = [
       "新版 MF 作品目录的「最新版本」列会列出作品所有最新版本，按日期从新到旧每行一个；超过三个时只列前三个，并提示还有多少个版本，完整列表见该提示的悬停说明",
       "新版 MF 作品目录新增「版本数」排序，位于作者与日期之间；版本数相同的作品按当前默认排序排列",
       "旧版作品详情的图片预览支持键盘左右方向键切换，并首尾循环（最后一张继续往后回到第一张）",
-      "手机上的抽屉手势更顺手：左导航可从页面右滑打开、在导航栏或遮罩上左滑收起；筛选抽屉可从抽屉内或外部右滑收起，滑动不足时回弹；搜索输入、图库与横向可滚动区域不会被误当作打开手势"
+      "手机上的抽屉手势更顺手：左导航可从页面右滑打开、在导航栏或遮罩上左滑收起；筛选抽屉可从抽屉内或外部右滑收起，滑动不足时回弹；搜索输入、图库与横向可滚动区域不会被误当作打开手势",
+      "新版 Softendo 目录的「类型」列与卡片会标出作品的制作软件",
+      "新版 Softendo 目录新增「版本数」排序，与 MF 作品目录的规则一致，版本数相同的作品一律按标题字母顺序排列"
     ],
     features_en: [
       "The detail drawer now shows a game's logo: when its image folder ships one, the logo is displayed centred above the description as artwork of its own",
@@ -31,7 +33,9 @@ export const changelog = [
       "The Latest column of the redesigned MF catalog now lists every current version of a game, newest first and one per line; past three lines the rest is counted in a hint line whose tooltip carries the full list",
       "The redesigned MF catalog adds a version-count sort between Author and Date; games with the same count keep the current default order",
       "The legacy fullscreen modal image preview pages with the left and right arrow keys and wraps around, so the last picture leads back to the first",
-      "Drawer gestures on phones are handier: the left rail opens with a right swipe on the page and closes with a left swipe on the rail or scrim, and the filter drawer closes with a right swipe from inside or outside it, snapping back when the swipe is too short; search fields, galleries and horizontally scrollable areas are never mistaken for an opening gesture"
+      "Drawer gestures on phones are handier: the left rail opens with a right swipe on the page and closes with a left swipe on the rail or scrim, and the filter drawer closes with a right swipe from inside or outside it, snapping back when the swipe is too short; search fields, galleries and horizontally scrollable areas are never mistaken for an opening gesture",
+      "The redesigned Softendo catalog now names the tool each game was made with in its Type column and on cards",
+      "The redesigned Softendo catalog adds a version-count sort that works like the MF catalog's, and games with the same count are always ordered by title"
     ],
     improvements: [
       "新版目录列表的下载按钮改为按需打开详情：条目对应多个资源站文件（如分卷压缩包）或还附带数据包时，点击打开详情抽屉逐个选择，只有一个文件时仍直接打开资源站链接",

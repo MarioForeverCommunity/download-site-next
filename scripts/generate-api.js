@@ -208,6 +208,8 @@ const MF_BASE_EN = {
 
 function mfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
   if (!fileName) return null;
+  // 与前端 getMfFileUrl 一致：只有 .apk 走移动端目录，.ipa（iOS）暂时与
+  // 普通作品同目录（国内 / 国外 / 重打包），不并入 mobile-fangames。
   const isApk = isDataFile
     ? (fileName.toLowerCase().endsWith('.apk') || (ver.file_name && ver.file_name.toLowerCase().endsWith('.apk')))
     : fileName.toLowerCase().endsWith('.apk');

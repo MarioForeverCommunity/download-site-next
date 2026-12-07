@@ -97,7 +97,7 @@ const facets = computed(() => {
       countFrom: (record) => record.platforms || [],
       options: {
         records: list,
-        list: ["Windows", "Linux", "macOS", "Android", "J2ME"].map((value) => ({ value, label: value })),
+        list: ["Windows", "Linux", "macOS", "Android", "iOS", "J2ME"].map((value) => ({ value, label: value })),
       },
     }),
     makeFacet({

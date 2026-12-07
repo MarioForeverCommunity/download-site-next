@@ -315,6 +315,7 @@ const PLATFORM_ICONS = {
   Linux: "linux",
   macOS: "apple",
   Android: "android",
+  iOS: "ios",
   J2ME: "java",
 };
 
@@ -374,7 +375,7 @@ const version = computed(() => {
 // Traditional Chinese (or English/Polish) drawer omits it rather than mixing two
 // scripts or showing a half-translated block. `te()` alone is not enough: the
 // locale fallback chain would still reach the Simplified messages.
-const PLAY_NOTE_TYPES = ["installer", "exe", "apk", "apkMobile", "mobile", "macos", "linux", "archive"];
+const PLAY_NOTE_TYPES = ["installer", "exe", "apk", "apkMobile", "ios", "mobile", "macos", "linux", "archive"];
 
 const hasPlayNotes = computed(() => (
   dataLangOf(props.locale) === "zh"
@@ -397,6 +398,11 @@ function playTypeOf(files, verKey) {
   if (names.some((name) => name.endsWith(".exe"))) return "exe";
   if (names.some((name) => name.endsWith(".apk"))) return "apk";
   const key = String(verKey || "").toLowerCase();
+  // iOS builds ship as unsigned .ipa files; a version keyed "iOS" is treated the
+  // same way, matching detectPlatform()'s word-boundary rule.
+  if (/(^|[^a-z])(ios|ipados)([^a-z]|$)/.test(key) || names.some((name) => name.endsWith(".ipa"))) {
+    return "ios";
+  }
   if (key.includes("linux") || names.some((name) => name.includes("linux")
     || name.endsWith(".tar.xz") || name.endsWith(".tar.gz") || name.endsWith(".tgz"))) {
     return "linux";
@@ -415,7 +421,13 @@ const playNotes = computed(() => {
   // Java builds (.jar) had no tooltip in the legacy design either.
   if (files.some((name) => String(name).toLowerCase().endsWith(".jar"))) return [];
   const type = playTypeOf(files, v.verKey);
-  if (isMobile.value) return playNote(type === "apk" ? "apkMobile" : "mobile");
+  // On a phone the generic note ("this is a computer build") is wrong for the
+  // two mobile platforms, so Android and iOS keep their own instructions.
+  if (isMobile.value) {
+    if (type === "apk") return playNote("apkMobile");
+    if (type === "ios") return playNote("ios");
+    return playNote("mobile");
+  }
   return playNote(type);
 });
 

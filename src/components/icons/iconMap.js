@@ -51,7 +51,7 @@ import {
   faVideo,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { faAndroid, faApple, faGithub, faJava, faLinux, faReadme, faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faAndroid, faApple, faAppStoreIos, faGithub, faJava, faLinux, faReadme, faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 export const ICONS = {
   // both interfaces
@@ -99,6 +99,9 @@ export const ICONS = {
   // legacy-only entries
   android: faAndroid,
   apple: faApple,
+  // Font Awesome Free has no plain "iOS" glyph; the App Store mark keeps iOS
+  // distinct from the Apple logo already used for macOS.
+  ios: faAppStoreIos,
   linux: faLinux,
   windows: faWindows,
   java: faJava,
