@@ -6,6 +6,7 @@ import NxIcon from "./NxIcon.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
+import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import { dataLangOf, prefersAltLinks, useI18n } from "../../i18n/index.js";
 
@@ -128,6 +129,10 @@ const sourceLink = computed(() => {
   if (!primary && !alt) return null;
   return altLinksFirst.value ? (alt || primary) : (primary || alt);
 });
+
+// Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
+// keep the generic link icon.
+const sourceIconName = computed(() => getSourceIcon(sourceLink.value) || "link");
 
 // Only meaningful when the catalog is expanded per version; on a collapsed
 // multi-version row every version is "the record" and a badge would be noise.
@@ -403,7 +408,7 @@ function openLinks(event) {
         :aria-label="t('detail.source')"
         @click="openLinks"
       >
-        <NxIcon name="link" :size="14" />
+        <NxIcon :name="sourceIconName" :size="14" />
       </a>
       <a
         v-if="record.links && record.links.repo"

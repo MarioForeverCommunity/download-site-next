@@ -12,6 +12,7 @@ import NxIcon from "./NxIcon.vue";
 import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
+import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
@@ -1884,7 +1885,7 @@ const versionSources = computed(() => {
     const tag = post.invalid ? text.value.sourceInvalid : null;
     const detail = [service, tag].filter(Boolean).join(", ");
     const label = detail ? `${name} (${detail})` : name;
-    links.push({ url, label, invalid: !!post.invalid, kind: "source" });
+    links.push({ url, label, invalid: !!post.invalid, kind: "source", icon: getSourceIcon(url) });
 
     // Older Tieba posts have an archive mirror; offer it alongside the post so
     // an invalid thread is still readable. A post already flagged invalid has
@@ -2603,7 +2604,7 @@ onBeforeUnmount(() => {
                     rel="noopener"
                   >
                     <NxIcon
-                      name="link"
+                      :name="link.icon || 'link'"
                       :size="12"
                     />
                     <span class="nx-dl-label">{{ link.label }}</span>

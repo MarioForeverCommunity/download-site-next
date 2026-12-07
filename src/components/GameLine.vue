@@ -2,6 +2,7 @@
 import { parseVer } from "../util/Misc.js";
 import Icon from "./icons/Icon.vue";
 import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
+import { getSourceIcon } from "../util/SourceUtil.js";
 import Tooltip from "./ToolTip.vue";
 
 const props = defineProps({
@@ -36,6 +37,10 @@ const getImageUrl = () => {
   if (!props.getGameImage) return null;
   return props.getGameImage(props.game);
 };
+
+// Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
+// keep the generic link icon.
+const sourceIconName = () => getSourceIcon(getSourceLink(props.game, props.lan)) || 'link';
 
 const handleSourceClick = (event) => {
   const sourceUrl = getSourceLink(props.game, props.lan);
@@ -241,14 +246,14 @@ const getHomepageUrl = () => {
           </a>
           <template #popper>{{ lan == 'en' ? 'Homepage' : '主页' }}</template>
         </Tooltip>
-        <Tooltip v-if="getSourceLink(game, lan) && getSourceDesc(game, lan) != 'YouTube'">
+        <Tooltip v-if="getSourceLink(game, lan) && sourceIconName() != 'youtube'">
           <a
             :href="getSourceLink(game, lan)"
             target="_blank"
             class="inline-block"
             @click="handleSourceClick"
           >
-            <Icon name="link" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
+            <Icon :name="sourceIconName()" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
           </a>
           <template #popper>
             <span class="content-center">
@@ -257,9 +262,9 @@ const getHomepageUrl = () => {
             </span>
           </template>
         </Tooltip>
-        <Tooltip v-if="getSourceLink(game, lan) && getSourceDesc(game, lan) == 'YouTube'">
+        <Tooltip v-if="getSourceLink(game, lan) && sourceIconName() == 'youtube'">
           <a :href="getSourceLink(game, lan)" target="_blank">
-            <Icon name="youtube" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
+            <Icon :name="sourceIconName()" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
           </a>
           <template #popper>
             {{ lan == "en" ? "YouTube" : "发布视频" }}

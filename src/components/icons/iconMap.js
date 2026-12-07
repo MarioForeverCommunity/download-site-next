@@ -51,7 +51,7 @@ import {
   faVideo,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { faAndroid, faApple, faAppStoreIos, faGithub, faJava, faLinux, faReadme, faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { faAndroid, faApple, faAppStoreIos, faBilibili, faGithub, faJava, faLinux, faReadme, faWindows, faXTwitter, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 export const ICONS = {
   // both interfaces
@@ -63,6 +63,10 @@ export const ICONS = {
   video: faVideo,
   home: faHouse,
   github: faGithub,
+  // brand marks for release posts (src/util/SourceUtil.js)
+  youtube: faYoutube,
+  bilibili: faBilibili,
+  x: faXTwitter,
   wiki: faBook,
   info: faCircleInfo,
   close: faXmark,
@@ -113,5 +117,4 @@ export const ICONS = {
   sort: faSort,
   sortUp: faCaretUp,
   sortDown: faCaretDown,
-  youtube: faYoutube,
 };
