@@ -45,6 +45,7 @@ export const changelog = [
       "英文与波兰语界面中的「平台」「发布来源」会随数量使用单复数",
       "单选的筛选组（如地区、语言）最上方补上「全部」",
       "多个当前版本的 MF 作品，列表的下载按钮也改为打开详情抽屉",
+      "新版灯箱翻页和平移更跟手：桌面端切图即时显示，手机可连续滑动浏览图集，放大图片拖动时更流畅",
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
@@ -58,6 +59,7 @@ export const changelog = [
       "In English and Polish the Platform and Release source labels now follow the count: singular for one entry and plural for several (Platforms / Release sources)",
       "Single-choice facets such as Region and Language gain an All row at the top",
       "A game with several current builds now opens the detail drawer from its row's download button too",
+      "The redesigned lightbox feels more responsive when paging and panning: desktop image changes are immediate, phones can swipe continuously through the gallery, and enlarged pictures pan more smoothly",
     ],
     fixes: [
       "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",

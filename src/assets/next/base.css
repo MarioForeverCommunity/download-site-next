@@ -3628,6 +3628,16 @@ html .nx-doc .carousel .carousel__next {
   position: relative;
 }
 
+/* Gesture surface around the picture. A touch that lands beside the shot — or on the
+   strip while a page turn is still sliding — must keep driving the lightbox, so the
+   frame itself listens too; the picture is painted above it and keeps its own
+   handlers for zooming and panning. */
+.nx-lightbox-gesture {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
 .nx-lightbox img {
   display: block;
   flex: none;
@@ -3637,6 +3647,9 @@ html .nx-doc .carousel .carousel__next {
   object-fit: contain;
   border-radius: 3px;
   user-select: none;
+  /* Painted above the gesture surface; its own handlers own taps on the shot. */
+  position: relative;
+  z-index: 1;
   /* Pan and zoom are `translate(...) scale(...)` pivoting on this corner. */
   transform-origin: 0 0;
   /* Pinch and drag belong to the lightbox, never to page scroll or browser
@@ -3658,11 +3671,13 @@ html .nx-doc .carousel .carousel__next {
   cursor: grabbing;
 }
 
-/* The glide back after a sideways swipe that stopped short of turning the page.
-   Only the fitted picture is moved by that swipe, and only its release animates:
-   while the finger is down the offset must follow it exactly. The arriving picture
-   of a page turn shares the transition so the two travel as one strip. */
-.nx-lightbox img.is-swipe-release {
+/* The strip slides on its own: a page turn, or the glide back after a swipe that
+   stopped short. Under the finger the offset must follow it exactly, so the
+   transition exists only while `swipeSliding` is on. The neighbour drawn beside the
+   picture shares it, which is what makes the two travel as one strip.
+   A zoomed picture is excluded on purpose: panning must track the finger, and a
+   transition left on by any stray state would smear every pan step. */
+.nx-lightbox img.is-swipe-slide:not(.is-zoomed) {
   transition: transform 0.2s ease-out;
 }
 

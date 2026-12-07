@@ -70,6 +70,9 @@ const lightboxStageEl = ref(null);
 // clicks and drags must wait until the fit size has been committed.
 let zoomLock = false;
 let zoomTimer = null;
+let zoomAnimation = null;
+// Invalidates any nextTick geometry work when a newer gesture or image takes over.
+let zoomOperationId = 0;
 // A pinch is settled after the fingers lift: the picture glides into the place
 // the placement rules give it. The glide writes the same pan refs the gesture
 // does — no second transform source — so a touch that lands mid-glide simply
@@ -83,31 +86,46 @@ let wheelZoom = null;
 const pointers = new Map();
 let pinch = null;
 let zoomDrag = null;
+// Momentum after a pan: a flick keeps the enlarged picture gliding and slowing down,
+// the way a native photo viewer does, instead of stopping dead the instant the finger
+// lifts. It is cancelled by the next touch and by every other pan animation.
+let panInertiaFrame = 0;
+const PAN_INERTIA_DECAY = 0.92; // velocity kept per 16 ms
+const PAN_INERTIA_MIN = 0.02;   // px/ms below which the glide is over
 // Swipe-to-dismiss: a fitted picture cannot be panned, so on a phone a vertical
 // drag moves it away instead and lets go of the lightbox. `dismissOffset` is the
 // distance it has followed the finger.
 const dismissOffset = ref(0);
 let dismissDrag = null;
 let dismissFrame = 0;
+// Set the moment a vertical swipe decides to close the lightbox: the overlay is on
+// its way out, so every further touch — the sideways swipe that used to slip in
+// during the fade especially — is ignored instead of starting a new gesture.
+let dismissClosing = false;
 // Swipe-to-page: a fitted picture cannot be panned either, so a sideways drag
-// moves it toward the neighbouring picture and, released far enough, turns the
+// carries it toward the neighbouring picture and, released far enough, turns the
 // page. Zoomed pictures keep that drag for panning, so paging stays available only
 // at the fitted size.
 const swipeOffset = ref(0);
-// True during the short glide that puts a picture back after a swipe that stopped
-// short; a page turn drops the offset instead of animating it.
-const swipeReleasing = ref(false);
-let swipeReleaseTimer = null;
-// The picture being paged in and the direction of that turn. Both pictures are
-// drawn while the turn runs, so they travel together like one strip.
+// The neighbouring picture drawn beside the one on screen (dir 1 = the next one,
+// which sits to the right). It is shown for the whole drag, not just for the turn,
+// so pulling the picture sideways never exposes empty backdrop.
 const swipeIncoming = ref(null);
 const swipeDir = ref(1);
-// The page turn owns the offset while it runs. Its timer and flag are declared up
+// True while the strip moves on its own — a page turn or a snap-back. Only then is
+// the transform animated; under the finger it has to follow exactly.
+const swipeSliding = ref(false);
+let swipeSettleTimer = null;
+// The page turn owns the strip while it runs. Its timer and flag are declared up
 // here with the rest of the gesture state: `resetZoom()` runs from an immediate
 // watcher during setup and has to see them already initialised.
 const SWIPE_SLIDE_MS = 200;
-let swipePageTimer = null;
-let swipePaging = false;
+let swipeTurnTimer = null;
+let swipeTurning = false;
+// The step the running turn is heading for, and an id that invalidates the frame
+// callback of a turn that was taken over before it started sliding.
+let swipePendingStep = 1;
+let swipeTurnId = 0;
 let suppressZoom = false;
 let lastPointerType = "";
 // Timestamp and position of the previous touch tap, for double-tap zooming.
@@ -124,17 +142,39 @@ function updateIsMobile() {
 // whole, frozen in the middle"; keep both the flag and the position in step.
 function onLightboxResize() {
   updateIsMobile();
-  // The cached wheel box and the easing frame both belong to the old window.
+  // Cached geometry and animation targets belong to the old viewport.
   cancelWheelZoom();
-  if (!zoomed.value || zoomLock) return;
+  cancelSettle();
+  cancelPanInertia();
+  if (zoomDrag) flushZoomDrag(zoomDrag);
+  if (swipeTurning) {
+    commitSwipeTurn();
+    resetSwipeStrip();
+  }
+  if (zoomLock) {
+    takeOverZoomAnimation();
+    resetZoom();
+    return;
+  }
+  zoomOperationId += 1;
+  takeOverZoomAnimation();
+  if (!zoomed.value) return;
   refreshPannable();
-  if (pannable.value) return;
   const el = lightboxImgEl.value;
   if (!el) return;
   const box = layoutBox(el);
   const scale = pinchScale.value;
+  if (pannable.value) {
+    const pos = clampPanInBox(panX.value, panY.value, scale, box);
+    panX.value = pos.x;
+    panY.value = pos.y;
+    rebaseZoomDrag(box);
+    return;
+  }
   panX.value = (window.innerWidth - box.width * scale) / 2 - box.left;
   panY.value = (window.innerHeight - box.height * scale) / 2 - box.top;
+  cancelZoomDragFrame();
+  zoomDrag = null;
 }
 // The legacy full-screen modal rendered a per-record description file
 // (description.md / .txt from the data folder) on top of the YAML blurb. The
@@ -393,6 +433,12 @@ const gallery = computed(() => {
 const lightboxImg = computed(() => gallery.value[galleryIndex.value] || null);
 
 function openLightbox(src) {
+  // A fresh session must never inherit gesture state: a pointer sequence lost while
+  // the overlay was fading out would otherwise come back as a phantom second finger
+  // and turn every later drag into a pinch.
+  resetSwipeStrip();
+  clearPointerState();
+  resetZoom();
   const index = gallery.value.indexOf(src);
   if (index >= 0) galleryIndex.value = index;
   lightbox.value = true;
@@ -401,19 +447,116 @@ function openLightbox(src) {
 function closeLightbox() {
   // Closing mid-turn must not leave a timer that swaps a picture in a lightbox
   // that is already gone.
-  cancelSwipePage();
+  resetSwipeStrip();
   lightbox.value = false;
+  // The fade-out keeps the overlay in the DOM for a moment, but the session is over:
+  // drop every pointer and drag it may still be holding.
+  clearPointerState();
   resetZoom();
+}
+
+// Pointer bookkeeping of the current lightbox session. It has to be wiped whenever
+// the overlay opens or closes, because a sequence whose `pointerup` was lost (the
+// element disappeared under the finger) leaves ids behind that the next gesture
+// mistakes for a second touch.
+function cancelZoomDragFrame() {
+  if (!zoomDrag || !zoomDrag.frame) return;
+  cancelAnimationFrame(zoomDrag.frame);
+  zoomDrag.frame = 0;
+}
+
+function clearPointerState() {
+  pointers.clear();
+  dismissDrag = null;
+  cancelZoomDragFrame();
+  zoomDrag = null;
+  pinch = null;
+  dismissClosing = false;
+  cancelPanInertia();
+  if (dismissFrame) {
+    cancelAnimationFrame(dismissFrame);
+    dismissFrame = 0;
+  }
+}
+
+function clearZoomTimer() {
+  if (!zoomTimer) return;
+  clearTimeout(zoomTimer);
+  zoomTimer = null;
+}
+
+function cancelZoomAnimation() {
+  const animation = zoomAnimation;
+  if (!animation) return;
+  zoomAnimation = null;
+  animation.onfinish = null;
+  animation.cancel();
+}
+
+function computedTransform(el) {
+  const value = getComputedStyle(el).transform;
+  if (!value || value === "none") return { x: 0, y: 0, scale: 1 };
+  try {
+    const matrix = new DOMMatrixReadOnly(value);
+    return { x: matrix.e, y: matrix.f, scale: Math.hypot(matrix.a, matrix.b) || 1 };
+  } catch {
+    const values = value.startsWith("matrix(")
+      ? value.slice(7, -1).split(",").map(Number)
+      : null;
+    if (!values || values.length < 6 || values.some((part) => !Number.isFinite(part))) {
+      return { x: panX.value, y: panY.value, scale: pinchScale.value || 1 };
+    }
+    return { x: values[4], y: values[5], scale: Math.hypot(values[0], values[1]) || 1 };
+  }
+}
+
+// Convert the visible WAAPI frame back to the component's transform state before
+// handing control to CSS refs. Otherwise cancelling an animation snaps to its
+// underlying (usually final) inline style for a frame.
+function takeOverZoomAnimation() {
+  const animation = zoomAnimation;
+  const el = lightboxImgEl.value;
+  if (!animation || !el) return;
+  const { x, y, scale } = computedTransform(el);
+  panX.value = x;
+  panY.value = y;
+  pinchScale.value = scale;
+  el.style.transform = scale === 1
+    ? `translate(${x}px, ${y}px)`
+    : `translate(${x}px, ${y}px) scale(${scale})`;
+  cancelZoomAnimation();
 }
 
 function pageLightbox(step) {
   const total = gallery.value.length;
   if (total < 2) return;
-  // The next picture has its own layout, so a settle still gliding would place
-  // it by the previous shot's geometry.
+  // The new picture owns a fresh transform. No animation or pending geometry from
+  // the old picture may continue writing to the reused image element.
   cancelSettle();
-  cancelWheelZoom();
+  resetZoom();
   galleryIndex.value = (galleryIndex.value + step + total) % total;
+}
+
+function shouldAnimatePageChange() {
+  return window.innerWidth <= 860;
+}
+
+function navigateLightbox(step) {
+  if (!lightbox.value || dismissClosing || gallery.value.length < 2) return;
+  // The in-flight turn already represents a page change. Commit it and consume
+  // this input rather than applying a second step on the same gesture/key event.
+  if (swipeTurning) {
+    commitSwipeTurn();
+    return;
+  }
+  // The mobile strip transition is designed for a fitted picture. A zoomed or
+  // currently shrinking image keeps the established instant-change behavior.
+  if (!shouldAnimatePageChange() || zoomed.value || zoomLock) {
+    resetSwipeStrip();
+    pageLightbox(step);
+    return;
+  }
+  turnPage(step);
 }
 
 // Stopping the glide leaves the pan right where it is, which is exactly where
@@ -428,6 +571,7 @@ function cancelSettle() {
 // zoom animations do.
 function settlePan(targetX, targetY) {
   cancelSettle();
+  cancelPanInertia();
   const startX = panX.value;
   const startY = panY.value;
   const started = performance.now();
@@ -457,68 +601,136 @@ function swipeThreshold() {
   return Math.min(60, window.innerWidth * 0.08);
 }
 
-// A swipe that stopped short glides back instead of snapping. The glide is a CSS
-// transition on the offset, so there is no frame loop to cancel on close.
-function releaseSwipe() {
-  if (swipeReleaseTimer) clearTimeout(swipeReleaseTimer);
-  swipeReleasing.value = true;
-  swipeOffset.value = 0;
-  swipeReleaseTimer = setTimeout(() => {
-    swipeReleaseTimer = null;
-    swipeReleasing.value = false;
-  }, 200);
-}
+// Pixels per millisecond that count as a flick rather than a slow drag.
+const SWIPE_FLICK = 0.5;
 
-// The page turn itself. Both pictures are on screen at once so they move as one
-// strip — leaving and arriving overlap; letting the old one clear the frame first
-// reads as two separate slides rather than one page change. The arriving picture
-// is a second <img> (the main one keeps the gesture and the zoom) that is dropped
-// once the index has swapped under it.
-function swipeToPage(step) {
-  if (swipePageTimer) clearTimeout(swipePageTimer);
+// The neighbouring picture of a turn, honouring the gallery's wrap-around.
+function swipeNeighbour(step) {
   const total = gallery.value.length;
-  if (total < 2) return;
-  swipePaging = true;
-  swipeDir.value = step;
-  swipeIncoming.value = gallery.value[(galleryIndex.value + step + total) % total] || null;
-  // Let the arriving picture render just outside the frame first: an element that
-  // is inserted already carrying the transition would start at its end position
-  // instead of sliding in from the edge.
-  nextTick(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        swipeReleasing.value = true;
-        swipeOffset.value = step > 0 ? -window.innerWidth : window.innerWidth;
-        swipePageTimer = setTimeout(() => finishSwipePage(step), SWIPE_SLIDE_MS);
-      });
-    });
-  });
+  if (!step || total < 2) return null;
+  return gallery.value[(galleryIndex.value + step + total) % total] || null;
 }
 
-function finishSwipePage(step) {
-  swipePageTimer = null;
-  // The arriving picture now sits exactly where the next one belongs, so swapping
-  // the index under it is invisible. The second <img> is removed a frame later so
-  // the real one has already painted in its place.
+// Keep the strip showing the picture the finger is heading for, so a drag never
+// pulls the shot into empty backdrop — and hide the neighbour again once the
+// picture is back in place.
+function syncSwipePeer(step) {
+  const src = swipeNeighbour(step);
+  if (!src) {
+    swipeIncoming.value = null;
+    return;
+  }
+  swipeDir.value = step;
+  if (src !== swipeIncoming.value) swipeIncoming.value = src;
+}
+
+// A swipe that stopped short glides back instead of snapping; the neighbour stays
+// mounted until the glide is over, then disappears with it.
+function settleSwipe() {
+  if (swipeSettleTimer) clearTimeout(swipeSettleTimer);
+  swipeSliding.value = true;
+  swipeOffset.value = 0;
+  swipeSettleTimer = setTimeout(() => {
+    swipeSettleTimer = null;
+    swipeSliding.value = false;
+    swipeIncoming.value = null;
+  }, SWIPE_SLIDE_MS);
+}
+
+// On phone-sized viewports both pictures travel together until the arriving one sits
+// where the next picture belongs, then the index swaps under it. Desktop navigation
+// skips this strip animation and changes the image immediately.
+function turnPage(step) {
+  if (swipeTurning || gallery.value.length < 2) return;
+  if (swipeSettleTimer) {
+    clearTimeout(swipeSettleTimer);
+    swipeSettleTimer = null;
+  }
+  // A drag already carries the arriving picture, so its slide can start at once.
+  // An arrow or key press has none on screen yet: it has to be mounted and painted
+  // outside the frame first, otherwise it would simply appear in place.
+  const ready = swipeDir.value === step && swipeIncoming.value === swipeNeighbour(step);
+  syncSwipePeer(step);
+  swipeTurning = true;
+  swipePendingStep = step;
+  const id = ++swipeTurnId;
+  const run = () => {
+    // A press or a touch may have taken the strip over — or started another turn —
+    // between the frame that mounts the arriving picture and this callback.
+    if (id !== swipeTurnId || !swipeTurning || !lightbox.value) return;
+    swipeSliding.value = true;
+    swipeOffset.value = step > 0 ? -window.innerWidth : window.innerWidth;
+    swipeTurnTimer = setTimeout(() => finishPageTurn(step), SWIPE_SLIDE_MS);
+  };
+  if (ready) run();
+  else nextTick(() => requestAnimationFrame(run));
+}
+
+function finishPageTurn(step) {
+  // The timer that would normally finish the turn may still be pending when this is
+  // called early (a key press during the slide).
+  if (swipeTurnTimer) {
+    clearTimeout(swipeTurnTimer);
+    swipeTurnTimer = null;
+  }
+  // The arriving picture already stands where the next one belongs, so the index
+  // swap and the copy's removal happen in the same frame it covers.
   pageLightbox(step);
   swipeOffset.value = 0;
-  swipeReleasing.value = false;
-  swipePaging = false;
-  requestAnimationFrame(() => { swipeIncoming.value = null; });
+  swipeSliding.value = false;
+  swipeTurning = false;
+  swipeIncoming.value = null;
 }
 
-// A touch that lands mid-turn stops it where it is, so the gesture owns the
-// picture again; closing the lightbox takes the same path.
-function cancelSwipePage() {
-  if (swipePageTimer) {
-    clearTimeout(swipePageTimer);
-    swipePageTimer = null;
+// A touch that lands mid-turn finishes it at once. Holding the strip where it stood
+// turned a quick second swipe into a bounce back: the index had not been swapped yet,
+// so a gesture that fell short of the threshold put the old picture back. Completing
+// the turn first means the new gesture always starts from the picture that is now in
+// place, and a fast series of swipes keeps advancing.
+function commitSwipeTurn() {
+  if (!swipeTurning) return;
+  finishPageTurn(swipePendingStep);
+}
+
+// The offset the picture is drawn at. While the strip is moving, a transition sits
+// between the finger's last value and the one it is heading for; a finger that lands
+// then has to continue from what is on screen or the picture would jump first.
+function drawnSwipeX() {
+  const el = lightboxImgEl.value;
+  if (!el) return swipeOffset.value;
+  const transform = getComputedStyle(el).transform;
+  const values = transform && transform.startsWith("matrix(")
+    ? transform.slice(7, -1).split(",")
+    : null;
+  const x = values ? Number(values[4]) : NaN;
+  return Number.isFinite(x) ? x : swipeOffset.value;
+}
+
+// Full reset, used when the lightbox closes or shows a different record.
+function resetSwipeStrip() {
+  if (swipeTurnTimer) {
+    clearTimeout(swipeTurnTimer);
+    swipeTurnTimer = null;
   }
-  swipeIncoming.value = null;
-  if (!swipePaging) return;
-  swipePaging = false;
-  swipeReleasing.value = false;
+  if (swipeSettleTimer) {
+    clearTimeout(swipeSettleTimer);
+    swipeSettleTimer = null;
+  }
+  swipeTurning = false;
+  swipeTurnId += 1;
+  swipeSliding.value = false;
   swipeOffset.value = 0;
+  swipeIncoming.value = null;
+}
+
+// A tap on the backdrop closes the lightbox, but never the click that ends a drag or
+// a page turn.
+function onBackdropClick(event) {
+  if (event.target !== event.currentTarget) return;
+  if (dismissClosing) return;
+  if (suppressZoom) return;
+  if (swipeOffset.value || dismissOffset.value) return;
+  closeLightbox();
 }
 
 function animateDismiss(targetY, onDone) {
@@ -540,6 +752,9 @@ function animateDismiss(targetY, onDone) {
 }
 
 function resetZoom() {
+  zoomOperationId += 1;
+  cancelZoomAnimation();
+  clearZoomTimer();
   zoomed.value = false;
   zoomedWidth.value = 0;
   zoomBaseWidth.value = 0;
@@ -548,33 +763,29 @@ function resetZoom() {
   pinchScale.value = 1;
   pannable.value = false;
   zoomLock = false;
+  cancelZoomDragFrame();
   zoomDrag = null;
   pinch = null;
-  dismissDrag = null;
   dismissOffset.value = 0;
+  cancelPanInertia();
   // A page turn is mid-flight: the index change that brought this reset along is
-  // its own middle step, so the incoming picture must keep the offset its glide
-  // starts from instead of being yanked to the centre.
-  if (!swipePaging) {
-    swipeOffset.value = 0;
-    swipeReleasing.value = false;
-    if (swipeReleaseTimer) {
-      clearTimeout(swipeReleaseTimer);
-      swipeReleaseTimer = null;
-    }
-  }
+  // its own middle step, so the strip must keep the offset and the arriving picture
+  // its glide relies on instead of being yanked to the centre.
+  if (!swipeTurning) resetSwipeStrip();
   if (dismissFrame) {
     cancelAnimationFrame(dismissFrame);
     dismissFrame = 0;
   }
-  pointers.clear();
+  // A finger can be down while the index changes — the touch that completes a page
+  // turn is the one that starts the next swipe — and that new drag has to survive
+  // this reset, or every quick second swipe would be dropped on the floor.
+  if (!pointers.size) {
+    dismissDrag = null;
+    pointers.clear();
+  }
   lastTap = null;
   cancelSettle();
   cancelWheelZoom();
-  if (zoomTimer) {
-    clearTimeout(zoomTimer);
-    zoomTimer = null;
-  }
 }
 
 const ZOOM_MS = 260;
@@ -659,14 +870,51 @@ function refreshPannable() {
   pannable.value = overflowsViewport(box.width * pinchScale.value, box.height * pinchScale.value);
 }
 
-function clampPan(x, y, scale) {
-  const el = lightboxImgEl.value;
-  if (!el) return { x, y };
-  const box = layoutBox(el);
+function clampPanInBox(x, y, scale, box) {
   return {
     x: axisPan(x, box.left, box.width * scale, window.innerWidth),
     y: axisPan(y, box.top, box.height * scale, window.innerHeight),
   };
+}
+
+function cancelPanInertia() {
+  if (!panInertiaFrame) return;
+  cancelAnimationFrame(panInertiaFrame);
+  panInertiaFrame = 0;
+}
+
+// Let the picture carry on after the finger: the release velocity decays
+// exponentially (frame-rate independent), and the glide stops when it hits an edge
+// — that axis stops, the other keeps going — or when it is too slow to see.
+function startPanInertia(vx, vy, box) {
+  cancelPanInertia();
+  if (!Number.isFinite(vx) || !Number.isFinite(vy)) return;
+  if (Math.hypot(vx, vy) < PAN_INERTIA_MIN * 2) return;
+  const el = lightboxImgEl.value;
+  const bounds = box || (el ? layoutBox(el) : null);
+  if (!bounds) return;
+  let last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(64, Math.max(1, now - last));
+    last = now;
+    const decay = Math.pow(PAN_INERTIA_DECAY, dt / 16);
+    vx *= decay;
+    vy *= decay;
+    const wantedX = panX.value + vx * dt;
+    const wantedY = panY.value + vy * dt;
+    const pos = clampPanInBox(wantedX, wantedY, pinchScale.value, bounds);
+    // An axis that ran into its edge loses its momentum, the other keeps gliding.
+    if (Math.abs(pos.x - wantedX) > 0.5) vx = 0;
+    if (Math.abs(pos.y - wantedY) > 0.5) vy = 0;
+    panX.value = pos.x;
+    panY.value = pos.y;
+    if (Math.hypot(vx, vy) < PAN_INERTIA_MIN) {
+      panInertiaFrame = 0;
+      return;
+    }
+    panInertiaFrame = requestAnimationFrame(step);
+  };
+  panInertiaFrame = requestAnimationFrame(step);
 }
 
 // Grow toward the click: whatever sits under the cursor stays there and simply
@@ -674,7 +922,11 @@ function clampPan(x, y, scale) {
 // the whole animation.
 function zoomInAt(clientX, clientY) {
   const el = lightboxImgEl.value;
-  if (!el) return;
+  const src = lightboxImg.value;
+  if (!el || !src) return;
+  cancelZoomAnimation();
+  clearZoomTimer();
+  const operation = ++zoomOperationId;
   const fitRect = el.getBoundingClientRect();
   const fitWidth = el.clientWidth;
   const naturalWidth = el.naturalWidth;
@@ -690,6 +942,7 @@ function zoomInAt(clientX, clientY) {
   zoomedWidth.value = target;
   zoomed.value = true;
   nextTick(() => {
+    if (operation !== zoomOperationId || !lightbox.value || lightboxImg.value !== src || lightboxImgEl.value !== el) return;
     // The box is the zoomed one now (still at translate 0): aim the transform so
     // the clicked spot lands under the cursor — or, when the enlarged picture
     // fits the window whole, centre it and leave it there.
@@ -705,13 +958,17 @@ function zoomInAt(clientX, clientY) {
     panX.value = pos.x;
     panY.value = pos.y;
     refreshPannable();
-    el.animate(
+    const animation = el.animate(
       [
         { transform: `translate(${fitRect.left - zoomRect.left}px, ${fitRect.top - zoomRect.top}px) scale(${fitWidth / target})` },
         { transform: `translate(${pos.x}px, ${pos.y}px) scale(1)` },
       ],
       { duration: ZOOM_MS, easing: ZOOM_EASING }
     );
+    zoomAnimation = animation;
+    animation.onfinish = () => {
+      if (zoomAnimation === animation) zoomAnimation = null;
+    };
   });
 }
 
@@ -723,9 +980,14 @@ function shrinkToFit() {
   cancelWheelZoom();
   const el = lightboxImgEl.value;
   const stage = lightboxStageEl.value;
+  if (!el || !stage) {
+    resetZoom();
+    return;
+  }
+  takeOverZoomAnimation();
   const fitWidth = zoomBaseWidth.value;
   const target = zoomedWidth.value;
-  if (!el || !stage || !fitWidth || !target) {
+  if (!fitWidth || !target) {
     resetZoom();
     return;
   }
@@ -745,21 +1007,26 @@ function shrinkToFit() {
     return;
   }
   zoomLock = true;
-  const anim = el.animate(
+  const animation = el.animate(
     [
       { transform: `translate(${panX.value}px, ${panY.value}px) scale(${pinchScale.value})` },
       { transform: `translate(${endX}px, ${endY}px) scale(${endScale})` },
     ],
     { duration: ZOOM_MS, easing: ZOOM_EASING, fill: "forwards" }
   );
+  zoomAnimation = animation;
   const commit = () => {
-    if (!zoomLock) return;
-    anim.cancel();
+    if (zoomAnimation !== animation || !zoomLock) return;
+    clearZoomTimer();
+    // Copy the visible final frame into the underlying style before removing the
+    // WAAPI fill effect; otherwise the image briefly falls back to its old pan.
+    takeOverZoomAnimation();
     resetZoom();
   };
-  anim.onfinish = commit;
+  animation.onfinish = commit;
   // A finished animation can go unreported (a throttled background tab); the
   // lightbox must never stay locked on the zoomed box.
+  clearZoomTimer();
   zoomTimer = setTimeout(commit, ZOOM_MS + 80);
 }
 
@@ -780,6 +1047,9 @@ const DOUBLE_TAP_MS = 320;
 const DOUBLE_TAP_SLOP = 40;
 
 function onZoomClick(event) {
+  // The overlay is on its way out; a tap that lands on the closing picture must not
+  // zoom it back.
+  if (dismissClosing) return;
   if (lastPointerType !== "touch") {
     toggleZoom(event);
     return;
@@ -799,20 +1069,40 @@ function onZoomClick(event) {
 // be mistaken for the click that zooms back out.
 function onZoomPointerDown(event) {
   if (zoomLock) return;
+  // The overlay can still be fading out while its node is in the DOM: a touch on it
+  // must not start a gesture that will never be finished.
+  if (!lightbox.value) return;
+  // A vertical swipe already decided to close the lightbox. Anything else that lands
+  // during that slide is ignored, above all the sideways swipe that used to be taken
+  // as a page turn (or as a grab of the closing picture) halfway through the close.
+  if (dismissClosing) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
+  takeOverZoomAnimation();
+  zoomOperationId += 1;
   // A touch that lands while the previous pinch is still settling takes over
   // from the committed position, so the animation must not outlive it.
   cancelSettle();
   cancelWheelZoom();
-  // The same goes for a page turn that is still sliding: the new touch owns the
-  // picture again, wherever the turn had got to.
-  if (event.pointerType !== "mouse") cancelSwipePage();
+  cancelPanInertia();
+  // A picture still gliding back from a vertical drag that stopped short is caught
+  // here: that one never closed the overlay, so the gesture owns it again.
+  if (dismissFrame) {
+    cancelAnimationFrame(dismissFrame);
+    dismissFrame = 0;
+    dismissOffset.value = 0;
+  }
+  // A turn that is still sliding is completed here rather than taken over: the new
+  // gesture then starts from the picture that is already in place, which is what
+  // makes consecutive swipes advance instead of snapping back.
+  const turned = event.pointerType !== "mouse" && swipeTurning;
+  if (turned) commitSwipeTurn();
   lastPointerType = event.pointerType;
   pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   if (event.currentTarget.setPointerCapture) {
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* ignore */ }
   }
   if (pointers.size === 2) {
+    if (zoomDrag) flushZoomDrag(zoomDrag);
     startPinch();
     return;
   }
@@ -820,24 +1110,49 @@ function onZoomPointerDown(event) {
   // with the finger and, past the threshold, out of the lightbox. The same drag
   // sideways turns the page when the picture is at its fitted size.
   if (pointers.size === 1 && event.pointerType !== "mouse" && !pannable.value) {
-    // A new touch takes over from any glide that is still returning a picture.
-    if (swipeReleaseTimer) {
-      clearTimeout(swipeReleaseTimer);
-      swipeReleaseTimer = null;
+    // A new touch takes over from a glide still returning the picture.
+    if (swipeSettleTimer) {
+      clearTimeout(swipeSettleTimer);
+      swipeSettleTimer = null;
     }
-    swipeReleasing.value = false;
-    dismissDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, axis: null };
+    swipeSliding.value = false;
+    // After a completed turn the picture is centred again, so the drag starts at
+    // zero; a strip still gliding back keeps the position it is drawn at.
+    const startOffset = zoomed.value || turned ? 0 : drawnSwipeX();
+    if (!zoomed.value) swipeOffset.value = startOffset;
+    dismissDrag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startedAt: performance.now(),
+      moved: false,
+      axis: null,
+      startOffset,
+    };
     return;
   }
   // A picture that still fits the window whole is frozen in the middle, so a
   // drag would move nothing — leave the click to the zoom instead.
   if (pointers.size !== 1 || !zoomed.value || !pannable.value) return;
+  cancelPanInertia();
+  const box = layoutBox(lightboxImgEl.value);
   zoomDrag = {
     id: event.pointerId,
     x: event.clientX,
     y: event.clientY,
     panX: panX.value,
     panY: panY.value,
+    box,
+    frame: 0,
+    pendingX: event.clientX,
+    pendingY: event.clientY,
+    hasPending: false,
+    // Velocity is measured from the last move so a release can carry the glide on.
+    lastX: event.clientX,
+    lastY: event.clientY,
+    lastAt: performance.now(),
+    vx: 0,
+    vy: 0,
     moved: false,
   };
   // Mouse: suppress the browser's own image drag; touch keeps its default so a
@@ -855,8 +1170,9 @@ function startPinch() {
   const b = pts[1];
   // The layout box is frozen for the whole gesture: re-deriving it per frame
   // reads a transform that may not have been applied yet, which shows up as a
-  // tremor under the fingers.
-  const box = layoutBox(el);
+  // tremor under the fingers. If a second finger takes over a queued pan, reuse
+  // that drag's box so its freshly flushed ref values and geometry stay aligned.
+  const box = zoomDrag ? zoomDrag.box : layoutBox(el);
   if (!zoomed.value) {
     // Enter the zoomed state at the fitted width so the pinch has a box to
     // scale; visually nothing changes until the fingers move.
@@ -901,6 +1217,35 @@ function pinchLimits() {
     min: fit ? Math.max(fit / base, 0.05) : 0.05,
     max: Math.max(maxWidth / base, 1),
   };
+}
+
+function applyZoomDrag(drag) {
+  drag.frame = 0;
+  if (zoomDrag !== drag || !drag.hasPending) return;
+  drag.hasPending = false;
+  const dx = drag.pendingX - drag.x;
+  const dy = drag.pendingY - drag.y;
+  const pos = clampPanInBox(drag.panX + dx, drag.panY + dy, pinchScale.value, drag.box);
+  panX.value = pos.x;
+  panY.value = pos.y;
+}
+
+function flushZoomDrag(drag) {
+  if (drag.frame) cancelAnimationFrame(drag.frame);
+  applyZoomDrag(drag);
+}
+
+function rebaseZoomDrag(box) {
+  const drag = zoomDrag;
+  if (!drag) return;
+  drag.panX = panX.value;
+  drag.panY = panY.value;
+  drag.x = drag.pendingX;
+  drag.y = drag.pendingY;
+  drag.box = box;
+  drag.pendingX = drag.x;
+  drag.pendingY = drag.y;
+  drag.hasPending = false;
 }
 
 function onZoomPointerMove(event) {
@@ -958,10 +1303,24 @@ function onZoomPointerMove(event) {
         dismissDrag = null;
         return;
       }
+      // A strip grabbed mid-turn that turns into a vertical dismiss goes back to
+      // its place at once: the vertical drag owns the transform from here on.
+      if (dismissDrag.axis === "y" && swipeOffset.value) {
+        if (swipeSettleTimer) {
+          clearTimeout(swipeSettleTimer);
+          swipeSettleTimer = null;
+        }
+        swipeOffset.value = 0;
+        swipeIncoming.value = null;
+      }
       dismissDrag.moved = true;
     }
-    if (dismissDrag.axis === "x") swipeOffset.value = dx;
-    else dismissOffset.value = dy;
+    if (dismissDrag.axis === "x") {
+      swipeOffset.value = dismissDrag.startOffset + dx;
+      // Show the picture the finger is heading for for as long as the drag lasts,
+      // flipping sides if the drag turns around.
+      syncSwipePeer(swipeOffset.value < 0 ? 1 : swipeOffset.value > 0 ? -1 : 0);
+    } else dismissOffset.value = dy;
     return;
   }
   const drag = zoomDrag;
@@ -973,9 +1332,22 @@ function onZoomPointerMove(event) {
     if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
     drag.moved = true;
   }
-  const pos = clampPan(drag.panX + dx, drag.panY + dy, pinchScale.value);
-  panX.value = pos.x;
-  panY.value = pos.y;
+  // Smoothed velocity of the last frames: one jittery sample must not fling the
+  // picture after the finger lifts.
+  const now = performance.now();
+  const elapsed = now - drag.lastAt;
+  if (elapsed > 0) {
+    const k = 0.5;
+    drag.vx = drag.vx * (1 - k) + ((event.clientX - drag.lastX) / elapsed) * k;
+    drag.vy = drag.vy * (1 - k) + ((event.clientY - drag.lastY) / elapsed) * k;
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
+    drag.lastAt = now;
+  }
+  drag.pendingX = event.clientX;
+  drag.pendingY = event.clientY;
+  drag.hasPending = true;
+  if (!drag.frame) drag.frame = requestAnimationFrame(() => applyZoomDrag(drag));
 }
 
 function onZoomPointerUp(event) {
@@ -989,27 +1361,45 @@ function onZoomPointerUp(event) {
       suppressZoom = true;
       setTimeout(() => { suppressZoom = false; }, 150);
       if (drag.axis === "x") {
-        if (Math.abs(swipeOffset.value) >= swipeThreshold()) {
-          swipeToPage(swipeOffset.value < 0 ? 1 : -1);
+        // A quick flick pages even when it barely travelled — a fast second swipe is
+        // usually short, and measuring distance alone made it snap back. A slow, short
+        // drag still returns.
+        const distance = Math.abs(swipeOffset.value);
+        const velocity = distance / Math.max(1, performance.now() - drag.startedAt);
+        if (distance >= swipeThreshold() || (distance > 12 && velocity >= SWIPE_FLICK)) {
+          navigateLightbox(swipeOffset.value < 0 ? 1 : -1);
         } else {
-          releaseSwipe();
+          settleSwipe();
         }
       } else if (Math.abs(dismissOffset.value) >= dismissThreshold()) {
-        // Past the threshold: carry the picture off-screen, then close.
+        // Past the threshold: carry the picture off-screen, then close. From here on
+        // the overlay is on its way out — a sideways swipe that arrives during the
+        // slide must not be read as another page turn.
+        dismissClosing = true;
         const away = dismissOffset.value > 0 ? window.innerHeight : -window.innerHeight;
         animateDismiss(away, closeLightbox);
       } else {
         animateDismiss(0);
       }
+    } else if (swipeOffset.value) {
+      // A tap that lands on a strip grabbed mid-turn puts it back in place instead
+      // of leaving it off-centre; the tap itself must not toggle the zoom then.
+      suppressZoom = true;
+      setTimeout(() => { suppressZoom = false; }, 150);
+      settleSwipe();
     }
   }
   const drag = zoomDrag;
   if (drag && drag.id === event.pointerId) {
+    flushZoomDrag(drag);
     zoomDrag = null;
     if (drag.moved) {
       // Swallow the click that ends a drag.
       suppressZoom = true;
       setTimeout(() => { suppressZoom = false; }, 150);
+      // A touch flick carries on: stopping dead under the finger is what felt
+      // unnatural. A mouse release stops where the button was let go.
+      if (lastPointerType !== "mouse") startPanInertia(drag.vx, drag.vy, drag.box);
     }
   }
 }
@@ -1039,13 +1429,17 @@ function endPinch() {
 // correction glides over instead of snapping.
 function commitZoomWidth(width, anchorX, anchorY, u, v) {
   const el = lightboxImgEl.value;
-  if (!el) return;
+  const src = lightboxImg.value;
+  if (!el || !src) return;
+  takeOverZoomAnimation();
+  const operation = ++zoomOperationId;
   const before = el.getBoundingClientRect();
   zoomedWidth.value = width;
   pinchScale.value = 1;
   panX.value = 0;
   panY.value = 0;
   nextTick(() => {
+    if (operation !== zoomOperationId || !lightbox.value || lightboxImg.value !== src || lightboxImgEl.value !== el) return;
     const rect = el.getBoundingClientRect();
     const pos = placePan(
       { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
@@ -1116,7 +1510,7 @@ function stepWheelZoom(now) {
 }
 
 function onLightboxWheel(event) {
-  if (zoomLock || pinch || zoomDrag) return;
+  if (!lightbox.value || dismissClosing || zoomLock || pinch || zoomDrag) return;
   const el = lightboxImgEl.value;
   if (!el) return;
   event.preventDefault();
@@ -1127,6 +1521,8 @@ function onLightboxWheel(event) {
   if (!delta) return;
   // The fitted picture is the floor: scrolling down at it has nothing to shrink.
   if (!zoomed.value && delta > 0) return;
+  takeOverZoomAnimation();
+  zoomOperationId += 1;
 
   // A pinch that is still gliding to its committed position would keep writing
   // the pan under this one.
@@ -1856,7 +2252,7 @@ function onKeydown(event) {
   const now = performance.now();
   if (event.repeat && now - lastKeyStepAt < KEY_REPEAT_MS) return;
   lastKeyStepAt = now;
-  pageLightbox(event.key === "ArrowRight" ? 1 : -1);
+  navigateLightbox(event.key === "ArrowRight" ? 1 : -1);
   // The scroll lock's key set only covers the vertical keys, so the sideways
   // default (horizontal scrolling of whatever is behind) is cancelled here.
   event.preventDefault();
@@ -1866,16 +2262,22 @@ function onKeydown(event) {
 // one is open, so it behaves like Escape does here.
 let releaseBack = null;
 
+// One back press closes the lightbox first. That press consumed the drawer's
+// sentinel, so a fresh one is armed straight away: without it the next press would
+// navigate away from the page instead of closing the drawer underneath.
+function onGuardBack() {
+  if (lightbox.value) {
+    closeLightbox();
+    releaseBack = pushBackGuard(onGuardBack);
+    return;
+  }
+  emit("close");
+}
+
 watch(isOpen, (open) => {
   lockScroll(open);
   if (open) {
-    releaseBack = pushBackGuard(() => {
-      if (lightbox.value) {
-        closeLightbox();
-        return;
-      }
-      emit("close");
-    });
+    releaseBack = pushBackGuard(onGuardBack);
   } else if (releaseBack) {
     releaseBack();
     releaseBack = null;
@@ -1900,7 +2302,9 @@ onBeforeUnmount(() => {
   document.removeEventListener("keydown", onKeydown);
   window.removeEventListener("resize", onLightboxResize);
   if (shareTimer) clearTimeout(shareTimer);
-  cancelSwipePage();
+  resetSwipeStrip();
+  clearPointerState();
+  resetZoom();
   if (releaseBack) releaseBack();
   releaseScroll();
   if (themeObserver) {
@@ -2457,12 +2861,24 @@ onBeforeUnmount(() => {
           class="nx-lightbox-stage"
           @click.self="closeLightbox"
         >
+          <!-- Gesture surface around the picture. A touch that lands beside it — or
+               on the strip while a page turn is still moving — has to keep driving
+               the lightbox, otherwise the next swipe waits until the picture has
+               settled back under the finger. -->
+          <div
+            class="nx-lightbox-gesture"
+            @pointerdown="onZoomPointerDown"
+            @pointermove="onZoomPointerMove"
+            @pointerup="onZoomPointerUp"
+            @pointercancel="onZoomPointerUp"
+            @click="onBackdropClick"
+          />
           <img
             ref="lightboxImgEl"
             :src="lightboxImg"
             alt=""
             draggable="false"
-            :class="{ 'is-zoomed': zoomed, 'is-pannable': pannable, 'is-swipe-release': swipeReleasing }"
+            :class="{ 'is-zoomed': zoomed, 'is-pannable': pannable, 'is-swipe-slide': swipeSliding }"
             :style="lightboxStyle"
             @pointerdown="onZoomPointerDown"
             @pointermove="onZoomPointerMove"
@@ -2470,12 +2886,13 @@ onBeforeUnmount(() => {
             @pointercancel="onZoomPointerUp"
             @click="onZoomClick"
           />
-          <!-- The arriving picture of a swipe page turn: drawn beside the one on
-               screen so both slide together; it never takes pointer events. -->
+          <!-- The neighbouring picture of a swipe: drawn beside the one on screen
+               for as long as the drag lasts, so both slide as one strip. It never
+               takes pointer events. -->
           <img
             v-if="swipeIncoming"
             class="nx-lightbox-incoming"
-            :class="{ 'is-swipe-release': swipeReleasing }"
+            :class="{ 'is-swipe-slide': swipeSliding }"
             :src="swipeIncoming"
             :style="swipeIncomingStyle"
             alt=""
@@ -2487,7 +2904,7 @@ onBeforeUnmount(() => {
           type="button"
           class="nx-lightbox-arrow is-prev"
           :aria-label="text.galleryPrev"
-          @click="pageLightbox(-1)"
+          @click="navigateLightbox(-1)"
         >
           <NxIcon
             name="chevronLeft"
@@ -2499,7 +2916,7 @@ onBeforeUnmount(() => {
           type="button"
           class="nx-lightbox-arrow is-next"
           :aria-label="text.galleryNext"
-          @click="pageLightbox(1)"
+          @click="navigateLightbox(1)"
         >
           <NxIcon
             name="chevronRight"
