@@ -647,6 +647,10 @@ watch(locale, load);
   position: static;
   border-top: 1px solid var(--nx-line);
   background: var(--nx-pane);
+  /* The catalog's 36px bottom gap exists because the card grid above already
+     pads its own bottom; inside this panel the border is the visual end, so
+     keep the inset tight instead of leaving a dead band. */
+  padding: 12px;
 }
 
 .nx-doc-levels-note {
