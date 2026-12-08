@@ -4,6 +4,7 @@ import Icon from "./icons/Icon.vue";
 import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getVersion, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
 import { getSourceIcon } from "../util/SourceUtil.js";
 import Tooltip from "./ToolTip.vue";
+import SearchHighlight from "./SearchHighlight.vue";
 
 const props = defineProps({
   game: {
@@ -18,6 +19,13 @@ const props = defineProps({
     type: Function,
     required: false,
     default: () => null
+  },
+  // Needle of the catalog's search box. Only the values printed here (name and
+  // authors) are highlighted; alias / file-name matches leave the card plain.
+  // Document entries mount this card too, so the default must stay empty.
+  query: {
+    type: String,
+    default: ""
   }
 });
 
@@ -103,7 +111,7 @@ const getHomepageUrl = () => {
   <div class="container card">
     <div class="first-line">
       <div class="game-name" :class="getVersion(game, lan) ? '' : 'no-version'">
-        <span class="game-name-link" @click="handleGameNameClick">{{ getName(game, lan) }}</span>
+        <span class="game-name-link" @click="handleGameNameClick"><SearchHighlight :text="getName(game, lan)" :query="query" /></span>
         <Tooltip v-if="game.currentVer && game.currentVer.repacker">
           <Icon name="cube" class="icon"></Icon>
           <template #popper>
@@ -212,10 +220,10 @@ const getHomepageUrl = () => {
           <span class="inline-block author-ellipsis">
             <template v-if="typeof getDisplayAuthorList() == 'string'">
               <template v-if="getAuthorFolderURL(game, getDisplayAuthorList(), lan)">
-                <Icon name="user" class="icon author-icon"></Icon><span class="author-text"><a :href="getAuthorFolderURL(game, getDisplayAuthorList(), lan)" target="_blank">{{ getDisplayAuthorList() }}</a></span>
+                <Icon name="user" class="icon author-icon"></Icon><span class="author-text"><a :href="getAuthorFolderURL(game, getDisplayAuthorList(), lan)" target="_blank"><SearchHighlight :text="getDisplayAuthorList()" :query="query" /></a></span>
               </template>
               <template v-else>
-                <Icon name="user" class="icon author-icon"></Icon><span class="author-text">{{ getDisplayAuthorList() }}</span>
+                <Icon name="user" class="icon author-icon"></Icon><span class="author-text"><SearchHighlight :text="getDisplayAuthorList()" :query="query" /></span>
               </template>
             </template>
             <template v-else>
@@ -228,11 +236,11 @@ const getHomepageUrl = () => {
                 >
                   <template v-if="getAuthorFolderURL(game, author, lan)">
                     <a :href="getAuthorFolderURL(game, author, lan)" target="_blank">
-                      {{ author }}
+                      <SearchHighlight :text="author" :query="query" />
                     </a>
                   </template>
                   <template v-else>
-                    {{ author }}
+                    <SearchHighlight :text="author" :query="query" />
                   </template>
                   <span v-if="authorindex != getDisplayAuthorList().length - 1">,&nbsp;</span>
                 </span>

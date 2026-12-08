@@ -602,6 +602,8 @@ defineExpose({ randomRecord, open });
             :show-tags="showTags"
             :show-date="showDate"
             :show-actions="showActions"
+            :query="catalog.query.value"
+            :author-query="catalog.authorQuery.value"
             @open="open"
           />
         </div>
@@ -680,6 +682,8 @@ defineExpose({ randomRecord, open });
             :show-date="showDate"
             :show-actions="showActions"
             :hide-version="hideVersion"
+            :query="catalog.query.value"
+            :author-query="catalog.authorQuery.value"
             @open="open"
           />
         </div>

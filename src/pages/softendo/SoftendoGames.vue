@@ -549,6 +549,7 @@ const getGameImage = (game) => {
         :game="game"
         :lan="lan"
         :get-game-image="getGameImage"
+        :query="filter_option.name"
         @show-game-detail="(entry) => {selectedGameDetail = entry;}"
         @show-tooltip="(obj)=>tooltipMouseEnter(obj)"
         @hide-tooltip="(obj) => tooltipMouseLeave(obj)"

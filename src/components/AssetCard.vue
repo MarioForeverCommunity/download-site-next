@@ -4,6 +4,7 @@ import { getName, getAuthorList, hasDownloadableContent } from "../util/GameUtil
 import { getVariantDisplayName } from "../util/useAssetsList.js";
 import { sourceName } from "../config.js";
 import Tooltip from "./ToolTip.vue";
+import SearchHighlight from "./SearchHighlight.vue";
 
 const props = defineProps({
   asset: {
@@ -18,6 +19,11 @@ const props = defineProps({
   lan: {
     type: String,
     default: "zh"
+  },
+  // Search needle of the catalog page; highlights the printed name / authors.
+  query: {
+    type: String,
+    default: ""
   }
 });
 
@@ -141,7 +147,7 @@ const getAssetDescription = (asset) => {
   <div class="container card">
     <div class="first-line">
       <div class="asset-name" @click="$emit('openModal', asset)">
-        {{ getName(asset, 'zh') }}<span v-if="getVariantName()" class="asset-variant"> ({{ getVariantName() }})</span>
+        <SearchHighlight :text="getName(asset, 'zh')" :query="query" /><span v-if="getVariantName()" class="asset-variant"> ({{ getVariantName() }})</span>
       </div>
       <div class="asset-version" v-if="getVersionString()">
         <span>{{ getVersionString() }}</span>
@@ -176,7 +182,7 @@ const getAssetDescription = (asset) => {
             <Icon name="user" class="icon author-icon"></Icon>
             <span class="author-text">
               <template v-if="typeof getAuthorList(asset, props.lan) == 'string'">
-                {{ getAuthorList(asset, props.lan) }}
+                <SearchHighlight :text="getAuthorList(asset, props.lan)" :query="query" />
               </template>
               <template v-else>
                 <span
@@ -184,7 +190,7 @@ const getAssetDescription = (asset) => {
                   v-for="(author, authorindex) in getAuthorList(asset, props.lan)"
                   :key="author + authorindex"
                 >
-                  {{ author }}<span v-if="authorindex != getAuthorList(asset, props.lan).length - 1">,&nbsp;</span>
+                  <SearchHighlight :text="author" :query="query" /><span v-if="authorindex != getAuthorList(asset, props.lan).length - 1">,&nbsp;</span>
                 </span>
               </template>
             </span>

@@ -6,6 +6,7 @@ import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
+import NxHighlight from "./NxHighlight.vue";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -21,6 +22,16 @@ const props = defineProps({
   active: {
     type: Boolean,
     default: false
+  },
+  // Current search needles, used to highlight the printed name and author.
+  // Fields the card never shows (aliases, file names) stay unmarked.
+  query: {
+    type: String,
+    default: ""
+  },
+  authorQuery: {
+    type: String,
+    default: ""
   }
 });
 
@@ -147,7 +158,10 @@ const versionText = computed(() => {
       />
     </div>
     <div class="nx-card-body">
-      <div class="nx-card-name">{{ record.name }}</div>
+      <div class="nx-card-name"><NxHighlight
+        :text="record.name"
+        :query="query"
+      /></div>
       <div class="nx-card-author-row">
         <!-- Softendo's "author" line is its series: shown with the same tinted
              type dot as the list. -->
@@ -155,11 +169,17 @@ const versionText = computed(() => {
           v-if="record.kind === 'softendo' && record.softendoType"
           class="nx-dot"
           :class="`nx-type-${record.softendoType}`"
-        >{{ record.displayAuthor || record.author }}</span>
+        ><NxHighlight
+          :text="record.displayAuthor || record.author"
+          :query="authorQuery"
+        /></span>
         <span
           v-else-if="record.displayAuthor || record.author"
           class="nx-card-author"
-        >{{ record.displayAuthor || record.author }}</span>
+        ><NxHighlight
+          :text="record.displayAuthor || record.author"
+          :query="authorQuery"
+        /></span>
         <!-- region tag sits beside the author in card view, per review -->
         <span
           v-if="regionLabel"

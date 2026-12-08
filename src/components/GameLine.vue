@@ -4,6 +4,7 @@ import Icon from "./icons/Icon.vue";
 import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
 import { getSourceIcon } from "../util/SourceUtil.js";
 import Tooltip from "./ToolTip.vue";
+import SearchHighlight from "./SearchHighlight.vue";
 
 const props = defineProps({
   game: {
@@ -18,6 +19,11 @@ const props = defineProps({
     type: Function,
     required: false,
     default: () => null
+  },
+  // Search needle of the catalog page; highlights the printed name / authors.
+  query: {
+    type: String,
+    default: ""
   }
 });
 
@@ -98,7 +104,7 @@ const getHomepageUrl = () => {
 <template>
   <div class="container game-container">
     <div class="game-name">
-      <span class="game-name-link" @click="handleGameNameClick">{{ getName(game, lan) }}</span>
+      <span class="game-name-link" @click="handleGameNameClick"><SearchHighlight :text="getName(game, lan)" :query="query" /></span>
       <Tooltip v-if="game.type === 'chinese'">
         <span class="dot cn-dot"><span class="cn-text">{{ lan === 'en' ? 'CN' : '国内' }}</span></span>
         <template #popper>{{ lan === 'en' ? 'Chinese' : '国内作品' }}</template>
@@ -168,11 +174,11 @@ const getHomepageUrl = () => {
       <span v-if="typeof getDisplayAuthorList() == 'string'">
         <template v-if="getAuthorFolderURL(game, getDisplayAuthorList(), lan)">
           <a class="external-link" :href="getAuthorFolderURL(game, getDisplayAuthorList(), lan)" target="_blank">
-            {{ getDisplayAuthorList() }}
+            <SearchHighlight :text="getDisplayAuthorList()" :query="query" />
           </a>
         </template>
         <template v-else>
-          {{ getDisplayAuthorList() }}
+          <SearchHighlight :text="getDisplayAuthorList()" :query="query" />
         </template>
       </span>
       <template v-else>
@@ -180,11 +186,11 @@ const getHomepageUrl = () => {
           <br v-if="authorindex != 0" />
           <template v-if="getAuthorFolderURL(game, author, lan)">
             <a class="external-link" :href="getAuthorFolderURL(game, author, lan)" target="_blank">
-              {{ author }}
+              <SearchHighlight :text="author" :query="query" />
             </a>
           </template>
           <template v-else>
-            {{ author }}
+            <SearchHighlight :text="author" :query="query" />
           </template>
         </span>
       </template>

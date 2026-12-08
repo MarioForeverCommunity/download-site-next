@@ -506,6 +506,7 @@ const { floatingStyles } = useFloating(reference, floating,
       <AssetCard
         :asset="asset"
         :get-asset-image="getAssetImage"
+        :query="filter_option.name"
         @select-download="(entry) => {selectedDownload = entry;}"
         @show-tooltip="(obj)=>tooltipMouseEnter(obj)"
         @hide-tooltip="(obj) => tooltipMouseLeave(obj)"

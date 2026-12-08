@@ -3,6 +3,7 @@ import { computed } from "vue";
 import Icon from "./icons/Icon.vue";
 import { getTypeLabel, getFullTypeLabel, getSoftendoGameName, getSoftwareLabel, getSoftendoYearRange } from "../util/SoftendoUtil.js";
 import Tooltip from "./ToolTip.vue";
+import SearchHighlight from "./SearchHighlight.vue";
 
 const props = defineProps({
   game: {
@@ -21,6 +22,12 @@ const props = defineProps({
   hideDot: {
     type: Boolean,
     default: false
+  },
+  // Search needle of the catalog page; the catalog only matches the game name
+  // (plus aliases), so only the printed name is highlighted.
+  query: {
+    type: String,
+    default: ""
   }
 });
 
@@ -52,7 +59,7 @@ const getGameImageSrc = () => {
   <div class="container card">
     <div class="first-line">
       <div class="game-name">
-        <span class="game-name-link" @click="handleGameNameClick">{{ getSoftendoGameName(game) }}</span>
+        <span class="game-name-link" @click="handleGameNameClick"><SearchHighlight :text="getSoftendoGameName(game)" :query="query" /></span>
       </div>
       <div v-if="languageFlags.length > 0" class="language-flags">
         <span v-if="languageFlags.includes('en')" class="flag-icon">🇬🇧</span>

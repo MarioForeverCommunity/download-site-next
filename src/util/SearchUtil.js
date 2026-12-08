@@ -154,6 +154,166 @@ export function shouldUseFuzzyFallback(strictCount, enabled = true, threshold = 
   return enabled && strictCount < threshold;
 }
 
+// ── highlighting ─────────────────────────────────────────────
+// Only fields the interface actually prints are highlighted (work name, author).
+// Aliases, file names and other searchable-but-hidden values are deliberately
+// left out: marking text the visitor cannot see would convey nothing.
+
+const SEARCH_CHAR = /[\p{L}\p{N}]/u;
+
+/**
+ * Normalize a string exactly like normalizeForSearch, while remembering which
+ * source range every normalized character came from. Needed because the search
+ * strips punctuation and spaces: a match found in the normalized text has to be
+ * mapped back onto the original string before it can be marked.
+ * @param {string} source
+ * @returns {{ normalized: string, map: {start: number, end: number}[] }}
+ */
+function normalizeWithMap(source) {
+  const chars = [];
+  const map = [];
+  let index = 0;
+  for (const char of source) {
+    const start = index;
+    index += char.length;
+    if (!SEARCH_CHAR.test(char)) continue;
+    // Upper-casing can expand a character (ß -> SS); both outputs point back at
+    // the same source range.
+    for (const upper of char.toUpperCase()) {
+      chars.push(upper);
+      map.push({ start, end: index });
+    }
+  }
+  return { normalized: chars.join(""), map };
+}
+
+/**
+ * Best alignment of `query` against any contiguous part of `target` (both
+ * already normalized), as `[targetIndex, class]` pairs where class 1 means the
+ * characters are identical and class 2 means an edit (substitution) was needed.
+ * Target characters inserted by the alignment are not returned: they are not
+ * part of the query, so they stay unmarked.
+ *
+ * This is the same free-start DP as fuzzySubstringDistance, without the OSA
+ * transposition step, kept separate so the matcher stays untouched.
+ * @param {string} query
+ * @param {string} target
+ * @returns {[number, number][]}
+ */
+function fuzzyAlignment(query, target) {
+  const m = query.length;
+  const n = target.length;
+  if (!m || !n) return [];
+
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 1; i <= m; i++) dp[i][0] = i;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = query[i - 1] === target[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j - 1] + cost,
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+      );
+    }
+  }
+
+  // The last row may start matching anywhere, so the best end is the minimum.
+  // Ties go to the rightmost cell: it is the one that keeps the most of the
+  // query inside the marked span (picking the earliest could drop trailing
+  // characters and mark only a prefix).
+  let end = 1;
+  for (let j = 2; j <= n; j++) {
+    if (dp[m][j] <= dp[m][end]) end = j;
+  }
+
+  const marks = [];
+  let i = m;
+  let j = end;
+  while (i > 0 && j > 0) {
+    const cost = query[i - 1] === target[j - 1] ? 0 : 1;
+    if (dp[i][j] === dp[i - 1][j - 1] + cost) {
+      marks.push([j - 1, cost === 0 ? 1 : 2]);
+      i--;
+      j--;
+    } else if (dp[i][j] === dp[i - 1][j] + 1) {
+      i--; // query character deleted: no target character to mark
+    } else {
+      j--; // target character inserted: outside the query, left plain
+    }
+  }
+  return marks;
+}
+
+function markRange(classes, range, cls) {
+  for (let index = range.start; index < range.end; index++) {
+    if (classes[index] < cls) classes[index] = cls;
+  }
+}
+
+/**
+ * Split displayed text into renderable segments for search highlighting.
+ *
+ * A strict (punctuation/space-insensitive substring) match marks the whole run
+ * with `fuzzy: false`. Text that only the typo-tolerant pass matches is aligned
+ * character by character instead: identical characters keep the strict style,
+ * the characters reached through an edit get `fuzzy: true`, so an approximate
+ * match never reads as an exact one. Unmatched text is returned as one plain
+ * segment, which is also what a query that the text does not contain yields
+ * (e.g. a record matched through an alias or file name).
+ *
+ * @param {string|null|undefined} text - displayed string
+ * @param {string} query - raw query typed by the visitor
+ * @returns {{ text: string, matched: boolean, fuzzy: boolean }[]}
+ */
+export function highlightSegments(text, query) {
+  const source = text == null ? "" : String(text);
+  const plain = [{ text: source, matched: false, fuzzy: false }];
+  const q = query == null ? "" : String(query).trim();
+  if (!source || !q) return plain;
+
+  const nQuery = normalizeForSearch(q);
+  if (!nQuery) return plain;
+
+  const { normalized, map } = normalizeWithMap(source);
+  if (!normalized) return plain;
+
+  const classes = new Array(source.length).fill(0);
+  let strictStart = normalized.indexOf(nQuery);
+  if (strictStart >= 0) {
+    // Every occurrence in the displayed value is marked, not only the first:
+    // a query can name a word a title repeats.
+    while (strictStart >= 0) {
+      for (let index = strictStart; index < strictStart + nQuery.length; index++) {
+        markRange(classes, map[index], 1);
+      }
+      strictStart = normalized.indexOf(nQuery, strictStart + nQuery.length);
+    }
+  } else if (fuzzyMatch(source, q)) {
+    for (const [targetIndex, cls] of fuzzyAlignment(nQuery, normalized)) {
+      const range = map[targetIndex];
+      if (range) markRange(classes, range, cls);
+    }
+  }
+  if (classes.every((cls) => cls === 0)) return plain;
+
+  const segments = [];
+  let start = 0;
+  let current = classes[0];
+  for (let index = 1; index <= source.length; index++) {
+    const next = index < source.length ? classes[index] : -1;
+    if (next === current) continue;
+    segments.push({
+      text: source.slice(start, index),
+      matched: current !== 0,
+      fuzzy: current === 2,
+    });
+    start = index;
+    current = next;
+  }
+  return segments;
+}
+
 /**
  * Two-pass filtering for catalog pages.
  *

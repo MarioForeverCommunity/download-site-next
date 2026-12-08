@@ -3,6 +3,7 @@
 // a hit target; links inside stop propagation so they still open in a new tab.
 import { computed } from "vue";
 import NxIcon from "./NxIcon.vue";
+import NxHighlight from "./NxHighlight.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getTagPillColor } from "../../util/TagUtil.js";
@@ -45,6 +46,17 @@ const props = defineProps({
   hideVersion: {
     type: Boolean,
     default: false
+  },
+  // Current search needles. They only drive highlighting of the values printed
+  // in this row (name, alternate name, author); searchable fields the row never
+  // shows (aliases, file names) are not marked.
+  query: {
+    type: String,
+    default: ""
+  },
+  authorQuery: {
+    type: String,
+    default: ""
   }
 });
 
@@ -196,17 +208,22 @@ const versionLines = computed(() => (currentVersions.value
 const hiddenVersions = computed(() => Math.max(0,
   (currentVersions.value ? currentVersions.value.length : 0) - VERSION_LINES_MAX));
 
+// The list drops its metadata columns on a phone, so the same values are
+// reprinted as one small line under the title. The author is kept separate from
+// the rest so it can carry the author-search highlight; the version/date half
+// is never a search target and always renders plain.
 const mobileMeta = computed(() => {
-  const parts = [];
-  const authors = displayAuthors.value.join(", ");
-  if (authors) parts.push(authors);
+  const rest = [];
   // One line on a phone, so several current builds read as "4.4 / 4.5".
   if (!props.hideVersion) {
-    if (currentVersions.value) parts.push(currentVersions.value.join(" / "));
-    else if (versionText.value) parts.push(versionText.value);
+    if (currentVersions.value) rest.push(currentVersions.value.join(" / "));
+    else if (versionText.value) rest.push(versionText.value);
   }
-  if (props.record.kind !== "softendo" && dateText.value) parts.push(dateText.value);
-  return parts.join(" \u00b7 ");
+  if (props.record.kind !== "softendo" && dateText.value) rest.push(dateText.value);
+  return {
+    authors: displayAuthors.value.join(", "),
+    rest: rest.join(" \u00b7 "),
+  };
 });
 
 function openLinks(event) {
@@ -251,7 +268,7 @@ function openLinks(event) {
       </div>
       <div class="nx-row-text">
         <div class="nx-row-name">
-          {{ record.name }}<span
+          <NxHighlight :text="record.name" :query="query" /><span
             v-if="showVariant"
             class="nx-row-variant"
           > ({{ record.variantLabel }})</span>
@@ -259,11 +276,18 @@ function openLinks(event) {
         <div
           v-if="showNameAlt"
           class="nx-row-sub"
-        >{{ record.nameAlt }}</div>
+        ><NxHighlight :text="record.nameAlt" :query="query" /></div>
         <div
-          v-if="mobileMeta"
+          v-if="mobileMeta.authors || mobileMeta.rest"
           class="nx-row-sub nx-row-meta"
-        >{{ mobileMeta }}</div>
+        >
+          <span v-if="mobileMeta.authors"><NxHighlight
+            :text="mobileMeta.authors"
+            :query="authorQuery"
+          /></span>
+          <span v-if="mobileMeta.authors && mobileMeta.rest"> · </span>
+          <span v-if="mobileMeta.rest">{{ mobileMeta.rest }}</span>
+        </div>
       </div>
     </div>
 
@@ -274,7 +298,10 @@ function openLinks(event) {
       <span
         v-for="(name, index) in displayAuthors"
         :key="name + index"
-      >{{ name }}</span>
+      ><NxHighlight
+        :text="name"
+        :query="authorQuery"
+      /></span>
     </div>
     <div
       v-else
@@ -286,8 +313,16 @@ function openLinks(event) {
         v-if="record.kind === 'softendo' && record.softendoType"
         class="nx-dot"
         :class="`nx-type-${record.softendoType}`"
-      >{{ displayAuthors[0] }}</span>
-      <template v-else>{{ displayAuthors[0] || "—" }}</template>
+      ><NxHighlight
+        :text="displayAuthors[0]"
+        :query="authorQuery"
+      /></span>
+      <NxHighlight
+        v-else-if="displayAuthors[0]"
+        :text="displayAuthors[0]"
+        :query="authorQuery"
+      />
+      <template v-else>—</template>
     </div>
 
     <div

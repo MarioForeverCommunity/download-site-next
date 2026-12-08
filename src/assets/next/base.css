@@ -34,6 +34,16 @@
   --nx-accent-soft: #eaf4ff;
   --nx-accent-border: #b8dcff;
 
+  /* Search highlight: a solid tint that carries its own ink. Borrowing
+     --nx-accent-soft left matched text almost invisible on the canvas, so the
+     pair is tuned for contrast instead of blending into the row. Amber marks
+     the characters rescued by the typo-tolerant pass. */
+  --nx-hl-bg: #93c9ff;
+  --nx-hl-ink: #04203a;
+  --nx-hl-fuzzy-bg: #ffc247;
+  --nx-hl-fuzzy-ink: #3a2200;
+  --nx-hl-fuzzy-line: #7a4200;
+
   /* data colours (meaning, not decoration) */
   --nx-cn: #b3261e;
   --nx-intl: #1f5fa8;
@@ -93,6 +103,14 @@
   --nx-accent-hover: #6fb6ff;
   --nx-accent-soft: #10283d;
   --nx-accent-border: #1f4467;
+
+  /* Lifted into bright tints with dark ink: a wash of accent-soft disappeared
+     against the dark canvas, which made every match hard to spot. */
+  --nx-hl-bg: #7dbdfa;
+  --nx-hl-ink: #05192c;
+  --nx-hl-fuzzy-bg: #ffc857;
+  --nx-hl-fuzzy-ink: #2e1c00;
+  --nx-hl-fuzzy-line: #664000;
 
   --nx-cn: #ef7a72;
   --nx-intl: #7cb0ea;
@@ -1753,6 +1771,32 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 .nx-cell-more {
   color: var(--nx-muted);
   opacity: 0.85;
+}
+
+/* ── search highlight ─────────────────────────────────────── */
+/* The part of a printed name or author that the active query matched. A strict
+   match (substring search, punctuation/space differences aside) is filled with
+   the high-contrast highlight pair. Characters only reached through the
+   typo-tolerant pass use a warm fill plus a dotted underline, so an approximate
+   match never reads as an exact one; the characters inside that span which
+   still line up exactly keep the solid style. `<mark>` resets to the tint's own
+   ink rather than the surrounding colour, which is what keeps the text legible
+   on both canvases. */
+.nx-hl {
+  background: var(--nx-hl-bg);
+  color: var(--nx-hl-ink);
+  border-radius: 2px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.nx-hl-fuzzy {
+  background: var(--nx-hl-fuzzy-bg);
+  color: var(--nx-hl-fuzzy-ink);
+  text-decoration: underline dotted var(--nx-hl-fuzzy-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .nx-row-variant {
