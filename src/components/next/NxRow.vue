@@ -180,7 +180,7 @@ const versionText = computed(() => {
   if (r.kind === "softendo") return r.yearLabel || "";
   const raw = r.versionLabel || "";
   if (!raw) return raw;
-  if (r.kind === "mw") return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
+  if (r.kind === "mw" || r.kind === "mwcup") return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
   // MWR shows the editor and the version: "MW Remake v3.0". The named Android
   // build reads "MW Android"; MCM stays as its short source value.
   if (r.kind === "mwr") {
