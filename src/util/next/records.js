@@ -941,18 +941,26 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       : getMwLevelFileUrl(entry, fileName));
     const downloads = isMwCup
       ? (() => {
-        const url = getMwCupLevelFileUrl(entry.path, useEnHub);
-        if (!url) return [];
-        return [{
-          label: tr2("download.filehub"),
-          shortLabel: "File Hub",
-          file: String(entry.file_name || "").split("/").pop(),
-          url: direct(url),
-          code: null,
-          invalid: false,
-          primary: true,
-          kind: "filehub",
-        }];
+        // 多关卡条目（file_name / path 为数组）逐个给出下载按钮。
+        const paths = Array.isArray(entry.path)
+          ? entry.path.filter((p) => p != null)
+          : (entry.path ? [entry.path] : []);
+        return paths.map((rel, index) => {
+          const url = getMwCupLevelFileUrl(rel, useEnHub);
+          if (!url) return null;
+          return {
+            label: paths.length > 1
+              ? `${tr2("download.filehub")} (${displayNames[index] || `#${index + 1}`})`
+              : tr2("download.filehub"),
+            shortLabel: paths.length > 1 ? `#${index + 1}` : "File Hub",
+            file: String(fileNames[index] || "").split("/").pop(),
+            url: direct(url),
+            code: null,
+            invalid: false,
+            primary: index === 0,
+            kind: "filehub",
+          };
+        }).filter(Boolean);
       })()
       : fileNames.map((fileName, index) => ({
         label: fileNames.length > 1

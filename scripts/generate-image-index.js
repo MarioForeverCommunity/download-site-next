@@ -176,16 +176,26 @@ function buildSoftendoImageMapping(list, subdirs, directImages) {
   return mapping;
 }
 
-// MW 杯关卡的截图是 mwcup-levels/ 下的单张图片（无子目录），以
-// file_name 去扩展名命名。索引仍按 game 名建，与 ImageUtil.findGameInfo 的
-// 查找键一致；同名作品用 authorKey 区分，结构与 buildGameImageMapping 相同。
+// MW 杯关卡的截图是 mwcup-levels/ 下的单张图片（无子目录）。单文件条目以
+// file_name 去扩展名命名；多文件条目（file_name 为数组）以所在目录名命名。
+// 索引仍按 game 名建，与 ImageUtil.findGameInfo 的查找键一致；同名作品用
+// authorKey 区分，结构与 buildGameImageMapping 相同。
+function mwCupImageBaseName(entry) {
+  const fileName = entry.file_name;
+  if (Array.isArray(fileName)) {
+    const firstPath = Array.isArray(entry.path) ? entry.path[0] : entry.path;
+    return String(firstPath || '').split('/').slice(-2)[0] || '';
+  }
+  return String(fileName || '').replace(/\.[^.]+$/, '');
+}
+
 function buildMwCupImageMapping(list, directImages) {
   const mapping = {};
   const nameCount = {};
 
   for (const entry of list) {
     const gameName = entry.game;
-    const fileNameBase = String(entry.file_name || '').replace(/\.[^.]+$/, '');
+    const fileNameBase = mwCupImageBaseName(entry);
     if (!gameName || !fileNameBase) continue;
 
     let imageFile = null;

@@ -1043,64 +1043,26 @@
     - 第二届
     - 小组赛
     - 第一轮
-- game: BOSS-1garden of the war
-  author: gaere54
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2012-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: BOSS-1garden of the war.mfl
-  path: 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-1garden of the war.mfl
-  tag:
-    - A1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: BOSS-2Sea battle
-  author: gaere54
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2012-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: BOSS-2Sea battle.mfl
-  path: 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-2Sea battle.mfl
-  tag:
-    - A1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: BOSS-3underset
-  author: gaere54
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2012-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: BOSS-3underset.mfl
-  path: 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-3underset.mfl
-  tag:
-    - A1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
 - game: Bowser's danger world
   author: gaere54
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2012-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: Bowser's danger world.mfs
-  path: 2013年第二届/小组赛第三轮/A1-Bowser s danger world/Bowser's danger world.mfs
+  file_name:
+    - BOSS-1garden of the war.mfl
+    - BOSS-2Sea battle.mfl
+    - BOSS-3underset.mfl
+    - Bowser's danger world.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-1garden of the war.mfl
+    - 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-2Sea battle.mfl
+    - 2013年第二届/小组赛第三轮/A1-Bowser s danger world/BOSS-3underset.mfl
+    - 2013年第二届/小组赛第三轮/A1-Bowser s danger world/Bowser's danger world.mfs
   tag:
     - A1
     - '2013'
@@ -1111,60 +1073,22 @@
   author: '123568024'
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: A2-Crazy Koppa.mfs
-  path: 2013年第二届/小组赛第三轮/A2-Crazy Koppa/A2-Crazy Koppa.mfs
-  tag:
-    - A2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Crazy Koppa I
-  author: '123568024'
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Crazy Koppa I.mfl
-  path: 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa I.mfl
-  tag:
-    - A2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Crazy Koppa II
-  author: '123568024'
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Crazy Koppa II.mfl
-  path: 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa II.mfl
-  tag:
-    - A2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Crazy Koppa III
-  author: '123568024'
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Crazy Koppa III.mfl
-  path: 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa III.mfl
+  file_name:
+    - A2-Crazy Koppa.mfs
+    - Crazy Koppa I.mfl
+    - Crazy Koppa II.mfl
+    - Crazy Koppa III.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/A2-Crazy Koppa/A2-Crazy Koppa.mfs
+    - 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa I.mfl
+    - 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa II.mfl
+    - 2013年第二届/小组赛第三轮/A2-Crazy Koppa/Crazy Koppa III.mfl
   tag:
     - A2
     - '2013'
@@ -1175,110 +1099,24 @@
   author: dodoufatch
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2003-12-31
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: a big war.mfs
-  path: 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/a big war.mfs
+  file_name:
+    - a big war.mfs
+    - koppa1.mfl
+    - koppa2.mfl
+    - koppa3.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/a big war.mfs
+    - 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa1.mfl
+    - 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa2.mfl
+    - 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa3.mfl
   tag:
     - A3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: koppa1
-  author: dodoufatch
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2003-12-31
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: koppa1.mfl
-  path: 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa1.mfl
-  tag:
-    - A3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: koppa2
-  author: dodoufatch
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2003-12-31
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: koppa2.mfl
-  path: 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa2.mfl
-  tag:
-    - A3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: koppa3
-  author: dodoufatch
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2003-12-31
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: koppa3.mfl
-  path: 2013年第二届/小组赛第三轮/A3-a big war（更正版本）/koppa3.mfl
-  tag:
-    - A3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: '1'
-  author: 百步穿杨又飞剑
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: 1.mfl
-  path: 2013年第二届/小组赛第三轮/A4-Battle Koopa/1.mfl
-  tag:
-    - A4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: '2'
-  author: 百步穿杨又飞剑
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: 2.mfl
-  path: 2013年第二届/小组赛第三轮/A4-Battle Koopa/2.mfl
-  tag:
-    - A4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: '3'
-  author: 百步穿杨又飞剑
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: 3.mfl
-  path: 2013年第二届/小组赛第三轮/A4-Battle Koopa/3.mfl
-  tag:
-    - A4
     - '2013'
     - 第二届
     - 小组赛
@@ -1287,12 +1125,22 @@
   author: 百步穿杨又飞剑
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: A4-Battle Koopa.mfs
-  path: 2013年第二届/小组赛第三轮/A4-Battle Koopa/A4-Battle Koopa.mfs
+  file_name:
+    - 1.mfl
+    - 2.mfl
+    - 3.mfl
+    - A4-Battle Koopa.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/A4-Battle Koopa/1.mfl
+    - 2013年第二届/小组赛第三轮/A4-Battle Koopa/2.mfl
+    - 2013年第二届/小组赛第三轮/A4-Battle Koopa/3.mfl
+    - 2013年第二届/小组赛第三轮/A4-Battle Koopa/A4-Battle Koopa.mfs
   tag:
     - A4
     - '2013'
@@ -1303,142 +1151,28 @@
   author: duanxiaoqi1234
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2013-07-27
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: b1-cumulate.mfs
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/b1-cumulate.mfs
+  file_name:
+    - b1-cumulate.mfs
+    - cannonball.mfl
+    - dangerous vn.mfl
+    - fireball.mfl
+    - hedgehog.mfl
+    - pipes.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/b1-cumulate.mfs
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/cannonball.mfl
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/dangerous vn.mfl
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/fireball.mfl
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/hedgehog.mfl
+    - 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/pipes.mfl
   tag:
     - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: cannonball
-  author: duanxiaoqi1234
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: cannonball.mfl
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/cannonball.mfl
-  tag:
-    - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: dangerous vn
-  author: duanxiaoqi1234
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: dangerous vn.mfl
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/dangerous vn.mfl
-  tag:
-    - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: fireball
-  author: duanxiaoqi1234
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: fireball.mfl
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/fireball.mfl
-  tag:
-    - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: hedgehog
-  author: duanxiaoqi1234
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: hedgehog.mfl
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/hedgehog.mfl
-  tag:
-    - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: pipes
-  author: duanxiaoqi1234
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: pipes.mfl
-  path: 2013年第二届/小组赛第三轮/B1-comulate（堆叠）/pipes.mfl
-  tag:
-    - B1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: B2(Blu)章节1-The War Under the Sun【夕阳下的斗争】
-  author: 下辈子当个Blu
-  author_alt: Blu
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: B2(Blu)章节1-The War Under the Sun【夕阳下的斗争】.mfl
-  path: 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节1-The War Under the Sun【夕阳下的斗争】.mfl
-  tag:
-    - B2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: B2(Blu)章节2-The Cave Melee【洞穴混战】
-  author: 下辈子当个Blu
-  author_alt: Blu
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: B2(Blu)章节2-The Cave Melee【洞穴混战】.mfl
-  path: 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节2-The Cave Melee【洞穴混战】.mfl
-  tag:
-    - B2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: B2(Blu)章节3-The Finally Battle Go Deep Into the Underground【决战深入地底】
-  author: 下辈子当个Blu
-  author_alt: Blu
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: B2(Blu)章节3-The Finally Battle Go Deep Into the Underground【决战深入地底】.MFL
-  path: 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节3-The Finally Battle Go Deep Into the Underground【决战深入地底】.MFL
-  tag:
-    - B2
     - '2013'
     - 第二届
     - 小组赛
@@ -1447,62 +1181,24 @@
   author: 下辈子当个Blu
   author_alt: Blu
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-27
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: B2(Blu)章节合集-Continuous war【连续不断的战争】.mfs
-  path: 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节合集-Continuous war【连续不断的战争】.mfs
+  file_name:
+    - B2(Blu)章节1-The War Under the Sun【夕阳下的斗争】.mfl
+    - B2(Blu)章节2-The Cave Melee【洞穴混战】.mfl
+    - B2(Blu)章节3-The Finally Battle Go Deep Into the Underground【决战深入地底】.MFL
+    - B2(Blu)章节合集-Continuous war【连续不断的战争】.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节1-The War Under the Sun【夕阳下的斗争】.mfl
+    - 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节2-The Cave Melee【洞穴混战】.mfl
+    - 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节3-The Finally Battle Go Deep Into the Underground【决战深入地底】.MFL
+    - 2013年第二届/小组赛第三轮/B2(Blu)-Continuous Wars[连续不断的战争]/B2(Blu)章节合集-Continuous war【连续不断的战争】.mfs
   tag:
     - B2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: can not stop chasing 1
-  author: 大幽灵王
-  author_alt: CivilCode
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: can not stop chasing 1.mfl
-  path: 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 1.mfl
-  tag:
-    - B4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: can not stop chasing 2
-  author: 大幽灵王
-  author_alt: CivilCode
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: can not stop chasing 2.mfl
-  path: 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 2.mfl
-  tag:
-    - B4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: can not stop chasing 3
-  author: 大幽灵王
-  author_alt: CivilCode
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-27
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: can not stop chasing 3.mfl
-  path: 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 3.mfl
-  tag:
-    - B4
     - '2013'
     - 第二届
     - 小组赛
@@ -1511,46 +1207,24 @@
   author: 大幽灵王
   author_alt: CivilCode
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-27
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: can not stop chasing.mfs
-  path: 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing.mfs
+  file_name:
+    - can not stop chasing 1.mfl
+    - can not stop chasing 2.mfl
+    - can not stop chasing 3.mfl
+    - can not stop chasing.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 1.mfl
+    - 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 2.mfl
+    - 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing 3.mfl
+    - 2013年第二届/小组赛第三轮/B4-Can Not stop chasing/can not stop chasing.mfs
   tag:
     - B4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: autumn koopa
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: c1-autumn koopa.mfl
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-autumn koopa.mfl
-  tag:
-    - C1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: final koopa
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: c1-final koopa.mfl
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-final koopa.mfl
-  tag:
-    - C1
     - '2013'
     - 第二届
     - 小组赛
@@ -1559,60 +1233,26 @@
   author: 毒蘑菇vn
   author_alt: dmgvn
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: c1-four seasons koopa.mfs
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-four seasons koopa.mfs
-  tag:
-    - C1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: spring koopa
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: c1-spring koopa.mfl
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-spring koopa.mfl
-  tag:
-    - C1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: summer koopa
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: c1-summer koopa.mfl
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-summer koopa.mfl
-  tag:
-    - C1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: winter koopa
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: c1-winter koopa.mfl
-  path: 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-winter koopa.mfl
+  file_name:
+    - c1-autumn koopa.mfl
+    - c1-final koopa.mfl
+    - c1-four seasons koopa.mfs
+    - c1-spring koopa.mfl
+    - c1-summer koopa.mfl
+    - c1-winter koopa.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-autumn koopa.mfl
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-final koopa.mfl
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-four seasons koopa.mfs
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-spring koopa.mfl
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-summer koopa.mfl
+    - 2013年第二届/小组赛第三轮/C1-four seasons koopa/c1-winter koopa.mfl
   tag:
     - C1
     - '2013'
@@ -1623,110 +1263,24 @@
   author: newlife2017
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2013-07-25
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: C2-Bowser's battle.mfs
-  path: 2013年第二届/小组赛第三轮/C2-Bowser Battle/C2-Bowser's battle.mfs
+  file_name:
+    - C2-Bowser's battle.mfs
+    - Phase 1.mfl
+    - Phase 2.mfl
+    - Phase 3.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/C2-Bowser Battle/C2-Bowser's battle.mfs
+    - 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 1.mfl
+    - 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 2.mfl
+    - 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 3.mfl
   tag:
     - C2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Phase 1
-  author: newlife2017
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-25
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Phase 1.mfl
-  path: 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 1.mfl
-  tag:
-    - C2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Phase 2
-  author: newlife2017
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-25
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Phase 2.mfl
-  path: 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 2.mfl
-  tag:
-    - C2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Phase 3
-  author: newlife2017
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-25
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Phase 3.mfl
-  path: 2013年第二届/小组赛第三轮/C2-Bowser Battle/Phase 3.mfl
-  tag:
-    - C2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Koopa Battle-1
-  author: 僵尸广告歌
-  author_alt: '835743384'
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: C3-Koopa Battle-1.mfl
-  path: 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-1.mfl
-  tag:
-    - C3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Koopa Battle-2
-  author: 僵尸广告歌
-  author_alt: '835743384'
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: C3-Koopa Battle-2.mfl
-  path: 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-2.mfl
-  tag:
-    - C3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Koopa Battle-3
-  author: 僵尸广告歌
-  author_alt: '835743384'
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: C3-Koopa Battle-3.mfl
-  path: 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-3.mfl
-  tag:
-    - C3
     - '2013'
     - 第二届
     - 小组赛
@@ -1735,12 +1289,22 @@
   author: 僵尸广告歌
   author_alt: '835743384'
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: C3-Koopa Battle.mfs
-  path: 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle.mfs
+  file_name:
+    - C3-Koopa Battle-1.mfl
+    - C3-Koopa Battle-2.mfl
+    - C3-Koopa Battle-3.mfl
+    - C3-Koopa Battle.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-1.mfl
+    - 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-2.mfl
+    - 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle-3.mfl
+    - 2013年第二届/小组赛第三轮/C3-Koopa Battle/C3-Koopa Battle.mfs
   tag:
     - C3
     - '2013'
@@ -1751,60 +1315,22 @@
   author: bzshzpm
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: c4-the boss battle.mfs
-  path: 2013年第二届/小组赛第三轮/C4-the boss battle/c4-the boss battle.mfs
-  tag:
-    - C4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: the boss battle1
-  author: bzshzpm
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: the boss battle1.mfl
-  path: 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle1.mfl
-  tag:
-    - C4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: the boss battle2
-  author: bzshzpm
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: the boss battle2.mfl
-  path: 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle2.mfl
-  tag:
-    - C4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: the boss battle3
-  author: bzshzpm
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: the boss battle3.mfl
-  path: 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle3.mfl
+  file_name:
+    - c4-the boss battle.mfs
+    - the boss battle1.mfl
+    - the boss battle2.mfl
+    - the boss battle3.mfl
+  path:
+    - 2013年第二届/小组赛第三轮/C4-the boss battle/c4-the boss battle.mfs
+    - 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle1.mfl
+    - 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle2.mfl
+    - 2013年第二届/小组赛第三轮/C4-the boss battle/the boss battle3.mfl
   tag:
     - C4
     - '2013'
@@ -1815,142 +1341,24 @@
   author: 马里奥奥里马
   author_alt: mlaalm
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: D1-Decisive Battle.mfs
-  path: 2013年第二届/小组赛第三轮/D1-Decisive Battle/D1-Decisive Battle.mfs
+  file_name:
+    - D1-Decisive Battle.mfs
+    - Decisive Battle(1).mfl
+    - Decisive Battle(2).mfl
+    - Decisive Battle(3).mfl
+  path:
+    - 2013年第二届/小组赛第三轮/D1-Decisive Battle/D1-Decisive Battle.mfs
+    - 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(1).mfl
+    - 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(2).mfl
+    - 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(3).mfl
   tag:
     - D1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Decisive Battle(1)
-  author: 马里奥奥里马
-  author_alt: mlaalm
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Decisive Battle(1).mfl
-  path: 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(1).mfl
-  tag:
-    - D1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Decisive Battle(2)
-  author: 马里奥奥里马
-  author_alt: mlaalm
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Decisive Battle(2).mfl
-  path: 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(2).mfl
-  tag:
-    - D1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Decisive Battle(3)
-  author: 马里奥奥里马
-  author_alt: mlaalm
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Decisive Battle(3).mfl
-  path: 2013年第二届/小组赛第三轮/D1-Decisive Battle/Decisive Battle(3).mfl
-  tag:
-    - D1
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: -1-
-  author: zqh——123
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: -1-.mfl
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/-1-.mfl
-  tag:
-    - D2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: -2-
-  author: zqh——123
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: -2-.mfl
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/-2-.mfl
-  tag:
-    - D2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: -3-
-  author: zqh——123
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: -3-.mfl
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/-3-.mfl
-  tag:
-    - D2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: -4-
-  author: zqh——123
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: -4-.mfl
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/-4-.mfl
-  tag:
-    - D2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: -5-
-  author: zqh——123
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: -5-.mfl
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/-5-.mfl
-  tag:
-    - D2
     - '2013'
     - 第二届
     - 小组赛
@@ -1959,94 +1367,28 @@
   author: zqh——123
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: c2-Koopa’s performance.mfs
-  path: 2013年第二届/小组赛第三轮/D2-Koopa performance/c2-Koopa’s performance.mfs
+  file_name:
+    - -1-.mfl
+    - -2-.mfl
+    - -3-.mfl
+    - -4-.mfl
+    - -5-.mfl
+    - c2-Koopa’s performance.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/-1-.mfl
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/-2-.mfl
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/-3-.mfl
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/-4-.mfl
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/-5-.mfl
+    - 2013年第二届/小组赛第三轮/D2-Koopa performance/c2-Koopa’s performance.mfs
   tag:
     - D2
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Hell and heaven-0（D3）
-  author: LLX奶油马里奥
-  author_alt: LLX
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Hell and heaven-0（D3）.mfl
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-0（D3）.mfl
-  tag:
-    - D3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Hell and heaven-1（D3）
-  author: LLX奶油马里奥
-  author_alt: LLX
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Hell and heaven-1（D3）.mfl
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-1（D3）.mfl
-  tag:
-    - D3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Hell and heaven-2（D3）
-  author: LLX奶油马里奥
-  author_alt: LLX
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Hell and heaven-2（D3）.mfl
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-2（D3）.mfl
-  tag:
-    - D3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Hell and heaven-3（D3）
-  author: LLX奶油马里奥
-  author_alt: LLX
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Hell and heaven-3（D3）.mfl
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-3（D3）.mfl
-  tag:
-    - D3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Hell and heaven-4（D3）
-  author: LLX奶油马里奥
-  author_alt: LLX
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: Hell and heaven-4（D3）.mfl
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-4（D3）.mfl
-  tag:
-    - D3
     - '2013'
     - 第二届
     - 小组赛
@@ -2055,62 +1397,28 @@
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: Hell and heaven（D3）.mfs
-  path: 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven（D3）.mfs
+  file_name:
+    - Hell and heaven-0（D3）.mfl
+    - Hell and heaven-1（D3）.mfl
+    - Hell and heaven-2（D3）.mfl
+    - Hell and heaven-3（D3）.mfl
+    - Hell and heaven-4（D3）.mfl
+    - Hell and heaven（D3）.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-0（D3）.mfl
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-1（D3）.mfl
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-2（D3）.mfl
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-3（D3）.mfl
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven-4（D3）.mfl
+    - 2013年第二届/小组赛第三轮/D3-Hell and heaven/Hell and heaven（D3）.mfs
   tag:
     - D3
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Bowser Revenge I
-  author: 玛丽的死对头
-  author_alt: Mldsdt
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: D4-Bowser Revenge I.mfl
-  path: 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge I.mfl
-  tag:
-    - D4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Bowser Revenge II
-  author: 玛丽的死对头
-  author_alt: Mldsdt
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: D4-Bowser Revenge II.mfl
-  path: 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge II.mfl
-  tag:
-    - D4
-    - '2013'
-    - 第二届
-    - 小组赛
-    - 第三轮
-- game: Bowser Revenge III
-  author: 玛丽的死对头
-  author_alt: Mldsdt
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2013-07-26
-  download_url: http://2013mwcup.ysepan.com/
-  code: mwcup2013
-  file_name: D4-Bowser Revenge III.mfl
-  path: 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge III.mfl
-  tag:
-    - D4
     - '2013'
     - 第二届
     - 小组赛
@@ -2119,12 +1427,22 @@
   author: 玛丽的死对头
   author_alt: Mldsdt
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2013-07-26
   download_url: http://2013mwcup.ysepan.com/
   code: mwcup2013
-  file_name: D4-Bowser Revenge.mfs
-  path: 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge.mfs
+  file_name:
+    - D4-Bowser Revenge I.mfl
+    - D4-Bowser Revenge II.mfl
+    - D4-Bowser Revenge III.mfl
+    - D4-Bowser Revenge.mfs
+  path:
+    - 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge I.mfl
+    - 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge II.mfl
+    - 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge III.mfl
+    - 2013年第二届/小组赛第三轮/D4-Bowser Revenge/D4-Bowser Revenge.mfs
   tag:
     - D4
     - '2013'
@@ -5456,134 +4774,26 @@
   author: dasasdhba
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfs
+    - mfl
   date: 2016-08-16
   download_url: http://mwcup2016.ysepan.com/
   code: mwcup2016
-  file_name: M-Cave Dungeon.mfs
-  path: 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon.mfs
+  file_name:
+    - M-Cave Dungeon.mfs
+    - M-Cave Dungeon（1）.mfl
+    - M-Cave Dungeon（2）.mfl
+    - M-Cave Dungeon（3）.mfl
+    - M-Cave Dungeon（4）.mfl
+  path:
+    - 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon.mfs
+    - 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（1）.mfl
+    - 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（2）.mfl
+    - 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（3）.mfl
+    - 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（4）.mfl
   tag:
     - M
-    - '2016'
-    - 第五届
-    - 决赛
-- game: Cave Dungeon（1）
-  author: dasasdhba
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: M-Cave Dungeon（1）.mfl
-  path: 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（1）.mfl
-  tag:
-    - M
-    - '2016'
-    - 第五届
-    - 决赛
-- game: Cave Dungeon（2）
-  author: dasasdhba
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: M-Cave Dungeon（2）.mfl
-  path: 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（2）.mfl
-  tag:
-    - M
-    - '2016'
-    - 第五届
-    - 决赛
-- game: Cave Dungeon（3）
-  author: dasasdhba
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: M-Cave Dungeon（3）.mfl
-  path: 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（3）.mfl
-  tag:
-    - M
-    - '2016'
-    - 第五届
-    - 决赛
-- game: Cave Dungeon（4）
-  author: dasasdhba
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: M-Cave Dungeon（4）.mfl
-  path: 2016年第五届/决赛/M-Cave Dungeon/M-Cave Dungeon（4）.mfl
-  tag:
-    - M
-    - '2016'
-    - 第五届
-    - 决赛
-- game: '1'
-  author: 节操都去哪了01
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: 1.mfl
-  path: 2016年第五届/决赛/W-Lost City/1.mfl
-  tag:
-    - W
-    - '2016'
-    - 第五届
-    - 决赛
-- game: '2'
-  author: 节操都去哪了01
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: 2.mfl
-  path: 2016年第五届/决赛/W-Lost City/2.mfl
-  tag:
-    - W
-    - '2016'
-    - 第五届
-    - 决赛
-- game: '3'
-  author: 节操都去哪了01
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: 3.mfl
-  path: 2016年第五届/决赛/W-Lost City/3.mfl
-  tag:
-    - W
-    - '2016'
-    - 第五届
-    - 决赛
-- game: '4'
-  author: 节操都去哪了01
-  author_alt:
-  smwp_ver: MW 4.4
-  type: mfl
-  date: 2016-08-16
-  download_url: http://mwcup2016.ysepan.com/
-  code: mwcup2016
-  file_name: 4.mfl
-  path: 2016年第五届/决赛/W-Lost City/4.mfl
-  tag:
-    - W
     - '2016'
     - 第五届
     - 决赛
@@ -5591,12 +4801,24 @@
   author: 节操都去哪了01
   author_alt:
   smwp_ver: MW 4.4
-  type: mfs
+  type:
+    - mfl
+    - mfs
   date: 2016-08-16
   download_url: http://mwcup2016.ysepan.com/
   code: mwcup2016
-  file_name: W-Lost City.mfs
-  path: 2016年第五届/决赛/W-Lost City/W-Lost City.mfs
+  file_name:
+    - 1.mfl
+    - 2.mfl
+    - 3.mfl
+    - 4.mfl
+    - W-Lost City.mfs
+  path:
+    - 2016年第五届/决赛/W-Lost City/1.mfl
+    - 2016年第五届/决赛/W-Lost City/2.mfl
+    - 2016年第五届/决赛/W-Lost City/3.mfl
+    - 2016年第五届/决赛/W-Lost City/4.mfl
+    - 2016年第五届/决赛/W-Lost City/W-Lost City.mfs
   tag:
     - W
     - '2016'
@@ -6990,7 +6212,7 @@
     - '2017'
     - 第六届
     - 决赛
-- game: NEVER BE AFRAID[easy]
+- game: NEVER BE AFRAID
   author: 我懂你不懂的lz
   author_alt: lz
   smwp_ver: v0.2.4
@@ -6998,44 +6220,20 @@
   date: 2017-08-09
   download_url: http://2017mwcup.ysepan.com/
   code: mwcup2017
-  file_name: A-NEVER BE AFRAID[easy].mfl
-  path: 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[easy].mfl
+  file_name:
+    - A-NEVER BE AFRAID[easy].mfl
+    - A-NEVER BE AFRAID[hard].mfl
+    - A-NEVER BE AFRAID[normal].mfl
+  path:
+    - 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[easy].mfl
+    - 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[hard].mfl
+    - 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[normal].mfl
   tag:
     - A
     - '2017'
     - 第六届
     - 半决赛
-- game: NEVER BE AFRAID[hard]
-  author: 我懂你不懂的lz
-  author_alt: lz
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-09
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: A-NEVER BE AFRAID[hard].mfl
-  path: 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[hard].mfl
-  tag:
-    - A
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: NEVER BE AFRAID[normal]
-  author: 我懂你不懂的lz
-  author_alt: lz
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-09
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: A-NEVER BE AFRAID[normal].mfl
-  path: 2017年第六届/半决赛/A-NEVER BE AFRAID/A-NEVER BE AFRAID[normal].mfl
-  tag:
-    - A
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: 2-TRUE SAILOR(EASY)
+- game: TRUE SAILOR
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v0.2.4
@@ -7043,44 +6241,20 @@
   date: 2017-08-10
   download_url: http://2017mwcup.ysepan.com/
   code: mwcup2017
-  file_name: 2-TRUE SAILOR(EASY).mfl
-  path: 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(EASY).mfl
+  file_name:
+    - 2-TRUE SAILOR(EASY).mfl
+    - 2-TRUE SAILOR(HARD).mfl
+    - 2-TRUE SAILOR(NORMAL).mfl
+  path:
+    - 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(EASY).mfl
+    - 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(HARD).mfl
+    - 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(NORMAL).mfl
   tag:
     - B
     - '2017'
     - 第六届
     - 半决赛
-- game: 2-TRUE SAILOR(HARD)
-  author: s小s飞s侠s
-  author_alt: xfx
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-10
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: 2-TRUE SAILOR(HARD).mfl
-  path: 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(HARD).mfl
-  tag:
-    - B
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: 2-TRUE SAILOR(NORMAL)
-  author: s小s飞s侠s
-  author_alt: xfx
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-10
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: 2-TRUE SAILOR(NORMAL).mfl
-  path: 2017年第六届/半决赛/B-TRUE SAILOR/2-TRUE SAILOR(NORMAL).mfl
-  tag:
-    - B
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: R-王权 Regin(easy)
+- game: R-王权 Regin
   author: R大次郎
   author_alt: yuyangmiau
   smwp_ver: v0.2.4
@@ -7088,44 +6262,20 @@
   date: 2017-08-11
   download_url: http://2017mwcup.ysepan.com/
   code: mwcup2017
-  file_name: C-R-王权 Regin(easy).mfl
-  path: 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(easy).mfl
+  file_name:
+    - C-R-王权 Regin(easy).mfl
+    - C-R-王权 Regin(hard).mfl
+    - C-R-王权 Regin(normal).mfl
+  path:
+    - 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(easy).mfl
+    - 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(hard).mfl
+    - 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(normal).mfl
   tag:
     - C
     - '2017'
     - 第六届
     - 半决赛
-- game: R-王权 Regin(hard)
-  author: R大次郎
-  author_alt: yuyangmiau
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-10
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: C-R-王权 Regin(hard).mfl
-  path: 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(hard).mfl
-  tag:
-    - C
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: R-王权 Regin(normal)
-  author: R大次郎
-  author_alt: yuyangmiau
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-11
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: C-R-王权 Regin(normal).mfl
-  path: 2017年第六届/半决赛/C-R-王权 Regin/C-R-王权 Regin(normal).mfl
-  tag:
-    - C
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: '[1]D-Save Lakitu(Easy)'
+- game: Save Lakitu
   author: koopa4
   author_alt: ChloePrime
   smwp_ver: v0.2.4
@@ -7133,38 +6283,14 @@
   date: 2017-08-11
   download_url: http://2017mwcup.ysepan.com/
   code: mwcup2017
-  file_name: '[1]D-Save Lakitu(Easy).mfl'
-  path: 2017年第六届/半决赛/D-Save Lakitu/[1]D-Save Lakitu(Easy).mfl
-  tag:
-    - D
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: '[2]D-Save Lakitu(Normal)'
-  author: koopa4
-  author_alt: ChloePrime
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-11
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: '[2]D-Save Lakitu(Normal).mfl'
-  path: 2017年第六届/半决赛/D-Save Lakitu/[2]D-Save Lakitu(Normal).mfl
-  tag:
-    - D
-    - '2017'
-    - 第六届
-    - 半决赛
-- game: '[3]D-Save Lakitu(Hard)'
-  author: koopa4
-  author_alt: ChloePrime
-  smwp_ver: v0.2.4
-  type: mfl
-  date: 2017-08-11
-  download_url: http://2017mwcup.ysepan.com/
-  code: mwcup2017
-  file_name: '[3]D-Save Lakitu(Hard).mfl'
-  path: 2017年第六届/半决赛/D-Save Lakitu/[3]D-Save Lakitu(Hard).mfl
+  file_name:
+    - '[1]D-Save Lakitu(Easy).mfl'
+    - '[2]D-Save Lakitu(Normal).mfl'
+    - '[3]D-Save Lakitu(Hard).mfl'
+  path:
+    - 2017年第六届/半决赛/D-Save Lakitu/[1]D-Save Lakitu(Easy).mfl
+    - 2017年第六届/半决赛/D-Save Lakitu/[2]D-Save Lakitu(Normal).mfl
+    - 2017年第六届/半决赛/D-Save Lakitu/[3]D-Save Lakitu(Hard).mfl
   tag:
     - D
     - '2017'
@@ -11220,7 +10346,7 @@
     - '2019'
     - 第八届
     - 预选赛
-- game: 2-4
+- game: Worker
   author: s小s飞s侠s
   author_alt: xfx
   smwp_ver: v1.7.5
@@ -11228,59 +10354,22 @@
   date: 2020-08-13
   download_url: http://mwcup2020.ysepan.com/
   code: mwcup2020
-  file_name: 2-4.smwl
-  path: 2020年第九届/决赛/M-Worker/2-4.smwl
+  file_name:
+    - 2-4.smwl
+    - 4-4.smwl
+    - 6-3.smwl
+    - 8-1.smwl
+  path:
+    - 2020年第九届/决赛/M-Worker/2-4.smwl
+    - 2020年第九届/决赛/M-Worker/4-4.smwl
+    - 2020年第九届/决赛/M-Worker/6-3.smwl
+    - 2020年第九届/决赛/M-Worker/8-1.smwl
   tag:
     - M
     - '2020'
     - 第九届
     - 决赛
-- game: 4-4
-  author: s小s飞s侠s
-  author_alt: xfx
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 4-4.smwl
-  path: 2020年第九届/决赛/M-Worker/4-4.smwl
-  tag:
-    - M
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 6-3
-  author: s小s飞s侠s
-  author_alt: xfx
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 6-3.smwl
-  path: 2020年第九届/决赛/M-Worker/6-3.smwl
-  tag:
-    - M
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 8-1
-  author: s小s飞s侠s
-  author_alt: xfx
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 8-1.smwl
-  path: 2020年第九届/决赛/M-Worker/8-1.smwl
-  tag:
-    - M
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 2-4
+- game: Champion Lake：Lake Forever
   author: wyf01234567
   author_alt: ƒresh★LAKE
   smwp_ver: v1.7.5
@@ -11288,44 +10377,20 @@
   date: 2020-08-09
   download_url: http://mwcup2020.ysepan.com/
   code: mwcup2020
-  file_name: 2-4.smwl
-  path: 2020年第九届/决赛/P-Champion Lake：Lake Forever/2-4.smwl
+  file_name:
+    - 2-4.smwl
+    - 5-2.smwl
+    - 7-1.smwl
+  path:
+    - 2020年第九届/决赛/P-Champion Lake：Lake Forever/2-4.smwl
+    - 2020年第九届/决赛/P-Champion Lake：Lake Forever/5-2.smwl
+    - 2020年第九届/决赛/P-Champion Lake：Lake Forever/7-1.smwl
   tag:
     - P
     - '2020'
     - 第九届
     - 决赛
-- game: 5-2
-  author: wyf01234567
-  author_alt: ƒresh★LAKE
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-09
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 5-2.smwl
-  path: 2020年第九届/决赛/P-Champion Lake：Lake Forever/5-2.smwl
-  tag:
-    - P
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 7-1
-  author: wyf01234567
-  author_alt: ƒresh★LAKE
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-09
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 7-1.smwl
-  path: 2020年第九届/决赛/P-Champion Lake：Lake Forever/7-1.smwl
-  tag:
-    - P
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 2-5
+- game: 《Mario Forever 4.4》
   author: nmnmoooh
   author_alt:
   smwp_ver: v1.7.5
@@ -11333,59 +10398,22 @@
   date: 2020-08-13
   download_url: http://mwcup2020.ysepan.com/
   code: mwcup2020
-  file_name: 2-5.smwl
-  path: 2020年第九届/决赛/S -《Mario Forever 4.4》/2-5.smwl
+  file_name:
+    - 2-5.smwl
+    - 4-2.smwl
+    - 6-2.smwl
+    - 8-4.smwl
+  path:
+    - 2020年第九届/决赛/S -《Mario Forever 4.4》/2-5.smwl
+    - 2020年第九届/决赛/S -《Mario Forever 4.4》/4-2.smwl
+    - 2020年第九届/决赛/S -《Mario Forever 4.4》/6-2.smwl
+    - 2020年第九届/决赛/S -《Mario Forever 4.4》/8-4.smwl
   tag:
     - S
     - '2020'
     - 第九届
     - 决赛
-- game: 4-2
-  author: nmnmoooh
-  author_alt:
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 4-2.smwl
-  path: 2020年第九届/决赛/S -《Mario Forever 4.4》/4-2.smwl
-  tag:
-    - S
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 6-2
-  author: nmnmoooh
-  author_alt:
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 6-2.smwl
-  path: 2020年第九届/决赛/S -《Mario Forever 4.4》/6-2.smwl
-  tag:
-    - S
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 8-4
-  author: nmnmoooh
-  author_alt:
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 8-4.smwl
-  path: 2020年第九届/决赛/S -《Mario Forever 4.4》/8-4.smwl
-  tag:
-    - S
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 1-4
+- game: Another Thinking
   author: 把僵尸炖了
   author_alt: Dun Zombie
   smwp_ver: v1.7.5
@@ -11393,53 +10421,16 @@
   date: 2020-08-13
   download_url: http://mwcup2020.ysepan.com/
   code: mwcup2020
-  file_name: 1-4.smwl
-  path: 2020年第九届/决赛/W-Another Thinking/1-4.smwl
-  tag:
-    - W
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 3-3
-  author: 把僵尸炖了
-  author_alt: Dun Zombie
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 3-3.smwl
-  path: 2020年第九届/决赛/W-Another Thinking/3-3.smwl
-  tag:
-    - W
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 6-2
-  author: 把僵尸炖了
-  author_alt: Dun Zombie
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 6-2.smwl
-  path: 2020年第九届/决赛/W-Another Thinking/6-2.smwl
-  tag:
-    - W
-    - '2020'
-    - 第九届
-    - 决赛
-- game: 7-4
-  author: 把僵尸炖了
-  author_alt: Dun Zombie
-  smwp_ver: v1.7.5
-  type: smwl
-  date: 2020-08-13
-  download_url: http://mwcup2020.ysepan.com/
-  code: mwcup2020
-  file_name: 7-4.smwl
-  path: 2020年第九届/决赛/W-Another Thinking/7-4.smwl
+  file_name:
+    - 1-4.smwl
+    - 3-3.smwl
+    - 6-2.smwl
+    - 7-4.smwl
+  path:
+    - 2020年第九届/决赛/W-Another Thinking/1-4.smwl
+    - 2020年第九届/决赛/W-Another Thinking/3-3.smwl
+    - 2020年第九届/决赛/W-Another Thinking/6-2.smwl
+    - 2020年第九届/决赛/W-Another Thinking/7-4.smwl
   tag:
     - W
     - '2020'
