@@ -64,8 +64,10 @@ const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: fa
 // Versions sort newest-first: the current editor is what visitors look for.
 // Values are bare version numbers — the YAML stores `mwr_ver: 3.0`.
 const VERSION_ORDER = ["3.0", "2.5", "2.0", "1.7", "1.2"];
-// Same sentinel for types: the record model stores an empty array when no
-// level format could be detected from the package.
+// Level-file extensions: the YAML stores the raw extension names (mfel, mfsc,
+// mfem, …) produced by the package scan, the same approach as MW levels' Type
+// field. Order follows the scan's output: Level group first, then Scenario, then Map.
+const MWR_TYPE_OPTIONS = ["mfel", "mfes", "mlws", "cml", "mfsc", "mfs", "mwws", "mfem"];
 const TYPE_UNKNOWN = "__mwr_type_unspecified__";
 const typeValue = (record) => (record.mwrType && record.mwrType.length)
   ? record.mwrType : [TYPE_UNKNOWN];
@@ -103,14 +105,19 @@ const facets = computed(() => {
       getter: typeValue,
       options: {
         records: list,
-        // 规范名仍是 Level / Scenario / Map（与 YAML 一致），展示名走 i18n：
-        // 简体 单关 / 多关 / 地图。最后一项匹配包内没探测出关卡格式的记录。
+        // Level-file extensions, same approach as MW levels' Type filter:
+        // the YAML stores the raw extension names from the package scan.
+        // Options with zero matching records are hidden from the panel (but
+        // kept in MWR_TYPE_OPTIONS so they reappear when data gains them).
         list: [
-          ...["Level", "Scenario", "Map"].map((value) => ({
-            value,
-            label: t(`mwrType.${value.toLowerCase()}`),
-          })),
-          { value: TYPE_UNKNOWN, label: t("facet.mwrTypeUnknown") },
+          ...MWR_TYPE_OPTIONS.filter((value) => list.some((r) => (r.mwrType || []).includes(value)))
+            .map((value) => ({
+              value,
+              label: t(`mwrType.${value.toLowerCase()}`),
+            })),
+          ...(list.some((r) => !(r.mwrType && r.mwrType.length))
+            ? [{ value: TYPE_UNKNOWN, label: t("facet.mwrTypeUnknown") }]
+            : []),
         ],
       },
     }),

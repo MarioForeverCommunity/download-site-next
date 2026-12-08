@@ -81,10 +81,11 @@ const tagPills = computed(() => (props.record.kind === "mw"
   ? decoratedTags.value.filter((tag) => !isRuntimeTag(tag))
   : decoratedTags.value));
 
-// MWR works show their level-format classification ahead of the content tags,
-// matching the list row (the MW catalog keeps its raw extensions after them).
+// MWR works show their level-file extensions ahead of the content tags,
+// matching the list row. The raw extension names are shown here; the detail
+// drawer spells them out in full.
 const mwrTypePills = computed(() => (props.record.kind === "mwr"
-  ? (props.record.mwrType || []).map((type) => t(`mwrType.${String(type).toLowerCase()}`))
+  ? (props.record.mwrType || []).map((type) => String(type).toLowerCase())
   : []));
 
 // The MW catalog prints its raw level-file extensions right of the version too.

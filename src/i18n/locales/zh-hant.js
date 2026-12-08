@@ -282,9 +282,14 @@ export default {
       topic_4: "第四題",
     },
     mwrType: {
-      level: "關卡",
-      scenario: "場景",
-      map: "地圖",
+      mfel: "mfel",
+      mfsc: "mfsc",
+      mfem: "mfem",
+      mfes: "mfes",
+      mfs: "mfs",
+      cml: "cml",
+      mwws: "mwws",
+      mlws: "mlws",
     },
     badge: {
       latest: "最新",

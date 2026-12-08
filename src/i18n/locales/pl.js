@@ -280,9 +280,14 @@ export default {
       topic_4: "Temat 4",
     },
     mwrType: {
-      level: "Poziom",
-      scenario: "Scenariusz",
-      map: "Mapa",
+      mfel: "Poziom (mfel)",
+      mfsc: "Scenariusz (mfsc)",
+      mfem: "Mapa (mfem)",
+      mfes: "Poziom (mfes)",
+      mfs: "Scenariusz (mfs)",
+      cml: "Poziom (cml)",
+      mwws: "Scenariusz (mwws)",
+      mlws: "Poziom (mlws)",
     },
     badge: {
       latest: "NAJNOWSZA",

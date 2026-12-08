@@ -1710,25 +1710,20 @@ export function buildMwrRecords(entries, lan) {
       // like every other catalog: a netdisk link names its host, a plain link
       // names MWDB (where the download actually happens).
       const service = netdiskServiceName(dlUrl, lan);
-      // A single download link covers every file in the entry; each name becomes
-      // one button so the file list stays complete even when the host serves a
-      // bundle. With one file this is byte-for-byte the previous behaviour.
-      const buttons = fileNames.length ? fileNames : [null];
-      buttons.forEach((fileName, index) => {
-        const multi = buttons.length > 1;
-        const suffix = multi ? (displayNames[index] || `#${index + 1}`) : null;
-        downloads.push({
-          label: multi ? `${service || "MW Database"} (${suffix})` : (service || "MW Database"),
-          shortLabel: multi ? `#${index + 1}` : (service || "MW Database"),
-          file: fileName,
-          url: dlUrl,
-          code: entry.code || null,
-          invalid: dlInvalid,
-          // The File Hub copy above is the primary button; this is the original
-          // MWDB / netdisk source and stays visible next to it.
-          primary: noHub && index === 0,
-          kind: service ? "netdisk" : "filehub",
-        });
+      // A single download link covers every file in the entry, so it gets one
+      // button regardless of how many `file_name` values there are — the link
+      // points to one page (MWDB or a netdisk folder), not per-file.
+      downloads.push({
+        label: service || "MW Database",
+        shortLabel: service || "MW Database",
+        file: null,
+        url: dlUrl,
+        code: entry.code || null,
+        invalid: dlInvalid,
+        // The File Hub copy above is the primary button; this is the original
+        // MWDB / netdisk source and stays visible next to it.
+        primary: noHub,
+        kind: service ? "netdisk" : "filehub",
       });
     }
 
