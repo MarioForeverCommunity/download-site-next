@@ -347,6 +347,12 @@
 - **作品简介**：本作与其他作品最大的不同在于游戏画面特别精美，8 大世界拥有各种不同主题风格，BOSS 战也比较多样。
 
 <MfGamesEntry name="Mario Forever Wonderful Worlds" />
+
+### Mario Forever - Happy Mario World Reforged
+- **难度**：中偏难
+- **作品简介**：本作以 Happy Mario World 的关卡为基础，使用 Godot v4.4.1 和 Thunder Engine 改良、重做。作品共有 8 个世界、32 个主线关卡和 6 个额外关卡；另设独立的 Boss Arena。
+
+<MfGamesEntry name="Mario Forever - Happy Mario World Reforged" />
 </div>
 
 <div v-if="currentTab === 'assets'">
