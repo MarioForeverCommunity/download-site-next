@@ -4,6 +4,7 @@
 // The page size itself is a global setting (see usePagination), so this
 // component only renders the controls and reports the requested page.
 import { computed, ref, watch } from "vue";
+import Icon from "./icons/Icon.vue";
 
 const props = defineProps({
   page: {
@@ -85,10 +86,16 @@ function submitJump() {
   >
     <button
       type="button"
-      class="page-btn"
+      class="page-btn page-arrow"
       :disabled="page <= 1"
+      :aria-label="text.prev"
       @click="go(page - 1)"
-    >{{ text.prev }}</button>
+    >
+      <Icon
+        name="chevronLeft"
+        class="icon"
+      />
+    </button>
 
     <template
       v-for="(item, index) in items"
@@ -111,10 +118,16 @@ function submitJump() {
 
     <button
       type="button"
-      class="page-btn"
+      class="page-btn page-arrow"
       :disabled="page >= pageCount"
+      :aria-label="text.next"
       @click="go(page + 1)"
-    >{{ text.next }}</button>
+    >
+      <Icon
+        name="chevronRight"
+        class="icon"
+      />
+    </button>
 
     <label class="page-jump">
       <span>{{ text.jump }}</span>
@@ -146,15 +159,23 @@ function submitJump() {
   }
 
   /* Same shape and colours as the legacy toolbar's .visible-button (the "Tags"
-     button in the filter bar), so the pager reads as part of the old design. */
+     button in the filter bar), so the pager reads as part of the old design.
+     The height is stated explicitly rather than left to the line box: an arrow
+     button holds only an icon, so the two kinds of button would otherwise size
+     themselves from different content and end up different heights. */
   .page-btn {
+    box-sizing: border-box;
+    height: 2em;
+    padding: 0 .6em;
     border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: .25em;
     background: #fff;
     color: inherit;
-    padding: .2em .6em;
-    border-radius: .25em;
-    line-height: 1.5em;
     font: inherit;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
@@ -175,6 +196,18 @@ function submitJump() {
     font-weight: 600;
   }
 
+  /* Arrow buttons carry an icon instead of a word, so the width is pinned to the
+     same 2em as the shared height to keep the button square. */
+  .page-arrow {
+    width: 2em;
+    padding: 0;
+  }
+
+  .page-arrow .icon {
+    width: 12px;
+    height: 12px;
+  }
+
   .page-gap {
     padding: 0 .2em;
     opacity: .6;
@@ -191,15 +224,18 @@ function submitJump() {
     font-size: .9em;
   }
 
-  /* Wide enough for three digits (页数最多三位), no wider. */
+  /* Wide enough for three digits (页数最多三位), no wider. The height is the
+     buttons' 2em converted out of this field's own .9em font-size (inherited
+     from .page-jump), so the field lines up with them instead of sitting short. */
   .page-input {
+    box-sizing: border-box;
     width: 3em;
+    height: calc(2em / .9);
     border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: .25em;
     background: #fff;
     color: inherit;
-    padding: .2em .3em;
-    border-radius: .25em;
-    line-height: 1.5em;
+    padding: 0 .3em;
     font: inherit;
     text-align: center;
   }

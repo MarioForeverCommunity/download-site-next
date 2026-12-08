@@ -347,7 +347,7 @@ export default {
       pageSizeUnit: "{n}",
       pageSizeAll: "Pokaż wszystkie",
       galleryAutoplay: "Automatyczne przewijanie galerii",
-      galleryAutoplayHint: "Jak szybko zrzuty ekranu wieloobrazowych prac przewijają się same; opcja Wyłączone zostawia każdą galerię na pierwszym obrazie do ręcznego przełączenia",
+      galleryAutoplayHint: "Jak szybko zrzuty ekranu wieloobrazowych gier przewijają się same; opcja Wyłączone zostawia każdą galerię na pierwszym obrazie do ręcznego przełączenia",
       galleryAutoplayOff: "Wyłączone",
       galleryAutoplaySec: "{n} s",
       direct: "Korzystaj z bezpośrednich linków",

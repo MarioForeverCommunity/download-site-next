@@ -363,7 +363,7 @@ export default {
       pageSizeUnit: "{n}",
       pageSizeAll: "Show all",
       galleryAutoplay: "Gallery autoplay",
-      galleryAutoplayHint: "How fast a multi-image work's screenshots advance on their own; set to Off to keep every gallery on its first picture until you page manually",
+      galleryAutoplayHint: "How fast a multi-image game's screenshots advance on their own; set to Off to keep every gallery on its first picture until you page manually",
       galleryAutoplayOff: "Off",
       galleryAutoplaySec: "{n} s",
       direct: "Use direct links",
