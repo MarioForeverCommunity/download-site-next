@@ -125,7 +125,7 @@ export async function getEngineDocLastUpdated() {
 // stamp reflects "when did the content behind this table last change".
 const CATALOG_FILES = {
   mfGames: ["public/data/list-mf.yaml"],
-  mwLevels: ["public/data/list-mw.yaml"],
+  mwLevels: ["public/data/list-mw.yaml", "public/data/list-mwcup.yaml"],
   mwrLevels: ["public/data/list-mwr-db.yaml", "public/data/list-mwr-other.yaml"],
   assets: ["public/data/list-assets.yaml"],
   softendo: ["public/data/list-softendo.yaml"],
