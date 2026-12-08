@@ -4141,6 +4141,8 @@
   file_name: xfx的小型作品（2019及之前）/又做了个关.smwp
   file_url:
 - game: Mario Forever Fantastic Land 重制版半发布
+  alias:
+  - MFFL
   author: LLX奶油马里奥
   author_alt: LLX
   smwp_ver: v1.6.5
@@ -5007,6 +5009,17 @@
   code:
   file_name: Bostoncake's Return/
   file_url:
+- game: Kirby World
+  author: dasasdhba
+  author_alt:
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2014-08-16
+  source_url: https://tieba.baidu.com/p/3234728020
+  download_url: ~http://pan.baidu.com/s/1gdkUZYF
+  code:
+  file_name: Kirby World/
+  file_url:
 - game: General Maps V1.0
   alias:
   - GM
@@ -5163,6 +5176,19 @@
   file_url:
   video:
   - 马奥里解说: https://www.bilibili.com/video/BV1qx411m7dt/
+- game: New Mario Forever 3
+  author: 毒蘑菇vn
+  author_alt: dmgvn
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2013-01-26
+  source_url: http://tieba.baidu.com/p/2120837052
+  download_url: http://dmgvn.ysepan.com/
+  code:
+  file_name: mario forever 3 by vn.rar
+  file_url:
+  video:
+  - 马奥里解说: https://www.bilibili.com/video/BV1gx411v7C7/
 - game: Bluesun's world
   author: 蓝太阳
   author_alt: bluesun0505
@@ -5317,6 +5343,17 @@
   code: namimw
   file_name: Nmnmoooh Album 2 第一弹.rar
   file_url:
+- game: 0世界
+  author: 毒蘑菇vn
+  author_alt: dmgvn
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2012-07-11
+  source_url: https://tieba.baidu.com/p/1719188779
+  download_url: http://dmgvn.ysepan.com/
+  code:
+  file_name: 0-world.mfs
+  file_url:
 - game: New Adventure Worlds
   author: lahztc1
   author_alt:
@@ -5387,19 +5424,6 @@
   code:
   file_name: Fahlee-Worlds Album1.rar
   file_url:
-- game: Mario Forever 3
-  author: 毒蘑菇vn
-  author_alt: dmgvn
-  smwp_ver: MW 4.4
-  Type: mfs
-  date: 2012-03-09
-  source_url: https://tieba.baidu.com/p/1448243221
-  download_url: http://dmgvn.ysepan.com/
-  code:
-  file_name: mario forever 3 by vn.rar
-  file_url:
-  video:
-  - 马奥里解说: https://www.bilibili.com/video/BV1gx411v7C7/
 - game: shasdo Child World
   author: shasdo
   author_alt:
@@ -5461,6 +5485,17 @@
   code:
   file_name: Normal Worlds(1~8).zip
   file_url:
+- game: shasdo World 3
+  author: shasdo
+  author_alt:
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2011-11-13
+  source_url: http://tieba.baidu.com/p/1281185912
+  download_url: ~http://mariohard.ysepan.com/
+  code:
+  file_name: Shasdo World/Shasdo World 3/
+  file_url:
 - game: Shasdo Creative Album
   author: shasdo
   author_alt:
@@ -5471,6 +5506,28 @@
   download_url: ~http://mariohard.ysepan.com/
   code:
   file_name: Shasdo Creative Album.rar
+  file_url:
+- game: shasdo World 2
+  author: shasdo
+  author_alt:
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2011-11-07
+  source_url: http://tieba.baidu.com/p/1273839461
+  download_url: ~http://mariohard.ysepan.com/
+  code:
+  file_name: Shasdo World/Shasdo World 2/
+  file_url:
+- game: shasdo World 1
+  author: shasdo
+  author_alt:
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2011-11-06
+  source_url: http://tieba.baidu.com/p/1272202169
+  download_url: ~http://mariohard.ysepan.com/
+  code:
+  file_name: Shasdo World/Shasdo World 1（修订版）/
   file_url:
 - game: Bostoncake Crazy Album
   author: 祝贺高考成功
