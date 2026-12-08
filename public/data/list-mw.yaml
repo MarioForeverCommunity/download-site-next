@@ -5176,9 +5176,26 @@
   file_url:
   video:
   - 马奥里解说: https://www.bilibili.com/video/BV1qx411m7dt/
+- game: N's Land
+  alias:
+  - 纳秘之陆
+  - NL
+  author: nmnmoooh
+  author_alt:
+  description: 更新版，最初发布于 2012-02-07
+  smwp_ver: MW 4.4
+  Type: mfs
+  date: 2013-02-16
+  wiki_zh_url: https://zh.wiki.marioforever.net/wiki/N%27s_Land
+  source_url: https://tieba.baidu.com/p/2165513437
+  download_url: http://nmnmoooh888.ysepan.com/
+  code: namimw
+  file_name: '[Nmnmoooh Works] N Land.rar'
+  file_url:
 - game: New Mario Forever 3
   author: 毒蘑菇vn
   author_alt: dmgvn
+  description: 更新版，最初发布于 2012-03-09
   smwp_ver: MW 4.4
   Type: mfs
   date: 2013-01-26
@@ -5445,22 +5462,6 @@
   download_url: ~http://mariohard.ysepan.com/
   code:
   file_name: shasdo Creative Album 2.rar
-  file_url:
-- game: N's Land
-  alias:
-  - 纳秘之陆
-  - NL
-  author: nmnmoooh
-  author_alt:
-  description: 日期为最初发布时间；此版本为 2013-02-16 更新版
-  smwp_ver: MW 4.4
-  Type: mfs
-  date: 2012-02-07
-  wiki_zh_url: https://zh.wiki.marioforever.net/wiki/N%27s_Land
-  source_url: https://tieba.baidu.com/p/1403970054
-  download_url: http://nmnmoooh888.ysepan.com/
-  code: namimw
-  file_name: '[Nmnmoooh Works] N Land.rar'
   file_url:
 - game: Fahlee World
   author: Fahlee
