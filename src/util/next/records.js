@@ -1050,7 +1050,9 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       });
     }
 
-    const { image, images, logoImage } = collectImages(entry, "mw-levels");
+    // MW 杯关卡的截图在 mwcup-levels/（按 file_name 去扩展名命名），普通 MW
+    // 关卡仍在 mw-levels/，两者索引分开。
+    const { image, images, logoImage } = collectImages(entry, isMwCup ? "mwcup-levels" : "mw-levels");
 
     const tags = [];
     // Runtime flags use the legacy design's own badge colours so the same

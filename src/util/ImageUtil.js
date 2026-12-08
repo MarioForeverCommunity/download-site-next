@@ -111,6 +111,13 @@ function findGameInfo(game, category) {
   }
 
   if (Array.isArray(gameInfoOrArray)) {
+    // MW 杯关卡的图片按 file_name 去扩展名命名：同名同作者的两关（如两轮各
+    // 有一张 No Marks Level）只有它能分开。其它目录的条目没有这个字段。
+    const fileNameBase = game.file_name ? String(game.file_name).replace(/\.[^.]+$/, '') : '';
+    if (fileNameBase) {
+      const byFileName = gameInfoOrArray.find(info => info.fileNameBase === fileNameBase);
+      if (byFileName) return byFileName;
+    }
     const authorKey = getAuthorKey(game);
     return gameInfoOrArray.find(info => info.authorKey === authorKey) || null;
   }

@@ -176,10 +176,54 @@ function buildSoftendoImageMapping(list, subdirs, directImages) {
   return mapping;
 }
 
+// MW 杯关卡的截图是 mwcup-levels/ 下的单张图片（无子目录），以
+// file_name 去扩展名命名。索引仍按 game 名建，与 ImageUtil.findGameInfo 的
+// 查找键一致；同名作品用 authorKey 区分，结构与 buildGameImageMapping 相同。
+function buildMwCupImageMapping(list, directImages) {
+  const mapping = {};
+  const nameCount = {};
+
+  for (const entry of list) {
+    const gameName = entry.game;
+    const fileNameBase = String(entry.file_name || '').replace(/\.[^.]+$/, '');
+    if (!gameName || !fileNameBase) continue;
+
+    let imageFile = null;
+    for (const ext of imageExtensions) {
+      const expectedFile = `${fileNameBase}${ext}`;
+      if (directImages.includes(expectedFile)) {
+        imageFile = expectedFile;
+        break;
+      }
+    }
+    if (!imageFile) continue;
+
+    const authorKey = getAuthorKey(entry);
+    if (nameCount[gameName] === undefined) {
+      nameCount[gameName] = [];
+    }
+    const occurrenceIndex = nameCount[gameName].length;
+    nameCount[gameName].push(authorKey);
+
+    mapping[gameName] = mapping[gameName] || [];
+    mapping[gameName].push({
+      dirName: '',
+      occurrenceIndex,
+      authorKey,
+      // 同名同作者的两关仅靠 authorKey 分不开，再用 file_name 去扩展名消歧。
+      fileNameBase,
+      images: [escapeUrlName(imageFile)]
+    });
+  }
+
+  return mapping;
+}
+
 function generateImageIndex() {
   const mfList = loadYamlList('list-mf.yaml');
   const mwList = loadYamlList('list-mw.yaml');
   const softendoList = loadYamlList('list-softendo.yaml');
+  const mwCupList = loadYamlList('list-mwcup.yaml');
 
   const mfGamesDir = join(imagesDir, 'mf-games');
   const mfSubdirs = getSubdirectoriesWithImages(mfGamesDir);
@@ -202,16 +246,22 @@ function generateImageIndex() {
   const mwrLevelsDir = join(imagesDir, 'mwr-levels');
   const mwrSubdirs = getSubdirectoriesWithImages(mwrLevelsDir);
 
+  // MW 杯关卡：mwcup-levels/ 下的单张图片，以 file_name 去扩展名命名。
+  const mwCupLevelsDir = join(imagesDir, 'mwcup-levels');
+  const mwCupImages = getImageFiles(mwCupLevelsDir);
+
   const mfMapping = buildGameImageMapping(mfList, mfSubdirs, mfGamesDir);
   const mwMapping = buildGameImageMapping(mwList, mwSubdirs, mwLevelsDir);
   const mwrMapping = buildGameImageMapping(mwrList, mwrSubdirs, mwrLevelsDir);
   const softendoMapping = buildSoftendoImageMapping(softendoList, {}, softendoImages);
+  const mwCupMapping = buildMwCupImageMapping(mwCupList, mwCupImages);
 
   const index = {
     'mf-games': mfMapping,
     'mw-levels': mwMapping,
     'mwr-levels': mwrMapping,
-    'softendo': softendoMapping
+    'softendo': softendoMapping,
+    'mwcup-levels': mwCupMapping
   };
 
   if (!existsSync(outputDir)) {
@@ -228,6 +278,8 @@ function generateImageIndex() {
   console.log(`mwr-levels subdirs: ${Object.keys(mwrSubdirs).length}`);
   console.log(`mwr-levels mapped games: ${Object.keys(mwrMapping).length}`);
   console.log(`softendo mapped games: ${Object.keys(softendoMapping).length}`);
+  console.log(`mwcup-levels images: ${mwCupImages.length}`);
+  console.log(`mwcup-levels mapped games: ${Object.keys(mwCupMapping).length}`);
 
   const mfUsedDirs = new Set();
   for (const infoArray of Object.values(mfMapping)) {
@@ -275,6 +327,20 @@ function generateImageIndex() {
   if (softendoUnusedImages.length > 0) {
     console.log(`\nsoftendo unmapped images (${softendoUnusedImages.length}):`);
     softendoUnusedImages.forEach(img => console.log(`  - ${img}`));
+  }
+
+  const mwCupUsedImages = new Set();
+  for (const info of Object.values(mwCupMapping)) {
+    for (const item of info) {
+      for (const img of item.images) {
+        mwCupUsedImages.add(unescapeUrlName(img));
+      }
+    }
+  }
+  const mwCupUnusedImages = mwCupImages.filter(img => !mwCupUsedImages.has(img));
+  if (mwCupUnusedImages.length > 0) {
+    console.log(`\nmwcup-levels unmapped images (${mwCupUnusedImages.length}):`);
+    mwCupUnusedImages.forEach(img => console.log(`  - ${img}`));
   }
 }
 
