@@ -1,4 +1,4 @@
-import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
+import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
@@ -60,6 +60,55 @@ function tagLabel(tag, locale) {
     if (label !== key) return label;
   }
   return getTagLabel(tag, contentLangOf(locale));
+}
+
+// MW 杯的路径标签（届次 / 比赛阶段 / 轮次）映射到 `mwcupTag.*` 词条；
+// 选手码、年份等无语义值只做繁体转换，不做外文翻译。
+const MWCUP_TAG_KEYS = {
+  "第一届": "edition_1",
+  "第二届": "edition_2",
+  "第三届": "edition_3",
+  "第四届": "edition_4",
+  "第五届": "edition_5",
+  "第六届": "edition_6",
+  "第七届": "edition_7",
+  "第八届": "edition_8",
+  "第九届": "edition_9",
+  "第十届": "edition_10",
+  "第十一届": "edition_11",
+  "第十二届": "edition_12",
+  "第十三届": "edition_13",
+  "第十四届": "edition_14",
+  "第十五届": "edition_15",
+  "热身赛": "stage_warmup",
+  "资格赛": "stage_qualification",
+  "小组资格赛": "stage_group_qualification",
+  "预赛": "stage_preliminary",
+  "预选赛": "stage_qualifying",
+  "初赛": "stage_first",
+  "小组赛": "stage_group",
+  "四分之一决赛": "stage_quarter",
+  "复赛": "stage_second",
+  "半决赛": "stage_semi",
+  "正赛": "stage_main",
+  "决赛": "stage_final",
+  "第一轮": "round_1",
+  "第二轮": "round_2",
+  "第三轮": "round_3",
+  "第四轮": "round_4",
+  "第一题": "topic_1",
+  "第二题": "topic_2",
+  "第三题": "topic_3",
+  "第四题": "topic_4",
+};
+
+function mwCupTagLabel(tag, locale) {
+  const key = MWCUP_TAG_KEYS[tag];
+  if (key) {
+    const label = tr(locale, `mwcupTag.${key}`);
+    if (label !== `mwcupTag.${key}`) return label;
+  }
+  return localizeText(String(tag), locale);
 }
 
 // ── shared helpers ────────────────────────────────────────────
@@ -872,6 +921,8 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
   return entries.map((entry) => {
     const identityNames = authorNames(entry, lan);
     const names = identityNames.map((name) => localizeText(name, lan));
+    // MW 杯目录来自 list-mwcup.yaml，走独立的资源站路径与记录标识。
+    const isMwCup = entry.category === "mwcup";
     // The raw YAML usually has only `file_name`; the File Hub URL is derived
     // from it with the same helper the legacy page and the API script use.
     // Reading `file_urls` alone left most records without a download button.
@@ -888,21 +939,36 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     const levelFileUrl = (fileName) => (useEnHub
       ? getMwLevelFileUrlEn(entry, fileName)
       : getMwLevelFileUrl(entry, fileName));
-    const downloads = fileNames.map((fileName, index) => ({
-      label: fileNames.length > 1
-        ? `${tr2("download.filehub")} (${displayNames[index] || `#${index + 1}`})`
-        : tr2("download.filehub"),
-      shortLabel: fileNames.length > 1 ? `#${index + 1}` : "File Hub",
-      file: String(fileName).split("/").pop(),
-      url: direct(levelFileUrl(fileName)),
-      code: null,
-      invalid: false,
-      primary: index === 0,
-      kind: "filehub",
-    }));
+    const downloads = isMwCup
+      ? (() => {
+        const url = getMwCupLevelFileUrl(entry.path, useEnHub);
+        if (!url) return [];
+        return [{
+          label: tr2("download.filehub"),
+          shortLabel: "File Hub",
+          file: String(entry.file_name || "").split("/").pop(),
+          url: direct(url),
+          code: null,
+          invalid: false,
+          primary: true,
+          kind: "filehub",
+        }];
+      })()
+      : fileNames.map((fileName, index) => ({
+        label: fileNames.length > 1
+          ? `${tr2("download.filehub")} (${displayNames[index] || `#${index + 1}`})`
+          : tr2("download.filehub"),
+        shortLabel: fileNames.length > 1 ? `#${index + 1}` : "File Hub",
+        file: String(fileName).split("/").pop(),
+        url: direct(levelFileUrl(fileName)),
+        code: null,
+        invalid: false,
+        primary: index === 0,
+        kind: "filehub",
+      }));
 
     // An explicit `file_url` overrides the derived link.
-    if (entry.file_url) {
+    if (entry.file_url && !isMwCup) {
       downloads.unshift({
         label: tr2("download.filehub"),
         shortLabel: "File Hub",
@@ -991,6 +1057,11 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     // record reads identically in both interfaces.
     if (entry.has_bundled_smwp) tags.push({ key: "mw", label: tr2("tag.bundled_mw"), tone: "mw" });
     if (entry.has_bgm) tags.push({ key: "bgm", label: "BGM", tone: "bgm" });
+    if (isMwCup) {
+      for (const tag of entry.tag || []) {
+        if (tag) tags.push({ key: `mwcup:${tag}`, label: mwCupTagLabel(tag, lan), tone: "mw" });
+      }
+    }
 
     const allDownloads = [...downloads, ...netdisk];
     const sources = sourceSites([
@@ -1010,8 +1081,8 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       : (entry.smwp_url ? direct(entry.smwp_url) : null);
 
     return {
-      id: `mw::${entry.game}::${identityNames.join("|")}`,
-      kind: "mw",
+      id: `${isMwCup ? "mwcup" : "mw"}::${isMwCup ? (entry.path || entry.file_name) : entry.game}::${identityNames.join("|")}`,
+      kind: isMwCup ? "mwcup" : "mw",
       name: localizeText(entry.game, lan),
       nameZh: entry.game,
       nameAlt: entry.game_alt || null,

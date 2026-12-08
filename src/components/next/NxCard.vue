@@ -3,7 +3,7 @@
 // This is the browsing mode; the list is the scanning mode.
 import { computed } from "vue";
 import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
-import { getTagPillColor } from "../../util/TagUtil.js";
+import { getMwCupTagColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import NxHighlight from "./NxHighlight.vue";
@@ -50,10 +50,22 @@ const visibleTags = computed(() => {
   return limit ? props.record.tags.slice(0, limit) : props.record.tags;
 });
 
-const decoratedTags = computed(() => visibleTags.value.map((tag) => {
-  const colors = getTagPillColor(tag, theme.value === "dark");
-  return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
-}));
+// MW 杯卡片：第一个 tag 是选手码，显示在作者名之后；其余四个路径标记按
+// 位置固定配色。列表沿用 record.tags 原样，不受这里影响。
+const isMwCup = computed(() => props.record.kind === "mwcup");
+const cupPlayerCode = computed(() => isMwCup.value
+  ? (props.record.tags?.[0]?.label || "")
+  : "");
+
+const decoratedTags = computed(() => {
+  const tags = isMwCup.value ? visibleTags.value.slice(1) : visibleTags.value;
+  return tags.map((tag, index) => {
+    const colors = isMwCup.value
+      ? getMwCupTagColor(index, theme.value === "dark")
+      : getTagPillColor(tag, theme.value === "dark");
+    return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
+  });
+});
 
 // MW entries carry only runtime flags (bundled MW / custom BGM). They describe
 // the level's runtime rather than its content, so they sit on the version line
@@ -76,7 +88,7 @@ const mwrTypePills = computed(() => (props.record.kind === "mwr"
   : []));
 
 // The MW catalog prints its raw level-file extensions right of the version too.
-const mwLevelTypes = computed(() => (props.record.kind === "mw"
+const mwLevelTypes = computed(() => (isMwCup.value || props.record.kind === "mw"
   ? (props.record.levelTypes || [])
   : []));
 
@@ -115,6 +127,11 @@ const versionText = computed(() => {
     if (!raw) return "";
     // Values already naming the editor are left as written (then the MW prefix
     // is spelled out); numeric SMWP values get the "SMWP " prefix.
+    return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
+  }
+  if (r.kind === "mwcup") {
+    const raw = r.smwpDisplayVersion || r.smwpVersion || r.versionLabel || "";
+    if (!raw) return "";
     return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
   }
   if (r.kind === "mwr") {
@@ -180,6 +197,11 @@ const versionText = computed(() => {
           :text="record.displayAuthor || record.author"
           :query="authorQuery"
         /></span>
+        <!-- MW 杯选手码紧跟用户名，不占用标记列。 -->
+        <span
+          v-if="cupPlayerCode"
+          class="nx-dot nx-dot-player"
+        >{{ cupPlayerCode }}</span>
         <!-- region tag sits beside the author in card view, per review -->
         <span
           v-if="regionLabel"
@@ -277,5 +299,11 @@ const versionText = computed(() => {
 
   .nx-card-author-row .nx-dot {
     flex: none;
+  }
+
+  .nx-card-author-row .nx-dot-player {
+    color: var(--nx-accent);
+    border-color: var(--nx-accent-border);
+    background: var(--nx-accent-soft);
   }
 </style>

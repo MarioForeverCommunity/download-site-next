@@ -12,6 +12,7 @@ export const SmwpVersions = {
   "v1.6.0": "SuperMarioWorkerProject_v1.6.0.7z",
   "v1.6.1": "SuperMarioWorkerProject_v1.6.1.7z",
   "v1.6.2": "SuperMarioWorkerProject_v1.6.2_Fix.7z",
+  "v1.6.3": "SuperMarioWorkerProject_v1.6.3.7z",
   "v1.6.5": "SuperMarioWorkerProject_v1.6.5.7z",
   "v1.7.0": "SuperMarioWorkerProject_v1.7.0.7z",
   "v1.7.2": "SuperMarioWorkerProject_v1.7.2_Fix.7z",

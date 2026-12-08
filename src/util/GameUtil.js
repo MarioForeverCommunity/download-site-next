@@ -438,6 +438,9 @@ const MW_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario Worker/"
 // 吧友作品 / Mario Worker 4.4 作品 tiers. Collaborations keep the 合作作品 folder name
 // because that is the literal directory on the hub.
 const MW_LEVEL_EN_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
+// MW 杯关卡单独托管在 Mario Worker 杯目录下，中英文资源站各有一个镜像路径。
+const MWCUP_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario%20Worker/Mario%20Worker%20%E6%9D%AF/"
+const MWCUP_LEVEL_BASE_PATH_EN = "https://file.marioforever.net/mario-worker/levels/Mario%20Worker%20Cup/"
 const SMWP_BASE_PATH = "https://file.marioforever.net/smwp/"
 const SMWP_MW44_URL = "https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载"
 
@@ -472,6 +475,18 @@ export function getMwLevelFileUrl(entry, fname) {
   }
   const folder = author === "合作作品" ? "合作作品" : `吧友作品/${author}`
   return `${MW_LEVEL_BASE_PATH}${folder}/${fname}`
+}
+
+/**
+ * 构建 MW 杯关卡下载链接。相对路径来自官网 index.json，写入 list-mwcup.yaml。
+ * @param {string} relativePath - 官网相对路径（如 2022年第十一届/初赛/第一题/A1-X.smwl）
+ * @param {boolean} en - 是否使用英文资源站镜像
+ * @returns {string|null} 下载 URL
+ */
+export function getMwCupLevelFileUrl(relativePath, en = false) {
+  if (!relativePath) return null
+  const base = en ? MWCUP_LEVEL_BASE_PATH_EN : MWCUP_LEVEL_BASE_PATH
+  return `${base}${encodePath(relativePath)}`
 }
 
 /**

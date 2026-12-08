@@ -16,9 +16,14 @@ import SoftendoEntry from '../../components/SoftendoEntry.vue'
 import NxGallery from '../../components/next/NxGallery.vue'
 import { clearTabParam } from '../../util/TabParam.js'
 
+// MW 杯关卡列表仅新版展示；旧版共享同一篇 markdown，这里给一个空实现避免
+// Vue 解析警告，同时保证旧版页面不出现该区块。
+const MwCupLevelsEntry = { render: () => null }
+
 const instance = getCurrentInstance()
 if (instance) {
   instance.appContext.components.MwLevelsEntry = MwLevelsEntry
+  instance.appContext.components.MwCupLevelsEntry = MwCupLevelsEntry
   instance.appContext.components.AssetsEntry = AssetsEntry
   instance.appContext.components.SoftendoEntry = SoftendoEntry
   instance.appContext.components.NxGallery = NxGallery

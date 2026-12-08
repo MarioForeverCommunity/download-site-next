@@ -39,10 +39,14 @@ const isWorkerMark = computed(() => props.kind === "mw"
 // they get their own mark so the tile does not read as the wrong game.
 const isRemakeMark = computed(() => props.kind === "mwr");
 
+// MW 杯关卡同样没有截图，使用赛事自己的标识，避免显示成普通 MW 作品。
+const isMwCupMark = computed(() => props.kind === "mwcup");
+
 // Two brand marks ship with the site: the Chinese logo and the international
 // one. Simplified Chinese uses the Chinese mark; Traditional Chinese uses the
 // international one, like English and Polish.
 const src = computed(() => {
+  if (isMwCupMark.value) return "./images/mwcup.png";
   if (isRemakeMark.value) return "./images/mwremake.png";
   if (isWorkerMark.value) return "./images/marioworker.png";
   if (localeNeedsConversion(props.locale)) return "./images/logo2_hd.png";
@@ -53,7 +57,7 @@ const src = computed(() => {
 <template>
   <div
     class="nx-logo-ph"
-    :class="[`is-${variant}`, { 'is-mw': isWorkerMark, 'is-mwr': isRemakeMark }]"
+    :class="[`is-${variant}`, { 'is-mw': isWorkerMark, 'is-mwr': isRemakeMark, 'is-mwcup': isMwCupMark }]"
   >
     <img
       :src="src"
@@ -111,6 +115,15 @@ const src = computed(() => {
   }
 
   .nx-logo-ph.is-mwr.is-cover img {
+    width: 78%;
+  }
+
+  /* MW 杯标识与 Remake 标识同为偏宽的横幅，沿用其显示比例。 */
+  .nx-logo-ph.is-mwcup.is-thumb img {
+    width: 90%;
+  }
+
+  .nx-logo-ph.is-mwcup.is-cover img {
     width: 78%;
   }
 </style>

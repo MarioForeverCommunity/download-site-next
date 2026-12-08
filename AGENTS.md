@@ -34,6 +34,11 @@ public/api/*.json           ← 静态 JSON API（生成产物）
 
 **修改路径规则时两侧必须同步修改**，否则会出现「网页上能下载、API 里 404」或字段对不上的 bug。前端侧的归一化入口是 `src/util/useMfList.js`（`normalizeMfEntry`）。
 
+**例外：MW 杯关卡（`list-mwcup.yaml`）**
+
+1. `public/data/list-mwcup.yaml` **必须始终由脚本生成**：运行 `node scripts/generate-mwcup-list.js`，输入是 MW 杯官网 `levels/index.json` 与 `.docs/users.csv` 的作者英文名映射。**禁止人工修改 `list-mwcup.yaml` 本身**；要更正数据时改输入源或生成脚本，再重新生成。
+2. MW 杯关卡数据**不进入静态 JSON API**：`scripts/generate-api.js` 不生成 `mwcup` 端点，API 不提供这份数据；站内前端直接读取 `list-mwcup.yaml`。
+
 ## 3. 硬性约束
 
 | 类别 | 约束 |
@@ -67,6 +72,7 @@ public/api/*.json           ← 静态 JSON API（生成产物）
 public/data/                  YAML 数据 + 各作品图片
 ├── list-mf.yaml              MF 同人作品
 ├── list-mw.yaml              SMWP 关卡
+├── list-mwcup.yaml           MW 杯关卡（生成物，禁止手改；不进 API）
 ├── list-mwr-db.yaml          MWR 关卡（MWDB 镜像，id 必需）
 ├── list-mwr-other.yaml       MWR 关卡（非 MWDB 来源，无 id）
 ├── list-assets.yaml          创作资源
@@ -78,6 +84,7 @@ public/data/                  YAML 数据 + 各作品图片
 public/api/                   （生成物）静态 JSON API
 scripts/
 ├── generate-api.js           API 生成（与 src/util/* 镜像）
+├── generate-mwcup-list.js    MW 杯关卡列表生成（list-mwcup.yaml 的唯一来源）
 ├── generate-image-index.js   图片索引生成
 ├── compress-data.js          构建产物压缩
 ├── check_yaml.py             YAML 校验（CI 使用）
@@ -228,6 +235,16 @@ src/pages/<entry>/main.js
 > `file_name` 可以是**数组**（多文件 / 分卷）；`author` 为**数组**时视为合作作品，资源站归入「合作作品」目录。`author_alt` 提供英文作者名（字符串或与 `author` 逐位对应的数组）：新版 MW 目录的 `authorSearch` 把 `author` 与 `author_alt` 的每个作者分别作为搜索项（MF 目录同样如此），合作作品可按任一作者（中英文）检索；旧版 MW 页的 `filteredGames` 也显式 `matchText(getStrFromList(a.author_alt), query)`，因此两个设计的作者搜索都能用英文名检索。`author_alias`（资源站路径用的作者名）不参与显示，但也作为额外的作者搜索项：新版在 `authorSearch` 中加入它，旧版 MF / MW 页在标题搜索里也匹配 `getStrFromList(a.author_alias)`。
 >
 > **资源站 base 路径分中文 / 非中文两套**（`records.js` 只按界面语言选一套）：中文（简体与繁体）沿用 `https://file.marioforever.net/Mario Worker/`，并按版本与作者分「吧友作品/<作者>/」「Mario Worker 4.4 作品/<作者>/」「合作作品/」；英文 / 波兰语等非中文界面改用压平的 `https://file.marioforever.net/mario-worker/levels/<作者>/`（合作作品为 `…/levels/合作作品/`）。两套都由 `GameUtil.js` 的 `getMwLevelFileUrl()` / `getMwLevelFileUrlEn()` 生成，作者名取 `author` 原文（不是 `author_alt`）。数据包的「社区资源站」按钮文案与链接也跟随该规则（`records.js` 依据 YAML 字段重建，不使用 `useMwList` 里固化的中文 URL 与文案）。
+
+### MW 杯（list-mwcup.yaml）
+
+| 项 | 约定 |
+| --- | --- |
+| 生成方式 | **只能由 `scripts/generate-mwcup-list.js` 生成**（输入 MW 杯官网 `levels/index.json` + `.docs/users.csv` 作者英文名映射）。**禁止人工编辑 `list-mwcup.yaml` 本身**；修正数据时改输入或脚本后重新生成 |
+| API | **不进静态 JSON API**：`scripts/generate-api.js` 不生成 `mwcup` 端点；前端直接读取 YAML |
+| `author_alt` | 优先取 `.docs/users.csv` 的 `author_alt`；未填写且作者名含中文时，回退到全英文的社区用户名或百度用户名 |
+| `path` | MW 杯官网相对路径，用于拼接中英文资源站下载链接（`GameUtil.getMwCupLevelFileUrl`） |
+| `download_url` / `code` | 各届网盘或比赛系统链接；E 盘年份带访问密码 |
 
 ### MWR（list-mwr-db.yaml / list-mwr-other.yaml）
 

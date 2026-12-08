@@ -273,26 +273,28 @@ watch(() => props.names, load, { deep: true });
         >×</button>
       </div>
 
-      <span
-        class="nx-results-count"
-        v-html="text.count(filtered.length, records.length)"
-      />
+      <div class="nx-count-sort">
+        <span
+          class="nx-results-count"
+          v-html="text.count(filtered.length, records.length)"
+        />
 
-      <div class="nx-sort-field">
-        <button
-          v-for="sorter in sorters"
-          :key="sorter.field"
-          type="button"
-          class="nx-sort-btn"
-          :class="{ on: sort.field === sorter.field }"
-          @click="toggleSort(sorter.field)"
-        >
-          {{ sorter.label }}
-          <span
-            v-if="sortArrow(sorter.field)"
-            style="font-size:8px;"
-          >{{ sortArrow(sorter.field) }}</span>
-        </button>
+        <div class="nx-sort-field">
+          <button
+            v-for="sorter in sorters"
+            :key="sorter.field"
+            type="button"
+            class="nx-sort-btn"
+            :class="{ on: sort.field === sorter.field }"
+            @click="toggleSort(sorter.field)"
+          >
+            {{ sorter.label }}
+            <span
+              v-if="sortArrow(sorter.field)"
+              style="font-size:8px;"
+            >{{ sortArrow(sorter.field) }}</span>
+          </button>
+        </div>
       </div>
 
       <div class="nx-results-actions">
@@ -437,6 +439,14 @@ watch(() => props.names, load, { deep: true });
 .nx-doc-levels :deep(.nx-results-bar) {
   position: static;
   background: var(--nx-pane);
+  padding: 5px 12px;
+}
+
+/* Keep each search field readable: below this width it wraps to its own line
+   instead of squeezing into an unusable input. */
+.nx-doc-levels :deep(.nx-search) {
+  flex: 2 1 120px;
+  min-width: 120px;
 }
 
 /* Phone layout: two search fields on one row, everything else on the next. */
@@ -445,15 +455,15 @@ watch(() => props.names, load, { deep: true });
     display: flex;
     flex-wrap: wrap;
     gap: 6px 8px;
+    padding: 8px 8px;
   }
 
   .nx-doc-levels :deep(.nx-search) {
     flex: 1 1 calc(50% - 4px);
-    min-width: 0;
+    min-width: 120px;
   }
 
-  .nx-doc-levels :deep(.nx-results-count),
-  .nx-doc-levels :deep(.nx-sort-field),
+  .nx-doc-levels :deep(.nx-count-sort),
   .nx-doc-levels :deep(.nx-results-actions) {
     flex: none;
   }

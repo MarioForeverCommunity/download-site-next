@@ -13,6 +13,7 @@ import { isConversionReady, prepareConversion } from "../../../i18n/convert.js";
 import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwList } from "../../../util/useMwList.js";
+import { ensureMwCupList } from "../../../util/useMwCupList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
 import { buildMwRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
@@ -157,8 +158,15 @@ function randomGame() {
 
 async function load(language = locale.value) {
   try {
-    const [list] = await Promise.all([ensureMwList(), loadImageIndex().catch(() => null)]);
-    rawRecords.value = buildMwRecords(list, language);
+    const [list, cupList] = await Promise.all([
+      ensureMwList(),
+      ensureMwCupList(),
+      loadImageIndex().catch(() => null)
+    ]);
+    rawRecords.value = [
+      ...buildMwRecords(list, language),
+      ...buildMwRecords(cupList, language)
+    ];
   } catch (error) {
     console.error("Failed to load MW catalog:", error);
     rawRecords.value = [];

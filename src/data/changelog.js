@@ -5,6 +5,28 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.7",
+    date: "2026-12-09",
+    features: [
+      "作品目录的搜索会高亮命中的关键词：作品名与作者名中匹配的部分直接标出，靠错字容错匹配到的字符用另一种样式区分",
+      "新增简体中文 Mario Worker 资源导航：收录 Mario Worker 编辑器介绍、MW 4.4 与 Super Mario Worker Project 优秀作品列表和实用工具；新版设计的作品列表支持按标题 / 作者搜索、按名称 / 作者 / 日期排序、切换列表与卡片视图，点击作品即可查看详情，旧版按日期顺序平铺作品卡片",
+      "Mario Worker 关卡目录新增对 Mario Worker 杯关卡的支持"
+    ],
+    features_en: [
+      "Search results now highlight the matched keywords: the matching part of a work's name or author is marked, characters reached only through typo tolerance use a different style",
+      "The Mario Worker page gains a Simplified Chinese write-up: introductions to each Mario Worker editors, recommended MW 1.1 and Super Mario Worker Project levels, and tools. In the redesigned UI the work list is a small catalog — title/author search, sorting by name, author or date, list and card views, and a detail drawer per work — while the legacy page lays the levels out as cards in date order",
+      "The MW 1.1 and SMWP level catalog now includes Mario Worker Cup contest levels"
+    ],
+    fixes: [
+      "文档页里并排的作品卡片不再从第四张起错位：旧版与新版都会按可用宽度自动排成等宽的列，无论一组有多少张，卡片之间、每行末尾以及上下两行之间的间距都保持一致；手机上 Mario Worker 作品列表也与其他卡片一样铺到屏幕两侧，宽度足够时卡片自动并排，不再强制每行只放一张"
+    ],
+    fixes_en: [
+      "Entry cards in the write-ups no longer fall out of line past the third card: both designs tile any number of MF, Assets and Softendo cards into equal-width columns based on the available width, with consistent gaps between cards, at the end of each row and between rows. On phones the Mario Worker level list reaches the screen edges like the other cards, and cards share a row whenever there is room instead of being forced one per line"
+    ],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.6",
     date: "2026-12-07",
     features: [
@@ -96,7 +118,7 @@ export const changelog = [
       "静态 JSON API 新增 `mwr.json` 端点"
     ],
     features_en: [
-      "The redesigned UI gains a Mario Worker Remake catalog (`mwr-levels.html`) for MWR works mirrored from the Mario Worker Database. The catalog exists only in the redesigned UI, so the legacy navigation hides it and opening the page boots the new design directly",
+      "The redesigned UI gains a Mario Worker Remake catalog (`mwr-levels.html`) for MWR levels mirrored from the Mario Worker Database. The catalog exists only in the redesigned UI, so the legacy navigation hides it and opening the page boots the new design directly",
       "The static JSON API gains an `mwr.json` endpoint"
     ],
     improvements: [

@@ -17,6 +17,7 @@ __pycache__
 scripts/capture-game-screenshot.py
 scripts/fetch-mw-levels.py
 scripts/fetch-youtube-cover.py
+scripts/generate-mwcup-list.js
 /.docs
 .workbuddy-ai/*
 .screenshots

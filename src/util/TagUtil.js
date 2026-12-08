@@ -193,6 +193,43 @@ const TONE_TAG_COLOR_MAP = {
   bgm: { bg: "#fdeef4", border: "#f0a0c0", text: "#a50036" },
 };
 
+// MW 杯卡片的四个路径标记（年份 / 届次 / 阶段 / 轮次）按位置固定配色，
+// 与具体标签值无关，保证所有关卡的同一位置颜色一致。
+const MWCUP_TAG_COLORS = [
+  {
+    light: { bg: "#e1e8fc", border: "#6078e0", text: "#4058c0" },
+    dark: { bg: "#182838", border: "#6595F3", text: "#6595F3" },
+  },
+  {
+    light: { bg: "#ede3f7", border: "#9078d0", text: "#6858b0" },
+    dark: { bg: "#2a1a38", border: "#A981DE", text: "#A981DE" },
+  },
+  {
+    light: { bg: "#d8faf0", border: "#40d890", text: "#20b070" },
+    dark: { bg: "#183028", border: "#7DD1AD", text: "#7DD1AD" },
+  },
+  {
+    light: { bg: "#fff8e1", border: "#ffc107", text: "#f57f17" },
+    dark: { bg: "#382e18", border: "#ECB147", text: "#ECB147" },
+  },
+];
+
+export function getMwCupTagColor(index, isDark) {
+  const color = MWCUP_TAG_COLORS[Math.max(0, index) % MWCUP_TAG_COLORS.length];
+  return isDark ? color.dark : color.light;
+}
+
+// 列表和详情的第一项仍是选手码：单独用强调色，其余四项沿用卡片的位置配色。
+const MWCUP_PLAYER_COLOR = {
+  light: { bg: "#eaf4ff", border: "#b8dcff", text: "#006bc4" },
+  dark: { bg: "#10283d", border: "#1f4467", text: "#4da3ff" },
+};
+
+export function getMwCupTagPillColor(index, isDark) {
+  if (index === 0) return isDark ? MWCUP_PLAYER_COLOR.dark : MWCUP_PLAYER_COLOR.light;
+  return getMwCupTagColor(index - 1, isDark);
+}
+
 // Colours for a record's tag pill, shared by the list and card views so the same
 // flag never reads as two different things.
 export function getTagPillColor(tag, isDark) {

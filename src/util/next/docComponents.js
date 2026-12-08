@@ -9,12 +9,14 @@
 // content.
 import MfGamesEntry from "../../components/next/NxEntryMf.vue";
 import MwLevelsEntry from "../../components/next/NxEntryMw.vue";
+import MwCupLevelsEntry from "../../components/next/NxEntryMwCup.vue";
 import AssetsEntry from "../../components/next/NxEntryAsset.vue";
 import SoftendoEntry from "../../components/next/NxEntrySoftendo.vue";
 
 export const docComponents = {
   MfGamesEntry,
   MwLevelsEntry,
+  MwCupLevelsEntry,
   AssetsEntry,
   SoftendoEntry,
 };

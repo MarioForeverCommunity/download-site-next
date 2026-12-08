@@ -293,6 +293,12 @@ export const sourceName = [
     "desc_en" : "Tieba Archive"
   },
   {
+    "domain" : "mwcup.marioforever.net",
+    "desc_zh" : "Mario Worker 杯",
+    "desc_zh_hant" : "Mario Worker 盃",
+    "desc_en" : "Mario Worker Cup"
+  },
+  {
     "domain" : "marioforever.net",
     "desc_zh" : "Mario Forever 社区",
     "desc_zh_hant" : "Mario Forever 社群",
@@ -358,6 +364,12 @@ export const sourceName = [
 // `desc_en` is the name in English.
 
 export const downloadName = [
+  {
+    "domain" : /mwcup\d{4}\.marioforever\.net/,
+    "desc_zh" : "MW 杯比赛系统",
+    "desc_zh_hant" : "MW 盃比賽系統",
+    "desc_en" : "MWCup Contest System"
+  },
   {
     "domain" : "file.marioforever.net",
     "desc_zh" : "社区资源站",

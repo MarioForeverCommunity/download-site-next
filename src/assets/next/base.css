@@ -1488,6 +1488,14 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.nx-count-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
 .nx-sort-field {
   display: flex;
   align-items: center;
@@ -2490,15 +2498,19 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 }
 
 .nx-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
   color: var(--nx-ink-2);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 /* "See all their works" beside the author: quiet enough not to compete with
-   the name, but clearly a link on hover. */
+   the name, but clearly a link on hover. The row uses flex gap instead of a
+   left margin so a wrapped link still starts at the value's left edge. */
 .nx-author-link {
-  margin-left: 6px;
   color: var(--nx-cur);
   font-size: 11px;
   white-space: nowrap;

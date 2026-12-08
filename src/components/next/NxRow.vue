@@ -6,7 +6,7 @@ import NxIcon from "./NxIcon.vue";
 import NxHighlight from "./NxHighlight.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
-import { getTagPillColor } from "../../util/TagUtil.js";
+import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import { dataLangOf, prefersAltLinks, useI18n } from "../../i18n/index.js";
@@ -88,8 +88,10 @@ const showTags = computed(() => {
   return limit ? props.record.tags.slice(0, limit) : props.record.tags;
 });
 
-const tagPills = computed(() => showTags.value.map((tag) => {
-  const colors = getTagPillColor(tag, theme.value === "dark");
+const tagPills = computed(() => showTags.value.map((tag, index) => {
+  const colors = props.record.kind === "mwcup"
+    ? getMwCupTagPillColor(index, theme.value === "dark")
+    : getTagPillColor(tag, theme.value === "dark");
   return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
 }));
 
@@ -136,6 +138,8 @@ const downloadChoice = computed(() => props.record.downloadChoice === true && !!
 const sourceLink = computed(() => {
   const links = props.record.links;
   if (!links) return null;
+  // MW 杯关卡不提供发布页按钮；发布来源筛选仍读取记录的 source 数据。
+  if (props.record.kind === "mwcup") return null;
   const primary = links.source && !links.sourceInvalid ? links.source : null;
   const alt = links.sourceAlt && !links.sourceAltInvalid ? links.sourceAlt : null;
   if (!primary && !alt) return null;

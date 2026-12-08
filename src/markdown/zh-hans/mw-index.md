@@ -151,7 +151,7 @@
 
 欢迎加入 Mario Forever 玩家交流 · 游戏资源群，群号：832497462
 
-<p v-if="lastUpdate" class="last-update" style="font-weight: bold;">Last updated: {{ lastUpdate }}</p>
+<p v-if="lastUpdate" class="last-update" style="font-weight: bold;">最后更新：{{ lastUpdate }}</p>
 
 <div class="radio-inputs">
   <a
@@ -235,7 +235,9 @@ Mario Worker 杯，一般简称 MW 杯，是以百度 Marioworker 吧和 Mario F
 
 第一届 MW 杯举办于 2012 年。自 2013 年第二届 MW 杯改制以来，每一届 MW 杯均取得了巨大的成功，是每一年寒暑假 Marioworker 吧和 Mario Forever 社区的盛大活动。
 
-<a class="md-button" target="_blank" href="https://mwcup.marioforever.net/">Mario Worker 杯官网</a><a class="md-button" target="_blank" href="https://mwcup.marioforever.net/levels">Mario Worker 杯关卡列表</a><a class="md-button" target="_blank" href="https://mwcup.ysepan.com/">Mario Worker 杯总网盘</a><a class="md-button" target="_blank" href="https://www.marioforever.net/thread-361-1-1.html">历届 MW 杯贴子汇总</a>
+<a class="md-button" target="_blank" href="https://mwcup.marioforever.net/">Mario Worker 杯官网</a><a class="md-button" target="_blank" href="https://mwcup.ysepan.com/">Mario Worker 杯总网盘</a><a class="md-button" target="_blank" href="https://www.marioforever.net/thread-361-1-1.html">历届 MW 杯贴子汇总</a>
+
+<MwCupLevelsEntry />
 
 </div>
 

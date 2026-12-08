@@ -11,7 +11,7 @@ import MarkdownIt from "markdown-it";
 import NxIcon from "./NxIcon.vue";
 import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
-import { getTagPillColor } from "../../util/TagUtil.js";
+import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
@@ -49,6 +49,10 @@ const { t, te } = useI18n(() => props.locale);
 // folder paths, the description files and the release-post ordering all follow
 // the written language, not the interface language.
 const contentLang = computed(() => dataLangOf(props.locale));
+
+// MW 杯关卡沿用普通 MW 关卡的详情结构（运行环境、版本信息、来源等），
+// 只有数据来源和下载路径不同。
+const isMwFamily = (record) => !!record && (record.kind === "mw" || record.kind === "mwcup");
 
 // Lightbox state. The picture it shows is `gallery[galleryIndex]`, the same
 // index the carousel above binds, so paging in one pages the other.
@@ -191,9 +195,9 @@ async function loadLongDescription() {
   if (!record) return;
   // MW and MWR both resolve their write-up from a `description.md` inside the
   // record's own data folder; only the category folder differs.
-  const category = record.kind === "mw" ? "mw-levels"
+  const category = isMwFamily(record) ? "mw-levels"
     : record.kind === "mwr" ? "mwr-levels" : "mf-games";
-  if (record.kind !== "mf" && record.kind !== "mw" && record.kind !== "mwr") return;
+  if (record.kind !== "mf" && !isMwFamily(record) && record.kind !== "mwr") return;
   // MWR records carry no `raw` payload and their YAML key is `game`, while the
   // record itself exposes `name`/`author`. The resolver only reads
   // `game`+`author`, so hand it that shape for every catalog.
@@ -207,7 +211,7 @@ async function loadLongDescription() {
 
   // MF and MW descriptions are authored in Simplified Chinese; convert their
   // YAML-adjacent Markdown text for the Traditional Chinese interface.
-  const convertForHant = (record.kind === "mf" || record.kind === "mw")
+  const convertForHant = (record.kind === "mf" || isMwFamily(record))
     && localeNeedsConversion(props.locale);
   if (convertForHant) await prepareConversion(true);
 
@@ -1608,9 +1612,11 @@ const swipeIncomingStyle = computed(() => {
 // A different picture always opens at fit size instead of inheriting the zoom.
 watch(galleryIndex, resetZoom);
 
-const tagColors = computed(() => (props.record ? props.record.tags.map((tag) => ({
+const tagColors = computed(() => (props.record ? props.record.tags.map((tag, index) => ({
   ...tag,
-  colors: getTagPillColor(tag, theme.value === "dark"),
+  colors: props.record.kind === "mwcup"
+    ? getMwCupTagPillColor(index, theme.value === "dark")
+    : getTagPillColor(tag, theme.value === "dark"),
 })) : []));
 
 // The legacy catalog linked an author's name to their folder on the File Hub,
@@ -1697,7 +1703,7 @@ function sourceHostname(url) {
 const releaseSources = computed(() => {
   const record = props.record;
   if (!record) return [];
-  if (record.kind !== "mf" && record.kind !== "mw" && record.kind !== "mwr" && record.kind !== "asset") {
+  if (record.kind !== "mf" && !isMwFamily(record) && record.kind !== "mwr" && record.kind !== "asset") {
     return [];
   }
   const builds = isExpandedVersion.value && version.value
@@ -1774,7 +1780,7 @@ const facts = computed(() => {
     label: t.author,
     value: record.author,
     href: authorFolderHref(record, contentLang.value),
-    authorQuery: record.kind === "mf" || record.kind === "mw" || record.kind === "mwr"
+    authorQuery: record.kind === "mf" || isMwFamily(record) || record.kind === "mwr"
       ? (isMwCollab ? text.value.collab : firstAuthor)
       : null,
   });
@@ -1783,12 +1789,12 @@ const facts = computed(() => {
       : record.region === "international" ? t.international : "—";
     rows.push({ label: t.region, value: region });
   }
-  if (record.kind === "mw" && record.versionLabel) {
+  if (isMwFamily(record) && record.versionLabel) {
     // Spell the MW prefix out in full in the info section; filter pills and the
     // Runtime section keep their compact source labels.
     rows.push({ label: t.mw, value: mwVersionDisplay(mwVersionLabel(record.versionLabel)) });
   }
-  if (record.kind === "mw" && record.levelTypes && record.levelTypes.length) {
+  if (isMwFamily(record) && record.levelTypes && record.levelTypes.length) {
     // The list shows the raw extensions; here each one is spelled out in full.
     rows.push({
       label: text.value.levelTypeLabel,
@@ -1833,7 +1839,7 @@ const facts = computed(() => {
     // does a work that only ever had one build — there is no update history to
     // tell apart from its release.
     const isSingleBuildMf = record.kind === "mf" && (record.versions || []).length <= 1;
-    const dateLabel = record.kind === "mw" || record.kind === "mwr"
+    const dateLabel = isMwFamily(record) || record.kind === "mwr"
       || isExpandedVersion.value || isSingleBuildMf
       ? t.released
       : t.updated;
@@ -1866,6 +1872,9 @@ const hasDownloads = computed(() => {
 const versionSources = computed(() => {
   const v = version.value;
   if (!v) return [];
+  // MW 杯关卡隐藏发布页按钮；详情中的主页按钮保留，发布来源筛选仍使用
+  // 记录自身的 source 数据。
+  if (props.record && props.record.kind === "mwcup") return [];
   const posts = prefersAltLinks(props.locale)
     ? [{ url: v.sourceAlt, invalid: v.sourceAltInvalid }, { url: v.source, invalid: v.sourceInvalid }]
     : [{ url: v.source, invalid: v.sourceInvalid }, { url: v.sourceAlt, invalid: v.sourceAltInvalid }];
@@ -1918,7 +1927,7 @@ const showVersionsSection = computed(() => {
 const versionsLabel = computed(() => {
   const record = props.record;
   if (!record) return text.value.versions;
-  if (record.kind === "mw" || record.kind === "mwr") return t("detail.downloads");
+  if (isMwFamily(record) || record.kind === "mwr") return t("detail.downloads");
   if (record.kind !== "mf" && record.kind !== "softendo") return text.value.versions;
   // A row from "list every version separately" stands for one build and hides the
   // picker, so its list holds only that build's files: naming the work's total
@@ -1940,7 +1949,7 @@ const showVersionName = computed(() => {
   // An MW record's version is already stated in the drawer header and its
   // runtime block, so this line would render empty.
   // MW and MWR both state their editor version in the runtime section instead.
-  if (record.kind === "mw" || record.kind === "mwr") return false;
+  if (isMwFamily(record) || record.kind === "mwr") return false;
   if (v.label) return true;
   if (record.kind === "asset") return false;
   return !!v.platform;
@@ -1950,7 +1959,7 @@ const showVersionName = computed(() => {
 const versionLineLabel = computed(() => {
   const v = version.value;
   if (!v) return "";
-  if (props.record && (props.record.kind === "mw" || props.record.kind === "mwr")) return "";
+  if (isMwFamily(props.record) || (props.record && props.record.kind === "mwr")) return "";
   return v.label || "";
 });
 
@@ -2216,7 +2225,7 @@ const showVersionMeta = computed(() => {
   // MW states its date in the drawer header and runtime block; MWR does too,
   // so neither repeats it inside the versions & downloads panel.
   const hasDate = props.record
-    && props.record.kind !== "mw"
+    && !isMwFamily(props.record)
     && props.record.kind !== "mwr"
     && !!v.date;
   return !!(hasDate || versionFilePairs.value.length);
@@ -2537,7 +2546,7 @@ onBeforeUnmount(() => {
                   <!-- Values only: the position in the line already says what each
                        one is (date, file name, file size). An MW level has no date
                        here because the drawer header and runtime block carry it. -->
-                  <span v-if="version.date && record.kind !== 'mw' && record.kind !== 'mwr'">{{ formatIsoDate(version.date) }}</span>
+                  <span v-if="version.date && !isMwFamily(record) && record.kind !== 'mwr'">{{ formatIsoDate(version.date) }}</span>
                   <span
                     v-if="versionFilePairs.length"
                     class="nx-file-list"
@@ -2701,7 +2710,7 @@ onBeforeUnmount(() => {
 
           <!-- MW runtime note -->
           <div
-            v-if="(record.kind === 'mw' || record.kind === 'mwr') && record.smwpVersion"
+            v-if="(isMwFamily(record) || record.kind === 'mwr') && record.smwpVersion"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.runtime }}</div>
