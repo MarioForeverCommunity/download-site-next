@@ -5,10 +5,11 @@
 // wording never forks between designs. The container is full-width; only the
 // text measure is capped, which lets the embedded record cards and carousels use
 // the whole canvas.
-import { ref, computed, watchEffect } from "vue";
+import { ref, computed, watch, watchEffect } from "vue";
 import NxDocPanels from "../../../components/next/NxDocPanels.vue";
 import { applyLocale, getLocale } from "../../../i18n/index.js";
 import { getMfDocLastUpdated } from "../../../util/next/docUpdated.js";
+import { clearTabParam } from "../../../util/TabParam.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -52,6 +53,12 @@ const docProps = computed(() => {
 function changeLocale(code) {
   locale.value = applyLocale(code);
 }
+
+// 首页的 tab 只存在于简体中文文档：切到其它语言、或直接以其它语言打开时，
+// 清掉地址上遗留的 `?tab=`，避免分享链接把不属于该语言的参数带过去。
+watch(locale, (code) => {
+  if (code !== "zh-Hans") clearTabParam();
+}, { immediate: true });
 
 // The app shell is rendered once by the SPA root; this page only publishes
 // the parts that differ (title, write-up, search model) plus its own controls.

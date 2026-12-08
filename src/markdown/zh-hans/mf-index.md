@@ -1,8 +1,9 @@
 <script setup>
-  import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+  import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
   import DownloadButton from "../../components/ButtonDownload.vue"
   import OriginalMfTable from '../../components/DesignMfTable.vue'
   import NxGallery from '../../components/next/NxGallery.vue'
+  import { readTabParam, writeTabParam, clearTabParam } from "../../util/TabParam.js"
 
   defineProps({
     lastUpdateZh: String
@@ -21,8 +22,6 @@
     "/data/mf-index/LM-4.webp",
   ]
 
-  const currentTab = ref("original")
-
   const tabs = [
     { id: "original", label: "原版 Mario Forever" },
     { id: "remake", label: "Mario Forever Remake" },
@@ -33,7 +32,27 @@
     { id: "softendo", label: "周边游戏作品" }
   ]
 
+  // 用户点击 tab 时才把选择写入 URL 的 `?tab=`（包括默认 tab），直接打开首页
+  // 不带参数；带参数的地址在加载时自动切到对应 tab。切到其它语言时由页面
+  // 清除该参数（见 TabParam.js）。
+  const DEFAULT_TAB = tabs[0].id
+  const TAB_IDS = tabs.map(tab => tab.id)
+
+  const currentTab = ref(readTabParam(TAB_IDS, DEFAULT_TAB))
+
+  // 点 tab 栏时即使选的是当前 tab（如默认 tab）也写入参数。
+  const selectTab = (tab) => {
+    currentTab.value = tab
+    writeTabParam(tab)
+  }
+
+  // 正文里通过 currentTab = '…' 切换的内链走这里。
+  watch(currentTab, (tab) => writeTabParam(tab))
+
   onMounted(() => {
+    // 清掉非法的 tab 参数；显式写出的合法值（包括 ?tab=original）保留。
+    const raw = new URLSearchParams(window.location.search).get("tab")
+    if (raw !== null && !TAB_IDS.includes(raw)) clearTabParam()
   })
 
   onBeforeUnmount(() => {
@@ -54,7 +73,7 @@
     :key="tab.id"
     class="radio"
     :class="{ 'checked': currentTab === tab.id }"
-    @click="currentTab = tab.id"
+    @click="selectTab(tab.id)"
   >
     <span class="radio-text">
       {{ tab.label }}

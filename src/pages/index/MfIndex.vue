@@ -15,6 +15,7 @@ import AssetsEntry from '../../components/AssetsEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js'
 import { useBackGuard } from '../../util/useBackGuard.js'
+import { clearTabParam } from '../../util/TabParam.js'
 
 const instance = getCurrentInstance()
 if (instance) {
@@ -110,6 +111,12 @@ function pageSetLanguageEn() {
     updateLastUpdate()
   }
 }
+
+// 旧版的 tab 只存在于中文首页：切到英文界面（或直接以英文打开）时，
+// 清掉地址上遗留的 `?tab=`，避免地址与实际内容不一致。
+watch(lan, (code) => {
+  if (code !== "zh") clearTabParam()
+}, { immediate: true })
 
 // History modal
 const showHistory = ref(false)
