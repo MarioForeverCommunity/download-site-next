@@ -9,6 +9,7 @@ import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRan
 import { getAssetFileUrl } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink } from '../util/Language.js';
+import { isExternalHref } from '../util/Misc.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import MarkdownIt from 'markdown-it';
 
@@ -51,6 +52,11 @@ md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
     const href = token.attrs[hrefIndex][1];
     if (useDirectLink.value) {
       token.attrs[hrefIndex][1] = toResourceDirectUrl(href);
+    }
+    // 外部链接新窗口打开，避免离开当前详情窗口
+    if (isExternalHref(token.attrs[hrefIndex][1])) {
+      token.attrSet('target', '_blank');
+      token.attrSet('rel', 'noopener noreferrer');
     }
   }
   return defaultLinkOpen(tokens, idx, options, env, self);
