@@ -143,7 +143,8 @@ src/pages/<entry>/main.js
 - 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`：平台、制作软件、`old-versions`、variant 拆分等规则必须与旧版 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 保持一致；三处同步修改。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
-- 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*`（`src/util/next/docComponents.js`），条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
+- 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
+- 文档页里连续的 MF / Assets / Softendo 条目由 `wrapEntryRows`（`vite.config.js` 的 `markdownSetup` 钩子）在 Markdown 编译时包进 `div.entry-row`；两套设计分别用 `src/assets/entry-cards.css` 与 `src/assets/next/base.css` 的 `.entry-row` grid 按可用宽度自动分列（最小列宽旧版 320px / 新版 340px，≥1200px 固定三列，两张一组仍为两列），因此第四张起、任意张数与换行后的行尾间距都一致，不能再用卡片自身的相邻选择器推导宽度。旧版手机上的卡片与 `<MwLevelsEntry>` 的 `card-container` 都贴到屏幕两侧。改排布时包裹逻辑与两处样式要一起看。
 - 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API（请求失败则隐藏该行），不是构建期注入。
 - **MWR 目录（`mwr-levels`）是五个目录页之一，规则与其它目录不同**：
   - 数据分两个文件：`list-mwr-db.yaml`（MWDB 镜像，`id` 必需）与 `list-mwr-other.yaml`（非 MWDB 来源，无 `id`）。`useMwrList.js` 按此顺序合并，图片索引、API、`docUpdated` 都必须用同一顺序，否则同名作品的 `_2`/`_3` 后缀会错位。
@@ -155,7 +156,7 @@ src/pages/<entry>/main.js
 
 ### 6.5 状态与共享层
 
-- localStorage 键：`design`（设计）、`darkMode`（`1`/`0`）、`locale`（新版界面语言，如 `zh-Hans` / `zh-Hant` / `en`）、`language`（旧版语言 `zh` / `en`，由新版同步写入，见第 9 节）、`displayMode`（列表/卡片）、`railCollapsed`（`1`/`0`，新版桌面端完整侧栏 / 64px 图标栏）、默认排序、`pageSize`（每页条数，`0` = 全部）。新旧版共用，切换设计后保持。
+- localStorage 键：`design`（设计）、`darkMode`（`1`/`0`）、`locale`（新版界面语言，如 `zh-Hans` / `zh-Hant` / `en`）、`language`（旧版语言 `zh` / `en`，由新版同步写入，见第 9 节）、`displayMode`（列表/卡片；`Language.js` 的 `getDisplayModeState()` 提供响应式共享状态，同页多个列表组件切换时联动）、`railCollapsed`（`1`/`0`，新版桌面端完整侧栏 / 64px 图标栏）、默认排序、`pageSize`（每页条数，`0` = 全部）。新旧版共用，切换设计后保持。
 - `src/util/Theme.js` 设置 `html[data-nx-theme]`，并同步 `body.dark` 以兼容旧版；密度不再由用户切换，列表固定紧凑、卡片固定舒适（`initDensity` / `setViewDensity`）。
 - `src/util/next/scrollLock.js`：遮罩打开时锁滚动。**不要**改成 `position: fixed` 或根元素 `overflow: hidden`，那会移走文档滚动容器，导致 sticky 的左栏与顶栏跳位。
 - `src/util/backGuard.js`：两套设计共用，Android 返回键先关闭最上层浮层（栈式，支持详情弹框上叠图片预览）；`src/util/useBackGuard.js` 把 Vue 的弹框开关状态接上守卫，旧版各弹框都通过它注册。它与 router 的 `history.replaceState` 配合，撤哨兵时不要调用 `history.back()`，否则会与路由导航竞争。
@@ -194,7 +195,7 @@ src/pages/<entry>/main.js
 - 数据文件：`src/data/changelog.js`，按版本从新到旧记录**站点本身的改动**（不收录 data/list/yaml 数据更新）
 - 每个条目含 `version`（tag 去掉 v 前缀）、`date`（tag 所在提交日期）与 `features` / `improvements` / `fixes` / `misc` 四类条目，另有对应的 `features_en` / `improvements_en` / `fixes_en` / `misc_en` 英文条目；英文缺失时前端回退显示中文
 - 弹框组件为 `src/components/ChangelogModal.vue`，入口在页脚（`SiteFooter.vue`）；「当前版本 / Current」标记取自 `src/config.js` 的 `siteVersion`（派生自 package.json）
-- 发布新版本时在 `changelog.js` 顶部**只追加**新条目，不改写既有条目（用户会持续手改中英文措辞，追加前先读文件最新内容）。履历面向普通用户，优先概括用户可感知的结果，不必覆盖所有技术细节；同一体验的一组相关改动应合并成完整条目，避免技术流水账或补丁式地反复改写、追加碎片句子。
+- 发布新版本时在 `changelog.js` 顶部**只追加**新条目（用户会持续手改中英文措辞，追加前先读文件最新内容）。履历面向普通用户，优先概括用户可感知的结果，不必覆盖所有技术细节；同一体验的一组相关改动应合并成完整条目，避免技术流水账或补丁式地反复改写、追加碎片句子。
 
 ## 8. 数据字段速查
 
@@ -311,12 +312,12 @@ src/pages/<entry>/main.js
 - 站点自产的中文标签：`localizeText(text, locale)`（`zh-Hant` 转繁体，其它语言原样返回）。
 - Markdown 说明正文：按 locale 选择已经写好该文件（`markdown/<locale>/<page>.md`），没有对应文件时回退到简体 / 英文；**不要**在渲染后遍历 DOM 做机器转换。
 - **目录页的「目录说明」统一放在 `src/markdown/<locale>/<page>.md`**：目录名即 locale（`zh-hans` / `zh-hant` / `en` / `pl`），文件名是页面 id（`mf-index.md`、`mw-index.md`、`mf-games.md`、`engines.md`、`softendo.md`、`mw-levels.md`、`assets.md`）。`discoverDocs()` 从 glob 结果的父目录解析语言，`pickDoc()` 在没有对应文件时回退到同书写语言的文档。
-- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hant,en,pl}/mw-index.md`；引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `{zh-hans,zh-hant,en,pl}/mw-levels.md`（旧版仍固定使用简体中文文档）、创作资源 `zh-hans/assets.md`、MWR 目录 `{zh-hans,zh-hant,en,pl}/mwr-levels.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的三份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
+- 各页文档现状：首页 `markdown/{zh-hans,zh-hant,en,pl}/mf-index.md`；MW 资源页 `{zh-hans,zh-hant,en,pl}/mw-index.md`、引擎页 `{zh-hant,en,pl}/engines.md`；MF 作品 `{zh-hans,zh-hant,en,pl}/mf-games.md`；Softendo 四份；MW 关卡 `{zh-hans,zh-hant,en,pl}/mw-levels.md`（旧版仍固定使用简体中文文档）、创作资源 `zh-hans/assets.md`、MWR 目录 `{zh-hans,zh-hant,en,pl}/mwr-levels.md`。`getMfDocLastUpdated()` / `getMwDocLastUpdated()` / `getEngineDocLastUpdated()` 按各自文档分别查询（键为 locale code，含 `zh-Hant`），页面把对应日期传给文档**实际声明**的 prop 名（首页繁中用 `lastUpdateZh`、首页波兰文用 `lastUpdateEn`；MW 与引擎的几份都用 `lastUpdate`）；某语言没有提交日期就隐藏该行，不借用其它语言的日期，也不要反过来改文档文件。旧版说明型页面（首页、引擎、MW 资源）的提交路径同样使用 URL 编码的新路径（`src%2Fmarkdown%2F…`）；**旧版三个作品目录（mf-games / mw-levels / assets）只检测各自的 YAML 数据文件**，文档提交时间不再计入它们的「最后更新」。
 - 关于页的署名是**人工映射**，不是 opencc：`AboutNext.vue` 的 `ZH_HANT_NAMES` 按 `src/markdown/zh-hant/mf-games.md` 里的用户名写法（如「超級瑪莉迷01」「無視我233」「ChloePrime」）给出繁体显示名。新增贡献者时先在两份语言名单里都写好，再按需补映射。
 - **「最后更新」统一由页面提供**：所有文档 md 只声明 `lastUpdate*` prop 并渲染 `.last-update` 行，不在 md 里发 GitHub API 请求。旧版 `Engines.vue` 与其它旧版文档页一样在页面内取 `markdown/en/engines.md` 的提交时间再传给 `<introEn :lastUpdate="…" />`（旧版没有波兰语，仍只用英文文档）。
 - 链接 alt 规则：`prefersAltLinks(locale)`（中文 → 主链接优先，其它语言 → `_alt` 优先）。
 - 页面：`pageLocale(pageId)` 给出该页面能呈现的 locale（单语言页面会自动落到对应语言的默认 locale），随后 `watchEffect` 里 `publishShell({ locale })` 发布给外壳；语言菜单的切换回调是 `publishShellHandlers({ changeLocale })`，页面在其中调用 `applyLocale(code)` 并重建记录。
-- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/docFiles.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——创作资源只有简体，菜单隐藏；MW 关卡、MWR 目录、首页、MF 作品、Softendo 是四种语言；引擎页与 MW 资源页目前是 `en` / `pl` / `zh-Hant`。MW 关卡的旧版设计仍仅中文。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
+- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/docFiles.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——创作资源只有简体，菜单隐藏；MW 关卡、MWR 目录、首页、MF 作品、Softendo 与 MW 资源页是四种语言；引擎页目前是 `en` / `pl` / `zh-Hant`。MW 关卡的旧版设计仍仅中文。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
 - 外壳的 `displayLocale` 以页面发布的 `locale` 为准（只有尚未发布时才回退到 `pageLocale()`）；因此页面切换语言后，繁体文案、导航显隐与文档选择不会互相打架。菜单可见时页面必须注册 `publishShellHandlers({ changeLocale })`，否则点击只会关闭菜单。
 - 菜单选项按**规范语言代号**排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称或浏览器 collation 排序；`NxShell` 的 `byLocaleCode` 负责这一点。
 - 品牌图按**界面语言**而非内容语言选择：只有简体中文用中文 logo（左栏 `logo_new.png`、占位图 `logo_hd.png`），繁中与英文 / 波兰语统一用 `logo2_hd.png`（MW 记录仍用 `marioworker.png`）。旧版 HeaderNav 没有繁中，保持原样。

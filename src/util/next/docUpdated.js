@@ -102,12 +102,13 @@ export async function getMfDocLastUpdated() {
 // own stamp (the key is the interface locale, including the dedicated zh-Hant
 // document). No cross-language fallback: a missing stamp hides the line.
 export async function getMwDocLastUpdated() {
-  const [en, pl, zhHant] = await Promise.all([
+  const [zh, en, pl, zhHant] = await Promise.all([
+    fetchCommitDate("src/markdown/zh-hans/mw-index.md"),
     fetchCommitDate("src/markdown/en/mw-index.md"),
     fetchCommitDate("src/markdown/pl/mw-index.md"),
     fetchCommitDate("src/markdown/zh-hant/mw-index.md"),
   ]);
-  return { en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]) };
+  return { zh: newest([zh]), en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]) };
 }
 
 // Same for the engines write-ups. The legacy design only uses `en`.

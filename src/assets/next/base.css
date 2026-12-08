@@ -429,8 +429,8 @@ body.nx-body select:focus-visible {
 /* Site-level rail entries reuse the row style; the version/build line sits
    below the separating rule. */
 /* The site-level group sits at the bottom of the rail. The separating rule goes
-   *below* this group (i.e. under 网站状态) so the version/build lines are the
-   only thing it divides off. */
+   *below* this group so only the footer (version/build stamps and the small
+   status link) is divided off. */
 .nx-rail-meta {
   margin-top: auto;
   padding-top: 10px;
@@ -499,18 +499,19 @@ body.nx-body select:focus-visible {
   text-decoration: underline;
 }
 
+/* Quiet footer link (the Simplified-Chinese status page). It shares the
+   version/build stamps' weight so it does not compete with the meta lines, and
+   only underlines on hover to still read as a link. */
 .nx-rail-foot-link {
-  border: 0;
-  background: transparent;
+  align-self: flex-start;
   color: var(--nx-muted);
   font-size: 11.5px;
-  text-align: left;
-  padding: 0;
-  cursor: pointer;
+  text-decoration: none;
 }
 
 .nx-rail-foot-link:hover {
-  color: var(--nx-ink);
+  color: var(--nx-accent);
+  text-decoration: underline;
 }
 
 .nx-rail-foot-meta {
@@ -3227,6 +3228,46 @@ html .nx-doc td {
   border-bottom-color: currentColor;
 }
 
+/* Row action buttons (download, links) keep their UI colors even inside a
+   document, where prose links are styled accent-colored. */
+.nx-doc .nx-row-actions a {
+  color: var(--nx-muted);
+  border-bottom: 0;
+}
+
+.nx-doc .nx-row-actions a:hover {
+  color: var(--nx-accent);
+  border-bottom: 0;
+}
+
+/* Download buttons keep their designed colors inside documents too. */
+.nx-doc .nx-dl {
+  color: var(--nx-ink-2);
+  border-bottom-width: 1px;
+}
+
+.nx-doc .nx-dl:hover {
+  color: var(--nx-ink);
+}
+
+.nx-doc .nx-dl.is-primary {
+  color: #fff;
+}
+
+.nx-doc .nx-dl.is-primary:hover {
+  color: #fff;
+}
+
+/* Author link keeps its muted color inside documents. */
+.nx-doc .nx-author-link {
+  color: var(--nx-cur);
+  border-bottom: 0;
+}
+
+.nx-doc .nx-author-link:hover {
+  border-bottom: 0;
+}
+
 .nx-doc strong {
   color: var(--nx-ink);
   font-weight: 600;
@@ -3280,10 +3321,15 @@ html .nx-doc td {
 }
 
 /* Entry-card image sits in its own filler frame; a hairline border on top of
-   that frame reads as a double outline, so it is removed there. */
+   that frame reads as a double outline, so it is removed there. Same for the
+   doc-embedded mini catalog (MwLevelsEntry): its thumbs and card shots carry
+   their own frame, and the placeholder logo must not grow one either. */
 .nx-doc .nx-entry img,
 .nx-doc .nx-entry-gallery img,
-.nx-doc .nx-entry-media img {
+.nx-doc .nx-entry-media img,
+.nx-doc .nx-thumb img,
+.nx-doc .nx-card-shot img,
+.nx-doc .nx-logo-ph img {
   border: 0;
   border-radius: 0;
 }
@@ -3529,47 +3575,33 @@ html .nx-doc .carousel .carousel__next {
   max-height: 260px;
 }
 
-@media (min-width: 760px) {
-  .nx-doc .nx-entry:has(+ .nx-entry),
-  .nx-doc .nx-entry + .nx-entry {
-    width: calc(50% - 6px);
-  }
+/* Runs of consecutive entries are wrapped in a `div.entry-row` while the
+   markdown is compiled (see `wrapEntryRows` in vite.config.js). The column count
+   follows the available width instead of a breakpoint — one column on a phone,
+   two as soon as two cards fit, three on a wide screen — so small screens are no
+   longer forced to a single card per row; `auto-fit` clears the unused tracks,
+   which keeps a pair side by side. */
+.entry-row {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
 
-  .nx-doc .nx-entry:has(+ .nx-entry) {
-    margin-right: 12px;
-  }
-
-  .nx-doc .nx-entry + .nx-entry {
-    margin-right: 0;
-  }
+.entry-row > .nx-entry {
+  width: 100%;
+  margin: 0;
 }
 
 @media (min-width: 1200px) {
-  /* three-up when the column is wide enough */
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry),
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry) + .nx-entry,
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry) + .nx-entry + .nx-entry {
-    width: calc(33.333% - 8px);
+  /* Three-up when the column is wide enough. */
+  .entry-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry),
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry) + .nx-entry {
-    margin-right: 12px;
-  }
-
-  .nx-doc .nx-entry:has(+ .nx-entry + .nx-entry) + .nx-entry + .nx-entry {
-    margin-right: 0;
-  }
-}
-
-/* On a phone a card always takes the full width. */
-@media (max-width: 759px) {
-  .nx-doc .nx-entry {
-    width: 100%;
-  }
-
-  .nx-doc .nx-entry + .nx-entry {
-    margin-top: 12px;
+  /* A pair stays side by side rather than taking two thirds of a three-up row. */
+  .entry-row:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

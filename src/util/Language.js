@@ -79,23 +79,27 @@ export function getLocaleCode() {
   return getLocale();
 }
 
+// 展示模式（列表 / 卡片）是全局共享状态：新版文档里同一页面的多个目录组件
+// 必须同步切换，因此用响应式 ref 保存，同时继续写回设置供刷新后沿用。
+const displayMode = ref(readSetting("displayMode") === "card" ? "card" : "line");
+
 export function getDisplayMode() {
-  const saved = readSetting("displayMode");
-  if (saved == "line") {
-    return "line";
-  }
-  if (saved == "card") {
-    return "card";
-  }
-  return "line";
+  return displayMode.value;
+}
+
+/** 新版组件用：共享的响应式展示模式，切换时同页其它组件一起更新。 */
+export function getDisplayModeState() {
+  return displayMode;
 }
 
 export function setDisplayModeLine() {
+  displayMode.value = "line";
   writeSetting("displayMode", "line");
   return "line";
 }
 
 export function setDisplayModeCard() {
+  displayMode.value = "card";
   writeSetting("displayMode", "card");
   return "card";
 }

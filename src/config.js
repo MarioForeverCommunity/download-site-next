@@ -199,6 +199,7 @@ export const navTop = [
     "id" : "mario-worker",
     "link" : "./mario-worker.html",
     "option" : "MW 资源导航",
+    "option_zh_new" : "Mario Worker 资源导航",
     "option_zh_hant" : "關卡編輯器下載",
     "option_alt" : "Level Editors",
     "option_alt_new" : "Level Editors Downloads",
@@ -207,7 +208,6 @@ export const navTop = [
     "title_zh_hant" : "Mario Forever 關卡編輯器 (Mario Worker) 下載",
     "title_alt" : "Mario Forever Level Editors (Mario Worker) Downloads",
     "title_pl" : "Edytory poziomów Mario Forever (Mario Worker)",
-    "show_zh" : false,
     "show_en" : true
   },
   {

@@ -403,6 +403,7 @@ export default {
       details: "查看详情",
       loading: "载入中…",
       notFoundMf: "未找到该作品",
+      notFoundMw: "未找到该关卡",
       notFoundAsset: "未找到该资源",
       notFoundSoftendo: "未找到该游戏",
     },

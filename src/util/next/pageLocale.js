@@ -2,10 +2,10 @@
 //
 // Two things decide it: the visitor's choice (util/i18n) and the page's own
 // capability. Some catalogs are single-language by design — the MW level catalog
-// and the assets catalog are Chinese-only, the engines and Mario Worker indexes
-// are English-only (config.js `show_zh` / `show_en`) — so on those pages the
-// interface follows the language the content is written in, and the language menu
-// only offers the locales that language has.
+// and the assets catalog are Chinese-only, the engines index is English-only
+// (config.js `show_zh` / `show_en`) — so on those pages the interface follows the
+// language the content is written in, and the language menu only offers the
+// locales that language has.
 import { navTop } from "../../config.js";
 import {
   dataLangOf,

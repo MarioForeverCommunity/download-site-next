@@ -144,10 +144,10 @@ const brandLogoSrc = computed(() => (isSimplifiedUi.value
 // (util/next/entryVisibility.js); only the language used for the check differs.
 //
 // The rail's own catalog links follow English/Polish on a Traditional Chinese
-// interface: the English-only engines and Mario Worker editor pages are shown,
-// and the Chinese-only level/assets catalogs are not. External site links keep
-// the Chinese/English visibility rules (and their `show_zh_hant` switches), so
-// the 繁體 rail can carry both sets without contradiction.
+// interface: the English-only engines page is shown, and the Chinese-only
+// level/assets catalogs are not. External site links keep the Chinese/English
+// visibility rules (and their `show_zh_hant` switches), so the 繁體 rail can
+// carry both sets without contradiction.
 const navContentLang = computed(() => (isTraditionalUi.value ? "en" : contentLang.value));
 
 const entryVisible = (item, language = contentLang.value) => isEntryVisible(item, {
@@ -866,21 +866,6 @@ watch(showChangelog, (open) => {
             <span class="nx-rail-icon"><NxIcon name="github" :size="isIconRail ? 18 : 14" /></span>
             <span>{{ t("shell.sourceCode") }}</span>
           </a>
-          <!-- The status page is a Simplified-Chinese service, so every other rail
-             (Traditional Chinese included) omits the entry rather than linking
-             to a page in a script the reader does not use. -->
-          <a
-            v-if="isSimplifiedUi"
-            class="nx-rail-item"
-            href="https://status.marioforever.net/"
-            target="_blank"
-            rel="noopener"
-            :aria-label="t('shell.siteStatus')"
-            :title="isIconRail ? t('shell.siteStatus') : undefined"
-          >
-            <span class="nx-rail-icon"><NxIcon name="info" :size="isIconRail ? 18 : 14" /></span>
-            <span>{{ t("shell.siteStatus") }}</span>
-          </a>
         </nav>
 
         <div class="nx-rail-foot">
@@ -905,6 +890,17 @@ watch(showChangelog, (open) => {
             </template>
           </span>
           <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+          <!-- The status page is a Simplified-Chinese service, so every other rail
+             (Traditional Chinese included) omits the entry rather than linking
+             to a page in a script the reader does not use. It stays a quiet text
+             link on the bottom row instead of a rail row with an icon. -->
+          <a
+            v-if="isSimplifiedUi"
+            class="nx-rail-foot-link"
+            href="https://status.marioforever.net/"
+            target="_blank"
+            rel="noopener"
+          >{{ t("shell.siteStatus") }}</a>
         </div>
       </div>
     </aside>

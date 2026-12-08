@@ -306,9 +306,12 @@ export function getResourceURL(item, lan) {
 }
 
 export function getAuthorFolderURL(item, author, lan) {
-  // Android 游戏：统一指向 mobile-fangames，不分国内外
-  if (item.currentVer && item.currentVer.file_name &&
-        item.currentVer.file_name.toLowerCase().endsWith('.apk')) {
+  // Android 游戏：统一指向 mobile-fangames，不分国内外。
+  // `file_name` 可为数组（分卷 / 多文件），.apk 判断任一文件命中即可。
+  const fileNames = item.currentVer && item.currentVer.file_name
+    ? (Array.isArray(item.currentVer.file_name) ? item.currentVer.file_name : [item.currentVer.file_name])
+    : [];
+  if (fileNames.some((name) => String(name).toLowerCase().endsWith('.apk'))) {
     const folder = item.author_alias || author || item.first_author;
     if (!folder) {
       return null;

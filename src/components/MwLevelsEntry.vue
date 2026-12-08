@@ -1,13 +1,11 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
+import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink, getGalleryAutoplay } from "../util/Language.js"
+import { getUseDirectLink } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMwList, findMwByName } from "../util/useMwList.js"
-import { Carousel, Slide, Navigation } from "vue3-carousel"
-import "vue3-carousel/dist/carousel.css"
 import ClipboardButton from "./ButtonClipboard.vue"
 import GameCard from "./GameCard.vue"
 import { disableScroll, enableScroll } from "../util/ScrollLock.js"
@@ -16,23 +14,19 @@ import { batchFetchFileSizes } from "../util/OpenListApi.js"
 
 const FullscreenModal = defineAsyncComponent(() => import("./FullscreenModal.vue"))
 const props = defineProps({
-  name: {
-    type: String,
-    required: true
+  // Works to show, in display order. A plain name resolves like before;
+  // `{ name, author }` picks one of several works that share a name.
+  names: {
+    type: Array,
+    default: () => []
   }
 })
 
 let imageIndexPromise = null
-const imageIndexLoaded = ref(false)
-// The legacy design keeps working with the shared autoplay setting (0 = off).
-const galleryAutoplay = getGalleryAutoplay()
 
 const ensureImageIndex = async () => {
   if (imageIndexPromise) return imageIndexPromise
-  imageIndexPromise = loadImageIndex().then((index) => {
-    imageIndexLoaded.value = true
-    return index
-  })
+  imageIndexPromise = loadImageIndex()
   return imageIndexPromise
 }
 
@@ -48,9 +42,9 @@ const handleLanguageChanged = (event) => {
   lan.value = nextLan
 }
 
-const level = ref(null)
+const levels = ref([])
+const missing = ref([])
 const isLoading = ref(true)
-const notFound = ref(false)
 const selectedDownload = ref(null)
 const selectedSmwp = ref(null)
 const fileSizeMap = ref({})
@@ -58,23 +52,12 @@ const fileSizeLoading = ref(false)
 const selectedVideo = ref(null)
 const tiebaDialog = ref(null)
 const selectedGameDetail = ref(null)
-const isMobile = ref(false)
-const entryRef = ref(null)
-const entryWidth = ref(0)
 
-// Android 返回键关闭本卡片打开的弹框
+// Android 返回键关闭列表中的任意卡片打开的弹框
 useBackGuard(() => selectedDownload.value != null, () => { selectedDownload.value = null })
 useBackGuard(() => selectedSmwp.value != null, () => { selectedSmwp.value = null })
 useBackGuard(() => selectedVideo.value != null, () => { selectedVideo.value = null })
 useBackGuard(() => tiebaDialog.value != null, () => { tiebaDialog.value = null })
-
-function updateIsMobile() {
-  isMobile.value = window.innerWidth <= 800
-}
-
-const itemsToShow = computed(() => entryWidth.value > 0 && entryWidth.value < 600 ? 1 : 2)
-
-const shouldUseCompactSlide = computed(() => entryWidth.value > 0 && entryWidth.value < 600)
 
 const reference = ref(null)
 const floating = ref(null)
@@ -240,163 +223,97 @@ const selectBestCandidate = (candidates) => {
   return scored[0]?.entry || null
 }
 
-const loadLevel = async () => {
+const levelAuthorNames = (entry) => {
+  const names = []
+  for (const value of [entry.author, entry.author_alt]) {
+    if (Array.isArray(value)) names.push(...value.filter(Boolean))
+    else if (value) names.push(value)
+  }
+  return names
+}
+
+const pickCandidate = (candidates, author) => {
+  if (candidates.length === 0) return null
+  let list = candidates
+  if (author) {
+    const needle = String(author).trim().toLowerCase()
+    const matched = list.filter((entry) => levelAuthorNames(entry)
+      .some((name) => String(name).trim().toLowerCase() === needle))
+    if (matched.length) list = matched
+  }
+  return list.length === 1 ? list[0] : selectBestCandidate(list)
+}
+
+const loadLevels = async () => {
   isLoading.value = true
-  notFound.value = false
   await ensureMwList()
+  await ensureImageIndex()
 
-  const candidates = findMwByName(props.name)
-
-  if (candidates.length === 0) {
-    level.value = null
-    notFound.value = true
-    isLoading.value = false
-    return
+  const next = []
+  const missingNames = []
+  for (const item of props.names || []) {
+    const name = typeof item === "string" ? item : item && item.name
+    const author = typeof item === "string" ? null : item && item.author
+    if (!name) continue
+    const chosen = pickCandidate(findMwByName(name), author)
+    if (!chosen) {
+      missingNames.push(name)
+      continue
+    }
+    next.push({ ...chosen })
   }
 
-  const imageIndexTask = ensureImageIndex()
-  const shouldAwaitImageIndex = candidates.length > 1
-  if (shouldAwaitImageIndex) {
-    await imageIndexTask
-  }
+  // 旧版始终按日期正序排列（新版可手动切换排序）
+  next.sort((a, b) => (a.date instanceof Date ? a.date.getTime() : 0) - (b.date instanceof Date ? b.date.getTime() : 0))
 
-  level.value = candidates.length === 1 ? { ...candidates[0] } : { ...selectBestCandidate(candidates) }
+  levels.value = next
+  missing.value = missingNames
   isLoading.value = false
 }
 
-let resizeObserver = null
-
 onMounted(() => {
   window.addEventListener("custom-language-changed", handleLanguageChanged)
-  window.addEventListener("resize", updateIsMobile)
-  updateIsMobile()
-  loadLevel()
-
-  if (entryRef.value) {
-    resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        entryWidth.value = entry.contentRect.width
-      }
-    })
-    resizeObserver.observe(entryRef.value)
-  }
+  loadLevels()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener("custom-language-changed", handleLanguageChanged)
-  window.removeEventListener("resize", updateIsMobile)
-  if (resizeObserver) {
-    resizeObserver.disconnect()
-    resizeObserver = null
-  }
 })
 
-watch(() => props.name, () => {
-  level.value = null
-  notFound.value = false
-  isLoading.value = true
-  loadLevel()
-})
+watch(() => props.names, () => {
+  loadLevels()
+}, { deep: true })
 
-const gallery = computed(() => {
-  imageIndexLoaded.value
-  if (!level.value) return []
-  const images = []
-  const title = getGameImageSync(level.value, "mw-levels")
-  if (title) images.push(title)
-
-  const showcases = getShowcaseImagesSync(level.value, "mw-levels")
-  if (Array.isArray(showcases)) {
-    for (const img of showcases) {
-      if (img?.url) images.push(img.url)
-    }
-  }
-
-  const uniq = []
-  const seen = new Set()
-  for (const url of images) {
-    if (!url || seen.has(url)) continue
-    seen.add(url)
-    uniq.push(url)
-  }
-  return uniq
-})
-
-const currentImageIndex = ref(0)
-
-watch(gallery, (next) => {
-  if (!next || next.length === 0) {
-    currentImageIndex.value = 0
-    return
-  }
-  if (currentImageIndex.value >= next.length) {
-    currentImageIndex.value = 0
-  }
-})
-
-const getGameImage = () => {
-  return null
+const getGameImage = (game) => {
+  return getGameImageSync(game, "mw-levels")
 }
 </script>
 
 <template>
-  <div ref="entryRef" class="mw-entry entry-card">
+  <div class="mw-entry">
     <div v-if="isLoading" class="placeholder">
       {{ lan === "zh" ? "加载中…" : "Loading…" }}
     </div>
-    <div v-else-if="notFound" class="placeholder">
-      {{ lan === "zh" ? `未找到作品：${name}` : `Not found: ${name}` }}
+    <div v-else class="card-container">
+      <div v-for="(level, index) in levels" :key="`${index}-${level.game}`">
+        <GameCard
+          :game="level"
+          :lan="lan"
+          :get-game-image="getGameImage"
+          @select-game="(entry) => { selectedDownload = entry }"
+          @select-videos="(entry) => { selectedVideo = entry }"
+          @select-version="(entry) => { Object.assign(level, entry) }"
+          @show-tooltip="(obj) => tooltipMouseEnter(obj)"
+          @hide-tooltip="(obj) => tooltipMouseLeave(obj)"
+          @show-tieba-dialog="(data) => { tiebaDialog = data }"
+          @show-game-detail="(entry) => { selectedGameDetail = entry }"
+          @select-smwp="(entry) => { selectedSmwp = entry }"
+        />
+      </div>
     </div>
-    <template v-else>
-      <GameCard
-        :game="level"
-        :lan="lan"
-        :get-game-image="getGameImage"
-        @select-game="(entry) => { selectedDownload = entry }"
-        @select-videos="(entry) => { selectedVideo = entry }"
-        @select-version="(entry) => { level = entry }"
-        @show-tooltip="(obj) => tooltipMouseEnter(obj)"
-        @hide-tooltip="(obj) => tooltipMouseLeave(obj)"
-        @show-tieba-dialog="(data) => { tiebaDialog = data }"
-        @show-game-detail="(entry) => { selectedGameDetail = entry }"
-        @select-smwp="(entry) => { selectedSmwp = entry }"
-      >
-        <template v-if="gallery.length === 1" #gallery>
-          <div class="entry-gallery single-image">
-            <img
-              :src="gallery[0]"
-              :alt="getName(level, lan)"
-              class="entry-image"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </template>
-        <template v-else-if="gallery.length > 1" #gallery>
-          <div class="entry-gallery">
-            <Carousel
-              :autoplay="galleryAutoplay"
-              v-model="currentImageIndex"
-              :items-to-show="itemsToShow"
-              :wrap-around="true"
-            >
-              <Slide v-for="img in gallery" :key="img" :style="shouldUseCompactSlide ? '' : 'width: 50%; aspect-ratio: 4/3;'">
-                <img
-                  :src="img"
-                  :alt="getName(level, lan)"
-                  class="entry-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </Slide>
-              <template #addons>
-                <Navigation />
-              </template>
-            </Carousel>
-          </div>
-        </template>
-      </GameCard>
-    </template>
+    <div v-if="missing.length && !isLoading" class="placeholder">
+      {{ lan === "zh" ? "未找到作品：" : "Not found: " }}{{ missing.join(lan === "zh" ? "、" : ", ") }}
+    </div>
 
     <Transition name="modal">
       <div v-if="selectedDownload != null" class="modal-bg" @click="selectedDownload = null;">
@@ -595,51 +512,28 @@ const getGameImage = () => {
 </style>
 
 <style scoped>
-/* vue3-carousel sets `.carousel { z-index: 1 }`, which lifts the gallery above
-   the legacy design's fixed buttons (back to top / dark mode / settings).
-   Drop the stacking layer so those buttons stay on top. */
-:deep(.carousel) {
-  z-index: auto;
-}
-
-:deep(.carousel__prev) {
-  margin-left: 8px;
-}
-
-:deep(.carousel__next) {
-  margin-right: 8px;
-}
-
 .placeholder {
   padding: 0.5em 0;
   color: #666;
 }
 
-.entry-gallery {
-  margin-top: 0.4em;
-  background-color: #f5f5f5;
-  overflow: hidden;
-}
-
-.entry-gallery.single-image {
-  max-height: 400px;
-}
-
-.entry-gallery.single-image .entry-image {
+/* general.css 的 .card-container 宽度（100vw / 固定 1200px）是给旧版目录页
+   的全宽容器用的，放在 md-container 里会越出内容区；这里限宽为容器的 100%，
+   窄屏下列宽也不再保底 350px。 */
+.card-container {
   width: 100%;
-  max-height: 400px;
-  object-fit: contain;
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
 }
 
-body.dark .entry-gallery {
-  background-color: #2a2a2a;
-}
-
-.entry-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+/* 手机上与其他 Entry 卡片一致：铺到屏幕两侧，不再留出 md-container 的左右内边距。 */
+@media (max-width: 600px) {
+  .card-container {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
 }
 
 .floating-obj {

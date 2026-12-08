@@ -418,6 +418,7 @@ export default {
       details: "Details",
       loading: "Loading…",
       notFoundMf: "Game not found",
+      notFoundMw: "Level not found",
       notFoundAsset: "Asset not found",
       notFoundSoftendo: "Game not found",
     },

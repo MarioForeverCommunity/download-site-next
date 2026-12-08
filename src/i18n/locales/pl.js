@@ -402,6 +402,7 @@ export default {
       details: "Szczegóły",
       loading: "Wczytywanie…",
       notFoundMf: "Nie znaleziono gry",
+      notFoundMw: "Nie znaleziono poziomu",
       notFoundAsset: "Nie znaleziono zasobu",
       notFoundSoftendo: "Nie znaleziono gry",
     },

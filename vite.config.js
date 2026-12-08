@@ -58,6 +58,61 @@ function themeBoot() {
   }
 }
 
+// `<MfGamesEntry … />` / `<AssetsEntry … />` / `<SoftendoEntry … />` are
+// block-level Vue components, so a line holding several of them comes out of the
+// markdown parser as consecutive block tokens (`html_inline` for the first card,
+// an `inline` token holding the rest). Wrap each run in a `div.entry-row`: the
+// stylesheets can then lay the run out as a grid, which tiles any number of
+// cards with equal gaps and keeps every row flush with the prose column. Without
+// a container the cards had to size themselves from sibling selectors, which
+// only reached the first three cards.
+function wrapEntryRows(md) {
+  const ENTRY_TAG = /^<(?:MfGamesEntry|AssetsEntry|SoftendoEntry)\b[\s\S]*\/>$/
+  const isEntryHtml = (content) => ENTRY_TAG.test((content || "").trim())
+
+  md.core.ruler.push("entry_row", (state) => {
+    const tokens = state.tokens
+    const next = []
+    let i = 0
+    while (i < tokens.length) {
+      const cards = []
+      let end = i
+      while (end < tokens.length) {
+        const token = tokens[end]
+        if (token.type === "html_inline" && token.block && isEntryHtml(token.content)) {
+          cards.push(token.content.trim())
+          end += 1
+          continue
+        }
+        if (token.type === "inline" && token.block) {
+          const children = token.children || []
+          if (children.length === 0) {
+            // Blank line between two components: keep scanning the run.
+            end += 1
+            continue
+          }
+          if (!children.every((child) => child.type === "html_inline" && isEntryHtml(child.content))) break
+          cards.push(...children.map((child) => child.content.trim()))
+          end += 1
+          continue
+        }
+        break
+      }
+      if (cards.length > 1) {
+        const row = tokens[i]
+        row.type = "html_block"
+        row.content = `<div class="entry-row">${cards.join("")}</div>`
+        next.push(row)
+        i = end
+      } else {
+        next.push(tokens[i])
+        i += 1
+      }
+    }
+    state.tokens = next
+  })
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   define: {
@@ -71,7 +126,9 @@ export default defineConfig({
     }),
     Markdown({
       markdownItOptions: { breaks: true },
-      markdownItSetup(md) {
+      // unplugin-vue-markdown 的 `markdownSetup` 钩子（旧名 `markdownItSetup`）：
+      // 插件建好 MarkdownIt 实例后交给这里配置，下面的规则随插件的解析流程执行。
+      markdownSetup(md) {
         // 外链自动在新窗口打开
         const defaultLinkRender = md.renderer.rules.link_open ||
           ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options))
@@ -83,6 +140,7 @@ export default defineConfig({
           }
           return defaultLinkRender(tokens, idx, options, env, self)
         }
+        wrapEntryRows(md)
       }
     }),
     viteCompression({
@@ -169,6 +227,13 @@ export default defineConfig({
   },
   server: {
     hmr: true,
-    host: '0.0.0.0'
+    host: '0.0.0.0',
+    watch: {
+      // `public/data/<作品类别>/` 是全部作品图片（约 7.5 千个文件），开发时只按静态
+      // 资源提供、不会改动。监听它们会让启动时的目录遍历在这台机器上跑上数分钟，
+      // 期间服务器虽然在监听端口，页面请求却迟迟没有响应（表现为「在线但打不开」）。
+      // 与它们同级的 YAML / JSON 数据文件仍然被监听。
+      ignored: ['**/public/data/*/**']
+    }
   }
 })

@@ -1,8 +1,9 @@
 <script setup>
-import { ref, getCurrentInstance } from 'vue'
+import { ref, getCurrentInstance, watch } from 'vue'
 import axios from 'axios'
 import DownloadHeader from '../../components/HeaderNav.vue'
 import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/Language.js"
+import introZh from '../../markdown/zh-hans/mw-index.md'
 import introEn from '../../markdown/en/mw-index.md'
 import { navTop, setPageTitle } from "../../config.js"
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue'
@@ -10,25 +11,48 @@ import ButtonDarkMode from '../../components/ButtonDarkMode.vue'
 import GlobalSettings from '../../components/GlobalSettings.vue'
 import SiteFooter from '../../components/SiteFooter.vue'
 import MwLevelsEntry from '../../components/MwLevelsEntry.vue'
+import AssetsEntry from '../../components/AssetsEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
+import NxGallery from '../../components/next/NxGallery.vue'
+import { clearTabParam } from '../../util/TabParam.js'
 
 const instance = getCurrentInstance()
 if (instance) {
   instance.appContext.components.MwLevelsEntry = MwLevelsEntry
+  instance.appContext.components.AssetsEntry = AssetsEntry
   instance.appContext.components.SoftendoEntry = SoftendoEntry
+  instance.appContext.components.NxGallery = NxGallery
 }
 
-const originalLan = ref(getLanguage())
+const lan = ref(getLanguage())
 
 const pageId = "mario-worker"
 
+const titleZh = navTop.find(item => item.id === pageId).title
 const titleEn = navTop.find(item => item.id === pageId).title_alt
 
-setPageTitle(titleEn, "en")
+setPageTitle(lan.value == "zh" ? titleZh : titleEn, lan.value)
 
-const lastUpdate = ref(null)
-const mdUpdateDate = ref(null)
-const allDatesLoaded = ref(false)
+function pageSetLanguageZh() {
+  lan.value = setLanguageZh()
+  setPageTitle(titleZh, "zh")
+}
+
+function pageSetLanguageEn() {
+  lan.value = setLanguageEn()
+  setPageTitle(titleEn, "en")
+}
+
+// The tab strip only exists in the Simplified Chinese write-up, so switching to
+// English (or opening the page in English) drops any `?tab=` the URL still has.
+watch(lan, (code) => {
+  if (code !== "zh") clearTabParam()
+}, { immediate: true })
+
+const lastUpdateZh = ref(null)
+const lastUpdateEn = ref(null)
+const mdUpdateDateZh = ref(null)
+const mdUpdateDateEn = ref(null)
 
 const formatDate = (date) => {
   const year = date.getFullYear()
@@ -40,26 +64,29 @@ const formatDate = (date) => {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
 }
 
-const getLatestDate = () => {
-  const dates = []
-  if (mdUpdateDate.value) dates.push(new Date(mdUpdateDate.value))
-  if (dates.length === 0) return null
-  const maxDate = new Date(Math.max(...dates))
-  return formatDate(maxDate)
+const getLatestDate = (mdDate) => {
+  if (!mdDate.value) return null
+  return formatDate(new Date(mdDate.value))
 }
 
 const updateLastUpdate = () => {
-  lastUpdate.value = getLatestDate()
+  lastUpdateZh.value = getLatestDate(mdUpdateDateZh)
+  lastUpdateEn.value = getLatestDate(mdUpdateDateEn)
 }
 
-const fetchMdUpdate = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fen%2Fmw-index.md&page=1&per_page=1").then((response) => {
-    mdUpdateDate.value = response.data[0].commit.committer.date
+const fetchMdUpdateZh = () => {
+  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fzh-hans%2Fmw-index.md&page=1&per_page=1").then((response) => {
+    mdUpdateDateZh.value = response.data[0] ? response.data[0].commit.committer.date : null
   })
 }
 
-fetchMdUpdate().then(() => {
-  allDatesLoaded.value = true
+const fetchMdUpdateEn = () => {
+  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fen%2Fmw-index.md&page=1&per_page=1").then((response) => {
+    mdUpdateDateEn.value = response.data[0] ? response.data[0].commit.committer.date : null
+  })
+}
+
+Promise.all([fetchMdUpdateZh(), fetchMdUpdateEn()]).then(() => {
   updateLastUpdate()
 })
 </script>
@@ -67,14 +94,15 @@ fetchMdUpdate().then(() => {
 <template>
   <DownloadHeader
     :pageId="pageId"
-    :lan-var="originalLan"
-    @change-lan-zh="originalLan = setLanguageZh()"
-    @change-lan-en="originalLan = setLanguageEn()"
+    :lan-var="lan"
+    @change-lan-zh="pageSetLanguageZh()"
+    @change-lan-en="pageSetLanguageEn()"
   />
 
   <div class="md-container">
-    <h1>{{ titleEn }}</h1>
-    <introEn :lastUpdate="lastUpdate" />
+    <h1>{{ lan == "zh" ? titleZh : titleEn }}</h1>
+    <introZh v-if="lan == 'zh'" :lastUpdate="lastUpdateZh" />
+    <introEn v-else :lastUpdate="lastUpdateEn" />
   </div>
 
   <ButtonBackToTop />

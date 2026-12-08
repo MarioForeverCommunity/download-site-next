@@ -1,0 +1,55 @@
+/* Entry cards (MF / Assets / Softendo) in the documentation pages.
+   Runs of two or more cards are wrapped in a `div.entry-row` while the markdown
+   is compiled (see `wrapEntryRows` in vite.config.js). This sheet is loaded
+   globally for the legacy design because the wrapper is emitted by the document,
+   not by an entry component, so a scoped rule could never reach it. */
+.entry-card {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  box-sizing: border-box;
+  /* Same bottom spacing as `.card-container` in the catalogs. */
+  margin-bottom: 10px;
+}
+
+/* The column count follows the available width instead of a breakpoint: one
+   column on a phone, two as soon as two cards fit (portrait tablet, landscape
+   phone), three on a wide screen. `auto-fit` also clears the unused tracks, so a
+   pair stays side by side instead of taking two thirds of a three-up row. */
+.entry-row {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+/* The grid owns the spacing between cards, so the cards carry none of their
+   own. Every row keeps the same 5px gutter and ends flush with the prose
+   column, no matter how many cards the run holds. */
+.entry-row > .entry-card {
+  width: 100%;
+  margin: 0;
+}
+
+/* On a phone the cards — and a multi-card row — span the viewport, the same
+   edge-to-edge look a lone card has always had. */
+@media (max-width: 600px) {
+  .entry-card:not(.entry-row > .entry-card),
+  .entry-row {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+  }
+}
+
+/* Three-up only on the wide layout; the automatic columns decide below it. */
+@media (min-width: 1200px) {
+  .entry-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* A pair stays side by side rather than taking two thirds of a three-up row. */
+  .entry-row:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

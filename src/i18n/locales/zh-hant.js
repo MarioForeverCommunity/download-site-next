@@ -412,6 +412,7 @@ export default {
       details: "查看詳細資訊",
       loading: "載入中…",
       notFoundMf: "未找到該遊戲",
+      notFoundMw: "未找到該關卡",
       notFoundAsset: "未找到該資源",
       notFoundSoftendo: "未找到該遊戲",
     },
