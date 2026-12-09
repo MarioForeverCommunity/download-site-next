@@ -79,6 +79,22 @@ const props = defineProps({
     type: Number,
     default: -1
   },
+  // Direction of a parent-driven change: 1 / -1 tells the track to slide one step
+  // (wrapping through the clones, so the drawer's carousel moves with the lightbox
+  // on a phone), 0 lands instantly (the desktop lightbox swaps its picture without
+  // a transition, and a track sliding behind it would only read as noise).
+  activeStep: {
+    type: Number,
+    default: 0
+  },
+  // Bumped by the drawer when it starts a swipe slide, so the carousel behind the
+  // lightbox moves at that same moment instead of a beat later, when the lightbox
+  // finally commits the new index. A counter (not the direction) because two
+  // swipes in a row may go the same way.
+  activeStepId: {
+    type: Number,
+    default: 0
+  },
   // Opt-in arrow-key paging. Pages that show several galleries at once (the
   // documents, the entry cards) must not all react to the same key press, so
   // only the record drawer asks for it — and only while its lightbox is shut.
@@ -386,12 +402,42 @@ function snapTo(nextPos) {
   });
 }
 
+// A step requested while parked on a wrap clone must land on the equivalent real
+// slide *before* animating onward. Writing both positions in one tick lets Vue
+// batch them into a single DOM update: the browser then retargets the in-flight
+// transition from the far-away clone offset, so the strip races backwards through
+// the whole track instead of taking one step forward. Committing the snap on its
+// own tick gives the transition the right starting point. The clone and the real
+// slide are the same picture at the same visual place, so the extra frame is
+// imperceptible — unlike the old wait-for-transitionend pause.
+function stepFromWrap(realPos, dir) {
+  snapTo(realPos);
+  nextTick(() => {
+    // Another step may have taken over between the snap and this frame.
+    if (pos.value !== realPos) return;
+    const track = containerRef.value && containerRef.value.querySelector(".nx-gallery-track");
+    // Force the snapped transform (transition: none) to become the browser's
+    // current style before goTo arms the next animation.
+    if (track) void getComputedStyle(track).transform;
+    goTo(pos.value + dir);
+    restartAutoplay();
+  });
+}
+
 function next() {
+  if (pos.value === count.value + 2) {
+    stepFromWrap(2, 1);
+    return;
+  }
   goTo(pos.value + 1);
   restartAutoplay();
 }
 
 function prev() {
+  if (pos.value === 1) {
+    stepFromWrap(count.value + 1, -1);
+    return;
+  }
   goTo(pos.value - 1);
   restartAutoplay();
 }
@@ -506,7 +552,9 @@ function restartAutoplay() {
   if (autoplayTimer) clearInterval(autoplayTimer);
   autoplayTimer = null;
   if (!props.autoplay || isSingle.value || !galleryAutoplay.value) return;
-  autoplayTimer = setInterval(() => goTo(pos.value + 1), galleryAutoplay.value);
+  // Through `next()` so the auto-advance wraps the same way a click does; stepping
+  // the position directly would be refused on the wrap clone.
+  autoplayTimer = setInterval(() => next(), galleryAutoplay.value);
 }
 
 function onResize() {
@@ -525,14 +573,39 @@ watch(galleryAutoplay, restartAutoplay);
 // Two-way link with a controlling parent (`v-model:active`): the record drawer
 // keeps its lightbox index here, so paging in the lightbox moves the carousel,
 // and clicking a neighbour slide moves the lightbox with it.
-watch(activeIndex, (value) => emit("update:active", value));
+//
+// A parent-led step (see `activeStepId`) leaves the parent's index on the leaving
+// picture until the lightbox finishes moving. Suppress exactly that one index
+// report by its target value, not by a timing flag: a wrap step now commits the
+// new position in a later tick, so releasing a flag on `nextTick` would let the
+// report through too early and swap the picture under the finger.
+let parentTargetIndex = -1;
+
+watch(activeIndex, (value) => {
+  if (parentTargetIndex === value) {
+    parentTargetIndex = -1;
+    return;
+  }
+  emit("update:active", value);
+});
+
+// The drawer starts its swipe slide with this counter, so the carousel behind the
+// lightbox begins moving at the same moment instead of waiting for the index to be
+// committed once the strip has arrived.
+watch(() => props.activeStepId, () => {
+  if (props.activeStep !== 1 && props.activeStep !== -1) return;
+  if (count.value < 2) return;
+  parentTargetIndex = (activeIndex.value + props.activeStep + count.value) % count.value;
+  if (props.activeStep === 1) next();
+  else prev();
+});
 
 watch(() => props.active, (value) => {
   if (!Number.isInteger(value) || value < 0 || value === activeIndex.value) return;
   if (count.value < 2) return;
-  // A parent-driven jump lands instantly: the lightbox swaps its picture
-  // without a transition, and a track sliding behind it would only read as
-  // noise. The carousel's own arrows and dots still animate.
+  // A parent-driven jump with no step behind it — the desktop arrows and keys —
+  // lands instantly: the lightbox swaps its picture without a transition, and a
+  // track gliding behind it would only read as noise.
   snapTo(value + 2);
   restartAutoplay();
 });

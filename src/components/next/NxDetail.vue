@@ -59,6 +59,12 @@ const isMwFamily = (record) => !!record && (record.kind === "mw" || record.kind 
 // index the carousel above binds, so paging in one pages the other.
 const lightbox = ref(false);
 const galleryIndex = ref(0);
+// Direction the last page change took, handed to the carousel so it can follow the
+// lightbox: a swipe slides it, the arrows and keys leave it instant.
+const galleryStep = ref(0);
+// Bumped together with `galleryStep` when a swipe slide starts, so the carousel
+// moves at that moment instead of after the lightbox commits the new index.
+const galleryStepId = ref(0);
 const zoomed = ref(false);
 const zoomedWidth = ref(0);
 // Width the picture had before zooming in — the shrink animation ends there.
@@ -584,6 +590,9 @@ function navigateLightbox(step, { slide = false } = {}) {
   // The strip transition is designed for a fitted picture. A zoomed or currently
   // shrinking image keeps the established instant-change behavior.
   if (!slide || zoomed.value || zoomLock) {
+    // Instant change: the index alone moves the carousel, and it must not inherit
+    // the direction of an earlier swipe.
+    galleryStep.value = 0;
     resetSwipeStrip();
     pageLightbox(step);
     return;
@@ -690,12 +699,25 @@ function turnPage(step) {
     // A press or a touch may have taken the strip over — or started another turn —
     // between the frame that mounts the arriving picture and this callback.
     if (id !== swipeTurnId || !swipeTurning || !lightbox.value) return;
+    // Start the drawer's carousel at this very moment: waiting for `finishPageTurn`
+    // made the picture behind the lightbox change a beat after the strip arrived,
+    // which read as a delayed, disconnected background.
+    advanceGallery(step);
     swipeSliding.value = true;
     swipeOffset.value = step > 0 ? -window.innerWidth : window.innerWidth;
     swipeTurnTimer = setTimeout(() => finishPageTurn(step), SWIPE_SLIDE_MS);
   };
   if (ready) run();
   else nextTick(() => requestAnimationFrame(run));
+}
+
+// Advance the carousel behind the lightbox by one step, in step with the strip.
+// The counter is what the gallery reacts to: the lightbox index still points at the
+// old picture until the slide finishes, so the index alone cannot carry this.
+function advanceGallery(step) {
+  if (!step || gallery.value.length < 2) return;
+  galleryStep.value = step;
+  galleryStepId.value += 1;
 }
 
 function finishPageTurn(step) {
@@ -2443,6 +2465,8 @@ onBeforeUnmount(() => {
               :images="gallery"
               :alt="record.name"
               :locale="locale"
+              :active-step="galleryStep"
+              :active-step-id="galleryStepId"
               aspect-ratio="16 / 9"
               :autoplay="lightbox ? 0 : 3000"
               :keyboard="!lightbox"
