@@ -392,6 +392,10 @@ function onMainPointerDown(event) {
 function onRailPointerMove(event) {
   const drag = railDrag;
   if (!drag || event.pointerId !== drag.id) return;
+  // Keep the active touch stream owned by the shell once a horizontal gesture
+  // has committed; otherwise a browser can cancel pointer delivery mid-drag
+  // when the finger crosses the native horizontal-pan threshold.
+  if (drag.active && event.cancelable) event.preventDefault();
   if (!isNarrow.value) {
     resetRailDrag();
     return;

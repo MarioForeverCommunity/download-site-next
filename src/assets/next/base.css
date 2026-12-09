@@ -4126,8 +4126,8 @@ html .nx-doc .carousel .carousel__next {
     /* Clear the home indicator / bottom browser bar so the rail footer is not
        the part that ends up underneath it. */
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    /* Leaving horizontal touch gestures to the shell lets a left swipe drag the
-       drawer with the finger; vertical panning still scrolls the rail. */
+    /* The shell owns the horizontal swipe; native vertical panning remains
+       available for the rail's scrollable content. */
     touch-action: pan-y;
     /* A long press must not select the label or raise the browser's callout: that
        answer takes the pointer away mid-swipe, which left the drawer stuck and let
