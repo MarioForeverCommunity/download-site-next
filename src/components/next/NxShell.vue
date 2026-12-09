@@ -295,6 +295,8 @@ watch(railOpen, (open) => {
 // release either snaps back or completes the slide. Vertical intent is left to
 // the browser so the page and rail can still scroll.
 const RAIL_OPEN_EDGE_GUARD = 32;
+const RAIL_AXIS_LOCK_DISTANCE = 10;
+const RAIL_AXIS_LOCK_MARGIN = 4;
 // Links and buttons can be swipe origins too; the capture-phase handler below
 // swallows their click only after a horizontal drag has actually begun.
 const RAIL_OPEN_IGNORE_SELECTOR = "input:not([type='search']), textarea, select, [contenteditable='true'], .nx-gallery, .nx-entry-media";
@@ -320,7 +322,25 @@ const railDragStyle = computed(() => {
   };
 });
 
+function railHorizontalIntent(dx, dy) {
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  return Math.max(absX, absY) >= RAIL_AXIS_LOCK_DISTANCE
+    && absX > absY + RAIL_AXIS_LOCK_MARGIN;
+}
+
+function preventRailTouchScroll(event) {
+  const drag = railDrag;
+  if (!drag || !event.cancelable) return;
+  const touch = event.touches && event.touches[0];
+  if (!touch) return;
+  const dx = touch.clientX - drag.startX;
+  const dy = touch.clientY - drag.startY;
+  if (drag.active || railHorizontalIntent(dx, dy)) event.preventDefault();
+}
+
 function resetRailDrag() {
+  document.removeEventListener("touchmove", preventRailTouchScroll);
   railDrag = null;
   railDragging.value = false;
   railDragX.value = 0;
@@ -356,6 +376,9 @@ function onRailPointerDown(event) {
     width: railRef.value ? railRef.value.getBoundingClientRect().width : 0,
     active: false
   };
+  // Installed at touch-down, so the first horizontal touchmove can already be
+  // prevented before the browser starts a vertical pan.
+  document.addEventListener("touchmove", preventRailTouchScroll, { passive: false });
 }
 
 function onMainPointerDown(event) {
@@ -389,6 +412,7 @@ function onMainPointerDown(event) {
     width,
     active: false
   };
+  document.addEventListener("touchmove", preventRailTouchScroll, { passive: false });
 }
 
 function onRailPointerMove(event) {
@@ -406,12 +430,17 @@ function onRailPointerMove(event) {
   const dy = event.clientY - drag.startY;
   const opening = drag.direction === "open";
   if (!drag.active) {
-    // Vertical intent: hand the gesture back to the browser (page or rail scroll).
-    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < RAIL_AXIS_LOCK_DISTANCE) return;
+    // Lock the axis once: vertical or near-diagonal motion belongs to the
+    // browser's scroll, and must never turn into a drawer swipe mid-gesture.
+    if (!railHorizontalIntent(dx, dy)) {
       resetRailDrag();
       return;
     }
-    if (opening ? (dx < 10 || dx <= Math.abs(dy)) : dx > -6) return;
+    if (opening ? dx <= 0 : dx >= 0) {
+      resetRailDrag();
+      return;
+    }
     drag.active = true;
     railWidth.value = drag.width;
     if (opening) {
@@ -762,6 +791,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", updateViewport);
   window.removeEventListener("scroll", updateBackToTop);
   if (topbarObserver) topbarObserver.disconnect();
+  resetRailDrag();
   if (railModeChangeFrame !== null) cancelAnimationFrame(railModeChangeFrame);
 });
 

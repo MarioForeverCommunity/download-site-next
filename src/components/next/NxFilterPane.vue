@@ -62,12 +62,32 @@ const filterDragging = ref(false);
 let filterDrag = null;
 let clickBlockedUntil = 0;
 let clickBlockTimer = null;
+const FILTER_AXIS_LOCK_DISTANCE = 10;
+const FILTER_AXIS_LOCK_MARGIN = 4;
 
 const filterDragStyle = computed(() => (filterDragging.value
   ? { transform: `translateX(${filterDragX.value}px)` }
   : undefined));
 
+function filterHorizontalIntent(dx, dy) {
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  return Math.max(absX, absY) >= FILTER_AXIS_LOCK_DISTANCE
+    && absX > absY + FILTER_AXIS_LOCK_MARGIN;
+}
+
+function preventFilterTouchScroll(event) {
+  const drag = filterDrag;
+  if (!drag || !event.cancelable) return;
+  const touch = event.touches && event.touches[0];
+  if (!touch) return;
+  const dx = touch.clientX - drag.startX;
+  const dy = touch.clientY - drag.startY;
+  if (drag.active || filterHorizontalIntent(dx, dy)) event.preventDefault();
+}
+
 function resetFilterDrag() {
+  document.removeEventListener("touchmove", preventFilterTouchScroll);
   filterDrag = null;
   filterDragX.value = 0;
   filterDragging.value = false;
@@ -90,6 +110,9 @@ function startFilterDrag(event, captureElement, fromOutside = false) {
     active: false,
     captured: false
   };
+  // Installed at touch-down, so the first horizontal touchmove can already be
+  // prevented before the browser starts a vertical pan.
+  document.addEventListener("touchmove", preventFilterTouchScroll, { passive: false });
 }
 
 function onPointerDown(event) {
@@ -106,11 +129,17 @@ function onPointerMove(event) {
   const dx = event.clientX - drag.startX;
   const dy = event.clientY - drag.startY;
   if (!drag.active) {
-    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < FILTER_AXIS_LOCK_DISTANCE) return;
+    // Lock the axis once: vertical or near-diagonal motion belongs to the
+    // pane's scroll, and must never turn into a close swipe mid-gesture.
+    if (!filterHorizontalIntent(dx, dy)) {
       resetFilterDrag();
       return;
     }
-    if (dx < 8 || dx <= Math.abs(dy)) return;
+    if (dx <= 0) {
+      resetFilterDrag();
+      return;
+    }
     drag.active = true;
     filterDragging.value = true;
   }
@@ -184,6 +213,7 @@ onBeforeUnmount(() => {
   document.removeEventListener("pointermove", onPointerMove);
   document.removeEventListener("pointerup", onPointerUp);
   document.removeEventListener("pointercancel", onPointerCancel);
+  resetFilterDrag();
   if (clickBlockTimer) clearTimeout(clickBlockTimer);
 });
 
