@@ -223,16 +223,17 @@ const docOpen = ref(false);
 const rootRef = ref(null);
 const railLinksTrigger = ref(null);
 const railLinksMenuStyle = ref({});
-// Narrow screens collapse the rail into a toggleable panel.
+// Real phones expand the rail into a full-window panel; other narrow devices
+// keep the original drawer.
 const railOpen = ref(false);
 const railModeChanging = ref(false);
 let railModeChangeFrame = null;
 
 // ── desktop rail collapse ────────────────────────────────────
 // On desktop the rail can switch to a compact icon-only navigation strip. The
-// brand mark and icon-bearing destinations stay available; mobile ignores this
-// presentation choice and continues to use the full-width drawer. The choice is
-// remembered so it survives page switches and reloads.
+// brand mark and icon-bearing destinations stay available; phone and compact
+// drawers ignore this presentation choice. The choice is remembered so it
+// survives page switches and reloads.
 const RAIL_COLLAPSED_KEY = "railCollapsed";
 
 function readRailCollapsed() {
@@ -268,7 +269,8 @@ function syncTopbarHeight() {
   rootRef.value.style.setProperty("--nx-topbar-h", `${height}px`);
 }
 
-// The rail becomes an off-canvas drawer on phones. While it is open the page
+// The rail becomes a full-window panel on phones or a drawer on other narrow
+// screens. While it is open the page
 // behind must not scroll, exactly like the other overlays.
 // The Android back button closes the rail drawer instead of leaving the page.
 let releaseBack = null;
@@ -340,7 +342,7 @@ function canStartRailOpen(event) {
 }
 
 function onRailPointerDown(event) {
-  if (!isNarrow.value || !railOpen.value) return;
+  if (!isDrawer.value || !railOpen.value) return;
   if (!event.isPrimary) return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   railDrag = {
@@ -362,8 +364,8 @@ function onMainPointerDown(event) {
   // context menu or a selection handle, and no pointerup follows — which froze
   // the swipe-to-open gesture until the page was reloaded.
   if (railDrag) resetRailDrag();
-  if (!isNarrow.value || railOpen.value) return;
-  // The filter drawer owns the interaction while it is open; its scrim and pane
+  if (!isDrawer.value || railOpen.value) return;
+  // The filter overlay owns the interaction while it is open; its scrim and pane
   // live inside the main area, so a right swipe there must not open the rail.
   if (document.querySelector(".nx-filter-scrim")) return;
   // Keep a focused search field in text-entry mode: horizontal gestures there
@@ -396,7 +398,7 @@ function onRailPointerMove(event) {
   // has committed; otherwise a browser can cancel pointer delivery mid-drag
   // when the finger crosses the native horizontal-pan threshold.
   if (drag.active && event.cancelable) event.preventDefault();
-  if (!isNarrow.value) {
+  if (!isDrawer.value) {
     resetRailDrag();
     return;
   }
@@ -616,20 +618,36 @@ const languageLabel = computed(() => localeInfo(displayLocale.value).name);
 // name (`option_zh_hant` / `option_alt` / …), the same compact label the
 // navigation already shows. Simplified titles are already short, and desktop
 // always gets the full title.
-const isNarrow = ref(false);
-// Narrow desktop (861–1024px): the rail and filter pane are both visible but the
-// topbar has little room, so long titles crowd the action buttons. Only mw-levels
-// opts into a compact title here (its full titles are unusually long).
+const isPhone = ref(false);
+const isCompactDrawer = ref(false);
+const isDrawer = computed(() => isPhone.value || isCompactDrawer.value);
+// 861–1024px keeps the original narrow-desktop title compromise: the rail and
+// filter pane are both visible there, so mw-levels still drops to its short label.
 const isCompactDesktop = ref(false);
 const isIconRail = computed(() => railCollapsed.value
-  && !isNarrow.value
+  && !isDrawer.value
   && typeof window !== "undefined"
   && window.innerWidth > 860);
 
-function updateNarrow() {
-  const narrow = window.innerWidth <= 860;
-  isCompactDesktop.value = !narrow && window.innerWidth <= 1024;
-  if (isNarrow.value !== narrow) {
+// A narrow window is not necessarily a phone: tablets and resized desktop
+// windows also fall below 860px. Only real phones get the full-window panel.
+function isPhoneDevice() {
+  if (typeof navigator === "undefined") return true;
+  const data = navigator.userAgentData;
+  if (data && typeof data.mobile === "boolean") return data.mobile;
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPod|Windows Phone/i.test(ua)) return true;
+  if (/Android/i.test(ua)) return /Mobile/i.test(ua);
+  return false;
+}
+
+function updateViewport() {
+  const width = window.innerWidth;
+  const narrow = width <= 860;
+  const phone = narrow && isPhoneDevice();
+  const compactDrawer = narrow && !phone;
+  isCompactDesktop.value = !narrow && width <= 1024;
+  if (isDrawer.value !== narrow) {
     // Suppress the rail's own width transition for one painted frame. The root
     // grid animates directly to the new track size instead of interpolating the
     // rail from 244px to 208px after the layout switch.
@@ -642,11 +660,18 @@ function updateNarrow() {
       });
     });
   }
-  // When the phone drawer crosses into the desktop layout, close it so its
-  // scroll lock and Android back guard cannot outlive the overlay.
+  // Leaving either drawer layout closes it so its scroll lock and Android back
+  // guard cannot outlive the overlay.
   if (!narrow && railOpen.value) railOpen.value = false;
   if (narrow && openMenu.value === "rail-links") closeMenus();
-  isNarrow.value = narrow;
+  isPhone.value = phone;
+  isCompactDrawer.value = compactDrawer;
+}
+
+// Only the full-screen phone panel uses each page's complete title. The
+// 244px compact drawer and every desktop rail keep the compact option wording.
+function navItemLabel(item) {
+  return isPhone.value ? (label(item, "title") || optionLabel(item)) : optionLabel(item);
 }
 
 const pageTitle = computed(() => {
@@ -655,10 +680,10 @@ const pageTitle = computed(() => {
   // use the sidebar's compact label. This has to win over a `title` prop too —
   // some pages pass their full title explicitly, and that is what wrapped the
   // topbar and pushed the action buttons off the right edge.
-  if (isNarrow.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
+  if (isPhone.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
     return optionLabel(entry);
   }
-  // mw-levels has unusually long full titles; on a narrow desktop the topbar is
+  // mw-levels has unusually long full titles; at 1024px the topbar is
   // too cramped, so it uses the compact sidebar label too — non-Simplified only.
   if (isCompactDesktop.value && props.pageId === "mw-levels"
       && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
@@ -667,7 +692,7 @@ const pageTitle = computed(() => {
   // The Softendo catalog is the one page whose Chinese title is long enough to
   // crowd the phone topbar (the others are already short), so it uses the
   // sidebar name there too.
-  if (isNarrow.value && entry && (entry.id === "softendo" || entry.id === "mwr-levels")) {
+  if (isPhone.value && entry && (entry.id === "softendo" || entry.id === "mwr-levels")) {
     return optionLabel(entry);
   }
   if (props.title) return props.title;
@@ -712,8 +737,8 @@ onMounted(() => {
   document.addEventListener("contextmenu", onRailGestureInterrupted);
   document.addEventListener("visibilitychange", onVisibilityChange);
   window.addEventListener("blur", onRailGestureInterrupted);
-  updateNarrow();
-  window.addEventListener("resize", updateNarrow);
+  updateViewport();
+  window.addEventListener("resize", updateViewport);
   window.addEventListener("scroll", updateBackToTop, { passive: true });
   updateBackToTop();
   // The topbar's height changes with the page (searches appear on catalogs) and
@@ -734,7 +759,7 @@ onBeforeUnmount(() => {
   document.removeEventListener("contextmenu", onRailGestureInterrupted);
   document.removeEventListener("visibilitychange", onVisibilityChange);
   window.removeEventListener("blur", onRailGestureInterrupted);
-  window.removeEventListener("resize", updateNarrow);
+  window.removeEventListener("resize", updateViewport);
   window.removeEventListener("scroll", updateBackToTop);
   if (topbarObserver) topbarObserver.disconnect();
   if (railModeChangeFrame !== null) cancelAnimationFrame(railModeChangeFrame);
@@ -749,13 +774,13 @@ watch(showChangelog, (open) => {
   <div
     ref="rootRef"
     class="nx-root"
-    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging, 'rail-dragging': railDragging }"
+    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging, 'rail-dragging': railDragging, 'compact-drawer': isCompactDrawer }"
     :style="railDragStyle"
   >
-    <!-- Scrim for the phone-only rail drawer: covers the page, dims it and
-         takes the clicks that would otherwise reach the content behind. A tap
-         dismisses the drawer (the document click handler owns that), and a drag
-         from here pulls the panel with it just like a drag on the rail. -->
+    <!-- Scrim for the narrow-screen rail drawer: dims the page behind it and
+         shows through the strip uncovered by a drag. A drag from here pulls the
+         rail with it; only the full-window phone panel needs its own close
+         button because it covers the whole window. -->
     <Transition name="nx-fade">
       <button
         v-if="railOpen"
@@ -766,8 +791,9 @@ watch(showChangelog, (open) => {
       />
     </Transition>
 
-    <!-- left navigation rail; on narrow screens it opens from the topbar button
-         or a right swipe on the page, and can be flicked left to dismiss it -->
+    <!-- left navigation rail; phones fill the window from the topbar button or
+         a right swipe and close with their own button or a left swipe, while
+         other narrow screens get the original 244px drawer -->
     <aside
       ref="railRef"
       class="nx-rail"
@@ -777,16 +803,30 @@ watch(showChangelog, (open) => {
       <!-- The compact desktop rail keeps icon-bearing destinations available
            while their text labels are tucked away. -->
       <div class="nx-rail-inner">
-        <a
-          class="nx-rail-brand"
-          href="./"
-        >
-          <img
-            :src="brandLogoSrc"
-            alt="Mario Forever"
-          />
-          <span class="nx-rail-brand-text">{{ t("app.brandText") }}</span>
-        </a>
+        <div class="nx-rail-heading">
+          <a
+            class="nx-rail-brand"
+            href="./"
+          >
+            <img
+              :src="brandLogoSrc"
+              alt="Mario Forever"
+            />
+            <span class="nx-rail-brand-text">{{ t("app.brandText") }}</span>
+          </a>
+          <button
+            type="button"
+            class="nx-icon-btn nx-close nx-rail-close"
+            :aria-label="t('common.close')"
+            :title="t('common.close')"
+            @click.stop="railOpen = false"
+          >
+            <NxIcon
+              name="close"
+              :size="15"
+            />
+          </button>
+        </div>
 
         <nav class="nx-rail-group">
           <div class="nx-rail-title">{{ t("shell.catalogs") }}</div>
@@ -797,11 +837,11 @@ watch(showChangelog, (open) => {
             :class="{ on: item.id === pageId }"
             :href="item.link"
             :aria-current="item.id === pageId ? 'page' : undefined"
-            :aria-label="optionLabel(item)"
+            :aria-label="navItemLabel(item)"
             :title="isIconRail ? optionLabel(item) : undefined"
           >
             <span class="nx-rail-icon"><NxIcon :name="NAV_ICONS[item.id] || 'list'" :size="isIconRail ? 18 : 14" /></span>
-            <span>{{ optionLabel(item) }}</span>
+            <span>{{ navItemLabel(item) }}</span>
           </a>
           <button
             v-if="isIconRail && externalLinks.length"

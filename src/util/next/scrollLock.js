@@ -1,5 +1,5 @@
 // Page-scroll locking shared by every overlay (details, changelog, settings,
-// catalog write-up, the phone filter drawer and the phone rail drawer).
+// catalog write-up, the filter panel and the navigation drawer).
 //
 // While an overlay is open the page behind must not scroll — from the wheel,
 // touch, keyboard, or by scroll chaining when the overlay's own content reaches
@@ -15,7 +15,7 @@
 //
 // The browser's own pull-to-refresh is the one gesture that is let through, but
 // it only exists while the *document* scroller sits at its top. See
-// resetHiddenScroll() for how a full-window overlay makes that true again.
+// resetHiddenScroll() for how a full-window drawer makes that true again.
 let lockCount = 0;
 let savedScrollY = 0;
 let savedPaddingRight = "";
@@ -55,23 +55,27 @@ function blockWheel(event) {
 // browser turns into a pull-to-refresh, and the page cannot move for it.
 //
 // Every overlay counts — the detail and documentation drawers, the changelog and
-// settings panels, and the phone's navigation rail — because the page behind is
-// dimmed while any of them is open. A partial-width rail keeps the page visible,
-// so it cannot be sent to the top behind the panel; there the gesture simply only
-// works when the page is already at its top (the `scrollY` check below).
+// settings panels, the phone's navigation rail and its full-window filter pane.
+// Only full-window drawers may send the page back to its top behind them. The
+// rail and filter pane deliberately leave the hidden page where it is, so closing
+// them never reveals a jump; a pull on them therefore refreshes only when the
+// page was already at its top (the `scrollY` check below).
 function isRefreshPull(target) {
   if (lastTouchDelta > 0) return false;
   if ((window.scrollY || window.pageYOffset || 0) > 0) return false;
   return !canScrollFurther(scrollerFor(target), lastTouchDelta);
 }
 
-// Does an open overlay hide the page completely? Phones give the drawer the whole
-// window (`--nx-drawer-w: min(600px, 100vw)`); a wide window shows a 600px side
-// panel with the page still visible beside it.
+// Does an open drawer hide the page completely? Phones give some drawers the
+// whole window (`--nx-drawer-w: min(600px, 100vw)`); a wide window keeps a side
+// panel with the page still visible beside it. The navigation rail and filter
+// pane are intentionally excluded: their hidden page must stay put so closing
+// them cannot expose a scroll jump.
 function overlayCoversWindow() {
-  const drawers = document.querySelectorAll(".nx-drawer");
-  for (const drawer of drawers) {
-    const rect = drawer.getBoundingClientRect();
+  const overlays = document.querySelectorAll(".nx-drawer");
+  for (const overlay of overlays) {
+    const rect = overlay.getBoundingClientRect();
+    if (Math.abs(rect.left) > 1 || rect.top > 1) continue;
     if (rect.width >= window.innerWidth - 1 && rect.height >= window.innerHeight - 1) return true;
   }
   return false;

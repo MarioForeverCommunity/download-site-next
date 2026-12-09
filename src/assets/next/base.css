@@ -183,7 +183,9 @@ html.nx-locked::-webkit-scrollbar {
    to the listener anyway, and stopping the chain here also swallows the
    document's pull-to-refresh: let a pull at the very top reach the browser. */
 html.nx-locked .nx-drawer,
-html.nx-locked .nx-drawer-body {
+html.nx-locked .nx-drawer-body,
+html.nx-locked .nx-pane,
+html.nx-locked .nx-rail {
   overscroll-behavior-y: auto;
 }
 
@@ -313,6 +315,16 @@ body.nx-body select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+/* Desktop keeps the brand in the rail's single column; the full-window phone
+   close button is hidden here and the wrapper does not affect layout. */
+.nx-rail-heading {
+  display: contents;
+}
+
+.nx-icon-btn.nx-rail-close {
+  display: none;
 }
 
 .nx-rail-brand {
@@ -564,8 +576,8 @@ body.nx-body select:focus-visible {
   }
 }
 
-/* The filter toggle only exists on phones, where the pane is a drawer. The
-   double class beats `.nx-icon-btn`'s own `display: inline-flex`. */
+/* The filter toggle only exists on narrow screens, where the pane is an overlay.
+   The double class beats `.nx-icon-btn`'s own `display: inline-flex`. */
 .nx-icon-btn.nx-filter-toggle {
   display: none;
 }
@@ -642,7 +654,7 @@ body.nx-body select:focus-visible {
 
 /* Desktop rail collapse. The button lives in the topbar, and the rail folds to
    an icon-only navigation strip rather than disappearing or overlaying records.
-   The phone drawer remains a separate, full-width interaction. */
+   Phone and compact drawers remain separate, overlaid interactions. */
 .nx-icon-btn.nx-rail-collapse {
   display: none;
 }
@@ -1066,6 +1078,24 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   position: sticky;
   top: 90px;
   overscroll-behavior: contain;
+}
+
+/* Full-window phone close affordance; the right-hand drawer keeps the scrim tap
+   and swipe, so this heading only appears when the pane fills the whole window. */
+.nx-pane-heading {
+  display: none;
+}
+
+.nx-pane-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nx-ink);
+  text-align: left;
+}
+
+.nx-icon-btn.nx-pane-close {
+  display: none;
 }
 
 .nx-pane-section {
@@ -2432,6 +2462,9 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 }
 
 .nx-close:hover {
+  /* Keep the panel-style white fill even though the shared icon-button hover
+     would otherwise wash it with the grey fill. */
+  background: var(--nx-canvas);
   border-color: var(--nx-line-2);
   color: var(--nx-ink);
 }
@@ -4106,23 +4139,31 @@ html .nx-doc .carousel .carousel__next {
     touch-action: pan-y pinch-zoom;
   }
 
-  /* The rail collapses into an off-canvas panel opened from the topbar menu
-     button — a horizontally scrolling strip hid the page list on phones. */
+  /* On phones the rail fills the whole window instead of leaving a narrow
+     strip of catalog behind it. It still slides in from the left and keeps the
+     same swipe threshold, which now measures the full panel width. */
   .nx-rail {
     position: fixed;
     top: 0;
     left: 0;
+    right: 0;
     bottom: 0;
-    width: 244px;
+    width: auto;
     height: 100vh;
     height: 100dvh;
     z-index: 90;
     transform: translateX(-100%);
-    /* Dismissing is the quick, decisive move: a tap on the scrim has to feel
+    /* Dismissing is the quick, decisive move: the close button has to feel
        immediate. Button opens and swipe settles use the softer curve. */
     transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
     box-shadow: var(--nx-shadow-3);
+    /* The sticky header must reach the very top of the scrollport; keeping the
+       desktop's 12px top padding here left an uncovered strip that scrolled
+       content showed through. The header supplies its own top spacing. */
+    padding-top: 0;
+    padding-left: 16px;
+    padding-right: 16px;
     /* Clear the home indicator / bottom browser bar so the rail footer is not
        the part that ends up underneath it. */
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -4135,6 +4176,49 @@ html .nx-doc .carousel .carousel__next {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+
+  /* The close button stays reachable after the long list has been scrolled.
+     The header is pinned at the top of the rail's own scroller and only exists
+     on phones; desktop keeps the original brand row. */
+  .nx-rail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -16px;
+    padding: 12px 16px 8px;
+    background: var(--nx-rail);
+  }
+
+  .nx-icon-btn.nx-rail-close {
+    display: inline-flex;
+    /* The brand row has 4px above and 8px below its logo, so centring the
+       button in the flex line leaves it 2px low. Shift the margin box back by
+       half the difference to line it up with the logo and wording. */
+    margin-bottom: 4px;
+  }
+
+  /* A tablet or a narrow desktop window below 860px is not a phone: keep the
+     original 244px drawer instead of the full-window panel. CSS cannot tell the
+     device type apart, so NxShell marks the root with this class. */
+  .nx-root.compact-drawer .nx-rail {
+    right: auto;
+    width: 244px;
+    padding-top: 12px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .nx-root.compact-drawer .nx-rail-heading {
+    display: contents;
+  }
+
+  .nx-root.compact-drawer .nx-icon-btn.nx-rail-close {
+    display: none;
   }
 
   .nx-rail-scrim {
@@ -4264,9 +4348,9 @@ html .nx-doc .carousel .carousel__next {
     flex-direction: column;
   }
 
-  /* Filters become a right-hand drawer on a phone: the pane no longer pushes
-     the catalog down, and it stops short of full width so the results stay
-     partly visible behind it. */
+  /* Filters become an overlay on narrow screens: the pane no longer pushes the
+     catalog down. Non-phone narrow devices keep this right-hand drawer; phones
+     override it to the full-window panel below. */
   .nx-pane {
     position: fixed;
     top: 0;
@@ -4311,6 +4395,41 @@ html .nx-doc .carousel .carousel__next {
   }
 
   .nx-icon-btn.nx-filter-toggle {
+    display: inline-flex;
+  }
+
+  /* On real phones the filter pane covers the whole window, like the detail
+     drawer and the navigation panel. Other narrow screens keep the smaller
+     right-hand drawer so the results remain visible beside it. */
+  .nx-root:not(.compact-drawer) .nx-pane {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    border-left: 0;
+    padding: 0 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nx-root:not(.compact-drawer) .nx-pane-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -16px;
+    padding: 12px 16px 8px;
+    background: var(--nx-pane);
+    text-align: left;
+  }
+
+  .nx-root:not(.compact-drawer) .nx-pane-title {
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .nx-root:not(.compact-drawer) .nx-icon-btn.nx-pane-close {
     display: inline-flex;
   }
 

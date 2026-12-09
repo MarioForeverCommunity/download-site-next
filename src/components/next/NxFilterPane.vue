@@ -26,9 +26,10 @@ const props = defineProps({
     type: String,
     required: true
   },
-  // Phone-only: the pane is a right-hand drawer and this says whether it is
-  // slid in. Applied on the pane's own root because a class passed from the
-  // parent is merged onto that element, which already carries `nx-pane`.
+  // Narrow-screen open state: a full-window panel on real phones, a right-hand
+  // drawer on other devices. Applied on the pane's own root because a class
+  // passed from the parent is merged onto that element, which already carries
+  // `nx-pane`.
   open: {
     type: Boolean,
     default: false
@@ -201,6 +202,7 @@ const text = computed(() => ({
   tagHint: t("filter.tagHint"),
   anyYear: t("filter.anyYear"),
   title: t("filter.title"),
+  close: t("common.close"),
   image: t("filter.image"),
 }));
 
@@ -334,6 +336,24 @@ function selectSingle(facet, value) {
     :aria-label="text.title"
     @pointerdown="onPointerDown"
   >
+    <!-- Phones fill the whole window with this pane; the scrim and its tap
+         target are then hidden, so the header carries the visible close. -->
+    <div class="nx-pane-heading">
+      <h3 class="nx-pane-title">{{ text.title }}</h3>
+      <button
+        type="button"
+        class="nx-icon-btn nx-close nx-pane-close"
+        :aria-label="text.close"
+        :title="text.close"
+        @click.stop="emit('close')"
+      >
+        <NxIcon
+          name="close"
+          :size="15"
+        />
+      </button>
+    </div>
+
     <!-- page-specific extras (e.g. "list every version separately") lead the
          pane: they change what a row *is*, so they read before the facets that
          only decide which rows match. -->

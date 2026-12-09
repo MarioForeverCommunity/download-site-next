@@ -326,9 +326,10 @@ const searchPills = computed(() => {
 
 const allPills = computed(() => [...searchPills.value, ...props.catalog.activeFacets.value]);
 
-// On a phone the filter pane becomes a right-hand drawer instead of a block
-// above the results: a full-width column of facets pushed the catalog itself
-// below the fold. The toggle lives in the results bar and is phone-only.
+// On narrow screens the filter pane becomes an overlay instead of a block above
+// the results: a full-width column of facets pushed the catalog below the fold.
+// Real phones get the full-window panel, other narrow devices the right-hand
+// drawer; the toggle lives in the results bar.
 const filtersOpen = ref(false);
 const filterPaneRef = ref(null);
 
@@ -348,10 +349,10 @@ function onFilterKeydown(event) {
   if (event.key === "Escape" && filtersOpen.value) filtersOpen.value = false;
 }
 
-// While the filter drawer is open the page behind it must not scroll or take
+// While the filter overlay is open the page behind it must not scroll or take
 // pointer input: the scrim already covers the content, and this stops the wheel
 // from scrolling the catalog underneath.
-// The Android back button closes the filter drawer instead of leaving the page.
+// The Android back button closes the filter overlay instead of leaving the page.
 let releaseBack = null;
 
 watch(filtersOpen, (open) => {
@@ -504,8 +505,8 @@ defineExpose({ randomRecord, open });
 
         <!-- random sits immediately left of the view switch, per review -->
         <div class="nx-results-actions">
-          <!-- Phones only: opens the filter drawer. On desktop the pane is always
-               visible beside the results, so the button is hidden. -->
+          <!-- Narrow screens only: opens the filter overlay. On desktop the pane
+               is always visible beside the results, so the button is hidden. -->
           <button
             type="button"
             class="nx-icon-btn nx-filter-toggle"
@@ -551,7 +552,7 @@ defineExpose({ randomRecord, open });
     </div>
 
     <div class="nx-content-main">
-      <!-- Scrim behind the phone-only filter drawer -->
+      <!-- Scrim behind the narrow-screen filter overlay -->
       <button
         v-if="filtersOpen"
         type="button"
