@@ -114,8 +114,17 @@
   wiki_zh_url:
   wiki_en_url:
   ver:
+  - v2.1.1:
+      ver_alt:
+      date: 2026-12-08
+      source_url:
+      source_url_alt:
+      download_url: https://mega.nz/file/p0cliaQI#nI-9WiOJuQ0gibasoBlIc91mrG5Ryi3XBRWE-8P1_Gw
+      code:
+      download_url_alt:
+      file_name: MF_J2ME_2_1_1.7z
+      file_url:
   - v2.0 alpha 2 240x320:
-      current: true
       ver_alt:
       date: 2026-11-23
       source_url:
@@ -126,7 +135,6 @@
       file_name: MarioForever-2.0alpha2-240x320.jar
       file_url:
   - v2.0 alpha 2 176x220:
-      current: true
       ver_alt:
       date: 2026-11-23
       source_url:
