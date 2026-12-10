@@ -46,7 +46,7 @@ export const topBar = [
     "name" : "社区",
     "name_alt" : "Forum (CN)",
     "name_zh_new": "Mario Forever 社区",
-    "name_zh_hant_new": "Mario Forever 社群",
+    "name_zh_hant_new": "Mario Forever 社群論壇",
     "name_en_new": "Chinese Mario Forever Forum",
     "show_en" : true
   },
@@ -301,7 +301,7 @@ export const sourceName = [
   {
     "domain" : "marioforever.net",
     "desc_zh" : "Mario Forever 社区",
-    "desc_zh_hant" : "Mario Forever 社群",
+    "desc_zh_hant" : "Mario Forever 社群論壇",
     "desc_zh_abbr" : "MF 社区",
     "desc_en" : "marioforever.net"
   },
