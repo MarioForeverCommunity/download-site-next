@@ -16694,6 +16694,8 @@
       file_url:
 - game: Mario Forever - Mario VS Remilia
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19021,6 +19023,8 @@
   file_url:
 - game: Mario Forever Hardcore Airship
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19107,6 +19111,8 @@
   file_url:
 - game: Mario Forever Hardcore Tank 5
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19160,6 +19166,8 @@
   file_url:
 - game: Mario Forever Castle Of Doom 5
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19385,6 +19393,8 @@
   file_url:
 - game: Mario Forever Hardcore Tank 4
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19503,6 +19513,8 @@
   file_url:
 - game: Mario Forever Castle Of Doom 4
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19539,6 +19551,8 @@
   file_url:
 - game: Mario Forever Hardcore Tank 3
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19662,6 +19676,8 @@
   file_url:
 - game: Mario Forever Castle Of Doom 3
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19742,6 +19758,8 @@
   file_url:
 - game: Mario Forever Hardcore Tank 2
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
@@ -19899,6 +19917,8 @@
   file_url:
 - game: Mario Forever Castle Of Doom 2
   game_alt:
+  tag:
+  - Single Level
   author: Alex Zaki
   author_alt:
   type: international
