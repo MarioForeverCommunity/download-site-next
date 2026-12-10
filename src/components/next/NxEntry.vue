@@ -30,7 +30,9 @@ const props = defineProps({
   defaultVer: {
     type: String,
     default: null
-  }
+  },
+  download: { type: String, default: null },
+  portableBranch: { type: String, default: null }
 });
 
 // Documents are rendered inside the app shell, so the locale the page published

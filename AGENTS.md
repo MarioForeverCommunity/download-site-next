@@ -151,6 +151,7 @@ src/pages/<entry>/main.js
 - 记录模型在 `src/util/next/records.js`：平台、制作软件、`old-versions`、variant 拆分等规则必须与旧版 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 保持一致；三处同步修改。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
+- `<SoftendoEntry>` 的 `ver`、`default-ver`、`download` 和 `portable-branch` 仅配置新版卡片的下载按钮。旧版全屏弹窗和新版详情面板均按原顺序展示全部版本与下载方式，详见 [DESIGN.md](DESIGN.md#softendo-文档卡片)。
 - 文档页里连续的 MF / Assets / Softendo 条目由 `wrapEntryRows`（`vite.config.js` 的 `markdownSetup` 钩子）在 Markdown 编译时包进 `div.entry-row`；两套设计分别用 `src/assets/entry-cards.css` 与 `src/assets/next/base.css` 的 `.entry-row` grid 按可用宽度自动分列（最小列宽旧版 320px / 新版 340px，≥1200px 固定三列，两张一组仍为两列），因此第四张起、任意张数与换行后的行尾间距都一致，不能再用卡片自身的相邻选择器推导宽度。旧版手机上的卡片与 `<MwLevelsEntry>` 的 `card-container` 都贴到屏幕两侧。改排布时包裹逻辑与两处样式要一起看。
 - 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API（请求失败则隐藏该行），不是构建期注入。
 - **MWR 目录（`mwr-levels`）是五个目录页之一，规则与其它目录不同**：

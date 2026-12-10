@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
-import { normalizeSoftendoList, getSoftendoGameName } from "../util/SoftendoUtil.js"
+import { normalizeSoftendoList, getSoftendoGameName, findSoftendoEntry } from "../util/SoftendoUtil.js"
 import { readList } from "../util/ReadList.js"
 import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"
 import SoftendoGameCard from "./SoftendoGameCard.vue"
@@ -22,7 +22,9 @@ const props = defineProps({
   defaultVer: {
     type: String,
     default: null
-  }
+  },
+  download: { type: String, default: null },
+  portableBranch: { type: String, default: null }
 })
 
 const lan = ref(getLanguage())
@@ -104,49 +106,8 @@ const loadGame = async () => {
     }
   }
 
-  const candidates = softendoListCache.filter((entry) => {
-    const gameName = getSoftendoGameName(entry)
-    return gameName === props.name || (entry.alias && entry.alias.includes(props.name))
-  })
-
-  if (candidates.length === 0) {
-    game.value = null
-    notFound.value = true
-    isLoading.value = false
-    return
-  }
-
-  let selected = candidates[0]
-
-  // If a specific version is requested (ver), lock to that version only
-  if (props.ver && selected.ver) {
-    const verRaw = selected.ver.find((v) => Object.keys(v)[0] === props.ver)
-    if (verRaw) {
-      const verKey = Object.keys(verRaw)[0]
-      const verObj = verRaw[verKey]
-      selected = {
-        ...selected,
-        currentVer: verObj,
-        currentVerStr: verKey,
-        ver: [verRaw]
-      }
-    }
-  }
-  // If a default version is requested (defaultVer), set it but keep all versions available
-  else if (props.defaultVer && selected.ver) {
-    const verRaw = selected.ver.find((v) => Object.keys(v)[0] === props.defaultVer)
-    if (verRaw) {
-      const verKey = Object.keys(verRaw)[0]
-      const verObj = verRaw[verKey]
-      selected = {
-        ...selected,
-        currentVer: verObj,
-        currentVerStr: verKey
-      }
-    }
-  }
-
-  game.value = selected
+  game.value = findSoftendoEntry(softendoListCache, props.name)
+  notFound.value = !game.value
   isLoading.value = false
 }
 
@@ -161,7 +122,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("custom-language-changed", handleLanguageChanged)
 })
 
-watch(() => props.name, () => {
+watch(() => [props.name, lan.value], () => {
   game.value = null
   notFound.value = false
   isLoading.value = true

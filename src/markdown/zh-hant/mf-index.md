@@ -83,7 +83,7 @@ New Super Mario Forever（通常稱為 New Super Mario Forever 2012）是由 Sof
 
 此外，還有一個該遊戲的修改版，移除了一些令人感到挫折的遊戲要素，並加入了多項調整。
 
-<SoftendoEntry name="New Super Mario Forever" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
+<SoftendoEntry name="New Super Mario Forever" ver="2013-03-04" download="portable" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
 
 ## 常見問題
 

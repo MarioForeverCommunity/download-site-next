@@ -2,7 +2,7 @@ import { ref, watch } from "vue";
 import { ensureMfList } from "../useMfList.js";
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw } from "../useAssetsList.js";
 import { readList } from "../ReadList.js";
-import { normalizeSoftendoList, getSoftendoGameName } from "../SoftendoUtil.js";
+import { normalizeSoftendoList, findSoftendoEntry, selectSoftendoDownloadVersion } from "../SoftendoUtil.js";
 import { loadImageIndex } from "../ImageUtil.js";
 import { buildAssetRecords, buildMfRecords, buildSoftendoRecords } from "./records.js";
 import { localeNeedsConversion } from "../../i18n/index.js";
@@ -40,7 +40,7 @@ export function useNamedRecord(kind, props, lan) {
   }
 
   watch(lan, load);
-  watch(() => [props.name, props.variant, props.ver, props.defaultVer], load);
+  watch(() => [props.name, props.variant, props.ver, props.defaultVer, props.download, props.portableBranch], load);
 
   load();
 
@@ -146,11 +146,14 @@ async function resolveAsset(props, lan) {
 async function resolveSoftendo(props, lan) {
   const list = await readList("list-softendo.yaml");
   const normalized = normalizeSoftendoList(list, lan);
-  const target = String(props.name || "").trim().toLowerCase();
-  const matches = normalized.filter((entry) => {
-    const names = [getSoftendoGameName(entry), ...(entry.alias || [])];
-    return names.some((name) => String(name || "").trim().toLowerCase() === target);
-  });
-  if (matches.length === 0) return null;
-  return buildSoftendoRecords([matches[0]], lan)[0] || null;
+  const entry = findSoftendoEntry(normalized, props.name);
+  if (!entry) return null;
+  const [record] = buildSoftendoRecords([entry], lan);
+  if (!props.ver && !props.defaultVer && !props.download && !props.portableBranch) return record;
+
+  const version = selectSoftendoDownloadVersion(entry, props);
+  const buttonDownloads = version
+    ? buildSoftendoRecords([{ ...entry, ver: [version] }], lan)[0].downloads
+    : [];
+  return { ...record, buttonDownloads };
 }

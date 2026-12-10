@@ -80,7 +80,7 @@ New Super Mario Forever (często nazywane New Super Mario Forever 2012) to fanow
 
 Dostępna jest również modyfikacja tej gry, która usuwa niektóre frustrujące elementy i wprowadza kilka usprawnień.
 
-<SoftendoEntry name="New Super Mario Forever" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
+<SoftendoEntry name="New Super Mario Forever" ver="2013-03-04" download="portable" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
 
 ## Często zadawane pytania
 

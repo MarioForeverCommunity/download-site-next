@@ -443,7 +443,7 @@ Godot 是一个功能强大、接口完善的游戏开发平台，使用 Godot �
 
 推荐 **2012-12-29 版本**；另有国外网友制作的 Slightly-Fixed 版本，该版本修复了部分 bug。
 
-<SoftendoEntry name="New Super Mario Forever" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
+<SoftendoEntry name="New Super Mario Forever" ver="2012-12-29" download="portable" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
 
 ### Mario Forever Galaxy
 **Mario Forever Galaxy** 是一款以马里奥元素为主的太空射击游戏，在剧情上为 Mario Forever 的续作。
@@ -452,7 +452,7 @@ Godot 是一个功能强大、接口完善的游戏开发平台，使用 Godot �
 
 本作是基于 Buziol Games 于 2005 年制作的射击游戏 Obliterator 的换皮扩充版，另有两个不同素材的换皮扩充版 Arcade Sniper 和 Dragon Ball Arcade。
 
-<SoftendoEntry name="Mario Forever Galaxy" />
+<SoftendoEntry name="Mario Forever Galaxy" ver="2009" download="portable" />
 
 ### Mario Forever Block Party
 **Mario Forever Block Party** 是一个以马里奥元素为主的类似于“推箱子”的益智闯关游戏。
@@ -461,7 +461,7 @@ Godot 是一个功能强大、接口完善的游戏开发平台，使用 Godot �
 
 本作是基于 Buziol Games 制作的游戏 Bod Blob 2 的完整版，另有同源但不同素材的游戏 Zelda Forever。
 
-<SoftendoEntry name="Mario Forever Block Party" /><SoftendoEntry name="Zelda Forever" />
+<SoftendoEntry name="Mario Forever Block Party" ver="May 2009" download="portable" /><SoftendoEntry name="Zelda Forever" ver="2009" download="portable" />
 
 ### Mario Forever Flash
 **Mario Forever Flash** 是一款质量较高的 Flash 马里奥同人游戏。游戏共 4 世界 17 关，规模约为 Mario Forever 的一半。游戏手感有异于 Mario Forever，且后期难度奇高，挑战性很强，通关并非一件易事。此外还有简化版的 Mario Forever Flash Easier。
@@ -474,7 +474,7 @@ Mario Forever Flash 和 Squario 已被复刻进 <a href="#" @click.prevent="curr
 
 <a class="md-button" target="_blank" href="https://file.marioforever.net/Mario%20Forever/Softendo%20%E5%85%B6%E4%BB%96%E6%B8%B8%E6%88%8F%E4%B8%8B%E8%BD%BD/flash/swf/mario-forever-flash">下载更多 Mario Forever Flash 相关游戏</a>
 
-<SoftendoEntry name="Mario Forever Flash" /><SoftendoEntry name="Mario Super" /><SoftendoEntry name="Squario" />
+<SoftendoEntry name="Mario Forever Flash" ver="2009" portable-branch="swf" /><SoftendoEntry name="Mario Super" ver="2009" portable-branch="swf" /><SoftendoEntry name="Squario" ver="Original" portable-branch="swf" />
 </div>
 
 ## 常见问题

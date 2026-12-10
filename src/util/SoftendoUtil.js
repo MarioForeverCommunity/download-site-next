@@ -82,6 +82,7 @@ function processPortableItem(value, baseUrl, label) {
     // 如果值是数组，生成多个链接
     return value.map((item, index) => ({
       label: value.length > 1 ? `${label} ${index + 1}` : label,
+      branch: label,
       url: baseUrl + item
     }));
   }
@@ -322,6 +323,36 @@ export function normalizeSoftendoList(list, lan = "en") {
 
 export function getSoftendoGameName(entry) {
   return entry.game || entry.name || "";
+}
+
+export function findSoftendoEntry(entries, name) {
+  const target = name?.trim().toLowerCase();
+  if (!target) return null;
+  return entries.find((item) => [getSoftendoGameName(item), ...[item.alias].flat()]
+    .some((alias) => alias?.trim().toLowerCase() === target)) || null;
+}
+
+export function selectSoftendoDownloadVersion(entry, { ver, defaultVer, download, portableBranch }) {
+  const requested = ver || defaultVer;
+  const match = requested && entry.ver.find((item) => Object.hasOwn(item, requested));
+  if (ver && !match) return null;
+  let versions = ver ? [match] : entry.ver;
+
+  const method = download || (portableBranch ? "portable" : null);
+  if (method) {
+    versions = versions.map((item) => {
+      const [key, version] = Object.entries(item)[0];
+      const installerUrl = method === "installer" ? version.installer_url : null;
+      const portableUrls = method === "portable"
+        ? version.portable_urls.filter((file) => !portableBranch ||
+          [file.branch, file.label].some((label) => label?.toLowerCase() === portableBranch.toLowerCase()))
+        : [];
+      if (!installerUrl && !portableUrls.length) return null;
+      return { [key]: { ...version, installer_url: installerUrl, portable_urls: portableUrls, selfextract_urls: [] } };
+    }).filter(Boolean);
+  }
+
+  return versions.find((item) => Object.hasOwn(item, requested)) || versions[0] || null;
 }
 
 export function getSoftendoYearRange(entry) {

@@ -135,6 +135,16 @@ src/pages/next/<page>/           9 个页面的新版实现（只渲染内容，
 - **构建期常量**：`BUILD_TIME` / `COMMIT_HASH` 由 `vite.config.js` 注入，用于左栏页脚与源码链接。
 - **「最后更新」在运行时查询**：`docUpdated.js` 向 GitHub commits API 取每个数据 / 文档文件的最后提交日期，请求失败则隐藏该行，与旧版行为一致；数据文件单独部署、不重新构建时也能反映最新提交。
 
+### Softendo 文档卡片
+
+`<SoftendoEntry>` 的参数仅配置新版卡片的下载按钮。`ver` 使用 YAML 版本键锁定版本，`default-ver` 优先选择指定版本。`download="installer"` 选择安装包，`download="portable"` 选择便携版。`portable-branch` 使用 `portable` 的键名，可单独指定。按钮链接到第一个匹配的文件，无匹配时隐藏。旧版全屏弹窗和新版详情面板均按原顺序列出全部版本及下载方式。
+
+```html
+<SoftendoEntry name="Mario Forever Flash" ver="2009" download="installer" />
+<SoftendoEntry name="Mario Forever Flash" ver="2009" download="portable" />
+<SoftendoEntry name="Mario Forever Flash" ver="2009" portable-branch="swf" />
+```
+
 ## 5. 兼容性与直达链接
 
 - `?id=<record id>` 为新版直达链接；`?id=<record id>::<verKey>` 会额外选中该版本。

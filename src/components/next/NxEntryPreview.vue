@@ -68,6 +68,9 @@ const subtitle = computed(() => {
 
 const primary = computed(() => {
   if (!props.record) return null;
+  if (props.record.buttonDownloads) {
+    return props.record.buttonDownloads.find((item) => !item.invalid) || null;
+  }
   // Prefer the record's own resolved download list: when the markdown pins a
   // version (`ver="..."`), that list already points at the pinned build, while
   // `versions[0]` could be a different (newer) entry.
