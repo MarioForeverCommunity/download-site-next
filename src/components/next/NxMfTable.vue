@@ -286,12 +286,16 @@ onMounted(async () => {
     background: color-mix(in srgb, #1f6fd0 10%, var(--nx-canvas));
   }
 
-  .nx-dl-portable {
+  /* The doubled class is deliberate: this table lives inside a document, where
+     `.nx-doc .nx-dl` resets the text to neutral ink at the same specificity as a
+     single class, so a plain `.nx-dl-portable` would lose the green in the light
+     theme. Same trick as the tone classes in base.css. */
+  .nx-dl.nx-dl-portable {
     border-color: color-mix(in srgb, #00a83c 42%, var(--nx-line));
     color: #007a2b;
   }
 
-  .nx-dl-portable:hover {
+  .nx-dl.nx-dl-portable:hover {
     border-color: #00a83c;
     color: #005e21;
     background: color-mix(in srgb, #00a83c 10%, var(--nx-canvas));
@@ -306,12 +310,12 @@ onMounted(async () => {
     background: color-mix(in srgb, #7cb0ea 15%, var(--nx-canvas));
   }
 
-  :root[data-nx-theme="dark"] .nx-dl-portable {
+  :root[data-nx-theme="dark"] .nx-dl.nx-dl-portable {
     border-color: color-mix(in srgb, #63c295 45%, var(--nx-line));
     color: #63c295;
   }
 
-  :root[data-nx-theme="dark"] .nx-dl-portable:hover {
+  :root[data-nx-theme="dark"] .nx-dl.nx-dl-portable:hover {
     background: color-mix(in srgb, #63c295 15%, var(--nx-canvas));
   }
 
