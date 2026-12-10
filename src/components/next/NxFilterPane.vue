@@ -104,6 +104,9 @@ function startFilterDrag(event, captureElement, fromOutside = false) {
     id: event.pointerId,
     startX: event.clientX,
     startY: event.clientY,
+    lastX: event.clientX,
+    lastAt: event.timeStamp,
+    velocity: 0,
     width: element.getBoundingClientRect().width,
     element,
     captureElement: captureElement || element,
@@ -144,6 +147,10 @@ function onPointerMove(event) {
     filterDragging.value = true;
   }
   filterDragX.value = Math.max(0, Math.min(drag.width, dx));
+  const elapsed = event.timeStamp - drag.lastAt;
+  if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed;
+  drag.lastX = event.clientX;
+  drag.lastAt = event.timeStamp;
   if (!drag.captured && drag.captureElement.setPointerCapture) {
     try {
       drag.captureElement.setPointerCapture(event.pointerId);
@@ -156,7 +163,10 @@ function onPointerMove(event) {
 }
 
 function shouldCloseFilter(drag, offset) {
-  return offset > drag.width / 4;
+  // Match the navigation drawer: a quick right flick closes after 24px, while
+  // a slow drag has to cross a quarter of the pane's width.
+  const flicked = (drag.velocity || 0) > 0.5 && offset > 24;
+  return flicked || offset > drag.width / 4;
 }
 
 function blockGestureClick() {
