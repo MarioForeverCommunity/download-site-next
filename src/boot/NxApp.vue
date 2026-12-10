@@ -7,7 +7,7 @@
 //
 // Pages publish what the shell needs (title, write-up, search model, locale)
 // through util/next/shellStore.js from their setup.
-import { currentComponent, currentPageId } from "../util/next/router.js";
+import { currentComponent, currentPageId, pageRevision } from "../util/next/router.js";
 import { shellConfig, shellHandlers } from "../util/next/shellStore.js";
 import NxShell from "../components/next/NxShell.vue";
 
@@ -46,7 +46,7 @@ function onChangeLocale(code) {
       mode="out-in"
     >
       <div
-        :key="currentPageId"
+        :key="`${currentPageId}:${pageRevision}`"
         class="nx-page-body"
       >
         <component

@@ -33,6 +33,7 @@ const ROUTES = {
 };
 
 export const currentPageId = ref("");
+export const pageRevision = ref(0);
 
 const currentComponent = shallowRef(null);
 
@@ -185,8 +186,12 @@ function onClick(event) {
 
   event.preventDefault();
   if (pageId === currentPageId.value) {
-    // Already here: keep the URL/history untouched and just return to the top,
-    // the way re-selecting a tab behaves.
+    if (anchor.matches('.nx-rail-item[aria-current="page"]')) {
+      const currentUrl = new URL(window.location.href);
+      currentUrl.search = "";
+      window.history.replaceState(window.history.state, "", currentUrl.href);
+      pageRevision.value += 1;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
