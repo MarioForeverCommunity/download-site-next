@@ -137,7 +137,7 @@ src/pages/next/<page>/           9 个页面的新版实现（只渲染内容，
 
 ### Softendo 文档卡片
 
-`<SoftendoEntry>` 的参数仅配置新版卡片的下载按钮。`ver` 使用 YAML 版本键锁定版本，`default-ver` 优先选择指定版本。`download="installer"` 选择安装包，`download="portable"` 选择便携版。`portable-branch` 使用 `portable` 的键名，可单独指定。按钮链接到第一个匹配的文件，无匹配时隐藏。旧版全屏弹窗和新版详情面板均按原顺序列出全部版本及下载方式。
+`<SoftendoEntry>` 的 `ver` 使用 YAML 版本键锁定新版卡片下载按钮的版本，`default-ver` 优先选择指定版本。`download="installer"` 选择安装包，`download="portable"` 选择便携版。`portable-branch` 使用 `portable` 的键名，可单独指定。按钮链接到第一个匹配的文件，无匹配时隐藏。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本及下载方式。新版详情每次打开时按 `ver`、`default-ver` 的优先顺序预选版本，版本键缺失或无匹配时沿用原有默认选项。
 
 ```html
 <SoftendoEntry name="Mario Forever Flash" ver="2009" download="installer" />

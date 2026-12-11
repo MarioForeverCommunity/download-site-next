@@ -155,5 +155,5 @@ async function resolveSoftendo(props, lan) {
   const buttonDownloads = version
     ? buildSoftendoRecords([{ ...entry, ver: [version] }], lan)[0].downloads
     : [];
-  return { ...record, buttonDownloads };
+  return { ...record, buttonDownloads, detailVersionKey: props.ver || props.defaultVer };
 }

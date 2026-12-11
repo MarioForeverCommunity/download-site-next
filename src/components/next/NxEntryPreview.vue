@@ -221,6 +221,7 @@ const repoUrl = computed(() => {
     </template>
     <NxDetail
       :record="detailOpen ? props.record : null"
+      :version-key="props.record?.detailVersionKey"
       :locale="locale"
       @close="detailOpen = false"
       @search-author="searchAuthor"
