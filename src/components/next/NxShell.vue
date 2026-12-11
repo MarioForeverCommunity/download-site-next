@@ -952,18 +952,20 @@ watch(showChangelog, (open) => {
           >
             {{ t("app.legal") }}
           </p>
-          <span class="nx-rail-foot-meta">
-            {{ siteVersion }}<template v-if="commitUrl">
-              (<a
-                class="nx-rail-commit"
-                :href="commitUrl"
-                target="_blank"
-                rel="noopener"
-                :title="t('shell.viewCommit')"
-              >{{ commitShort }}</a>)
-            </template>
-          </span>
-          <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+          <div class="nx-rail-foot-stamps">
+            <span class="nx-rail-foot-meta">
+              {{ siteVersion }}<template v-if="commitUrl">
+                (<a
+                  class="nx-rail-commit"
+                  :href="commitUrl"
+                  target="_blank"
+                  rel="noopener"
+                  :title="t('shell.viewCommit')"
+                >{{ commitShort }}</a>)
+              </template>
+            </span>
+            <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+          </div>
           <!-- The status page is a Simplified-Chinese service, so every other rail
              (Traditional Chinese included) omits the entry rather than linking
              to a page in a script the reader does not use. It stays a quiet text

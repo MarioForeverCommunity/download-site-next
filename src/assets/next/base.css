@@ -487,6 +487,15 @@ body.nx-body select:focus-visible {
 
 /* Legal line: small and allowed to wrap, but it still has to be readable —
    --nx-faint fell below AA at this size, so it uses the muted tone. */
+/* Version and build stamps keep their original stacked rhythm on desktop and
+   in the compact drawer; the full-window phone rail puts them on one row. */
+.nx-rail-foot-stamps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
 .nx-rail-legal {
   margin: 0 0 6px;
   font-size: 10.5px;
@@ -4176,6 +4185,20 @@ html .nx-doc .carousel .carousel__next {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+
+  /* The full-window phone rail has room for both stamps on one line. The
+     compact drawer and every desktop form keep the stacked layout. */
+  .nx-root:not(.compact-drawer) .nx-rail-foot-stamps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 6px;
+    row-gap: 2px;
+  }
+
+  .nx-root:not(.compact-drawer) .nx-rail-foot-meta {
+    white-space: nowrap;
   }
 
   /* The close button stays reachable after the long list has been scrolled.
