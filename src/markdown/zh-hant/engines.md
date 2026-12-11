@@ -12,11 +12,11 @@ Clickteam Fusion（舊稱 Multimedia Fusion，簡稱 MMF 或 CTF）是由軟體�
 
 <a class="md-button" target="_blank" href="https://www.clickteam.com/web-shop">購買 Clickteam Fusion 2.5（Clickteam.com）</a><a class="md-button" target="_blank" href="https://store.steampowered.com/app/248170/Clickteam_Fusion_25/">購買 Clickteam Fusion 2.5（Steam）</a>
 
-### Mario Forever 製作範本（引擎）
+### Mario Forever 製作範本
 
 #### Mario Forever Editor
 
-MarioForeverEditorV1.cca 是 Mario Worker 1.0 安裝程式中附帶的源檔案。由於這是 Mario Worker 1.0 編輯器的源檔案，因此在 Multimedia Fusion 中開啟後，無法直接作為遊戲範本或引擎使用，必須進行大量手動修改。受 Multimedia Fusion 1.5 的限制，單一場景幀中的所有事件都被放置在主事件列表中，導致專案難以維護及進一步開發。
+MarioForeverEditorV1.cca 是 Mario Worker 1.0 安裝程式中附帶的源檔案。由於這是 Mario Worker 1.0 編輯器的源檔案，因此在 Multimedia Fusion 中開啟後，無法直接作為遊戲範本使用，必須進行大量手動修改。受 Multimedia Fusion 1.5 的限制，單一場景幀中的所有事件都被放置在主事件列表中，導致專案難以維護及進一步開發。
 
 注意：請勿將其與 Dunami 製作的 Mario Forever Engine 混淆。
 
@@ -66,7 +66,7 @@ Spectrum Engine（原名 Rainbow Engine Mod）以 Rainbow Engine 為基礎，加
 
 <AssetsEntry name="Factory Engine" />
 
-#### 其他遊戲範本（引擎）
+#### 其他遊戲範本
 
 包括 Dunami 製作的 Mario Forever Engine、dasasdhba 製作的 Super Mario Ultra Engine、MarioX7 製作的 Geography Engine Ultimate 等。這些範本並不常用。
 

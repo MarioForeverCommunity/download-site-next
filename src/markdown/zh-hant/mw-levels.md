@@ -1,4 +1,4 @@
-這裡收錄了 Mario Worker 1.1 與 Super Mario Worker Project 的關卡作品。
+這裡收錄了 Mario Worker 1.1 及 Super Mario Worker Project 的關卡作品。
 
 遊玩作品前，請先下載 Mario Worker，並建議使用與作品相對應的版本。你可以在作品詳情頁面的「執行環境」欄位找到相應的下載連結（作品本身已包含 MW 的情況除外）。
 
