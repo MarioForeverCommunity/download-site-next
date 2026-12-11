@@ -488,7 +488,7 @@ export default {
       endpointMw: "Poziomy Super Mario Worker Project.",
       endpointAssets: "Zasoby dla twórców: silniki, grafiki, efekty i narzędzia.",
       endpointSoftendo: "Gry Softendo / Buziol Games.",
-      endpointOriginalMf: "Wszystkie wydania oryginalnego Mario Forever.",
+      endpointOriginalMf: "Wszystkie wydania oryginalnej gry Mario Forever.",
     },
   },
 };
