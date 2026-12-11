@@ -468,8 +468,8 @@ export default {
       softendoLoading: "正在載入遊戲目錄…",
     },
     about: {
-      title: "關於本站",
-      subtitle: "本站的製作人員、技術架構、公開 API 與維護者聯絡方式。",
+      title: "關於本網站",
+      subtitle: "本網站的製作人員、技術架構、公開 API 與維護者聯絡方式。",
       credits: "製作人員",
       creator: "網站作者",
       specialThanks: "特別鳴謝",

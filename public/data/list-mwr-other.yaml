@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Snow
+  author: PB Games
+  date: 2026-12-10
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/6lzn09rsvozk97w/XXX_Snow.rar/file
+  file_name: XXX Snow.rar
 - game: XXX Sand V1.4
   author: PB Games
   date: 2026-12-09
