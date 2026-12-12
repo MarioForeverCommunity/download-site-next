@@ -8,7 +8,7 @@ import { readList } from "../../util/ReadList.js";
 import SoftendoGameCard from "../../components/SoftendoGameCard.vue";
 import PageBar from "../../components/PageBar.vue";
 import { usePagination } from "../../util/usePagination.js";
-import { compareSoftendoYearRanges, normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange } from "../../util/SoftendoUtil.js";
+import { compareSoftendoYearRanges, normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange, getSoftendoYears } from "../../util/SoftendoUtil.js";
 import { createGameImageResolver } from "../../util/ImageUtil.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js";
 import Icon from "../../components/icons/Icon.vue";
@@ -169,8 +169,12 @@ const filter_option = ref({
   type: "",
   software: "",
   language: "",
+  year: "",
   genres: {}
 });
+
+const availableYears = computed(() => [...new Set(games.value.flatMap(getSoftendoYears))]
+  .sort((a, b) => b - a));
 
 function clearName() {
   filter_option.value.name = "";
@@ -181,6 +185,7 @@ function clearFilter() {
   filter_option.value.type = "";
   filter_option.value.software = "";
   filter_option.value.language = "";
+  filter_option.value.year = "";
   filter_option.value.genres = {};
 }
 
@@ -192,7 +197,9 @@ function openRandomGame() {
 
 const filteredGames = computed(() => {
   const query = filter_option.value.name;
+  const year = filter_option.value.year;
   return searchWithFuzzyFallback(games.value, (a, fuzzy) => {
+    if (year && !getSoftendoYears(a).includes(year)) return false;
     const name = getSoftendoGameName(a);
     const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
     const nameMatch =
@@ -449,6 +456,13 @@ const getGameImage = (game) => {
             <option value="both">{{ lan == "en" ? "Both" : "双语言" }}</option>
           </select>&nbsp;
         </div>
+        <label class="inline-block">
+          {{ lan == "en" ? "Year" : "年份" }}
+          <select v-model="filter_option.year">
+            <option value="">{{ lan == "en" ? "All" : "全部" }}</option>
+            <option v-for="year in availableYears" :key="year" :value="year">{{ year }}</option>
+          </select>&nbsp;
+        </label>
         <div class="visible-button" @click="openGenreModal">
           {{ lan == "en" ? "Genres" : "标签筛选" }}
           <span v-if="activeGenreCount > 0" class="tag-count-badge">{{ activeGenreCount }}</span>

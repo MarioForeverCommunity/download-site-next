@@ -1,6 +1,6 @@
 import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
-import { getSoftendoGameName, getSoftendoYearRange, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
+import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
 import { getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
 import { getUseDirectLink } from "../Language.js";
@@ -1359,11 +1359,9 @@ const LANGUAGE_TAG_KEYS = {
 export function buildSoftendoRecords(entries, lan) {
   return entries.map((entry) => {
     const yearRange = getSoftendoYearRange(entry);
-    const years = new Set([yearRange.initialYear]);
     const versions = (entry.ver || []).map((verRaw, index) => {
       const key = Object.keys(verRaw)[0];
       const ver = verRaw[key] || {};
-      if (!isKliktopiaRepackage(key)) years.add(ver.year);
       const downloads = [];
       if (ver.installer_url) {
         const toolbar = String(ver.installer_url).toLowerCase().includes("toolbar");
@@ -1482,7 +1480,7 @@ export function buildSoftendoRecords(entries, lan) {
       yearLabel: yearRange.display,
       initialYear: yearRange.initialYear,
       latestYear: yearRange.latestYear,
-      years: [...years].filter(Number.isInteger),
+      years: getSoftendoYears(entry),
       versionLabel: yearRange.display,
       versionCount: versions.length,
       region: null,

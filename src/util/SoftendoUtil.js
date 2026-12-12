@@ -393,6 +393,16 @@ export function getSoftendoYearRange(entry) {
   return { initialYear: year, latestYear: year, display: String(year) };
 }
 
+export function getSoftendoYears(entry) {
+  const { initialYear } = getSoftendoYearRange(entry);
+  const years = new Set([initialYear]);
+  for (const version of Array.isArray(entry.ver) ? entry.ver : []) {
+    const key = Object.keys(version)[0];
+    if (!isKliktopiaRepackage(key)) years.add(version[key]?.year);
+  }
+  return [...years].filter(Number.isInteger);
+}
+
 export function compareSoftendoYearRanges(a, b, asc) {
   const initialOrder = (a.initialYear ?? Infinity) - (b.initialYear ?? Infinity);
   if (asc) {

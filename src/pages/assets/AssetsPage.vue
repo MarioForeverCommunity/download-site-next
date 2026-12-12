@@ -135,7 +135,17 @@ const filter_option = ref({
   active : false,
   name : "",
   type : "",
+  year : "",
 });
+
+function getAssetYear(entry, version) {
+  const date = version?.date || entry.date;
+  return date ? new Date(date).getFullYear() : null;
+}
+
+const availableYears = computed(() => [...new Set(assets.value.flatMap((entry) =>
+  entry.ver?.length ? entry.ver.map((version) => getAssetYear(entry, parseVer(version))) : [getAssetYear(entry)]
+))].filter(Number.isInteger).sort((a, b) => b - a));
 
 function clearName() {
   filter_option.value.name = "";
@@ -143,6 +153,7 @@ function clearName() {
 function clearFilter() {
   filter_option.value.name = "";
   filter_option.value.type = "";
+  filter_option.value.year = "";
 }
 
 // Sort operations.
@@ -169,6 +180,8 @@ function sortByDate() {
 
 const filteredAssets = computed(() => {
   const query = filter_option.value.name.trim();
+  const year = filter_option.value.year;
+  const matchesYear = (entry, version) => !year || getAssetYear(entry, version) === year;
   const matchesEntry = (entry, fuzzy) => {
     const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
     const nameMatch = (
@@ -178,12 +191,13 @@ const filteredAssets = computed(() => {
         || matchText(getStrFromList(entry.author), query)
         || filterList(query, entry.alias)
     );
-    const fileNameMatch = Array.isArray(entry.ver) && entry.ver.some((verRaw) => {
-      const verObj = verRaw[Object.keys(verRaw)[0]];
-      return normalizedIncludes(verObj.file_name, query);
-    });
     const typeMatch = !filter_option.value.type || entry.type == filter_option.value.type;
-    return typeMatch && (nameMatch || fileNameMatch);
+    if (!typeMatch) return false;
+    if (!entry.ver?.length) return nameMatch && matchesYear(entry);
+    return entry.ver.some((verRaw) => {
+      const version = parseVer(verRaw);
+      return matchesYear(entry, version) && (nameMatch || normalizedIncludes(version.file_name, query));
+    });
   };
   let expandedIndex = 0;
   const buildRows = (entries, fuzzy) => {
@@ -198,7 +212,7 @@ const filteredAssets = computed(() => {
       );
       const typeMatch = !filter_option.value.type || entry.type == filter_option.value.type;
       if (!entry.ver || entry.ver.length === 0) {
-        if (!nameMatch || !typeMatch) return [];
+        if (!nameMatch || !typeMatch || !matchesYear(entry)) return [];
         return [{ ...entry, _expandedIndex: expandedIndex++ }];
       }
       const hasMultipleVariants = entry.ver.length > 1;
@@ -207,7 +221,7 @@ const filteredAssets = computed(() => {
         const verObj = verRaw[verKey];
         const fileNameMatch = normalizedIncludes(verObj.file_name, query);
         if (!nameMatch && !fileNameMatch) return null;
-        if (!typeMatch) return null;
+        if (!typeMatch || !matchesYear(entry, verObj)) return null;
         return {
           ...entry,
           currentVer: parseVer(verRaw),
@@ -423,8 +437,15 @@ const { floatingStyles } = useFloating(reference, floating,
             <option value="effect">特效</option>
             <option value="tool">工具程序</option>
             <option value="mwtool">MW 工具</option>
-          </select>
+          </select>&nbsp;
         </div>
+        <label class="inline-block">
+          {{ lan == "en" ? "Year" : "年份" }}
+          <select v-model="filter_option.year">
+            <option value="">{{ lan == "en" ? "All" : "全部" }}</option>
+            <option v-for="year in availableYears" :key="year" :value="year">{{ year }}</option>
+          </select>
+        </label>
         <div class="toolbar-buttons">
           <div class="inline-block">
             <Tooltip :in-card="false" @show-tooltip="(obj)=>tooltipMouseEnter(obj)" @hide-tooltip="(obj) => tooltipMouseLeave(obj)">
