@@ -2170,13 +2170,27 @@ const dataSizeMap = ref({});
 const dataSizeLoading = ref(false);
 let dataSizeRequest = 0;
 
+function canFetchFileSize(url) {
+  return url && String(url).includes("file.marioforever.net");
+}
+
+function downloadButtonLabel(item) {
+  if (props.record?.kind !== "softendo") return item.label;
+  const size = downloadSizeMap.value[item.url];
+  if (size) return `${item.label} (${size})`;
+  if (downloadSizeLoading.value && canFetchFileSize(item.url)) {
+    return `${item.label} (${t("detail.calculatingFileSize")})`;
+  }
+  return item.label;
+}
+
 async function fetchDownloadSizes(version) {
   const request = ++downloadSizeRequest;
   downloadSizeMap.value = {};
   downloadSizeLoading.value = false;
   const urls = ((version && version.downloads) || [])
     .map((item) => item.url)
-    .filter((url) => url && String(url).includes("file.marioforever.net"));
+    .filter(canFetchFileSize);
   if (urls.length === 0) return;
 
   downloadSizeLoading.value = true;
@@ -2195,7 +2209,7 @@ async function fetchDataSizes(version) {
   dataSizeLoading.value = false;
   const urls = ((version && version.dataDownloads) || [])
     .map((item) => item.url)
-    .filter((url) => url && String(url).includes("file.marioforever.net"));
+    .filter(canFetchFileSize);
   if (urls.length === 0) return;
 
   const request = ++dataSizeRequest;
@@ -2626,9 +2640,7 @@ onBeforeUnmount(() => {
                       name="download"
                       :size="12"
                     />
-                    {{ record.kind === 'softendo' && downloadSizeMap[item.url]
-                      ? `${item.label} (${downloadSizeMap[item.url]})`
-                      : item.label }}
+                    {{ downloadButtonLabel(item) }}
                     <span
                       v-if="item.code"
                       class="nx-dl-code-inline"

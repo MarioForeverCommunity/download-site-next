@@ -324,6 +324,7 @@ export default {
       details: "Details",
       tags: "Tags",
       versions: "Versions & downloads",
+      calculatingFileSize: "Fetching...",
       downloads: "Downloads",
       data: "Data package",
       runtime: "Runtime",

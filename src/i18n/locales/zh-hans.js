@@ -297,6 +297,7 @@ export default {
       details: "信息",
       tags: "标签",
       versions: "版本与下载",
+      calculatingFileSize: "获取中...",
       downloads: "下载",
       data: "数据包",
       runtime: "运行环境",

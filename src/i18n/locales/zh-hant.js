@@ -305,6 +305,7 @@ export default {
       details: "資訊",
       tags: "標籤",
       versions: "版本與下載",
+      calculatingFileSize: "取得中...",
       downloads: "下載",
       data: "資料包",
       runtime: "執行環境",

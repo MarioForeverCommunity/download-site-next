@@ -308,6 +308,7 @@ export default {
       details: "Szczegóły",
       tags: "Tagi",
       versions: "Wersje i pobieranie",
+      calculatingFileSize: "Pobieranie rozmiaru...",
       downloads: "Pobieranie",
       data: "Pakiet danych",
       runtime: "Wymagania",
