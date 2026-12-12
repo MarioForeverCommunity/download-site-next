@@ -922,8 +922,10 @@ watch(showChangelog, (open) => {
           <button
             type="button"
             class="nx-rail-item"
+            :class="{ on: showChangelog }"
             :aria-label="t('shell.changelog')"
             :title="isIconRail ? t('shell.changelog') : undefined"
+            :aria-expanded="showChangelog"
             @click="showChangelog = true"
           >
             <span class="nx-rail-icon"><NxIcon name="history" :size="isIconRail ? 18 : 14" /></span>
