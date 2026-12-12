@@ -20452,6 +20452,25 @@
   download_url_alt:
   file_name: 2017ChristmasSpecial.exe
   file_url:
+- game: Mario Forever World RM-1
+  game_alt:
+  tag:
+  - Single Level
+  author: Alex Zaki
+  author_alt:
+  type: international
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2017-12-04
+  source_url: https://www.youtube.com/watch?v=QSWM3ZV34ko
+  source_url_alt:
+  download_url: https://drive.google.com/drive/folders/0B6M_RZbD7DmWbWtvU3FJMUpOTE0
+  code:
+  download_url_alt:
+  file_name: Mario Forever World RM-1.exe
+  file_url:
 - game: Back to the Adventure - World O
   game_alt:
   author: Shadow_78
@@ -20468,6 +20487,63 @@
   code:
   download_url_alt:
   file_name: Back to the Adventure - World O by Syr_2427.rar
+  file_url:
+- game: Mario Forever Castle Of Doom
+  game_alt:
+  tag:
+  - Single Level
+  author: Alex Zaki
+  author_alt:
+  type: international
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2017-11-02
+  source_url: https://www.youtube.com/watch?v=2mxGU_nhyi4
+  source_url_alt:
+  download_url: https://drive.google.com/drive/folders/0B6M_RZbD7DmWbWtvU3FJMUpOTE0
+  code:
+  download_url_alt:
+  file_name: Mario Forever Castle Of Doom.exe
+  file_url:
+- game: Mario Forever Cherry Blossom Level
+  game_alt:
+  tag:
+  - Single Level
+  author: Alex Zaki
+  author_alt:
+  type: international
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2017-10-17
+  source_url: https://www.youtube.com/watch?v=cFUNDZTUC7Q
+  source_url_alt:
+  download_url: https://drive.google.com/drive/folders/0B6M_RZbD7DmWbWtvU3FJMUpOTE0
+  code:
+  download_url_alt:
+  file_name: Mario Forever Cherry Blossom level.exe
+  file_url:
+- game: Mario Forever Crazy Tank
+  game_alt:
+  tag:
+  - Single Level
+  author: Alex Zaki
+  author_alt:
+  type: international
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2017-10-17
+  source_url: https://www.youtube.com/watch?v=cFUNDZTUC7Q
+  source_url_alt:
+  download_url: https://drive.google.com/drive/folders/0B6M_RZbD7DmWbWtvU3FJMUpOTE0
+  code:
+  download_url_alt:
+  file_name: Mario Forever Crazy Tank.exe
   file_url:
 - game: Mario Forever Remastered
   game_alt:
