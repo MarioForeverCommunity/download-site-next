@@ -15,6 +15,17 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: Lost World 0.7
+  author: 5s846
+  date: 2026-12-12
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfsc
+  source_url: https://www.bilibili.com/video/BV1tVywz7Ezc/
+  download_url: https://pan.baidu.com/s/1gcw2d_RhFU_SaqUZpOqaeQ?pwd=8scc
+  code: 8scc
+  file_name: Lost World 0.7.zip
 - game: XXX Mushroom V1.5
   author: PB Games
   date: 2026-12-11
@@ -2772,6 +2783,15 @@
   source_url:
   download_url: ~https://www.mediafire.com/file/k053mgljaff6nlr/XXX_Worlds_Vol.3.rar/file
   file_name: XXX Worlds Vol.3.rar
+- game: Lost World 0.61
+  author: 5s846
+  date: 2021-10-15
+  mwr_ver: '2.1'
+  type: mfs
+  source_url: https://www.bilibili.com/video/BV1zh411J7ZH/
+  download_url: https://pan.baidu.com/s/1qClnOQ1eocVdJP0x6PQRxQ
+  code: Lost
+  file_name: LOST WORLD v0.61.zip
 - game: XXX Worlds Vol 2
   author: PB Games
   date: 2021-12-31
