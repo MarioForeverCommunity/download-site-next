@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Mushroom V1.5
+  author: PB Games
+  date: 2026-12-11
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/6qhmrtok00bpmh8/XXX_Mushroom_V1.5.rar/file
+  file_name: XXX Mushroom V1.5.rar
 - game: XXX Snow
   author: PB Games
   date: 2026-12-10
