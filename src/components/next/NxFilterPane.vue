@@ -38,12 +38,6 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
-  // Pages without a meaningful release date (Softendo ships year ranges) hide
-  // the whole date section.
-  showDate: {
-    type: Boolean,
-    default: true
-  },
   // Wording for the image answers when a catalog calls its rows something other
   // than works (Assets: 项目). Answers left out keep the shared `filter.image*`
   // text; keys match the answer values (with / single / multi / none).
@@ -524,7 +518,7 @@ function selectSingle(facet, value) {
 
     <!-- release date: year(s) OR exact range, mutually exclusive -->
     <section
-      v-if="showDate"
+      v-if="catalog.dateFilter"
       class="nx-pane-section"
       :class="{ 'is-collapsed': isCollapsed('date') }"
     >
@@ -535,7 +529,7 @@ function selectSingle(facet, value) {
           :aria-expanded="!isCollapsed('date')"
           @click="toggleSection('date')"
         >
-          <span>{{ text.date }}</span>
+          <span>{{ catalog.dateFilter === 'year' ? text.byYear : text.date }}</span>
           <NxIcon
             class="nx-pane-caret"
             :class="{ 'is-collapsed': isCollapsed('date') }"
@@ -555,7 +549,10 @@ function selectSingle(facet, value) {
         v-show="!isCollapsed('date')"
         class="nx-pane-body"
       >
-        <div class="nx-seg">
+        <div
+          v-if="catalog.dateFilter === true"
+          class="nx-seg"
+        >
           <button
             type="button"
             :class="{ on: !isRangeMode }"

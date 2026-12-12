@@ -8,7 +8,7 @@ import { readList } from "../../util/ReadList.js";
 import SoftendoGameCard from "../../components/SoftendoGameCard.vue";
 import PageBar from "../../components/PageBar.vue";
 import { usePagination } from "../../util/usePagination.js";
-import { normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange } from "../../util/SoftendoUtil.js";
+import { compareSoftendoYearRanges, normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange } from "../../util/SoftendoUtil.js";
 import { createGameImageResolver } from "../../util/ImageUtil.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js";
 import Icon from "../../components/icons/Icon.vue";
@@ -80,6 +80,11 @@ const sort_option = ref({
   asc: true
 });
 
+function sortGamesByYear(list, asc) {
+  list.sort((a, b) => compareSoftendoYearRanges(getSoftendoYearRange(a), getSoftendoYearRange(b), asc)
+    || getSoftendoGameName(a).localeCompare(getSoftendoGameName(b)));
+}
+
 // 按全局默认排序设置排序（缺省为年份倒序；作者正序/作者倒序忽略，仍维持年份倒序）
 function applyDefaultSort(list) {
   const sort = getDefaultSort().value;
@@ -90,19 +95,8 @@ function applyDefaultSort(list) {
         ? getSoftendoGameName(a).localeCompare(getSoftendoGameName(b))
         : getSoftendoGameName(b).localeCompare(getSoftendoGameName(a))
     );
-  } else if (sort === "date_asc") {
-    list.sort((a, b) => {
-      const yearA = getSoftendoYearRange(a).latestYear || 0;
-      const yearB = getSoftendoYearRange(b).latestYear || 0;
-      return yearA - yearB;
-    });
   } else {
-    // 作者正序/作者倒序/日期倒序（缺省）均维持年份倒序
-    list.sort((a, b) => {
-      const yearA = getSoftendoYearRange(a).latestYear || 0;
-      const yearB = getSoftendoYearRange(b).latestYear || 0;
-      return yearB - yearA;
-    });
+    sortGamesByYear(list, sort === "date_asc");
   }
 }
 
@@ -165,11 +159,7 @@ function sortByYear() {
     defaultSort();
     return;
   }
-  games.value = games.value.sort((a, b) => {
-    const yearA = getSoftendoYearRange(a).latestYear || 0;
-    const yearB = getSoftendoYearRange(b).latestYear || 0;
-    return sort_option.value.asc ? yearA - yearB : yearB - yearA;
-  });
+  sortGamesByYear(games.value, sort_option.value.asc);
 }
 
 function sortBySoftware() {

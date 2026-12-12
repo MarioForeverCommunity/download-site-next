@@ -393,6 +393,14 @@ export function getSoftendoYearRange(entry) {
   return { initialYear: year, latestYear: year, display: String(year) };
 }
 
+export function compareSoftendoYearRanges(a, b, asc) {
+  const initialOrder = (a.initialYear ?? Infinity) - (b.initialYear ?? Infinity);
+  if (asc) {
+    return initialOrder || (a.latestYear ?? Infinity) - (b.latestYear ?? Infinity) || 0;
+  }
+  return (b.latestYear ?? -Infinity) - (a.latestYear ?? -Infinity) || initialOrder || 0;
+}
+
 const GENRE_LABELS_ZH = {
   "Endless": "无尽",
   "Find and Click": "益智",

@@ -18,8 +18,8 @@ import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./Searc
  *  - a date filter with two mutually exclusive modes: whole-year, or an exact
  *    range down to the day. They are exclusive because combining them produces
  *    ranges that are hard to reason about ("2021–2023 but also 2019-05-02");
- *    one control, one answer. Pages that have no meaningful release date
- *    (Softendo ships year ranges) pass `dateFilter: false`.
+ *    one control, one answer. Catalogs with year-only data can supply a
+ *    `getYears` function and use `dateFilter: "year"`.
  *
  * Facets are declarative: `{ key, label, options: [{ value, label, count }],
  * test(record, value) }`. Passing `facets` as a getter keeps option labels in
@@ -39,6 +39,7 @@ export function useCatalog({
   tags = null,
   labels = {},
   dateFilter = true,
+  getYears = (record) => record.date ? [record.date.getFullYear()] : [],
 }) {
   const resolveFacets = () => (typeof facets === "function" ? facets() : facets);
   const facetDefs = computed(resolveFacets);
@@ -61,7 +62,7 @@ export function useCatalog({
 
   // The settings drawer can change the global default sort while a catalog is
   // open. Apply it at once instead of on the next page load, skipping fields this
-  // catalog does not offer (Softendo has no date sorter).
+  // catalog does not offer.
   watch(getDefaultSort(), (value) => {
     const match = /^(name|author|date)_(asc|desc)$/.exec(String(value || ""));
     if (!match) return;
@@ -99,6 +100,7 @@ export function useCatalog({
   const rangeLabel = computed(() => resolveLabels().range || "");
 
   function setDateMode(mode) {
+    if (mode === "range" && dateFilter !== true) return;
     if (mode === dateMode.value) return;
     dateMode.value = mode;
     // Clear the other mode so a hidden filter can never keep filtering.
@@ -133,26 +135,20 @@ export function useCatalog({
   }
 
   const hasYearFilter = computed(() => dateFilter && dateMode.value === "year" && filterYears.value.length > 0);
-  const hasRangeFilter = computed(() => dateFilter && dateMode.value === "range" && (!!rangeFrom.value || !!rangeTo.value));
+  const hasRangeFilter = computed(() => dateFilter === true && dateMode.value === "range" && (!!rangeFrom.value || !!rangeTo.value));
   const hasDateFilter = computed(() => hasYearFilter.value || hasRangeFilter.value);
-
-  const yearOptions = computed(() => {
-    const years = new Set();
-    for (const record of records.value) {
-      if (record.date) years.add(String(record.date.getFullYear()));
-    }
-    return Array.from(years).sort((a, b) => Number(b) - Number(a));
-  });
 
   const yearCounts = computed(() => {
     const counts = new Map();
     for (const record of records.value) {
-      if (!record.date) continue;
-      const year = String(record.date.getFullYear());
-      counts.set(year, (counts.get(year) || 0) + 1);
+      for (const value of getYears(record)) {
+        const year = String(value);
+        counts.set(year, (counts.get(year) || 0) + 1);
+      }
     }
     return counts;
   });
+  const yearOptions = computed(() => [...yearCounts.value.keys()].sort((a, b) => Number(b) - Number(a)));
 
   // Earliest/latest dates present, so the range inputs can hint real bounds.
   const dateBounds = computed(() => {
@@ -174,10 +170,10 @@ export function useCatalog({
 
   function matchesDate(record) {
     if (!hasDateFilter.value) return true;
-    if (!record.date) return false;
     if (hasYearFilter.value) {
-      return filterYears.value.includes(String(record.date.getFullYear()));
+      return getYears(record).some((year) => filterYears.value.includes(String(year)));
     }
+    if (!record.date) return false;
     // Compare calendar days, not instants: a record released at 23:00 on the
     // "to" date must still match.
     const pad = (value) => String(value).padStart(2, "0");
@@ -350,8 +346,9 @@ export function useCatalog({
       const sorter = sorters.find((s) => s.field === field);
       if (sorter) {
         const direction = sort.value.asc ? 1 : -1;
+        const compareDescending = sort.value.asc ? null : sorter.compareDescending;
         list = [...list].sort((a, b) => {
-          const primary = direction * sorter.compare(a, b);
+          const primary = compareDescending ? compareDescending(a, b) : direction * sorter.compare(a, b);
           if (primary !== 0) return primary;
           // A sorter may name its own tie-break (e.g. "keep the default order
           // inside a group"). It runs in its own direction, not the toggled one:

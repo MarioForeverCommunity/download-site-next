@@ -3,13 +3,13 @@
 import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, useI18n } from "../../../i18n/index.js";
-import { getUseDirectLink } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { readList } from "../../../util/ReadList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
 import { buildSoftendoRecords, makeFacet, softendoSoftwareLabel } from "../../../util/next/records.js";
-import { normalizeSoftendoList } from "../../../util/SoftendoUtil.js";
+import { compareSoftendoYearRanges, normalizeSoftendoList } from "../../../util/SoftendoUtil.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -31,9 +31,16 @@ const title = computed(() => pageTitleFor(pageEntry, locale.value));
 const rawRecords = ref([]);
 const loading = ref(true);
 
-// Softendo entries have year ranges rather than release dates, so sorting
-// defaults to the latest year, which is expressed as a name-independent order.
-const initialSort = { field: "name", asc: true };
+const SORT_MAP = {
+  date_desc: { field: "date", asc: false },
+  date_asc: { field: "date", asc: true },
+  name_asc: { field: "name", asc: true },
+  name_desc: { field: "name", asc: false },
+  author_asc: { field: "author", asc: true },
+  author_desc: { field: "author", asc: false },
+};
+
+const initialSort = SORT_MAP[getDefaultSort().value] || SORT_MAP.date_desc;
 
 const facets = computed(() => {
   const list = rawRecords.value;
@@ -115,8 +122,12 @@ const sorters = [
     // column never scrambles the groups it creates.
     tiebreak: compareByName,
   },
-  // No date sorter: Softendo entries have no release date, only year ranges,
-  // which the "年份" column already shows.
+  {
+    field: "date",
+    compare: (a, b) => compareSoftendoYearRanges(a, b, true),
+    compareDescending: (a, b) => compareSoftendoYearRanges(a, b, false),
+    tiebreak: compareByName,
+  },
 ];
 
 const catalog = useCatalog({
@@ -128,9 +139,9 @@ const catalog = useCatalog({
   sorters,
   defaultSort: initialSort,
   tags: () => ({ untaggedLabel: t("filter.untagged") }),
-  // Softendo entries carry year ranges rather than release dates, so the
-  // release-date filter has nothing meaningful to filter on.
-  dateFilter: false,
+  labels: () => ({ year: `${t("filter.byYear")} ` }),
+  dateFilter: "year",
+  getYears: (record) => record.years,
 });
 
 const catalogRef = ref(null);
@@ -215,7 +226,7 @@ publishShellHandlers({
       name: t('catalog.colGame'),
       author: t('catalog.colSeries'),
       version: t('catalog.colYears'),
-      // Sort-bar label only: the years column itself is not a sortable header.
+      date: t('catalog.colYears'),
       versionCount: t('catalog.colVersionCount'),
       tags: t('catalog.colGenres'),
     }"

@@ -297,6 +297,8 @@ function sortArrow(field) {
 }
 
 const availableSorts = computed(() => props.sorters.map((sorter) => sorter.field));
+const sortYearsInVersionColumn = computed(() => !props.showDate
+  && props.catalog.dateFilter === "year" && availableSorts.value.includes("date"));
 
 function columnLabel(key, fallback) {
   return props.columns[key] || fallback;
@@ -568,7 +570,6 @@ defineExpose({ randomRecord, open });
         :facets="facets"
         :locale="locale"
         :show-tags="showTags"
-        :show-date="showDate"
         :image-labels="imageLabels"
         @close="closeFilters"
       >
@@ -645,10 +646,8 @@ defineExpose({ randomRecord, open });
             </button>
             <span v-else>{{ columnLabel("author", text.author) }}</span>
 
-            <span>{{ columnLabel("version", text.version) }}</span>
-            <!-- The date column is optional (the Softendo catalog has none), so its
-               header must not be rendered when the page hides it. -->
-            <template v-if="showDate">
+            <span v-if="!sortYearsInVersionColumn">{{ columnLabel("version", text.version) }}</span>
+            <template v-if="showDate || sortYearsInVersionColumn">
               <button
                 v-if="availableSorts.includes('date')"
                 type="button"
