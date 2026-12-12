@@ -2171,6 +2171,7 @@ const dataSizeLoading = ref(false);
 let dataSizeRequest = 0;
 
 async function fetchDownloadSizes(version) {
+  const request = ++downloadSizeRequest;
   downloadSizeMap.value = {};
   downloadSizeLoading.value = false;
   const urls = ((version && version.downloads) || [])
@@ -2178,7 +2179,6 @@ async function fetchDownloadSizes(version) {
     .filter((url) => url && String(url).includes("file.marioforever.net"));
   if (urls.length === 0) return;
 
-  const request = ++downloadSizeRequest;
   downloadSizeLoading.value = true;
   try {
     const sizes = await batchFetchFileSizes(urls);
@@ -2269,17 +2269,9 @@ const showVersionMeta = computed(() => {
 });
 
 watch([() => props.record, activeVersion], () => {
-  // Nothing asks for sizes on a Softendo record, so do not query them either.
-  if (props.record && props.record.kind === "softendo") {
-    downloadSizeMap.value = {};
-    dataSizeMap.value = {};
-    downloadSizeLoading.value = false;
-    dataSizeLoading.value = false;
-    return;
-  }
   fetchDownloadSizes(version.value);
   fetchDataSizes(version.value);
-}, { immediate: false });
+}, { immediate: true });
 
 // Typing must never be hijacked by a shortcut that acts on the record.
 function isTypingTarget(target) {
@@ -2634,7 +2626,9 @@ onBeforeUnmount(() => {
                       name="download"
                       :size="12"
                     />
-                    {{ item.label }}
+                    {{ record.kind === 'softendo' && downloadSizeMap[item.url]
+                      ? `${item.label} (${downloadSizeMap[item.url]})`
+                      : item.label }}
                     <span
                       v-if="item.code"
                       class="nx-dl-code-inline"
