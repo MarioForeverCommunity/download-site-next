@@ -16,7 +16,7 @@ import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
 import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort } from "../../util/Language.js"
+import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -324,6 +324,8 @@ const sort_option = ref({
   asc : true
 });
 
+const { displayedSort, selectSort } = useLegacyCatalogSort(sort_option, "game", "date");
+
 // 按全局默认排序设置排序（缺省为日期倒序）
 function applyDefaultSort(list) {
   const sort = getDefaultSort().value;
@@ -385,12 +387,7 @@ watch(lan, () => {
 });
 
 function sortByName() {
-  if (sort_option.value.field != "game") {
-    sort_option.value.field = "game";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("game")) {
     defaultSort();
     return;
   }
@@ -398,12 +395,7 @@ function sortByName() {
 }
 
 function sortByAuthor() {
-  if (sort_option.value.field != "author") {
-    sort_option.value.field = "author";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("author")) {
     defaultSort();
     return;
   }
@@ -411,12 +403,7 @@ function sortByAuthor() {
 }
 
 function sortByDate() {
-  if (sort_option.value.field != "date") {
-    sort_option.value.field = "date";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("date")) {
     defaultSort();
     return;
   }
@@ -1234,31 +1221,31 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
         <div v-if="!wideScreen || (wideScreen && displayMode === 'card')" class="sort-container">
           <div class="visible-button" @click="sortByName();">
             {{ lan == "en" ? "Name" : "名称" }}
-            <span v-if="sort_option.field == 'game'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'game'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'game'">
+            <span v-if="displayedSort.field != 'game'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByAuthor();">
             {{ lan == "en" ? "Author" : "作者" }}
-            <span v-if="sort_option.field == 'author'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'author'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'author'">
+            <span v-if="displayedSort.field != 'author'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByDate();">
             {{ lan == "en" ? "Date" : "日期" }}
-            <span v-if="sort_option.field == 'date'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'date'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'date'">
+            <span v-if="displayedSort.field != 'date'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
@@ -1272,7 +1259,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
     v-if="wideScreen && displayMode === 'line'"
     :lan="lan"
     category="mf"
-    :sort_option="sort_option"
+    :sort_option="displayedSort"
     :item-count="filteredGames.length"
     @sort-by-name="sortByName();"
     @sort-by-author="sortByAuthor();"

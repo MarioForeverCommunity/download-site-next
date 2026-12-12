@@ -1,5 +1,5 @@
 import { ref, computed, watch } from "vue";
-import { getDefaultSort, getDisplayMode, getPageSize, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
+import { getDefaultSort, getDisplayMode, getNextCatalogSort, getPageSize, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
 import { readPageParam, writePageParam } from "./PageParam.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
 
@@ -425,14 +425,6 @@ export function useCatalog({
     // "which work has the most builds" is the question it answers. The cycle is
     // still the same three steps — first direction, reversed, back to the default.
     const firstAsc = !(sorter && sorter.firstAsc === false);
-    if (sort.value.field !== field) {
-      sort.value = { field, asc: firstAsc };
-      return;
-    }
-    if (sort.value.asc === firstAsc) {
-      sort.value = { field, asc: !firstAsc };
-      return;
-    }
     // Third click returns to the default order. When the current order already
     // *is* the default (the default setting can be a descending sort such as
     // date_desc), that would be a no-op, so the click falls back to the first
@@ -440,8 +432,7 @@ export function useCatalog({
     const fallback = defaultSort
       ? { field: defaultSort.field, asc: defaultSort.asc }
       : { field: null, asc: true };
-    const onDefault = fallback.field === sort.value.field && fallback.asc === sort.value.asc;
-    sort.value = onDefault ? { field, asc: firstAsc } : fallback;
+    sort.value = getNextCatalogSort(sort.value, fallback, field, firstAsc);
   }
 
   function cycleTag(tag) {

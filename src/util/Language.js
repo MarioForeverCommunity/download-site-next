@@ -1,4 +1,4 @@
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { getLocale, legacyLangOf, setLocale } from "../i18n/index.js";
 
 // Global settings outlive the browser session, like the theme and the design
@@ -126,6 +126,36 @@ watch(defaultSort, (value) => {
 
 export function getDefaultSort() {
   return defaultSort;
+}
+
+function getDefaultSortColumns(nameField, dateField, authorField = "author") {
+  const [sortField, direction] = defaultSort.value.split("_");
+  const fields = { name: nameField, date: dateField, author: authorField };
+  return fields[sortField]
+    ? { field: fields[sortField], asc: direction === "asc" }
+    : { field: dateField, asc: false };
+}
+
+export function getNextCatalogSort(current, fallback, field, firstAsc = true) {
+  if (current.field !== field) return { field, asc: firstAsc };
+  if (current.asc === firstAsc) return { field, asc: !firstAsc };
+  const onDefault = fallback.field === field && fallback.asc === current.asc;
+  return onDefault ? { field, asc: firstAsc } : fallback;
+}
+
+export function useLegacyCatalogSort(sort, nameField, dateField, authorField) {
+  const fallback = computed(() => getDefaultSortColumns(nameField, dateField, authorField));
+  const displayedSort = computed(() => sort.value.field ? sort.value : fallback.value);
+
+  function selectSort(field) {
+    const next = getNextCatalogSort(displayedSort.value, fallback.value, field);
+    const isDefault = next.field === fallback.value.field && next.asc === fallback.value.asc;
+    sort.value.field = isDefault ? null : next.field;
+    sort.value.asc = next.asc;
+    return !isDefault;
+  }
+
+  return { displayedSort, selectSort };
 }
 
 export function setDefaultSort(value) {

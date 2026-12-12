@@ -8,7 +8,7 @@ import AssetCard from '../../components/AssetCard.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getUseDirectLink, getDefaultSort } from "../../util/Language.js";
+import { getUseDirectLink, useLegacyCatalogSort } from "../../util/Language.js";
 import Icon from "../../components/icons/Icon.vue";
 import { filterList, getStrFromList } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
@@ -153,44 +153,18 @@ const sort_option = ref({
   asc : true
 });
 
-function defaultSort() {
-  sort_option.value.field = null;
-}
+const { displayedSort, selectSort } = useLegacyCatalogSort(sort_option, "name", "date");
 
 function sortByName() {
-  if (sort_option.value.field != "name") {
-    sort_option.value.field = "name";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
-    defaultSort();
-    return;
-  }
+  selectSort("name");
 }
 
 function sortByAuthor() {
-  if (sort_option.value.field != "author") {
-    sort_option.value.field = "author";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
-    defaultSort();
-    return;
-  }
+  selectSort("author");
 }
 
 function sortByDate() {
-  if (sort_option.value.field != "date") {
-    sort_option.value.field = "date";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
-    defaultSort();
-    return;
-  }
+  selectSort("date");
 }
 
 const filteredAssets = computed(() => {
@@ -281,25 +255,20 @@ const filteredAssets = computed(() => {
     }
     return expIdx;
   };
-  const defaultSortValue = getDefaultSort().value;
-  if (sort_option.value.field === "name"
-    || (sort_option.value.field === null && (defaultSortValue === "name_asc" || defaultSortValue === "name_desc"))) {
-    const asc = sort_option.value.field === "name" ? sort_option.value.asc : defaultSortValue === "name_asc";
+  const { field, asc } = displayedSort.value;
+  if (field === "name") {
     expanded.sort((a, b) => {
       const nameA = getName(a, lan.value);
       const nameB = getName(b, lan.value);
       return asc ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
     });
-  } else if (sort_option.value.field === "author"
-    || (sort_option.value.field === null && (defaultSortValue === "author_asc" || defaultSortValue === "author_desc"))) {
-    const asc = sort_option.value.field === "author" ? sort_option.value.asc : defaultSortValue === "author_asc";
+  } else if (field === "author") {
     expanded.sort((a, b) => {
       const authorA = getAuthor(a, lan.value);
       const authorB = getAuthor(b, lan.value);
       return asc ? authorA.localeCompare(authorB) : authorB.localeCompare(authorA);
     });
   } else {
-    const asc = sort_option.value.field === "date" ? sort_option.value.asc : defaultSortValue === "date_asc";
     expanded.sort((a, b) => {
       const dateA = a.currentVer && a.currentVer.date ? new Date(a.currentVer.date).getTime() : null;
       const dateB = b.currentVer && b.currentVer.date ? new Date(b.currentVer.date).getTime() : null;
@@ -467,31 +436,31 @@ const { floatingStyles } = useFloating(reference, floating,
         <div class="sort-container">
           <div class="visible-button" @click="sortByName();">
             {{ lan == "en" ? "Name" : "名称" }}
-            <span v-if="sort_option.field == 'name'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'name'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'name'">
+            <span v-if="displayedSort.field != 'name'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByAuthor();">
             {{ lan == "en" ? "Author" : "作者" }}
-            <span v-if="sort_option.field == 'author'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'author'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'author'">
+            <span v-if="displayedSort.field != 'author'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByDate();">
             {{ lan == "en" ? "Date" : "日期" }}
-            <span v-if="sort_option.field == 'date'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'date'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'date'">
+            <span v-if="displayedSort.field != 'date'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>

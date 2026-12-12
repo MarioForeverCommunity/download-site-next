@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import DownloadHeader from "../../components/HeaderNav.vue";
-import { getLanguage, setLanguageZh, setLanguageEn, getDefaultSort } from "../../util/Language.js";
+import { getLanguage, setLanguageZh, setLanguageEn, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js";
 import { navTop, setPageTitle } from "../../config.js";
 import SiteFooter from "../../components/SiteFooter.vue";
 import { readList } from "../../util/ReadList.js";
@@ -80,29 +80,34 @@ const sort_option = ref({
   asc: true
 });
 
+const { displayedSort, selectSort } = useLegacyCatalogSort(sort_option, "game", "year", "type");
+
 function sortGamesByYear(list, asc) {
   list.sort((a, b) => compareSoftendoYearRanges(getSoftendoYearRange(a), getSoftendoYearRange(b), asc)
     || getSoftendoGameName(a).localeCompare(getSoftendoGameName(b)));
 }
 
-// 按全局默认排序设置排序（缺省为年份倒序；作者正序/作者倒序忽略，仍维持年份倒序）
-function applyDefaultSort(list) {
-  const sort = getDefaultSort().value;
-  if (sort === "name_asc" || sort === "name_desc") {
-    const asc = sort === "name_asc";
-    list.sort((a, b) =>
+function sortGamesByType(list, asc) {
+  list.sort((a, b) => asc
+    ? (a.type || "").localeCompare(b.type || "")
+    : (b.type || "").localeCompare(a.type || "")
+  );
+}
+
+function defaultSort() {
+  sort_option.value.field = null;
+  const { field, asc } = displayedSort.value;
+  if (field === "game") {
+    games.value.sort((a, b) =>
       asc
         ? getSoftendoGameName(a).localeCompare(getSoftendoGameName(b))
         : getSoftendoGameName(b).localeCompare(getSoftendoGameName(a))
     );
+  } else if (field === "type") {
+    sortGamesByType(games.value, asc);
   } else {
-    sortGamesByYear(list, sort === "date_asc");
+    sortGamesByYear(games.value, asc);
   }
-}
-
-function defaultSort() {
-  applyDefaultSort(games.value);
-  sort_option.value.field = null;
 }
 
 // 切换全局默认排序后，若当前未手动排序，则自动应用新的默认排序
@@ -116,12 +121,7 @@ watch(
 );
 
 function sortByName() {
-  if (sort_option.value.field != "game") {
-    sort_option.value.field = "game";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("game")) {
     defaultSort();
     return;
   }
@@ -133,29 +133,15 @@ function sortByName() {
 }
 
 function sortByType() {
-  if (sort_option.value.field != "type") {
-    sort_option.value.field = "type";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("type")) {
     defaultSort();
     return;
   }
-  games.value = games.value.sort((a, b) =>
-    sort_option.value.asc
-      ? (a.type || "").localeCompare(b.type || "")
-      : (b.type || "").localeCompare(a.type || "")
-  );
+  sortGamesByType(games.value, sort_option.value.asc);
 }
 
 function sortByYear() {
-  if (sort_option.value.field != "year") {
-    sort_option.value.field = "year";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("year")) {
     defaultSort();
     return;
   }
@@ -163,12 +149,7 @@ function sortByYear() {
 }
 
 function sortBySoftware() {
-  if (sort_option.value.field != "software") {
-    sort_option.value.field = "software";
-    sort_option.value.asc = true;
-  } else if (sort_option.value.asc == true) {
-    sort_option.value.asc = false;
-  } else {
+  if (!selectSort("software")) {
     defaultSort();
     return;
   }
@@ -489,41 +470,41 @@ const getGameImage = (game) => {
         <div class="sort-container">
           <div class="visible-button" @click="sortByName();">
             {{ lan == "en" ? "Name" : "名称" }}
-            <span v-if="sort_option.field == 'game'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'game'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'game'">
+            <span v-if="displayedSort.field != 'game'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByType();">
             {{ lan == "en" ? "Type" : "类别" }}
-            <span v-if="sort_option.field == 'type'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'type'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'type'">
+            <span v-if="displayedSort.field != 'type'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortByYear();">
             {{ lan == "en" ? "Year" : "年份" }}
-            <span v-if="sort_option.field == 'year'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'year'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'year'">
+            <span v-if="displayedSort.field != 'year'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
           <div class="visible-button" @click="sortBySoftware();">
             {{ lan == "en" ? "Engine" : "制作软件" }}
-            <span v-if="sort_option.field == 'software'">
-              <Icon name="sortUp" class="icon button-shift" v-if="sort_option.asc"></Icon>
-              <Icon name="sortDown" class="icon button-shift" v-if="!sort_option.asc"></Icon>
+            <span v-if="displayedSort.field == 'software'">
+              <Icon name="sortUp" class="icon button-shift" v-if="displayedSort.asc"></Icon>
+              <Icon name="sortDown" class="icon button-shift" v-if="!displayedSort.asc"></Icon>
             </span>
-            <span v-if="sort_option.field != 'software'">
+            <span v-if="displayedSort.field != 'software'">
               <Icon name="sort" class="icon button-shift"></Icon>
             </span>
           </div>
