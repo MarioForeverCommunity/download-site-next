@@ -633,6 +633,49 @@ for g in games:
 
 ## 本地生成
 
+## 运行时查询 API v2
+
+现有 `/api/*.json` 静态接口保持不变。VPS 同时提供查询式运行时 API，供第三方工具和 Discord 机器人使用，避免每次下载完整目录。
+
+运行时接口入口为 `/api/v2`，分类名称为 `mf`、`mw`、`mwr`、`assets`、`softendo`、`original` 和 `all`。其中 `original` 对应静态接口的 `/api/original-mf.json`，静态接口路径不会改变。
+
+常用接口：
+
+- `GET /api/v2/search`：跨目录或指定目录搜索
+- `GET /api/v2/{catalog}/search`：在单个目录中搜索
+- `GET /api/v2/{catalog}/random`：随机返回作品
+- `GET /api/v2/{catalog}/tags`：统计标签
+- `GET /api/v2/{catalog}/years`：统计年份
+- `GET /api/v2/{catalog}/authors`：统计作者
+- `GET /api/v2/{catalog}/record`：按 `id` 获取单条记录
+- `GET /api/v2/health`：健康检查
+
+查询参数包括：
+
+- `catalog`：`mf`、`mw`、`mwr`、`assets`、`softendo`、`original`，也可使用 `all`
+- `q`：搜索标题、别名、作者、标签、类型、软件和版本
+- `id`：精确查询记录 ID；可重复或使用逗号分隔多个 ID
+- `author`、`tag`、`type`、`version`、`software`：可重复或逗号分隔
+- `year`、`date_from`、`date_to`：年份或日期范围筛选
+- `sort`：`name`、`author`、`date`；`order`：`asc` 或 `desc`
+- `limit`：默认 20，最大 100；`offset`：分页偏移量
+- `fields`：仅返回指定顶层字段，例如 `fields=id,name,author`
+- `summary=1`：返回适合机器人列表展示的精简记录
+- `random=1`：随机排序；该请求不缓存
+
+示例：
+
+```text
+/api/v2/search?catalog=all&q=castle&limit=10&summary=1
+/api/v2/mf/search?q=world&author=Example&limit=20
+/api/v2/mwr/random?version=3.0&count=3
+/api/v2/mw/tags?tag=smwp
+/api/v2/softendo/years
+/api/v2/original/record?id=original:MarioForever5.0:1
+```
+
+错误请求返回 HTTP 400，并以 `{ "ok": false, "error": "..." }` 描述错误。接口默认允许跨域 GET，适合浏览器工具和 Discord 机器人调用。
+
 API 由 `scripts/generate-api.js` 生成，输出到 `public/api/`：
 
 ```bash

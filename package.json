@@ -11,6 +11,7 @@
     "deploy": "bash deploy.sh",
     "generate-images": "node scripts/generate-image-index.js",
     "generate-api": "node scripts/generate-api.js",
+    "api": "bun server/api.js",
     "monthly-report": "node scripts/generate-monthly-report.js"
   },
   "dependencies": {

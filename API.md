@@ -642,3 +642,54 @@ bun run generate-api
 `bun run build` runs this step automatically, in the order: generate image index → generate API → Vite build → compress artifacts.
 
 To add fields or endpoints, modify `scripts/generate-api.js`. Note that its download link building logic mirrors `GameUtil.js`, `SoftendoUtil.js`, and `AssetUtil.js` under `src/util/` as well as `src/components/OriginalMfTable.vue`; keep both sides consistent when changing path rules.
+# Runtime query API v2
+
+The existing static endpoints under `/api/*.json` remain unchanged. The VPS
+runtime API provides smaller query responses for third-party tools and bots.
+
+The public v2 base URL is `/api/v2`. Catalog names are `mf`, `mw`, `mwr`,
+`assets`, `softendo`, `original`, and `all`; `original` maps to the legacy
+static file `/api/original-mf.json`.
+
+Start it with `bun run api`. By default it listens on `127.0.0.1:8787`; set
+`API_HOST` and `API_PORT` to override the bind address and port. Put Nginx (or
+another reverse proxy) in front of it at `/api/query`.
+
+## Endpoints
+
+`GET /api/health` returns a lightweight health response.
+
+`GET /api/v2/{catalog}/search` accepts these parameters. `/api/v2/search?catalog=all`
+is the cross-catalog form:
+
+- `catalog`: required; `mf`, `mw`, `mwr`, `assets`, `softendo`, `original`, or `all`
+- `q`: title, alias, author, tag, type, software, and version search
+- `id`: exact record lookup
+- `author`, `tag`, `type`, `version`, `software`: repeatable or comma-separated filters
+- `year`: year prefix filter
+- `sort`: `name`, `author`, or `date`; `order`: `asc` or `desc`
+- `offset`: default `0`
+- `limit`: default `20`, maximum `100`
+- `summary=1`: return compact record summaries
+- `fields=name,author,download`: return only selected top-level fields
+- `random=1`: randomize the result order; responses are not cacheable
+- `count`: random result count, default `20`, maximum `100`
+
+Additional endpoints are `/api/v2/{catalog}/random`, `/tags`, `/years`,
+`/authors`, and `/record`. `/api/v2/health` reports service health. The old
+`/api/query` route remains as a compatibility alias.
+
+Examples:
+
+```text
+/api/v2/search?catalog=all&q=castle&limit=10&summary=1
+/api/v2/mwr/search?author=zekotron&version=3.0&limit=20
+/api/v2/mw/search?tag=contest,scenario&sort=date&order=desc
+/api/v2/softendo/search?year=2018&fields=name,versions
+/api/v2/mf/record?id=mf:mfcl21-4ex:1
+```
+
+The service lazily loads each generated JSON file and reloads it automatically
+when its modification time changes. It never reads YAML or regenerates static
+API data at request time, so it remains compatible with the existing build and
+deployment process.
