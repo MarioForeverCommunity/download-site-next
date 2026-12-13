@@ -90,9 +90,13 @@ const CONTACTS = [
 // Endpoint list: the path is data, the description comes from the catalogues.
 const API_ENDPOINTS = [
   { path: "/api/v2/search", query: "?catalog=mf,mwr&q=castle&summary=1", label: "about.endpointSearch" },
+  { path: "/api/v2/mf/search", query: "?platform=Android&limit=5", label: "about.exampleMf" },
   { path: "/api/v2/mw/random", query: "?type=smwp&count=3", label: "about.endpointRandom" },
   { path: "/api/v2/mwr/tags", query: "?version=3.0", label: "about.endpointTags" },
   { path: "/api/v2/mwr/record", query: "?id=1985", label: "about.endpointRecord" },
+  { path: "/api/v2/assets/search", query: "?type=engine&limit=5", label: "about.exampleAssets" },
+  { path: "/api/v2/softendo/search", query: "?genre=Puzzle&year=2008&summary=1", label: "about.exampleSoftendo" },
+  { path: "/api/v2/original/search", query: "?sort=date&order=desc&limit=5", label: "about.exampleOriginal" },
   { path: "/api/index.json", label: "about.endpointIndex" },
   { path: "/api/mf.json", label: "about.endpointMf" },
   { path: "/api/mw.json", label: "about.endpointMw" },
@@ -122,7 +126,15 @@ const text = computed(() => ({
   endpoints: t("about.endpoints"),
   apiNote: t("about.apiNote"),
   apiUsage: t("about.apiUsage"),
-  apiExample: 'const url = "/api/v2/mwr/search?tag_all=Castle,Dark&tag_not=Snow&limit=5&fields=id,name";\nconst { total, results } = await fetch(url).then(res => res.json());\nconsole.log(total, results);',
+  apiExample: `const urls = [
+  "/api/v2/mf/search?platform=Android&limit=5",
+  "/api/v2/softendo/search?genre=Puzzle&year=2008&summary=1",
+  "/api/v2/mwr/search?tag_all=Castle,Dark&tag_not=Snow&limit=5&fields=id,name"
+];
+for (const url of urls) {
+  const { total, results } = await fetch(url).then(res => res.json());
+  console.log(url, total, results);
+}`,
   apiDoc: t("about.apiDoc"),
   contact: t("about.contact"),
   contactNote: t("about.contactNote"),
