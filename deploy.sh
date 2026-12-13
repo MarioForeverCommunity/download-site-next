@@ -21,4 +21,9 @@ bun run build
 echo "**************************** 本地部署 *************************"
 rsync -av --checksum --delete dist/ /data/wwwroot/download.marioforever.net/
 chown -R www-data:www-data /data/wwwroot/download.marioforever.net/
+
+systemctl restart mfdownload-api.service
+curl -fsS --retry 10 --retry-connrefused --retry-delay 1 --max-time 3 \
+  -o /dev/null http://127.0.0.1:8787/api/v2/health
+
 echo "**************************** 部署成功 *************************"
