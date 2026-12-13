@@ -2,6 +2,10 @@
 
 **English** | [简体中文](API.zh-cn.md)
 
+For server-side filtering and pagination see [Runtime API v2](#runtime-query-api-v2).
+
+## Static API (v1)
+
 download.marioforever.net provides a **static JSON API** with complete data for Mario Forever fangames, Super Mario Worker Project levels, Mario Forever Assets, Softendo games, and original Mario Forever versions, including parameters, Community File Hub download links, image paths, and description content.
 
 The API is generated at site build time by `scripts/generate-api.js` from the YAML data under `public/data/`, and is deployed as static files along with the site. Therefore it has **no backend service**, and there are no rate limits, authentication, or query parameters — simply GET the corresponding JSON file with any HTTP client, then filter locally.
@@ -642,7 +646,8 @@ bun run generate-api
 `bun run build` runs this step automatically, in the order: generate image index → generate API → Vite build → compress artifacts.
 
 To add fields or endpoints, modify `scripts/generate-api.js`. Note that its download link building logic mirrors `GameUtil.js`, `SoftendoUtil.js`, and `AssetUtil.js` under `src/util/` as well as `src/components/OriginalMfTable.vue`; keep both sides consistent when changing path rules.
-# Runtime query API v2
+
+## Runtime query API v2
 
 The existing static endpoints under `/api/*.json` remain unchanged. The VPS
 runtime API provides smaller query responses for third-party tools and bots.
@@ -653,21 +658,26 @@ static file `/api/original-mf.json`.
 
 Start it with `bun run api`. By default it listens on `127.0.0.1:8787`; set
 `API_HOST` and `API_PORT` to override the bind address and port. Put Nginx (or
-another reverse proxy) in front of it at `/api/query`.
+another reverse proxy) in front of it at `/api/v2/`. JSON changes are detected on request. Restart the service after code changes.
 
-## Endpoints
+### Query endpoints
 
-`GET /api/health` returns a lightweight health response.
+`GET https://download.marioforever.net/api/v2/` lists catalogs and endpoints. `/api/v2/health` checks the process.
 
 `GET /api/v2/{catalog}/search` accepts these parameters. `/api/v2/search?catalog=all`
-is the cross-catalog form:
+is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
+`softendo`, and `original`; use `all` for every catalog.
 
-- `catalog`: required; `mf`, `mw`, `mwr`, `assets`, `softendo`, `original`, or `all`
-- `q`: title, alias, author, tag, type, software, and version search
-- `id`: exact record lookup
-- `author`, `tag`, `type`, `version`, `software`: repeatable or comma-separated filters
-- `year`: year prefix filter
-- `sort`: `name`, `author`, or `date`; `order`: `asc` or `desc`
+- `catalog`: optional when the path omits the catalog; defaults to `all`. Repeat or combine with commas, e.g. `catalog=mf,mwr`. MW Cup is excluded.
+- `q`: title, alias, author, tag, type, software, and version search; add `fuzzy=1` for typo tolerance
+- `title`, `author` (alias `creator`): normalized substring search including aliases and alternate names; repeat or separate with commas
+- `id`, `ids`: exact record IDs; repeatable or comma-separated
+- `tag`, `type`, `version`, `platform`, `software`, `year`, `language`, `genre`: OR filters
+- Each OR filter above accepts `_all` (require every value) and `_not` (exclude any match). Repeat or comma-separate exact, case-insensitive values. Different filters combine with AND.
+- `date_from`, `date_to`: one inclusive ISO date range
+- `date_in`, `date_not`: repeatable `FROM:TO` ranges; either side may be empty
+- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: boolean filters
+- `sort`: `name`, `author`, `date`, `id`, or `random`; `order`: `asc` or `desc`
 - `offset`: default `0`
 - `limit`: default `20`, maximum `100`
 - `summary=1`: return compact record summaries
@@ -675,18 +685,24 @@ is the cross-catalog form:
 - `random=1`: randomize the result order; responses are not cacheable
 - `count`: random result count, default `20`, maximum `100`
 
-Additional endpoints are `/api/v2/{catalog}/random`, `/tags`, `/years`,
-`/authors`, and `/record`. `/api/v2/health` reports service health. The old
-`/api/query` route remains as a compatibility alias.
+Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,results}`. Random samples without replacement; `count` overrides `limit`. Use `record?id=…` for `{ok,catalog,result}` (404 if absent). Copy `id` from results, not the page URL. MWDB IDs are numeric (strings in summaries); other IDs include the catalog and position and can change after a rebuild. Unknown parameters and malformed ranges return 400 with `{ok:false,error}`.
+
+Replace `search` with `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `genres` or `languages` for all `{value,count}` buckets after filtering, ordered by count. `total` counts matching records. A record counts once per distinct value. Pagination and projection apply to lists, not buckets.
+
+MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` are MW flags. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
+
+Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 
 Examples:
 
 ```text
 /api/v2/search?catalog=all&q=castle&limit=10&summary=1
 /api/v2/mwr/search?author=zekotron&version=3.0&limit=20
-/api/v2/mw/search?tag=contest,scenario&sort=date&order=desc
+/api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
+/api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
+/api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
 /api/v2/softendo/search?year=2018&fields=name,versions
-/api/v2/mf/record?id=mf:mfcl21-4ex:1
+/api/v2/mwr/record?id=1985
 ```
 
 The service lazily loads each generated JSON file and reloads it automatically

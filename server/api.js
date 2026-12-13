@@ -1,239 +1,126 @@
-import { readFile, stat } from "node:fs/promises";
+import { serve, env } from "bun";
+import { stat, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { prepare, query, project, facets, InvalidQuery, check, split, boolean } from "./catalog.js";
 
-const PORT = Number(process.env.API_PORT || 8787);
-const HOST = process.env.API_HOST || "127.0.0.1";
-const DATA_DIR = join(import.meta.dir, "..", "public", "api");
-const DEFAULT_LIMIT = 20;
-const MAX_LIMIT = 100;
-const CATEGORIES = new Set(["mf", "mw", "mwr", "assets", "softendo", "original"]);
+const catalogs = ["mf", "mw", "mwr", "assets", "softendo", "original"];
+const endpoints = ["search", "record", "random", ...Object.keys(facets)];
 const cache = new Map();
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
-function json(data, status = 200, headers = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Cache-Control": status === 200 ? "public, max-age=60, stale-while-revalidate=300" : "no-store",
-      ...headers,
-    },
-  });
-}
-
-function error(message, status = 400, details = undefined) {
-  return json({ ok: false, error: message, ...(details ? { details } : {}) }, status);
-}
-
-function asList(value) {
-  if (value == null) return [];
-  return Array.isArray(value) ? value : [value];
-}
-
-function text(value) {
-  return asList(value).filter(Boolean).map(String).join(" ");
-}
-
-function normalize(value) {
-  return String(value ?? "")
-    .normalize("NFKC")
-    .toLocaleLowerCase()
-    .replace(/[\s\p{P}\p{S}]+/gu, "");
-}
-
-function numberParam(params, name, fallback, min, max) {
-  const raw = params.get(name);
-  if (raw == null || raw === "") return fallback;
-  const value = Number(raw);
-  if (!Number.isInteger(value) || value < min || value > max) {
-    throw new Error(`${name} must be an integer between ${min} and ${max}`);
-  }
-  return value;
-}
-
-function values(params, name) {
-  return params.getAll(name).flatMap((item) => item.split(",")).map((item) => normalize(item)).filter(Boolean);
-}
-
-function hasAny(record, fields, expected) {
-  if (!expected.length) return true;
-  const actual = normalize(fields.map((field) => {
-    const value = record[field];
-    if (field === "versions" || field === "variants") {
-      return asList(value).map((item) => [item.version, item.versionAlt, item.year, item.software]).join(" ");
-    }
-    return value;
-  }).join(" "));
-  return expected.some((value) => actual.includes(value));
-}
-
-function recordText(record) {
-  const versions = record.versions || record.variants || [];
-  return normalize([
-    record.name,
-    record.nameAlt,
-    record.aliases,
-    record.author,
-    record.authorAlt,
-    record.tags,
-    record.type,
-    record.software,
-    record.smwpVer,
-    record.mwrVer,
-    versions.map((version) => [version.version, version.versionAlt, version.year, version.software]),
-  ].join(" "));
-}
-
-function recordDate(record) {
-  const versions = record.versions || record.variants || [];
-  const dates = [record.date, record.initialYear, ...versions.map((version) => version.date || version.year)]
-    .filter(Boolean).map(String).sort();
-  return dates[0] || "";
-}
-
-function recordId(category, record, index) {
-  if (record.id != null) return String(record.id);
-  return `${category}:${normalize(record.name || record.version || "record")}:${index + 1}`;
-}
-
-function summary(category, record, index) {
-  return {
-    id: recordId(category, record, index),
-    category,
-    name: record.name || record.version || null,
-    author: record.author || null,
-    date: record.date || record.initialYear || null,
-    type: record.type || null,
-    tags: record.tags || [],
-    version: record.mwrVer || record.smwpVer || record.currentVersion || null,
-    image: record.images?.cover || record.image || null,
-    resource: record.resource || null,
-  };
-}
-
-async function loadCategory(category) {
-  const file = category === "original" ? "original-mf.json" : `${category}.json`;
-  const path = join(DATA_DIR, file);
-  const info = await stat(path);
-  const previous = cache.get(category);
-  if (previous && previous.mtimeMs === info.mtimeMs) return previous;
-  const records = JSON.parse(await readFile(path, "utf8"));
-  const data = { mtimeMs: info.mtimeMs, records, byId: new Map() };
-  records.forEach((record, index) => data.byId.set(recordId(category, record, index), { record, index }));
-  cache.set(category, data);
-  return data;
-}
-
-function parseFields(params) {
-  const raw = params.get("fields");
-  return raw ? new Set(raw.split(",").map((field) => field.trim()).filter(Boolean)) : null;
-}
-
-function selectFields(value, fields) {
-  if (!fields) return value;
-  return Object.fromEntries([...fields].filter((field) => field in value).map((field) => [field, value[field]]));
-}
-
-function filterRecords(category, records, params) {
-  const query = normalize(params.get("q"));
-  const authors = values(params, "author");
-  const tags = values(params, "tag");
-  const types = values(params, "type");
-  const versions = values(params, "version");
-  const software = values(params, "software");
-  const year = params.get("year");
-  return records.filter((record) => {
-    if (query && !recordText(record).includes(query)) return false;
-    if (!hasAny(record, ["author", "authorAlt"], authors)) return false;
-    if (!hasAny(record, ["tags"], tags)) return false;
-    if (!hasAny(record, ["type"], types)) return false;
-    if (!hasAny(record, ["mwrVer", "smwpVer", "currentVersion", "versions", "variants"], versions)) return false;
-    if (!hasAny(record, ["software"], software)) return false;
-    if (year && !recordDate(record).startsWith(year)) return false;
-    return true;
-  });
-}
-
-function sortRecords(category, records, sort, direction) {
-  const multiplier = direction === "desc" ? -1 : 1;
-  const copy = [...records];
-  copy.sort((left, right) => {
-    const a = sort === "date" ? recordDate(left) : sort === "author" ? text(left.author) : text(left.name || left.version);
-    const b = sort === "date" ? recordDate(right) : sort === "author" ? text(right.author) : text(right.name || right.version);
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }) * multiplier;
-  });
-  return copy;
-}
-
-async function handle(request) {
-  if (request.method === "OPTIONS") return json(null, 204);
-  if (request.method !== "GET" && request.method !== "HEAD") return error("Only GET is supported", 405);
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/\/$/, "");
-  if (path === "/api/health") return json({ ok: true, service: "download-site-runtime-api" });
-  if (path === "/api/v2/health") return json({ ok: true, service: "download-site-runtime-api", version: 2 });
-
-  let endpoint = "search";
-  let catalog = url.searchParams.get("catalog");
-  if (path === "/api/query") {
-    endpoint = "search";
-  } else if (path === "/api/v2/search") {
-    endpoint = "search";
-  } else {
-    const match = path.match(/^\/api\/v2\/([^/]+)\/(search|random|tags|years|authors|record)$/);
-    if (!match) return error("Not found", 404);
-    catalog = match[1];
-    endpoint = match[2];
-  }
-  if (endpoint === "random") url.searchParams.set("random", "1");
-  if (endpoint === "record") url.searchParams.set("limit", "1");
-
-  const categories = catalog === "all" ? [...CATEGORIES] : [catalog];
-  if (!categories.length || categories.some((item) => !CATEGORIES.has(item))) {
-    return error(`catalog must be one of: all, ${[...CATEGORIES].join(", ")}`);
-  }
-  let limit;
-  let offset;
-  let count;
+async function load(category) {
+  const file = category === "original" ? "original-mf" : category;
+  const path = join(import.meta.dir, "../public/api", `${file}.json`);
+  const { mtimeMs } = await stat(path);
+  const cached = cache.get(category);
+  if (cached?.mtimeMs === mtimeMs) return cached.pending;
+  const pending = readFile(path, "utf8").then(raw => JSON.parse(raw).map((record, index) => prepare(record, category, index)));
+  cache.set(category, { mtimeMs, pending });
   try {
-    limit = numberParam(url.searchParams, "limit", DEFAULT_LIMIT, 1, MAX_LIMIT);
-    offset = numberParam(url.searchParams, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
-    count = numberParam(url.searchParams, "count", DEFAULT_LIMIT, 1, MAX_LIMIT);
-  } catch (caught) {
-    return error(caught.message);
+    return await pending;
+  } catch (error) {
+    if (cache.get(category)?.pending === pending) cache.delete(category);
+    throw error;
   }
-  const loaded = await Promise.all(categories.map(loadCategory));
-  const requestedId = url.searchParams.get("id");
-  if (requestedId) {
-    const found = loaded.map((item) => item.byId.get(requestedId)).find(Boolean);
-    if (!found) return error("Record not found", 404);
-    return json({ ok: true, catalog, result: selectFields(found.record, parseFields(url.searchParams)) });
-  }
-  const combined = loaded.flatMap((item) => item.records);
-  const filtered = filterRecords(catalog, combined, url.searchParams);
-  const sorted = sortRecords(catalog, filtered, url.searchParams.get("sort") || "name", url.searchParams.get("order") || "asc");
-  const random = url.searchParams.get("random") === "1";
-  if (random) sorted.sort(() => Math.random() - 0.5);
-  const fields = parseFields(url.searchParams);
-  const resultLimit = random ? count : limit;
-  const results = sorted.slice(offset, offset + resultLimit).map((record) => {
-    const index = combined.indexOf(record);
-    const value = url.searchParams.get("summary") === "1" ? summary(catalog, record, index) : record;
-    return selectFields(value, fields);
-  });
-  if (["tags", "years", "authors"].includes(endpoint)) {
-    const counter = new Map();
-    for (const record of sorted) {
-      const valuesToCount = endpoint === "tags" ? asList(record.tags) : endpoint === "authors" ? asList(record.author) : [recordDate(record).slice(0, 4)];
-      for (const value of valuesToCount.filter(Boolean)) counter.set(String(value), (counter.get(String(value)) || 0) + 1);
-    }
-    return json({ ok: true, catalog, results: [...counter].sort((a, b) => b[1] - a[1]).map(([value, count]) => ({ value, count })) });
-  }
-  return json({ ok: true, catalog, total: sorted.length, offset, limit: resultLimit, results }, 200,
-    { "Cache-Control": random ? "no-store" : "public, max-age=60, stale-while-revalidate=300" });
 }
 
-Bun.serve({ port: PORT, hostname: HOST, fetch: handle });
-console.log(`Runtime API listening on http://${HOST}:${PORT}`);
+function reply(body, status = 200, random = false) {
+  return new Response(status === 204 ? null : JSON.stringify({ ok: status < 400, ...body }), { status, headers: {
+    "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS", "Access-Control-Allow-Headers": "Content-Type",
+    "Cache-Control": random || status !== 200 ? "no-store" : "public, max-age=60",
+  } });
+}
+
+function integer(params, key, fallback, min, max) {
+  if (!params.has(key)) return fallback;
+  const raw = params.get(key);
+  check(/^\d+$/.test(raw) && +raw >= min && +raw <= max, `${key} must be ${min}–${max}`);
+  return Number(raw);
+}
+
+function orderRows(rows, key, descending, random) {
+  if (random) {
+    for (let end = rows.length - 1; end > 0; end--) {
+      const pick = Math.floor(Math.random() * (end + 1));
+      [rows[end], rows[pick]] = [rows[pick], rows[end]];
+    }
+    return;
+  }
+  const value = row => {
+    if (key === "date") return row.dates.at(descending ? -1 : 0);
+    if (key === "author") return row.values.author[0];
+    return row[key];
+  };
+  rows.sort((left, right) => {
+    const first = value(left);
+    const second = value(right);
+    if (first == null || second == null) return Number(first == null) - Number(second == null);
+    return collator.compare(first, second) * (descending ? -1 : 1);
+  });
+}
+
+async function route(request) {
+  if (request.method === "OPTIONS") return reply({}, 204);
+  if (!["GET", "HEAD"].includes(request.method)) return reply({ error: "GET only" }, 405);
+  const { pathname, searchParams: params } = new URL(request.url);
+  const path = pathname.replace(/\/$/, "");
+  if (path === "/api/v2") return reply({ version: 2, catalogs, endpoints });
+  if (["/api/health", "/api/v2/health"].includes(path)) return reply({ version: 2, service: "download-site-runtime-api" });
+  const match = path === "/api/query" ? [path, null, "search"] : path.match(/^\/api\/v2\/(?:([^/]+)\/)?([^/]+)$/);
+  if (!match || !endpoints.includes(match[2])) return reply({ error: "Not found" }, 404);
+  const [, scope, endpoint] = match;
+  const requested = [...split(params, "catalog"), ...split(params, "category")];
+  if (scope && scope !== "all") {
+    check(!requested.length || requested.every(value => value === scope), "Conflicting catalog");
+    requested.push(scope);
+  }
+  check(requested.every(value => value === "all" || catalogs.includes(value)), "Invalid catalog");
+  const categories = !requested.length || requested.includes("all") ? catalogs : [...new Set(requested)];
+  const catalog = categories.length === catalogs.length ? "all" : categories.join(",");
+  const ids = [...split(params, "id"), ...split(params, "ids")];
+  check(endpoint !== "record" || ids.length === 1, "record requires one id");
+  const filter = query(params, ids);
+  const sort = params.get("sort") ?? "name";
+  const order = params.get("order") ?? "asc";
+  check(["name", "author", "date", "id", "random"].includes(sort) && ["asc", "desc"].includes(order), "Invalid sort or order");
+  const summary = boolean(params, "summary");
+  const random = boolean(params, "random") || endpoint === "random" || sort === "random";
+  const fields = split(params, "fields");
+  const offset = integer(params, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
+  const pageSize = integer(params, "limit", 20, 1, 100);
+  check(random || !params.has("count"), "count requires random results");
+  const limit = random ? integer(params, "count", pageSize, 1, 100) : pageSize;
+  const rows = filter((await Promise.all(categories.map(load))).flat());
+  if (endpoint === "record") {
+    if (!rows.length) return reply({ error: "Record not found" }, 404);
+    return reply({ catalog, result: project(rows[0], summary, fields) });
+  }
+  if (Object.hasOwn(facets, endpoint)) {
+    const counts = new Map();
+    for (const row of rows) {
+      for (const value of row.values[facets[endpoint]]) counts.set(value, (counts.get(value) || 0) + 1);
+    }
+    const results = Array.from(counts, ([value, count]) => ({ value, count })).sort((left, right) => right.count - left.count);
+    return reply({ catalog, total: rows.length, results });
+  }
+  orderRows(rows, sort, order === "desc", random);
+  const results = rows.slice(offset, offset + limit).map(row => {
+    const result = project(row, summary, fields);
+    if (catalog === "all" && !summary && (!fields.length || fields.includes("catalog"))) result.catalog = row.category;
+    return result;
+  });
+  return reply({ catalog, total: rows.length, offset, limit, results }, 200, random);
+}
+
+export async function handle(request) {
+  try {
+    return await route(request);
+  } catch (error) {
+    if (error instanceof InvalidQuery) return reply({ error: error.message }, 400);
+    console.error(error);
+    return reply({ error: "Catalog unavailable" }, 503);
+  }
+}
+
+if (import.meta.main) serve({ port: Number(env.API_PORT || 8787), hostname: env.API_HOST || "127.0.0.1", fetch: handle });

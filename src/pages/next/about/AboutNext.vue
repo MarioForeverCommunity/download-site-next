@@ -89,9 +89,14 @@ const CONTACTS = [
 
 // Endpoint list: the path is data, the description comes from the catalogues.
 const API_ENDPOINTS = [
+  { path: "/api/v2/search", query: "?catalog=mf,mwr&q=castle&summary=1", label: "about.endpointSearch" },
+  { path: "/api/v2/mw/random", query: "?type=smwp&count=3", label: "about.endpointRandom" },
+  { path: "/api/v2/mwr/tags", query: "?version=3.0", label: "about.endpointTags" },
+  { path: "/api/v2/mwr/record", query: "?id=1985", label: "about.endpointRecord" },
   { path: "/api/index.json", label: "about.endpointIndex" },
   { path: "/api/mf.json", label: "about.endpointMf" },
   { path: "/api/mw.json", label: "about.endpointMw" },
+  { path: "/api/mwr.json", label: "about.endpointMwr" },
   { path: "/api/assets.json", label: "about.endpointAssets" },
   { path: "/api/softendo.json", label: "about.endpointSoftendo" },
   { path: "/api/original-mf.json", label: "about.endpointOriginalMf" },
@@ -117,7 +122,7 @@ const text = computed(() => ({
   endpoints: t("about.endpoints"),
   apiNote: t("about.apiNote"),
   apiUsage: t("about.apiUsage"),
-  apiExample: t("about.apiExample"),
+  apiExample: 'const url = "/api/v2/mwr/search?tag_all=Castle,Dark&tag_not=Snow&limit=5&fields=id,name";\nconst { total, results } = await fetch(url).then(res => res.json());\nconsole.log(total, results);',
   apiDoc: t("about.apiDoc"),
   contact: t("about.contact"),
   contactNote: t("about.contactNote"),
@@ -169,7 +174,7 @@ const TECH_GROUPS = computed(() => [
 
 const apiEndpoints = computed(() => API_ENDPOINTS.map((endpoint) => ({
   path: endpoint.path,
-  url: endpoint.path,
+  url: endpoint.path + (endpoint.query || ""),
   desc: t(endpoint.label),
 })));
 

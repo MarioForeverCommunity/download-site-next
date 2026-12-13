@@ -2,6 +2,10 @@
 
 [English](API.md) | **简体中文**
 
+需要服务端筛选和分页，请查看[运行时查询 API v2](#运行时查询-api-v2)。
+
+## 静态 API（v1）
+
 download.marioforever.net 提供一套**静态 JSON API**，包含 Mario Forever 同人作品、Super Mario Worker Project 作品、创作资源、Softendo 游戏与原版 Mario Forever 的完整数据，包括各项参数、资源站下载链接、作品图片路径与作品描述内容。
 
 API 在站点构建时由 `scripts/generate-api.js` 从 `public/data/` 下的 YAML 数据生成，随站点一起以静态文件形式部署。因此它**没有后端服务**，也不存在速率限制、鉴权或查询参数——你只需用任意 HTTP 客户端 GET 对应的 JSON 文件，再在本地做筛选。
@@ -631,15 +635,13 @@ for g in games:
 
 **数据来源与许可** — 数据来自 `public/data/` 下的 YAML 列表，由 Mario Forever 社区共同维护。项目以 MIT 协议开源，欢迎在协议范围内使用；引用数据时请注明来源为 download.marioforever.net。
 
-## 本地生成
-
 ## 运行时查询 API v2
 
 现有 `/api/*.json` 静态接口保持不变。VPS 同时提供查询式运行时 API，供第三方工具和 Discord 机器人使用，避免每次下载完整目录。
 
 运行时接口入口为 `/api/v2`，分类名称为 `mf`、`mw`、`mwr`、`assets`、`softendo`、`original` 和 `all`。其中 `original` 对应静态接口的 `/api/original-mf.json`，静态接口路径不会改变。
 
-常用接口：
+`GET https://download.marioforever.net/api/v2/` 列出目录和端点。常用接口：
 
 - `GET /api/v2/search`：跨目录或指定目录搜索
 - `GET /api/v2/{catalog}/search`：在单个目录中搜索
@@ -650,31 +652,49 @@ for g in games:
 - `GET /api/v2/{catalog}/record`：按 `id` 获取单条记录
 - `GET /api/v2/health`：健康检查
 
+所有查询可省略路径中的目录，默认查询全部，也可用 `catalog=mf,mwr` 或重复传参指定多个目录。不包含 MW 杯。搜索和随机返回 `{ok,catalog,total,offset,limit,results}`，随机不重复抽取，`count` 优先于 `limit`。`record` 必须传一个 ID，返回 `{ok,catalog,result}`，未找到返回 404。请使用查询结果中的 ID 而非网页深链；MWDB 编号为数字（摘要中为字符串），其他 ID 包含目录和位置，重新构建后可能变化。
+
+将 `search` 换为 `tags`、`authors`、`types`、`years`、`versions`、`platforms`、`software`、`genres` 或 `languages` 可统计筛选结果。`total` 为命中作品数，`results` 返回按数量降序的全部 `{value,count}`，同一作品每个值只计一次，不分页、不裁剪。
+
 查询参数包括：
 
 - `catalog`：`mf`、`mw`、`mwr`、`assets`、`softendo`、`original`，也可使用 `all`
 - `q`：搜索标题、别名、作者、标签、类型、软件和版本
+- `fuzzy=1`：在严格搜索结果较少时启用错字容错
 - `id`：精确查询记录 ID；可重复或使用逗号分隔多个 ID
-- `author`、`tag`、`type`、`version`、`software`：可重复或逗号分隔
-- `year`、`date_from`、`date_to`：年份或日期范围筛选
-- `sort`：`name`、`author`、`date`；`order`：`asc` 或 `desc`
+- `title`、`author`、`creator`：标题或作者搜索，可重复或逗号分隔
+- `tag`、`type`、`version`、`platform`、`software`、`year`、`language`、`genre`：任一匹配
+- 上述八项均可加 `_all` 要求全部匹配、加 `_not` 排除任一命中。可重复或用逗号分隔，不区分大小写，按完整值匹配。不同条件须同时满足。
+- `date_from`、`date_to`：一个包含首尾的 ISO 日期区间
+- `date_in`、`date_not`：可重复的 `起始:结束` 区间，任一端可留空
+- `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`、`featured`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
+- `sort`：`name`、`author`、`date`、`id` 或 `random`；`order`：`asc` 或 `desc`
 - `limit`：默认 20，最大 100；`offset`：分页偏移量
 - `fields`：仅返回指定顶层字段，例如 `fields=id,name,author`
 - `summary=1`：返回适合机器人列表展示的精简记录
 - `random=1`：随机排序；该请求不缓存
+- `count`：随机结果数，默认 20，最多 100
+
+MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示自带音乐和编辑器；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
+
+各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 
 示例：
 
 ```text
 /api/v2/search?catalog=all&q=castle&limit=10&summary=1
-/api/v2/mf/search?q=world&author=Example&limit=20
-/api/v2/mwr/random?version=3.0&count=3
-/api/v2/mw/tags?tag=smwp
+/api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
+/api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
+/api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
 /api/v2/softendo/years
-/api/v2/original/record?id=original:MarioForever5.0:1
+/api/v2/mwr/record?id=1985
 ```
 
 错误请求返回 HTTP 400，并以 `{ "ok": false, "error": "..." }` 描述错误。接口默认允许跨域 GET，适合浏览器工具和 Discord 机器人调用。
+
+## 本地生成
+
+生成数据后用 `bun run api` 启动，默认监听 `127.0.0.1:8787`，可通过 `API_HOST`、`API_PORT` 覆盖。反向代理 `/api/v2/`。请求时检测 JSON 修改时间，业务代码变更后需重启服务。
 
 API 由 `scripts/generate-api.js` 生成，输出到 `public/api/`：
 
