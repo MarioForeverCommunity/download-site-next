@@ -1,4 +1,5 @@
 import { sourceName, downloadName, videoName } from "../config.js"
+import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
 import { SmwpVersions } from "./SmwpVersions.js"
 import { localizedField } from "../i18n/index.js"
@@ -390,17 +391,17 @@ export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
   const paths = lan === "zh" ? MF_FILE_BASE_PATHS_ZH : MF_FILE_BASE_PATHS_EN
 
   if (isApk) {
-    return `${paths.android}${entry.first_author}/${fileName}`
+    return encodeResourceUrl(`${paths.android}${entry.first_author}/${fileName}`)
   }
   if (ver.repacker) {
-    return `${paths.repackaged}${fileName}`
+    return encodeResourceUrl(`${paths.repackaged}${fileName}`)
   }
   if (entry.type === "chinese") {
     const year = ver.date instanceof Date ? ver.date.toISOString().split("-")[0] : ""
-    return `${paths.chinese}${year}/${fileName}`
+    return encodeResourceUrl(`${paths.chinese}${year}/${fileName}`)
   }
   if (entry.type === "international") {
-    return `${paths.international}${entry.first_author}/${fileName}`
+    return encodeResourceUrl(`${paths.international}${entry.first_author}/${fileName}`)
   }
   return null
 }
@@ -442,7 +443,7 @@ const MW_LEVEL_EN_BASE_PATH = "https://file.marioforever.net/mario-worker/levels
 const MWCUP_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario%20Worker/Mario%20Worker%20%E6%9D%AF/"
 const MWCUP_LEVEL_BASE_PATH_EN = "https://file.marioforever.net/mario-worker/levels/Mario%20Worker%20Cup/"
 const SMWP_BASE_PATH = "https://file.marioforever.net/smwp/"
-const SMWP_MW44_URL = "https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载"
+const SMWP_MW44_URL = encodeResourceUrl("https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载")
 
 // Encode one path without escaping its separators: `file_name` may point into a
 // sub-folder ("116的小作/xxx.smwl").
@@ -459,7 +460,7 @@ function encodePath(value) {
 export function getMwLevelFileUrlEn(entry, fname) {
   const author = Array.isArray(entry.author) ? "合作作品" : entry.author
   if (!author || !fname) return null
-  return `${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(author)}/${encodePath(fname)}`
+  return encodeResourceUrl(`${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(author)}/${fname}`)
 }
 
 /**
@@ -471,10 +472,10 @@ export function getMwLevelFileUrlEn(entry, fname) {
 export function getMwLevelFileUrl(entry, fname) {
   const author = Array.isArray(entry.author) ? "合作作品" : entry.author
   if (entry.smwp_ver === "MW 4.4" || entry.smwp_ver === "MW 4.0") {
-    return `${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fname}`
+    return encodeResourceUrl(`${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fname}`)
   }
   const folder = author === "合作作品" ? "合作作品" : `吧友作品/${author}`
-  return `${MW_LEVEL_BASE_PATH}${folder}/${fname}`
+  return encodeResourceUrl(`${MW_LEVEL_BASE_PATH}${folder}/${fname}`)
 }
 
 /**

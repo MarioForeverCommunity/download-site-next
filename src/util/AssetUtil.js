@@ -1,3 +1,5 @@
+import { encodeResourceUrl } from "./ResourceUrl.js"
+
 // Base paths for asset downloads from community resource site (社区资源站)
 const ASSET_BASE_PATHS = {
   effect: "https://file.marioforever.net/Mario Forever/引擎/CTF特效/",
@@ -31,14 +33,13 @@ const ENGINE_BASE_PATH_EN = "https://file.marioforever.net/mario-forever/engines
  */
 export function getAssetFileUrl(type, fileName, path = "", lan = "zh") {
   if (!fileName) return null
-  // 与 MF/MW 保持一致：文件名不做 URL 编码，交由客户端处理（含中文/空格）
   if (type === "engine") {
     const pathPart = path ? path + "/" : ""
     const basePath = lan === "en" ? ENGINE_BASE_PATH_EN : ENGINE_BASE_PATH
-    return `${basePath}${pathPart}${fileName}`
+    return encodeResourceUrl(`${basePath}${pathPart}${fileName}`)
   }
   const baseUrl = lan === "en" ? ASSET_BASE_PATHS_EN[type] : ASSET_BASE_PATHS[type]
-  return baseUrl ? baseUrl + fileName : null
+  return baseUrl ? encodeResourceUrl(baseUrl + fileName) : null
 }
 
 /**

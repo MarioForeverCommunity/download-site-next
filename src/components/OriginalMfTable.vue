@@ -1,4 +1,5 @@
 <script setup>
+import { encodeResourceUrl } from "../util/ResourceUrl.js";
 import { ref, onMounted, watch } from 'vue';
 import Icon from './icons/Icon.vue';
 import { readList } from '../util/ReadList.js';
@@ -63,9 +64,9 @@ const getDownloadUrl = (version, type) => {
   const urls = baseUrls[props.lan];
   if (type === 'installer' && version.installer) {
     const baseUrl = version.nsmf ? urls.nsmf_installer : urls.installer;
-    return `${baseUrl}${version.installer}`;
+    return encodeResourceUrl(`${baseUrl}${version.installer}`);
   } else if (type === 'portable' && version.portable) {
-    return `${urls.portable}${version.portable}`;
+    return encodeResourceUrl(`${urls.portable}${version.portable}`);
   }
   return null;
 };

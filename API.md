@@ -85,7 +85,7 @@ Note that:
 
 - `zh` and `en` point to **the same file**; only the directory naming of the Community File Hub differs (the Chinese site uses Chinese directory names). Pick one based on the user interface language.
 - MW levels (`mw.json`) use a **flattened** English tree: `https://file.marioforever.net/mario-worker/levels/<author>/<file>` (no `吧友作品` / `Mario Worker 4.4 作品` tiers); collaborations keep the `合作作品` folder name.
-- Links on all endpoints are **not URL-encoded** at generation time: when `fileName` contains Chinese characters or spaces, they are concatenated as-is. Most HTTP clients and browsers handle this automatically; if yours does not, apply `encodeURI()` yourself.
+- Both v1 and v2 return **encoded absolute HTTPS URLs** for File Hub downloads, images and `description.files`. Use them as returned: do not prepend a domain or encode them again. `fileName`, `fileNames` and `images.dir` remain metadata, not URLs. Third-party links are passed through.
 
 A robust way to pick a link:
 
@@ -111,7 +111,7 @@ The author's release links (`source`) and official download links (`download`) m
 
 ### Images
 
-The `images` object gives the image paths under the work's `public/data/` directory, all as **site-root-relative paths** that must be prefixed with the site domain:
+The `images` object provides absolute image URLs under `https://download.marioforever.net/data/`:
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -126,9 +126,8 @@ The `images` object gives the image paths under the work's `public/data/` direct
 Use `cover` to reproduce the image shown on the site. `title` deliberately keeps the strict "`title.*` only" meaning, for callers that want the generic title image specifically.
 
 ```javascript
-const BASE = 'https://download.marioforever.net'
 const cover = game.images.cover || game.images.title || game.images.logo || game.images.all[0]
-const src = cover ? BASE + cover : null   // "/data/mf-games/Fear the Eye/title.webp"
+const src = cover ?? null   // "https://download.marioforever.net/data/mf-games/Fear%20the%20Eye/title.webp"
 ```
 
 ### Descriptions
@@ -145,7 +144,7 @@ Work descriptions have two sources with different purposes:
   "default": "_**⚠This level contains flashing...**_\r\n\r\nSubmission to PK!MF...",
   "zh": null,
   "en": null,
-  "files": ["/data/mf-games/Fear the Eye/description.md"]
+  "files": ["https://download.marioforever.net/data/mf-games/Fear%20the%20Eye/description.md"]
 }
 ```
 
@@ -271,7 +270,7 @@ Entries without version data have an empty `currentVersion` array.
       "dataDownload": { "url": null, "code": null, "invalid": false },
       "resource": {
         "fileName": "mfmp_20260709.rar",
-        "zh": "https://file.marioforever.net/Mario Forever/国内作品/2026/mfmp_20260709.rar",
+        "zh": "https://file.marioforever.net/Mario%20Forever/%E5%9B%BD%E5%86%85%E4%BD%9C%E5%93%81/2026/mfmp_20260709.rar",
         "en": "https://file.marioforever.net/mario-forever/games/chinese-fangames/2026/mfmp_20260709.rar"
       },
       "dataResource": { "fileName": null, "zh": null, "en": null },
@@ -343,8 +342,8 @@ When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, 
   "resource": [
     {
       "fileName": "A Day Out (Golden Road).smwp",
-      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp",
-      "en": "https://file.marioforever.net/mario-worker/levels/玛丽的死对头/A Day Out (Golden Road).smwp"
+      "zh": "https://file.marioforever.net/Mario%20Worker/%E5%90%A7%E5%8F%8B%E4%BD%9C%E5%93%81/%E7%8E%9B%E4%B8%BD%E7%9A%84%E6%AD%BB%E5%AF%B9%E5%A4%B4/A%20Day%20Out%20(Golden%20Road).smwp",
+      "en": "https://file.marioforever.net/mario-worker/levels/%E7%8E%9B%E4%B8%BD%E7%9A%84%E6%AD%BB%E5%AF%B9%E5%A4%B4/A%20Day%20Out%20(Golden%20Road).smwp"
     }
   ],
   "dataResource": [],
@@ -374,7 +373,7 @@ When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, 
 | `variants` | Array | Variant/version list, see below |
 | `currentVariant` | String \| null | First variant name |
 | `currentVersion` | String \| null | Version number of the first variant |
-| `image` | String \| null | Asset image path (site-root-relative) |
+| `image` | String \| null | Absolute asset image URL |
 
 Each item in `variants`:
 
@@ -408,7 +407,7 @@ Each item in `variants`:
       "resource": [
         {
           "fileName": "截图Active(2026.4.4).mfa",
-          "zh": "https://file.marioforever.net/Mario Forever/引擎/拓展资源包/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa",
+          "zh": "https://file.marioforever.net/Mario%20Forever/%E5%BC%95%E6%93%8E/%E6%8B%93%E5%B1%95%E8%B5%84%E6%BA%90%E5%8C%85/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa",
           "en": "https://file.marioforever.net/mario-forever/engines/resource-packs/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa"
         }
       ]
@@ -438,7 +437,7 @@ Each item in `variants`:
 | `versions` | Array | Version list, see below |
 | `currentVersion` | String \| null | First version name |
 | `years` | Number array | All years involved (ascending) |
-| `image` | String \| null | Single cover image (title screen or logo), file name same as the game name, path e.g. `/data/softendo/Sonic in Marioland.webp`; no showcase |
+| `image` | String \| null | Single cover image (title screen or logo), e.g. `https://download.marioforever.net/data/softendo/Sonic%20in%20Marioland.webp`; no showcase |
 
 Each item in `versions`:
 
@@ -502,13 +501,13 @@ Beyond the common link object, `installer` carries two extra boolean flags:
     "fileName": "Mario Forever 5.0.exe",
     "toolbar": true,
     "nsmf": false,
-    "zh": "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/Mario Forever 5.0.exe",
-    "en": "https://file.marioforever.net/mario-forever/games/original-mf/installer/Mario Forever 5.0.exe"
+    "zh": "https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E5%AE%89%E8%A3%85%E7%89%88/Mario%20Forever%205.0.exe",
+    "en": "https://file.marioforever.net/mario-forever/games/original-mf/installer/Mario%20Forever%205.0.exe"
   },
   "portable": {
     "fileName": "Mario Forever 5.0.7z",
-    "zh": "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/Mario Forever 5.0.7z",
-    "en": "https://file.marioforever.net/mario-forever/games/original-mf/portable/Mario Forever 5.0.7z"
+    "zh": "https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E7%BB%BF%E8%89%B2%E7%89%88/Mario%20Forever%205.0.7z",
+    "en": "https://file.marioforever.net/mario-forever/games/original-mf/portable/Mario%20Forever%205.0.7z"
   }
 }
 ```

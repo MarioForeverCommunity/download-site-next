@@ -85,7 +85,7 @@ for (const ep of manifest.endpoints) {
 
 - `zh` 与 `en` 指向**同一份文件**，只是资源站的目录命名不同（中文站用中文目录名）。按用户界面语言择一即可。
 - MW 作品（`mw.json`）的英文路径是**压平**的：`https://file.marioforever.net/mario-worker/levels/<作者>/<文件名>`（没有「吧友作品 / Mario Worker 4.4 作品」分层），合作作品仍用 `合作作品` 目录名。
-- 所有端点的链接在生成时都**不做 URL 编码**：`fileName` 含中文与空格时会原样拼接，多数 HTTP 客户端与浏览器会自动处理；若你的客户端不处理，请自行 `encodeURI()`。
+- v1 和 v2 的资源站下载、图片与 `description.files` 均返回**已编码的绝对 HTTPS URL**，请直接使用，不要拼接域名或再次编码。`fileName`、`fileNames` 和 `images.dir` 是原始元数据，不是 URL。第三方链接保持原样。
 
 一个健壮的取链接写法：
 
@@ -111,7 +111,7 @@ function pickUrl(item, lan = 'zh') {
 
 ### 图片
 
-`images` 对象给出该作品 `public/data/` 目录下的图片路径，均为**站点根相对路径**，需拼接站点域名后使用：
+`images` 对象提供 `https://download.marioforever.net/data/` 下的图片绝对 URL：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -126,9 +126,8 @@ function pickUrl(item, lan = 'zh') {
 要还原站点上的封面，直接用 `cover` 即可；`title` 保持「只取 `title.*`」的严格语义，便于只想拿到通用标题图的场景。
 
 ```javascript
-const BASE = 'https://download.marioforever.net'
 const cover = game.images.cover || game.images.title || game.images.logo || game.images.all[0]
-const src = cover ? BASE + cover : null   // "/data/mf-games/Fear the Eye/title.webp"
+const src = cover ?? null   // "https://download.marioforever.net/data/mf-games/Fear%20the%20Eye/title.webp"
 ```
 
 ### 描述
@@ -145,7 +144,7 @@ const src = cover ? BASE + cover : null   // "/data/mf-games/Fear the Eye/title.
   "default": "_**⚠This level contains flashing...**_\r\n\r\nSubmission to PK!MF...",
   "zh": null,
   "en": null,
-  "files": ["/data/mf-games/Fear the Eye/description.md"]
+  "files": ["https://download.marioforever.net/data/mf-games/Fear%20the%20Eye/description.md"]
 }
 ```
 
@@ -271,7 +270,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
       "dataDownload": { "url": null, "code": null, "invalid": false },
       "resource": {
         "fileName": "mfmp_20260709.rar",
-        "zh": "https://file.marioforever.net/Mario Forever/国内作品/2026/mfmp_20260709.rar",
+        "zh": "https://file.marioforever.net/Mario%20Forever/%E5%9B%BD%E5%86%85%E4%BD%9C%E5%93%81/2026/mfmp_20260709.rar",
         "en": "https://file.marioforever.net/mario-forever/games/chinese-fangames/2026/mfmp_20260709.rar"
       },
       "dataResource": { "fileName": null, "zh": null, "en": null },
@@ -343,8 +342,8 @@ for (const file of level.resource) {
   "resource": [
     {
       "fileName": "A Day Out (Golden Road).smwp",
-      "zh": "https://file.marioforever.net/Mario Worker/吧友作品/玛丽的死对头/A Day Out (Golden Road).smwp",
-      "en": "https://file.marioforever.net/mario-worker/levels/玛丽的死对头/A Day Out (Golden Road).smwp"
+      "zh": "https://file.marioforever.net/Mario%20Worker/%E5%90%A7%E5%8F%8B%E4%BD%9C%E5%93%81/%E7%8E%9B%E4%B8%BD%E7%9A%84%E6%AD%BB%E5%AF%B9%E5%A4%B4/A%20Day%20Out%20(Golden%20Road).smwp",
+      "en": "https://file.marioforever.net/mario-worker/levels/%E7%8E%9B%E4%B8%BD%E7%9A%84%E6%AD%BB%E5%AF%B9%E5%A4%B4/A%20Day%20Out%20(Golden%20Road).smwp"
     }
   ],
   "dataResource": [],
@@ -374,7 +373,7 @@ for (const file of level.resource) {
 | `variants` | 数组 | 变体/版本列表，见下 |
 | `currentVariant` | 字符串 \| null | 首个变体名 |
 | `currentVersion` | 字符串 \| null | 首个变体的版本号 |
-| `image` | 字符串 \| null | 资源配图路径（站点根相对） |
+| `image` | 字符串 \| null | 资源配图的绝对 URL |
 
 `variants` 中每项：
 
@@ -408,7 +407,7 @@ for (const file of level.resource) {
       "resource": [
         {
           "fileName": "截图Active(2026.4.4).mfa",
-          "zh": "https://file.marioforever.net/Mario Forever/引擎/拓展资源包/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa",
+          "zh": "https://file.marioforever.net/Mario%20Forever/%E5%BC%95%E6%93%8E/%E6%8B%93%E5%B1%95%E8%B5%84%E6%BA%90%E5%8C%85/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa",
           "en": "https://file.marioforever.net/mario-forever/engines/resource-packs/%E6%88%AA%E5%9B%BEActive(2026.4.4).mfa"
         }
       ]
@@ -438,7 +437,7 @@ for (const file of level.resource) {
 | `versions` | 数组 | 版本列表，见下 |
 | `currentVersion` | 字符串 \| null | 首个版本名 |
 | `years` | 数字数组 | 涉及的所有年份（升序） |
-| `image` | 字符串 \| null | 单张封面图（标题界面或 logo），文件名与游戏名相同，路径如 `/data/softendo/Sonic in Marioland.webp`；无 showcase |
+| `image` | 字符串 \| null | 单张封面图（标题界面或 logo），如 `https://download.marioforever.net/data/softendo/Sonic%20in%20Marioland.webp`；无 showcase |
 
 `versions` 中每项：
 
@@ -502,13 +501,13 @@ for (const v of game.versions) {
     "fileName": "Mario Forever 5.0.exe",
     "toolbar": true,
     "nsmf": false,
-    "zh": "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/Mario Forever 5.0.exe",
-    "en": "https://file.marioforever.net/mario-forever/games/original-mf/installer/Mario Forever 5.0.exe"
+    "zh": "https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E5%AE%89%E8%A3%85%E7%89%88/Mario%20Forever%205.0.exe",
+    "en": "https://file.marioforever.net/mario-forever/games/original-mf/installer/Mario%20Forever%205.0.exe"
   },
   "portable": {
     "fileName": "Mario Forever 5.0.7z",
-    "zh": "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/Mario Forever 5.0.7z",
-    "en": "https://file.marioforever.net/mario-forever/games/original-mf/portable/Mario Forever 5.0.7z"
+    "zh": "https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E7%BB%BF%E8%89%B2%E7%89%88/Mario%20Forever%205.0.7z",
+    "en": "https://file.marioforever.net/mario-forever/games/original-mf/portable/Mario%20Forever%205.0.7z"
   }
 }
 ```

@@ -1,4 +1,5 @@
 <script setup>
+import { encodeResourceUrl } from "../../util/ResourceUrl.js";
 // Original Mario Forever version table, redesigned.
 //
 // Behaviour preserved from OriginalMfTable.vue: the toolbar-adware confirmation
@@ -67,10 +68,10 @@ function urlFor(version, type) {
   const urls = BASE_URLS[contentLang.value] || BASE_URLS.en;
   if (type === "installer" && version.installer) {
     const base = version.nsmf ? urls.nsmf_installer : urls.installer;
-    return `${base}${version.installer}`;
+    return encodeResourceUrl(`${base}${version.installer}`);
   }
   if (type === "portable" && version.portable) {
-    return `${urls.portable}${version.portable}`;
+    return encodeResourceUrl(`${urls.portable}${version.portable}`);
   }
   return null;
 }

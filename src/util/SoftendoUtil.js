@@ -1,4 +1,5 @@
 import { dataLangOf, labelFrom } from "../i18n/index.js";
+import { encodeResourceUrl } from "./ResourceUrl.js";
 
 // Base URLs for Softendo downloads (English version - original)
 const BASE_URLS_EN = {
@@ -83,11 +84,11 @@ function processPortableItem(value, baseUrl, label) {
     return value.map((item, index) => ({
       label: value.length > 1 ? `${label} ${index + 1}` : label,
       branch: label,
-      url: baseUrl + item
+      url: encodeResourceUrl(baseUrl + item)
     }));
   }
   if (typeof value === "string") {
-    return [{ label, url: baseUrl + value }];
+    return [{ label, url: encodeResourceUrl(baseUrl + value) }];
   }
   return [];
 }
@@ -96,7 +97,7 @@ export function getInstallerUrl(type, fileName, lan = "en", nsmf = false) {
   if (!fileName) return null;
   const urls = getBaseUrl(type, lan, nsmf);
   if (!urls || !urls.installer) return null;
-  return urls.installer + fileName;
+  return encodeResourceUrl(urls.installer + fileName);
 }
 
 export function getPortableUrls(type, portable, lan = "en", nsmf = false, verKey = null) {
@@ -109,7 +110,7 @@ export function getPortableUrls(type, portable, lan = "en", nsmf = false, verKey
     const useKliktopia = type === "non-mario" && isKliktopiaRepackage(verKey);
     const baseUrl = useKliktopia ? (urls.kliktopia || urls.portable) : (urls.portable || urls.portable_zip || urls.portable_exe);
     if (!baseUrl) return [];
-    return [{ label: "portable", url: baseUrl + portable }];
+    return [{ label: "portable", url: encodeResourceUrl(baseUrl + portable) }];
   }
 
   // portable is an object with exe/swf/zip keys (for flash/mff types)

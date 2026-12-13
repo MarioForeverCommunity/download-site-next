@@ -12,6 +12,7 @@ import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
+import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -116,7 +117,9 @@ function findGameInfo(imageIndex, category, entry) {
 }
 
 function imagePath(category, dirName, img) {
-  return dirName ? `/data/${category}/${dirName}/${img}` : `/data/${category}/${img}`;
+  const parts = [category, dirName, img].filter(Boolean);
+  const path = parts.map(part => encodeURIComponent(part.replace(/%23/gi, '#'))).join('/');
+  return `https://download.marioforever.net/data/${path}`;
 }
 
 // 版本专属标题图：title_<版本片段>.<ext>，版本名包含该片段即命中。
@@ -179,7 +182,7 @@ function readDescriptionFiles(category, dirName) {
   for (const name of names) {
     const filePath = join(baseDir, name);
     if (existsSync(filePath)) {
-      result.files.push(`/data/${category}/${dirName}/${name}`);
+      result.files.push(imagePath(category, dirName, name));
       const content = readFileSync(filePath, 'utf8');
       if (name === `description.${ext}`) result.default = content;
       else if (name === `description_zh.${ext}`) result.zh = content;
@@ -227,13 +230,14 @@ function mfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
 }
 
 function mfResourceLinks(fileName, ver, entry, isDataFile = false) {
-  if (ver.file_url) {
-    // 显式 file_url 时，直接使用
-    return { zh: ver.file_url, en: ver.file_url };
+  const explicit = isDataFile ? ver.data_file_url : ver.file_url;
+  if (explicit) {
+    const url = encodeResourceUrl(explicit, true);
+    return { zh: url, en: url };
   }
   return {
-    zh: mfFileUrl(fileName, ver, entry, 'zh', isDataFile),
-    en: mfFileUrl(fileName, ver, entry, 'en', isDataFile)
+    zh: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'zh', isDataFile)),
+    en: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'en', isDataFile))
   };
 }
 
@@ -554,7 +558,8 @@ function buildMw() {
     // records.js 的 getMwLevelFileUrlEn 镜像。
     const buildFiles = (fileName, explicitUrl) => {
       if (explicitUrl) {
-        return [{ fileName: null, zh: explicitUrl, en: explicitUrl }];
+        const url = encodeResourceUrl(explicitUrl, true);
+        return [{ fileName: null, zh: url, en: url }];
       }
       if (!fileName) return [];
       const names = Array.isArray(fileName) ? fileName : [fileName];
@@ -563,8 +568,8 @@ function buildMw() {
         if (fn == null) continue;
         result.push({
           fileName: fn,
-          zh: mwFileUrl(entry, fn),
-          en: mwFileUrlEn(entry, fn)
+          zh: encodeResourceUrl(mwFileUrl(entry, fn)),
+          en: encodeResourceUrl(mwFileUrlEn(entry, fn))
         });
       }
       return result;
@@ -586,8 +591,8 @@ function buildMw() {
 
     // SMWP 与数据包链接
     if (entry.smwp_ver && !entry.has_bundled_smwp) {
-      out.smwp = { zh: mwSmwpUrl(entry) };
-      out.smwpData = { zh: mwSmwpDataUrl(entry) };
+      out.smwp = { zh: encodeResourceUrl(mwSmwpUrl(entry)) };
+      out.smwpData = { zh: encodeResourceUrl(mwSmwpDataUrl(entry)) };
     } else {
       out.smwp = null;
       out.smwpData = null;
@@ -686,14 +691,13 @@ const ENGINE_BASE_EN = 'https://file.marioforever.net/mario-forever/engines/';
 
 function assetFileUrl(type, fileName, path = '', lan = 'zh') {
   if (!fileName) return null;
-  // 与 MF/MW 保持一致：文件名不做 URL 编码，交由客户端处理（含中文/空格）
   if (type === 'engine') {
     const pathPart = path ? path + '/' : '';
     const base = lan === 'en' ? ENGINE_BASE_EN : ENGINE_BASE;
-    return `${base}${pathPart}${fileName}`;
+    return encodeResourceUrl(`${base}${pathPart}${fileName}`);
   }
   const baseUrl = lan === 'en' ? ASSET_BASE_EN[type] : ASSET_BASE[type];
-  return baseUrl ? baseUrl + fileName : null;
+  return baseUrl ? encodeResourceUrl(baseUrl + fileName) : null;
 }
 
 function buildAssets() {
@@ -785,11 +789,11 @@ function buildAssets() {
     // 图片：entry.image 或 name 匹配 data/assets 下的文件
     const imgName = entry.image || null;
     if (imgName) {
-      out.image = `/data/assets/${imgName}`;
+      out.image = imagePath('assets', '', imgName);
     } else {
       const baseName = sanitizeName(entry.name);
       const match = imageFiles.find(f => sanitizeName(f) === baseName);
-      out.image = match ? `/data/assets/${match}` : null;
+      out.image = match ? imagePath('assets', '', match) : null;
     }
     return out;
   });
@@ -942,15 +946,14 @@ function portableUrlFor(type, kind, fileName, lan, nsmf, verKey) {
     baseUrl = defaultBaseUrl || urls.portable_zip || urls.portable_exe;
   }
   if (!baseUrl) return null;
-  // 与 MF/MW 保持一致：文件名不做 URL 编码
-  return baseUrl + fileName;
+  return encodeResourceUrl(baseUrl + fileName);
 }
 
 function installerUrl(type, fileName, lan, nsmf) {
   if (!fileName) return null;
   const urls = softendoBaseUrl(type, lan, nsmf);
   if (!urls || !urls.installer) return null;
-  return urls.installer + fileName;
+  return encodeResourceUrl(urls.installer + fileName);
 }
 
 /**
@@ -1166,7 +1169,7 @@ function buildOriginalMf() {
         const base = kind === 'installer'
           ? (isNsmf ? paths.nsmfInstaller : paths.installer)
           : paths.portable;
-        result[lan] = `${base}${fileName}`;
+        result[lan] = encodeResourceUrl(`${base}${fileName}`);
       }
       return result;
     };
@@ -1235,7 +1238,7 @@ function main() {
     notes: [
       '静态 JSON API，随站点构建生成。',
       'resource: 社区资源站(file.marioforever.net)链接。',
-      'images.* 与 description.* 指向 public/data 下的图片与 markdown 文件路径。'
+      '图片与 description.files 均为已编码的绝对 URL。'
     ]
   };
   writeFileSync(join(apiDir, 'index.json'), JSON.stringify(manifest, null, 2));
