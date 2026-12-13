@@ -15,6 +15,14 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Sky
+  author: PB Games
+  date: 2026-12-12
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/79wofs8dkpbp29q/XXX_Sky.rar/file
+  file_name: XXX Sky.rar
 - game: Lost World 0.7
   author: 5s846
   date: 2026-12-12
