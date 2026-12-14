@@ -5,6 +5,46 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.8",
+    date: "2026-12-14",
+    features: [
+      "新版原版 Mario Forever 下载区可在列表和卡片之间切换，两种视图均显示各版本的标题画面截图，并支持按版本号、发布日期或推荐度排序",
+      "新版 Softendo 目录支持多选年份筛选，旧版 Softendo 和创作资源目录新增年份下拉；Softendo 按有记录的首发年份和版本年份筛选",
+      "新版 Softendo 详情面板的下载按钮会在括号内显示文件大小",
+      "说明页中的 Softendo 游戏卡片可以直接提供指定版本的安装包或便携版下载，打开新版详情时会预选卡片指定的版本",
+      "新增 API v2，第三方工具和 Discord 机器人可跨目录搜索、筛选、随机抽取作品、查询详情和统计数据，按页获取摘要或指定字段。原有静态 API 地址不变，两版 API 的资源站、图片和简介文件链接均可直接使用，无需拼接域名或再次编码"
+    ],
+    features_en: [
+      "The original Mario Forever downloads in the new design offer list and card views. Both show title-screen screenshots and let you sort by version number, release date or recommendation rating",
+      "The redesigned Softendo catalog adds a year filter with multiple selections. The legacy Softendo and Creative Assets catalogs gain a year dropdown. Softendo matches recorded first-release and version years",
+      "Download buttons in the redesigned Softendo details show the file size in parentheses",
+      "Softendo game cards in write-ups can link directly to an installer or portable download for a specific version, and opening the redesigned details preselects the version specified by the card",
+      "API v2 lets third-party tools and Discord bots search and filter across catalogs, pick random works, look up details and statistics, and fetch pages of summaries or selected fields. Static API endpoints remain unchanged. Both APIs now return ready-to-use File Hub, image and description file URLs, with no need to add a domain or encode them again"
+    ],
+    improvements: [
+      "新版手机界面的导航与筛选面板改为全屏，导航菜单显示完整页面名称：侧滑收起面板更顺手，竖向滚动时也更少误触",
+      "新旧版 Softendo 目录统一年份排序：升序按首发年从早到晚排列，降序按末年从新到旧排列，末年相同则首发较早的在前"
+    ],
+    improvements_en: [
+      "On phones, the redesigned navigation and filter panels now fill the screen, and the navigation shows full page names; the panels are easier to swipe closed, with fewer accidental swipes while scrolling vertically",
+      "Both Softendo designs now sort years the same way: Ascending starts with the earliest first release. Descending starts with the most recent version year, with earlier first releases first when that year is shared"
+    ],
+    fixes: [
+      "旧版目录打开时会显示默认排序的箭头，连续点击默认排序列时每次都会切换方向",
+      "新版再次点击侧栏中的当前目录，会清除搜索和筛选并回到第一页",
+      "新版图片灯箱翻页后，详情里的图集会同步到同一张图片",
+      "新旧版作品简介中的外部链接会在新标签页打开"
+    ],
+    fixes_en: [
+      "Legacy catalogs show the default sort arrow as soon as they open. Each click on the default sort column reverses the order",
+      "Selecting the current catalog again in the redesigned sidebar clears search and filters and returns to the first page",
+      "The gallery in the redesigned details stays on the same image as you page through the lightbox",
+      "External links in work descriptions open in a new tab in both designs"
+    ],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.7",
     date: "2026-12-09",
     features: [
@@ -72,7 +112,7 @@ export const changelog = [
       "单选的筛选组（如地区、语言）最上方补上「全部」",
       "多个当前版本的 MF 作品，列表的下载按钮也改为打开详情抽屉",
       "新版灯箱翻页和平移更跟手：桌面端切图即时显示，手机可连续滑动浏览图集，放大图片拖动时更流畅",
-      "发布页链接改为按来源显示品牌图标",
+      "发布页链接改为按来源显示品牌图标"
     ],
     improvements_en: [
       "The download button in the redesigned catalog rows now opens the detail drawer when an entry is really several File Hub files or also ships a data package, so every file can be picked there; entries with a single file still open the File Hub link directly",
@@ -87,7 +127,7 @@ export const changelog = [
       "Single-choice facets such as Region and Language gain an All row at the top",
       "A game with several current builds now opens the detail drawer from its row's download button too",
       "The redesigned lightbox feels more responsive when paging and panning: desktop image changes are immediate, phones can swipe continuously through the gallery, and enlarged pictures pan more smoothly",
-      "Source link's icons now carry the brand mark of their site",
+      "Source link's icons now carry the brand mark of their site"
     ],
     fixes: [
       "图片灯箱不再因点击图片本身而关闭（该点击改为放大/还原），只有点击图片外的遮罩才关闭，Esc 与返回键照常可用；抽屉中可点击的图片补上了手型指针",
