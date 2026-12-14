@@ -15,6 +15,16 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Lava Snow V2.6
+  author: PB Games
+  date: 2026-12-13
+  tags:
+  - Lava
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/vmpaggh7nbqdlzv/XXX_Lava_Snow_V2.6.rar/file
+  file_name: XXX Lava Snow V2.6.rar
 - game: XXX Sky
   author: PB Games
   date: 2026-12-12
