@@ -1,6 +1,6 @@
 <script setup>
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
-import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
+import { computed, ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { parseVer } from "../util/Misc.js"
@@ -9,11 +9,14 @@ import { getUseDirectLink } from "../util/Language.js"
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw, getVariantDisplayName } from "../util/useAssetsList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
 import AssetCard from "./AssetCard.vue"
+import { Carousel, Slide, Navigation } from "vue3-carousel"
+import "vue3-carousel/dist/carousel.css"
 import { disableScroll, enableScroll } from "../util/ScrollLock.js"
 import { useBackGuard } from "../util/useBackGuard.js"
 import { batchFetchFileSizes } from "../util/OpenListApi.js"
 import { getAssetResourceURLs } from "../util/AssetUtil.js"
 import { getAssetImagesSync } from "../util/ImageUtil.js"
+import { getGalleryAutoplay } from "../util/Language.js"
 
 const FullscreenModal = defineAsyncComponent(() => import("./FullscreenModal.vue"))
 
@@ -227,10 +230,18 @@ watch([() => props.name, () => props.variant, () => props.ver], () => {
   loadAsset()
 })
 
-function getAssetImage(assetEntry) {
-  const img = assetEntry?.currentVer?.image || assetEntry?.image
-  return getAssetImagesSync(img)[0] || null
-}
+const images = computed(() => getAssetImagesSync(asset.value?.currentVer?.image || asset.value?.image))
+const getAssetImage = () => images.value[0] || null
+const galleryAutoplay = getGalleryAutoplay()
+const galleryWidth = ref(0)
+const galleryRef = ref(null)
+const compactGallery = computed(() => galleryWidth.value > 0 && galleryWidth.value < 600)
+watch(galleryRef, (element, _previous, onCleanup) => {
+  if (!element) return
+  const observer = new ResizeObserver(([entry]) => { galleryWidth.value = entry.contentRect.width })
+  observer.observe(element)
+  onCleanup(() => observer.disconnect())
+})
 
 </script>
 
@@ -252,7 +263,28 @@ function getAssetImage(assetEntry) {
         @hide-tooltip="(obj) => tooltipMouseLeave(obj)"
         @show-tieba-dialog="(data) => { tiebaDialog = data }"
         @open-modal="(entry) => { selectedAssetDetail = entry }"
-      />
+      >
+        <template v-if="images.length > 1" #image>
+          <div ref="galleryRef" class="asset-carousel">
+            <Carousel
+              :key="images[0]"
+              :autoplay="galleryAutoplay"
+              :items-to-show="compactGallery ? 1 : 2"
+              :wrap-around="true"
+            >
+              <Slide v-for="image in images" :key="image" :style="compactGallery ? '' : 'width: 50%; aspect-ratio: 4/3;'">
+                <img
+                  :src="image"
+                  :alt="getName(asset, lan)"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </Slide>
+              <template #addons><Navigation /></template>
+            </Carousel>
+          </div>
+        </template>
+      </AssetCard>
     </template>
 
     <Transition name="modal">
@@ -366,10 +398,21 @@ function getAssetImage(assetEntry) {
   font-family: Inter, Helvetica, Arial, "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", Tahoma, sans-serif;
 }
 
-.assets-entry :deep(.asset-image img) {
+.assets-entry :deep(.asset-image > img) {
   max-height: 400px;
   object-fit: contain;
 }
+
+.asset-carousel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.asset-carousel :deep(.carousel) { z-index: auto; }
+.asset-carousel :deep(.carousel__prev) { margin-left: 8px; }
+.asset-carousel :deep(.carousel__next) { margin-right: 8px; }
 
 .modal-bg {
   position: fixed;
