@@ -1,4 +1,5 @@
 <script setup>
+import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
@@ -39,6 +40,7 @@ const game = ref(null)
 const isLoading = ref(true)
 const notFound = ref(false)
 const selectedGameDetail = ref(null)
+useLegacyDetailLink(() => game.value ? [game.value] : [], "softendo", () => lan.value, entry => { selectedGameDetail.value = entry })
 
 const reference = ref(null)
 const floating = ref(null)

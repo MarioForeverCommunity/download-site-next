@@ -186,7 +186,7 @@ Mario Worker 是一款由波兰人 Michael Gdaniec 制作的马里奥同人关�
 - <span style="color:red">（Mario Worker Village，简称 MWV，2009～2012）</span>由网友 _AgOH 针对 Mario Worker 4.4 制作的 Mario Worker 辅助制作程序。在代码调整与 mfs 编辑上较原版 Mario Worker 更易使用。
 - <span style="color:red">（Super Mario Worker Project，简称 SMWP，2016～）</span>由 Innovation Leap 基于 Mario Worker 4.1 制作的版本。目前分为一期工程（版本号为 0.x.x）和二期工程（版本号为 1.x.x）。一期工程着重于修复原来的 Mario Worker 所具有的 bug，二期工程在一期工程的基础上增加了许多新的素材，新的功能，新的玩法。Super Mario Worker Project 向下兼容Mario Worker 4.0、4.1 和 4.4，是目前国内主流的 Mario Worker 版本。最新版 Super Mario Worker Project 现已开源。
 
-<SmwpEntry :images="imagesSmwp" />
+<SmwpEntry :images="imagesSmwp" lan="zh" />
 
 ### 非官方不兼容版本
 

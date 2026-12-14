@@ -11,6 +11,7 @@ import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink } from '../util/Language.js';
 import { isExternalHref } from '../util/Misc.js';
 import { useBackGuard } from '../util/useBackGuard.js';
+import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
 import MarkdownIt from 'markdown-it';
 
 const props = defineProps({
@@ -30,7 +31,8 @@ const props = defineProps({
     type: String,
     default: 'mf-games'
   },
-  images: { type: Array, default: null }
+  images: { type: Array, default: null },
+  dataPackages: { type: Array, default: null }
 });
 
 const emit = defineEmits(['close']);
@@ -675,6 +677,9 @@ const downloadEntries = computed(() => {
 });
 
 const dataDownloadEntries = computed(() => {
+  if (isAssets.value && props.dataPackages) {
+    return props.dataPackages.map(({ name, url }) => ({ name, url: effectiveResourceUrl(url) }));
+  }
   if (!props.game || !props.game.currentVer) return [];
 
   if (!isMwLevel.value) return [];
@@ -845,54 +850,21 @@ watch(useDirectLink, () => {
   }
 });
 
-watch(() => props.show, (newVal) => {
-  if (newVal) {
-    document.documentElement.classList.add('modal-open');
-    document.body.classList.add('modal-open');
-    disableScroll();
-    updateUrl();
-    updateTitle();
-    fetchFileSizes();
-  } else {
-    document.documentElement.classList.remove('modal-open');
-    document.body.classList.remove('modal-open');
-    enableScroll();
-    clearUrl();
-    restoreTitle();
-  }
-});
-
-const getGameSlug = () => {
-  if (!props.game) return null;
-
-  // Softendo 作品不包含作者信息
-  if (isSoftendo.value) {
-    const name = getSoftendoGameName(props.game);
-    const slug = `${name}`.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-').replace(/^-+|-+$/g, '');
-    return slug;
-  }
-
-  const name = getName(props.game, props.lan);
-  const author = getAuthorList(props.game);
-  const authorStr = Array.isArray(author) ? author.join('-') : author;
-  const slug = `${name}-${authorStr}`.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-').replace(/^-+|-+$/g, '');
-  return slug;
-};
-
 const updateUrl = () => {
-  const slug = getGameSlug();
+  const slug = legacyDetailSlug(props.game, props.category, props.lan);
   if (!slug) return;
   const url = new URL(window.location.href);
-  const paramKey = isAssets.value ? 'asset' : 'game';
+  const paramKey = legacyDetailParam(props.category);
   url.searchParams.set(paramKey, slug);
-  window.history.replaceState({}, '', url.toString());
+  window.history.replaceState(window.history.state, '', url.toString());
 };
 
 const clearUrl = () => {
   const url = new URL(window.location.href);
+  if (!url.searchParams.has('game') && !url.searchParams.has('asset')) return;
   url.searchParams.delete('game');
   url.searchParams.delete('asset');
-  window.history.replaceState({}, '', url.toString());
+  window.history.replaceState(window.history.state, '', url.toString());
 };
 
 const updateTitle = () => {
@@ -928,7 +900,28 @@ const closeImagePreview = () => {
 
 // Android 返回键逐层关闭：先关截图预览，再关详情窗口
 useBackGuard(() => showImagePreview.value, closeImagePreview);
+// Clean the base history entry before the guard creates the overlay entry.
+// This also covers a detail opened from an existing ?game= or ?asset= link.
+watch(() => props.show, (open) => {
+  if (open) clearUrl();
+}, { immediate: true });
 useBackGuard(() => props.show, () => emit('close'));
+
+watch(() => props.show, (open, wasOpen) => {
+  if (!open && !wasOpen) return;
+  document.documentElement.classList.toggle('modal-open', open);
+  document.body.classList.toggle('modal-open', open);
+  if (open) {
+    disableScroll();
+    updateUrl();
+    updateTitle();
+    fetchFileSizes();
+  } else {
+    enableScroll();
+    clearUrl();
+    restoreTitle();
+  }
+}, { immediate: true });
 
 const prevImage = () => {
   const total = showcaseImages.value.length;
@@ -1031,7 +1024,7 @@ onBeforeUnmount(() => {
           <div v-if="isMwLevel && smwpVersion" class="smwp-version">
             <span class="smwp-label">{{ lan === 'zh' ? 'MW 版本:' : 'MW Version:' }}</span>
             <span v-if="smwpUrl" class="smwp-value">
-              <a :href="smwpUrl" target="_blank">{{ smwpVersion.startsWith('MW ') ? smwpVersion : `SMWP ${smwpVersion}` }}</a>
+              <a :href="smwpUrl" target="_blank">{{ smwpVersion.startsWith('MW ') ? smwpVersion : `SMWP ${game.smwp_download_version || smwpVersion}` }}</a>
             </span>
             <span v-else class="smwp-value">{{ smwpVersion.startsWith('MW ') ? smwpVersion : `SMWP ${smwpVersion}${lan === 'zh' ? ' (作品自带)' : ' (bundled)'}` }}</span>
           </div>
@@ -1165,8 +1158,8 @@ onBeforeUnmount(() => {
             <div v-if="fileSizeLoading" class="file-size-loading-info">
               {{ lan === 'zh' ? '获取文件大小中...' : 'Fetching file size...' }}
             </div>
-            <ul v-if="downloadEntries.length > 0" class="download-list">
-              <li v-for="(entry, index) in downloadEntries" :key="index" class="download-item">
+            <ul v-if="downloadEntries.length || dataDownloadEntries.length" class="download-list">
+              <li v-for="(entry, index) in downloadEntries" :key="`file-${index}`" class="download-item">
                 <span class="floppy-icon">{{ entry.isData ? '🗂️' : (entry.isRepackaged ? '📦' : '📥') }}</span>
                 <a
                   :href="entry.url"
@@ -1194,7 +1187,7 @@ onBeforeUnmount(() => {
                   </template>
                 </span>
               </li>
-              <li v-for="(entry, index) in dataDownloadEntries" :key="index" class="download-item">
+              <li v-for="(entry, index) in dataDownloadEntries" :key="`data-${index}`" class="download-item">
                 <span class="floppy-icon">🗂️</span>
                 <a :href="entry.url" target="_blank" class="download-link">
                   {{ entry.name }}

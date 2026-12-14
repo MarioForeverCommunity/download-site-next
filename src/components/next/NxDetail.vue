@@ -2810,7 +2810,7 @@ onBeforeUnmount(() => {
                   name="download"
                   :size="12"
                 />
-                {{ record.kind === 'mwr' ? mwrDownloadLabel(record.smwpVersion) : smwpDisplayVersion }}
+                {{ record.kind === 'mwr' ? mwrDownloadLabel(record.smwpVersion) : (record.smwpDownloadVersion ? mwVersionLabel(record.smwpDownloadVersion) : smwpDisplayVersion) }}
               </a>
               <a
                 v-if="record.smwpDataUrl"

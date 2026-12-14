@@ -19,7 +19,7 @@ import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
 import { loadSmwpCatalog } from "../../util/SmwpEntry.js"
-import { getSmwpDownloadLinks } from "../../util/SmwpCatalog.js"
+import { getSmwpDownloadLinks, smwpDownloadTitle } from "../../util/SmwpCatalog.js"
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
 import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
@@ -953,7 +953,7 @@ const { floatingStyles } = useFloating(reference, floating,
     <div v-if="selectedSmwp != null" class="modal-bg" @click="selectedSmwp = null;">
       <div class="modal-content" @click.stop="">
         <div>
-          下载 {{ selectedSmwp.smwp_ver.startsWith('MW ') ? selectedSmwp.smwp_ver.replace('MW ', 'Mario Worker ') : `Super Mario Worker Project ${selectedSmwp.smwp_ver}` }}
+          下载 {{ smwpDownloadTitle(selectedSmwp) }}
         </div>
         <div v-if="fileSizeLoading || getSmwpFileSize()" class="file-size-info">
           <span v-if="fileSizeLoading" class="file-size-loading">获取文件大小中...</span>

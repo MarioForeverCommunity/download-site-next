@@ -22,7 +22,6 @@ const props = defineProps({
     type: String,
     default: "zh"
   },
-  downloadHref: { type: String, default: null },
   // Search needle of the catalog page; highlights the printed name / authors.
   query: {
     type: String,
@@ -228,16 +227,7 @@ const getAssetDescription = (asset) => {
           <template #popper>{{ props.lan === 'en' ? 'Source Code' : '源代码' }}</template>
         </Tooltip>
         <Tooltip v-if="hasDownloadableContent(asset)">
-          <a
-            v-if="downloadHref"
-            :href="downloadHref"
-            target="_blank"
-            rel="noopener"
-          >
-            <Icon name="download" class="icon button"></Icon>
-          </a>
           <Icon
-            v-else
             name="download"
             class="icon button"
             @click="$emit('selectDownload', asset)"

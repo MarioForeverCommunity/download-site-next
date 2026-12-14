@@ -1,4 +1,5 @@
 <script setup>
+import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
@@ -67,6 +68,7 @@ const fileSizeLoading = ref(false)
 const selectedVideo = ref(null)
 const tiebaDialog = ref(null)
 const selectedGameDetail = ref(null)
+useLegacyDetailLink(() => game.value ? [game.value] : [], "mf-games", () => lan.value, entry => { selectedGameDetail.value = entry })
 const isMobile = ref(false)
 const entryRef = ref(null)
 const entryWidth = ref(0)

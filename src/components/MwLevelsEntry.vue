@@ -1,4 +1,6 @@
 <script setup>
+import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
+import { smwpDownloadTitle } from "../util/SmwpCatalog.js";
 import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
@@ -52,6 +54,7 @@ const fileSizeLoading = ref(false)
 const selectedVideo = ref(null)
 const tiebaDialog = ref(null)
 const selectedGameDetail = ref(null)
+useLegacyDetailLink(() => levels.value, "mw-levels", () => lan.value, entry => { selectedGameDetail.value = entry })
 
 // Android 返回键关闭列表中的任意卡片打开的弹框
 useBackGuard(() => selectedDownload.value != null, () => { selectedDownload.value = null })
@@ -449,7 +452,7 @@ const getGameImage = (game) => {
       <div v-if="selectedSmwp != null" class="modal-bg" @click="selectedSmwp = null;">
         <div class="modal-content" @click.stop="">
           <div>
-            {{ lan == 'en' ? 'Download' : '下载' }} {{ selectedSmwp.smwp_ver.startsWith('MW ') ? selectedSmwp.smwp_ver.replace('MW ', 'Mario Worker ') : `Super Mario Worker Project ${selectedSmwp.smwp_ver}` }}
+            {{ lan == 'en' ? 'Download' : '下载' }} {{ smwpDownloadTitle(selectedSmwp) }}
           </div>
           <div v-if="fileSizeLoading || getSmwpFileSize()" class="file-size-info">
             <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>

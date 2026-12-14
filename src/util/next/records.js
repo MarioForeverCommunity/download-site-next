@@ -1156,6 +1156,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       },
       smwpVersion,
       smwpDisplayVersion,
+      smwpDownloadVersion: entry.smwp_download_version,
       smwpUrl,
       smwpDataUrl: entry.smwp_data_url ? direct(entry.smwp_data_url) : null,
       bundled: !!entry.has_bundled_smwp,

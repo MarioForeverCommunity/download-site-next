@@ -40,13 +40,27 @@ export function getSmwpDownloadLinks(version, catalog) {
   if (version === "MW 4.4") return { smwp_url: SMWP_MW44_URL };
   const release = catalog?.resolve(version);
   if (!release) return {};
+  return {
+    smwp_url: release.url,
+    smwp_data_url: getSmwpDataPackageUrl(release.version) || undefined,
+    smwp_download_version: release.version,
+  };
+}
 
-  const [, major, minor] = release.version.match(/^v(\d+)\.(\d+)/).map(Number);
+export function smwpDownloadTitle(entry) {
+  const version = entry.smwp_download_version || entry.smwp_ver;
+  return version.startsWith("MW ") ? version.replace("MW ", "Mario Worker ") : `Super Mario Worker Project ${version}`;
+}
+
+export function getSmwpDataPackageUrl(version) {
+  const parts = version?.match(/^v(\d+)\.(\d+)/);
+  if (!parts) return null;
+  const [, major, minor] = parts.map(Number);
   if (major > 1 || (major === 1 && minor >= 5)) {
-    return { smwp_url: release.url, smwp_data_url: `${BASE_URL}Data.7z` };
+    return `${BASE_URL}Data.7z`;
   }
   if (major === 1 && minor === 4) {
-    return { smwp_url: release.url, smwp_data_url: `${BASE_URL}Data.zip` };
+    return `${BASE_URL}Data.zip`;
   }
-  return { smwp_url: release.url };
+  return null;
 }

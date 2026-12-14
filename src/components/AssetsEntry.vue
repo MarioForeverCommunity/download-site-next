@@ -1,4 +1,5 @@
 <script setup>
+import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
@@ -51,6 +52,7 @@ const fileSizeMap = ref({})
 const fileSizeLoading = ref(false)
 const tiebaDialog = ref(null)
 const selectedAssetDetail = ref(null)
+useLegacyDetailLink(() => asset.value ? [asset.value] : [], "assets", () => lan.value, entry => { selectedAssetDetail.value = entry })
 
 // Android 返回键关闭本条目打开的弹框
 useBackGuard(() => selectedDownload.value != null, () => { selectedDownload.value = null })
