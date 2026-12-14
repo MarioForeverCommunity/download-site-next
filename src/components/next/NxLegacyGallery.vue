@@ -14,7 +14,7 @@ import { getGalleryAutoplay } from "../../util/Language.js";
 
 // The original markdown showed two 4:3 slides side by side from 800px up and a
 // single full-width slide on phones; keep that switch.
-const isMobile = ref(false);
+const isMobile = ref(window.innerWidth <= 800);
 
 function updateIsMobile() {
   isMobile.value = window.innerWidth <= 800;
@@ -22,7 +22,6 @@ function updateIsMobile() {
 
 onMounted(() => {
   window.addEventListener("resize", updateIsMobile);
-  updateIsMobile();
 });
 
 onBeforeUnmount(() => {
