@@ -302,10 +302,11 @@ export function useCatalog({
     return count > 0;
   }
 
-  function collectMatches(states) {
+  function collectMatches(states, { ignoreFacet, ignoreYears = false } = {}) {
     const titleNeedle = query.value.trim();
     const authorNeedle = authorQuery.value.trim();
-    const activeFacetDefs = facetDefs.value.filter((f) => (facetValues.value[f.key] || []).length > 0);
+    const activeFacetDefs = facetDefs.value.filter((f) => f.key !== ignoreFacet && (facetValues.value[f.key] || []).length > 0);
+    const applyDateFilter = !ignoreYears || !hasYearFilter.value;
 
     const hasTextSearch = !!titleNeedle || !!authorNeedle;
     const hasTagFilter = resolveTags() && Object.keys(states).length > 0;
@@ -322,7 +323,7 @@ export function useCatalog({
       }
       if (!matchesImageFilter(record)) return false;
       if (hasTagFilter && !matchTagStates(recordTagKeys(record.tags), states)) return false;
-      if (!matchesDate(record)) return false;
+      if (applyDateFilter && !matchesDate(record)) return false;
       return true;
     }, { enabled: hasTextSearch }).items;
   }
@@ -350,7 +351,16 @@ export function useCatalog({
     return list;
   });
 
-  const filteredYearCounts = computed(() => countYears(matchingRecords.value));
+  function recordsForFacetCount(facet) {
+    if (facet.as === "chips" && (facetValues.value[facet.key] || []).length > 0) {
+      return collectMatches(tagStates.value, { ignoreFacet: facet.key });
+    }
+    return matchingRecords.value;
+  }
+
+  const filteredYearCounts = computed(() => countYears(hasYearFilter.value
+    ? collectMatches(tagStates.value, { ignoreYears: true })
+    : matchingRecords.value));
   const filteredTagCounts = computed(() => {
     const counts = new Map();
     for (const record of matchingRecords.value) {
@@ -515,6 +525,7 @@ export function useCatalog({
     // facets & tags
     facetValues,
     facetDefs,
+    recordsForFacetCount,
     tagStates,
     tagList,
     filteredTagCounts,

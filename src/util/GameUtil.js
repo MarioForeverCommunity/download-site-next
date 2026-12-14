@@ -142,7 +142,8 @@ export function getDownloadInfo(item, link, lan) {
       const result = {
         url: link,
         desc: desc,
-        code: null
+        code: null,
+        invalid: Boolean(invalid || ysepanNoCode)
       };
       if (entry.show_code == true && code) {
         result.code = code;
@@ -151,17 +152,12 @@ export function getDownloadInfo(item, link, lan) {
     }
   }
   const match = link.match(/http[s]?:\/\/([-a-zA-Z0-9@:%._+~#=]{2,256}\.[a-z]{2,6})\b[-a-zA-Z0-9@:%_+.~#?&//=]*/);
-  if (match) {
-    return {
-      url: link,
-      desc: match[1],
-      code: null
-    };
-  }
   return {
     url: link,
-    desc: link,
-    code: null
+    desc: match ? match[1] : link,
+    code: null,
+    // Unrecognized services keep the same plain hostname button as before.
+    invalid: false
   };
 }
 

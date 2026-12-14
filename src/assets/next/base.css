@@ -2091,11 +2091,11 @@ body.nx-body .nx-rail-links-menu :focus-visible {
    design's tinted-dot pattern: the hue carries the type, the fill stays quiet. */
 .nx-type-engine { --nx-type: #a855f7; }
 .nx-type-addon { --nx-type: #3b82f6; }
-.nx-type-editor { --nx-type: #db2777; }
+.nx-type-editor { --nx-type: #f59e0b; }
 .nx-type-effect { --nx-type: #06b6d4; }
 .nx-type-sprite { --nx-type: #22c55e; }
 .nx-type-tool { --nx-type: #64748b; }
-.nx-type-mwtool { --nx-type: #f59e0b; }
+.nx-type-mwtool { --nx-type: #db2777; }
 
 /* Softendo series (its "类型" column) use the same marker, keeping the legacy
    catalog's hues: red Mario, orange MFF, purple Flash, blue non-Mario, green
@@ -3674,6 +3674,12 @@ html .nx-doc .carousel .carousel__next {
   gap: 12px;
 }
 
+.nx-entry-heading {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* The title is a button so the whole entry card can open its detail drawer from
    the most obvious target, not only the Details button. Reset to plain text. */
 .nx-entry-title {
@@ -3703,10 +3709,12 @@ html .nx-doc .carousel .carousel__next {
 }
 
 .nx-entry-actions {
-  margin-left: auto;
+  /* Start with room for the widest button, then fit more beside it when possible. */
+  flex: 1 0 min-content;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 5px;
-  flex: none;
 }
 
 .nx-entry-text {

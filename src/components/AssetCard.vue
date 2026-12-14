@@ -441,8 +441,8 @@ const getAssetDescription = (asset) => {
   }
 
   .dot.editor-dot {
-    background: #be185d;
-    border: 1.5px solid #9d174d;
+    background: #ff9800;
+    border: 1.5px solid #e65100;
   }
 
   .dot.addon-dot {
@@ -466,8 +466,8 @@ const getAssetDescription = (asset) => {
   }
 
   .dot.mwtool-dot {
-    background: #ff9800;
-    border: 1.5px solid #e65100;
+    background: #be185d;
+    border: 1.5px solid #9d174d;
   }
 
   body.dark .dot.engine-dot,
@@ -486,7 +486,7 @@ const getAssetDescription = (asset) => {
   }
 
   body.dark .dot.editor-dot .dot-text {
-    color: #831843;
+    color: #f87400;
   }
 
   body.dark .dot.addon-dot .dot-text {
@@ -506,7 +506,7 @@ const getAssetDescription = (asset) => {
   }
 
   body.dark .dot.mwtool-dot .dot-text {
-    color: #f87400;
+    color: #831843;
   }
 
   body.dark .asset-image {

@@ -54,10 +54,9 @@ const subtitle = computed(() => {
   if (record.kind === "asset") {
     // Assets are catalogued per variant, so the variant name and its version are
     // the identifying facts; without them several cards look identical.
-    const parts = [assetTypeLabel(record.assetType, props.locale)];
+    const parts = [assetTypeLabel(record.assetType, props.locale), record.author];
     if (record.variantLabel) parts.push(record.variantLabel);
     if (record.versionLabel && record.versionLabel !== record.variantLabel) parts.push(record.versionLabel);
-    parts.push(record.author);
     return parts.filter(Boolean).join(" · ");
   }
   if (record.kind === "softendo") return `${record.author} · ${record.yearLabel}`;
@@ -127,7 +126,7 @@ const repoUrl = computed(() => {
     </div>
     <template v-else>
       <div class="nx-entry-head">
-        <div style="min-width: 0;">
+        <div class="nx-entry-heading">
           <button
             type="button"
             class="nx-entry-title"

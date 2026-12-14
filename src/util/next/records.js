@@ -259,9 +259,6 @@ function authorText(entry, lan) {
 function netdiskDownloads(record, lan) {
   const entries = getDownloadEntries(record, contentLangOf(lan));
   return entries.map((item) => {
-    // GameUtil builds the suffix with ASCII parentheses ("已失效"), so accept
-    // both bracket widths in case a hand-written desc uses full-width ones.
-    const invalid = /[(（](已失效|Invalid|暂无法访问|Temporarily Unavailable)[)）]/.test(item.desc || "");
     // Name the service from config.js's downloadName table rather than showing
     // a generic "网盘" for every mirror.
     const entry = matchDownloadEntry(item.url);
@@ -272,7 +269,7 @@ function netdiskDownloads(record, lan) {
       service,
       url: item.url,
       code: item.code || null,
-      invalid,
+      invalid: item.invalid,
       primary: false,
       kind: "netdisk",
     };
@@ -963,10 +960,12 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       const code = entry.code || null;
       const invalid = String(entry.download_url).startsWith("~");
       const url = invalid ? entry.download_url.slice(1) : entry.download_url;
+      const service = netdiskServiceName(url, lan);
+      const label = service || tr2("download.netdisk");
       netdisk.push({
-        label: netdiskServiceName(url, lan) || tr2("download.netdisk"),
-        shortLabel: netdiskServiceName(url, lan) || tr2("download.netdisk"),
-        service: netdiskServiceName(url, lan),
+        label,
+        shortLabel: label,
+        service,
         url,
         code,
         invalid,
@@ -1219,10 +1218,12 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
   }));
 
   if (variant.download_url) {
+    const service = netdiskServiceName(variant.download_url, lan);
+    const label = service || tr(lan, "download.netdisk");
     downloads.push({
-      label: netdiskServiceName(variant.download_url, lan) || tr(lan, "download.netdisk"),
-      shortLabel: netdiskServiceName(variant.download_url, lan) || tr(lan, "download.netdisk"),
-      service: netdiskServiceName(variant.download_url, lan),
+      label,
+      shortLabel: label,
+      service,
       url: variant.download_url,
       code: variant.code || null,
       invalid: false,
@@ -1231,10 +1232,11 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     });
   }
   if (variant.download_url_alt) {
+    const service = netdiskServiceName(variant.download_url_alt, lan);
     downloads.push({
-      label: netdiskServiceName(variant.download_url_alt, lan) || tr(lan, "download.netdiskAlt"),
-      shortLabel: netdiskServiceName(variant.download_url_alt, lan) || tr(lan, "download.netdiskAltShort"),
-      service: netdiskServiceName(variant.download_url_alt, lan),
+      label: service || tr(lan, "download.netdiskAlt"),
+      shortLabel: service || tr(lan, "download.netdiskAltShort"),
+      service,
       url: variant.download_url_alt,
       code: variant.code_alt || null,
       invalid: false,

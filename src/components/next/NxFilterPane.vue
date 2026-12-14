@@ -290,8 +290,8 @@ const filteredImageCounts = computed(() => countImageOptions(catalog.value.filte
 const filteredFacetCounts = computed(() => {
   const counts = new Map();
   if (!hasActiveFilters.value) return counts;
-  const records = catalog.value.filtered.value;
   for (const facet of choiceFacets.value) {
+    const records = catalog.value.recordsForFacetCount(facet);
     const options = new Map();
     for (const option of facet.options) {
       if (option.count == null) continue;

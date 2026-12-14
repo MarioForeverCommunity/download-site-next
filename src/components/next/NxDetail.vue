@@ -2405,16 +2405,15 @@ onBeforeUnmount(() => {
       >
         <div class="nx-drawer-head">
           <div style="min-width: 0; flex: 1;">
-            <div
-              v-if="record.kind === 'asset' && record.assetTypeLabel"
-              class="nx-section-label"
-              style="margin-bottom: 3px;"
-            >{{ record.assetTypeLabel }}</div>
             <h2 class="nx-drawer-title">{{ record.name }}</h2>
             <div class="nx-drawer-sub">
+              <span v-if="record.kind === 'asset' && record.assetTypeLabel">{{ record.assetTypeLabel }}</span>
               <!-- A multi-author level is labelled 合作作品 here like it is in the
                    list; the facts section below still names every author. -->
-              <span v-if="record.displayAuthor || record.author">{{ record.displayAuthor || record.author }}</span>
+              <template v-if="record.displayAuthor || record.author">
+                <span v-if="record.kind === 'asset' && record.assetTypeLabel">·</span>
+                <span>{{ record.displayAuthor || record.author }}</span>
+              </template>
               <!-- A row listing one build at a time has no version picker below,
                    so the build it stands for is stated here. -->
               <template v-if="isExpandedVersion && record.versionLabel">
@@ -2422,7 +2421,7 @@ onBeforeUnmount(() => {
                 <span class="nx-num">{{ record.versionLabel }}</span>
               </template>
               <template v-if="record.date">
-                <span v-if="record.displayAuthor || record.author || (isExpandedVersion && record.versionLabel)">·</span>
+                <span v-if="record.displayAuthor || record.author || (isExpandedVersion && record.versionLabel) || (record.kind === 'asset' && record.assetTypeLabel)">·</span>
                 <span class="nx-num">{{ formatIsoDate(record.date) }}</span>
               </template>
               <template v-if="record.kind === 'softendo' && record.yearLabel">
