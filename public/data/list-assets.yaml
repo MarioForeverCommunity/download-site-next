@@ -149,6 +149,63 @@
       ver: v0.1.0
       date: 2025-10-25
       file_name: MWCE.PROTOTYPE.v0.1.0.linux.x86_64.zip
+- name: Mario Constructor Master
+  alias:
+  - MCM
+  author: Rubis et Cie
+  type: editor
+  description:
+  image: MCM/
+  source_url: https://rubisetcie.wixsite.com/rubisetcie/mario-constructor-master
+  download_url: https://github.com/RubisetCie/mario-constructor-master/releases
+  code:
+  repo: https://github.com/RubisetCie/mario-constructor-master
+  path_alt: mario-constructor-master
+  variants:
+  - Installer:
+      ver: v2.4
+      date: 2026-08-23
+      file_name: Mario.Constructor.Master.2.4.exe
+  - Portable:
+      ver: v2.4
+      date: 2026-08-23
+      file_name: Mario.Constructor.Master.2.4.tar.gz
+  - Installer:
+      ver: v2.3
+      date: 2025-10-07
+      file_name: Mario.Constructor.Master.2.3.exe
+  - Portable:
+      ver: v2.3
+      date: 2025-10-07
+      file_name: Mario.Constructor.Master.2.3.zip
+  - Installer:
+      ver: v2.2
+      date: 2020-08-04
+      file_name: Mario Constructor Master 2.2.exe
+  - Portable:
+      ver: v2.2
+      date: 2020-08-04
+      file_name: Mario Constructor Master 2.2.zip
+  - Installer:
+      ver: v2.1
+      date: 2020-01-06
+      file_name: Mario Constructor Master 2.1.exe
+  - Installer:
+      ver: v2.0
+      date: 2020-01-02
+      file_name: Mario Constructor Master 2.0.exe
+  - Portable:
+      ver: v2.0
+      date: 2020-01-02
+      file_name: Mario Constructor Master 2.0.zip
+  - Installer:
+      ver: v1.14
+      date: 2018-02-27
+      file_name: Mario Constructor Master 1.14.exe
+  - Portable:
+      ver: v1.14
+      date: 2018-02-27
+      file_name: Mario Constructor Master 1.14.zip
 - name: MW_LUI_WEEGEE
   author: 绿色的糖果
   type: sprite
@@ -606,6 +663,21 @@
   ver:
   date: 2021-11-11
   file_name:
+- name: Mario Worker Android
+  alias:
+  - MWAndroid
+  - MW安卓版
+  author: Alexandro Games
+  type: editor
+  description:
+  image: Mario Worker Android/
+  source_url: https://alexandrogames.altervista.org/mario-worker-android/
+  download_url: https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file
+  code:
+  path_alt: mario-worker-android
+  ver: v1.3.1
+  date: 2021-10-20
+  file_name: mario-worker-android-v1.3.1.apk
 - name: MW全图机器
   author: 无视我233
   type: mwtool
@@ -997,6 +1069,21 @@
   ver: v0.8
   date: 2016-08-08
   file_name: RainbowEnginePro.rar
+- name: Mario Worker Worker
+  alias:
+  - MWW
+  author: Anti_Tencent
+  type: editor
+  description:
+  image:
+  source_url: https://archive.marioforever.net/post/3952435682.html
+  download_url: http://pan.baidu.com/s/1hqEmmMw
+  code:
+  path: Mario Worker 相关程序
+  path_alt: other-mw-programs
+  ver: v0.1.1
+  date: 2015-10-03
+  file_name: MarioWorkerWorker-可执行程序-2015-10-03.7z
 - name: 真强悍机器终极大BOSS
   author: zqh——123
   type: mwtool
@@ -1034,6 +1121,28 @@
   ver:
   date: 2014-11-23
   file_name: Rubis Mario Forever Engine.gmz
+- name: Mario Worker 2
+  alias:
+  - MW2
+  author: Rubis et Cie
+  type: editor
+  description:
+  image: Mario Worker 2/
+  source_url: https://rubisetcie.wixsite.com/rubisetcie/mario-worker-2
+  download_url: http://www.mediafire.com/file/zffsa6pcf3f7ewc/Mario+Worker+2.2.exe
+  code:
+  path: Mario Worker 相关程序
+  path_alt: other-mw-programs
+  variants:
+  - v2.2:
+      date: 2014-11-23
+      file_name: Mario Worker 2.2.exe
+  - v2.1:
+      date: 2014-11-04
+      file_name: Mario Worker 2.1.exe
+  - v2.0:
+      date: 2013-12-25
+      file_name: Mario Worker 2.0.exe
 - name: Mario Forever World 10 Engine
   alias:
   - MFW10E
@@ -1180,3 +1289,18 @@
   ver:
   date: 2009-11-22
   file_name: MWKey.exe
+- name: Mario Constructor Forever
+  alias:
+  - MCF
+  author: glider521al
+  type: editor
+  description:
+  image:
+  source_url:
+  download_url:
+  code:
+  path: Mario Worker 相关程序
+  path_alt: other-mw-programs
+  ver: v1.7
+  date: 2009-11-10
+  file_name: MarioConstructor1.7.zip
