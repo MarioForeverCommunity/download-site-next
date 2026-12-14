@@ -125,6 +125,30 @@
   ver: v1
   date: 2026-01-05
   file_name: Random Level Part Template_v1.zip
+- name: 'Mario Worker: Community Edition'
+  alias:
+  - MWCE
+  - MW:CE
+  - MW社区版
+  author: Meteo Dream
+  type: editor
+  description:
+  image: mwce.webp
+  source_url: https://www.marioforever.net/thread-3735-1-1.html
+  source_url_alt: https://marioforever.space/topic/36/wip-mario-worker-community-edition
+  download_url:
+  code:
+  repo: https://github.com/meteo-dream/mario-worker-ce
+  path_alt: mario-worker-ce
+  variants:
+  - Windows:
+      ver: v0.1.0
+      date: 2025-10-25
+      file_name: MWCE.PROTOTYPE.v0.1.0.win64.zip
+  - Linux:
+      ver: v0.1.0
+      date: 2025-10-25
+      file_name: MWCE.PROTOTYPE.v0.1.0.linux.x86_64.zip
 - name: MW_LUI_WEEGEE
   author: 绿色的糖果
   type: sprite
@@ -800,6 +824,20 @@
       ver: '170809'
       date: 2017-08-09
       file_name: NeverlandEngineMod170809.zip
+- name: Mario Worker Remake
+  alias:
+  - MWR
+  author: TheMarioVariable
+  type: editor
+  description:
+  image: Mario Worker Remake/
+  source_url: https://www.themariovariable.org/mario-forever/mario-worker-remake/
+  download_url:
+  code:
+  path_alt: mario-worker-remake
+  ver: v3.03
+  date: 2019-07-08
+  file_name: MWRemake v3.03.rar
 - name: OpenFusionExamples
   alias:
   - Fini
@@ -1094,6 +1132,21 @@
   ver: 第一版
   date: 2013-01-31
   file_name: 探照灯辅助设计器第一版.exe
+- name: Mario Worker Village
+  alias:
+  - MWV
+  author: _AgOH
+  type: editor
+  description:
+  image:
+  source_url: https://tieba.baidu.com/p/1832223321
+  download_url:
+  code:
+  path: Mario Worker 相关程序
+  path_alt: other-mw-programs
+  ver: v1.24 Final
+  date: 2012-08-31
+  file_name: Mario Worker Village.7z
 - name: 批处理版mfs分割工具
   author: Anti_Tencent
   type: mwtool
