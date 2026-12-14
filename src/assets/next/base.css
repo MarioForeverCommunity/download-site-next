@@ -3419,6 +3419,11 @@ html .nx-doc td {
   line-height: 1.65;
 }
 
+.nx-doc .nx-mf-table + .foot-note {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .nx-doc .last-update {
   font-size: 11.5px;
   font-weight: 400;

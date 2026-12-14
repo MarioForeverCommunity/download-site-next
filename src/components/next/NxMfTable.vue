@@ -11,7 +11,7 @@ import { ref, computed, onMounted } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { readList } from "../../util/ReadList.js";
 import { toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getUseDirectLink } from "../../util/Language.js";
+import { getDisplayModeState, getUseDirectLink, setDisplayModeCard, setDisplayModeLine } from "../../util/Language.js";
 import { dataLangOf, useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -44,6 +44,60 @@ const BASE_URLS = {
 
 const useDirectLink = getUseDirectLink();
 const versions = ref([]);
+const cardView = computed(() => getDisplayModeState().value === "card");
+const viewLabel = computed(() => t(cardView.value ? "catalog.listView" : "catalog.cardView"));
+const sort = ref(null);
+const versionCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const sortFields = [
+  { key: "ver", label: "mfTable.version" },
+  { key: "date", label: "mfTable.released" },
+  { key: "rating", label: "mfTable.rating" },
+];
+
+function toggleView() {
+  if (cardView.value) setDisplayModeLine();
+  else setDisplayModeCard();
+}
+
+function screenshotKey(version) {
+  if (/^Advance\b/i.test(version)) return "AE";
+  if (/^Kids\b/i.test(version)) return "Kids";
+  if (version === "The Lost Map") return "LostMap";
+
+  const build = version.split(" ")[0].slice(1);
+  if (/^3\.5[01]$/.test(build)) return "3.5";
+  if (build === "4.1") return "4.0";
+  if (["5.01", "5.011", "5.013", "5.05"].includes(build)) return "5.0";
+  if (build === "5.08b") return "5.08";
+  if (build.startsWith("5.9")) return "5.9";
+  if (["6.01", "6.000027"].includes(build)) return "6.0";
+  if (build === "6.11") return "6.1";
+  if (build === "7.011") return "7.01";
+  if (build.startsWith("7.02")) return "7.02";
+  return build;
+}
+
+function compareVersions(a, b) {
+  const pattern = /\bv(\d+\.\d+)(?:_(\d+))?/i;
+  const first = a.ver.match(pattern);
+  const second = b.ver.match(pattern);
+  const versionOrder = Number(first?.[1] ?? Infinity) - Number(second?.[1] ?? Infinity);
+  const buildOrder = Number(first?.[2] ?? 0) - Number(second?.[2] ?? 0);
+  const editionOrder = Number(first?.index > 0) - Number(second?.index > 0);
+  return versionOrder || buildOrder || editionOrder || versionCollator.compare(a.ver, b.ver);
+}
+
+function toggleSort(key) {
+  const firstDirection = key === "rating" ? -1 : 1;
+  if (sort.value?.key !== key) sort.value = { key, direction: firstDirection };
+  else if (sort.value.direction === firstDirection) sort.value = { key, direction: -firstDirection };
+  else sort.value = null;
+}
+
+function sortArrow(key) {
+  if (sort.value?.key !== key) return "";
+  return sort.value.direction === 1 ? "▲" : "▼";
+}
 
 const rows = computed(() => versions.value.map((version) => {
   const marks = String(version.rating || "").replace(/[^★☆]/g, "");
@@ -51,8 +105,21 @@ const rows = computed(() => versions.value.map((version) => {
   // A trailing hollow mark is a half star, so "★★★☆" (3.5) must not collapse
   // into the same meter as "★★★" (3).
   const half = marks.includes("☆");
-  return { ...version, filled, half };
+  const screenshot = `${import.meta.env.BASE_URL}data/original-mf/MF_TitleScreen_${screenshotKey(version.ver)}.webp`;
+  return { ...version, filled, half, screenshot };
 }));
+
+const sortedRows = computed(() => {
+  if (!sort.value) return rows.value;
+  const { key, direction } = sort.value;
+  return [...rows.value].sort((a, b) => {
+    const dateOrder = new Date(a.date).getTime() - new Date(b.date).getTime();
+    if (key === "date") return direction * dateOrder;
+    if (key === "ver") return direction * compareVersions(a, b);
+    const ratingOrder = (a.filled + Number(a.half) / 2) - (b.filled + Number(b.half) / 2);
+    return direction * ratingOrder || dateOrder;
+  });
+});
 
 function formatDate(value) {
   if (!value) return "";
@@ -97,74 +164,186 @@ onMounted(async () => {
 
 <template>
   <div class="nx-mf-table">
-    <div class="nx-list">
-      <div class="nx-mf-row nx-mf-head">
-        <span>{{ t("mfTable.version") }}</span>
-        <span>{{ t("mfTable.released") }}</span>
-        <span>{{ t("mfTable.rating") }}</span>
-        <span class="nx-mf-actions-head">{{ t("mfTable.download") }}</span>
+    <div class="nx-results-bar nx-mf-view" :class="{ 'nx-mf-card-view': cardView }">
+      <p class="nx-mf-note">
+        <NxIcon name="warning" :size="14" />
+        <span>{{ t("mfTable.toolbarNote") }}</span>
+      </p>
+      <div class="nx-count-sort nx-mf-controls">
+        <span class="nx-results-count" v-html="t('catalog.count', { n: rows.length })" />
+        <div class="nx-mf-view-controls">
+          <div class="nx-sort-field nx-mf-sort">
+            <button
+              v-for="field in sortFields"
+              :key="field.key"
+              type="button"
+              class="nx-sort-btn"
+              :class="{ on: sort?.key === field.key }"
+              @click="toggleSort(field.key)"
+            >
+              {{ t(field.label) }} <span v-if="sortArrow(field.key)" class="nx-mf-sort-arrow">{{ sortArrow(field.key) }}</span>
+            </button>
+          </div>
+          <div class="nx-results-actions">
+            <button
+              type="button"
+              class="nx-icon-btn"
+              :aria-label="viewLabel"
+              :title="viewLabel"
+              @click="toggleView"
+            >
+              <NxIcon :name="cardView ? 'list' : 'grid'" :size="14" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div :class="cardView ? 'nx-cards' : 'nx-list'">
+      <div v-if="!cardView" class="nx-mf-row nx-row-head nx-mf-head">
+        <button
+          v-for="field in sortFields"
+          :key="field.key"
+          type="button"
+          class="nx-th"
+          :class="{ on: sort?.key === field.key }"
+          @click="toggleSort(field.key)"
+        >
+          {{ t(field.label) }} <span v-if="sortArrow(field.key)" class="nx-th-arrow">{{ sortArrow(field.key) }}</span>
+        </button>
+        <span>{{ t("mfTable.download") }}</span>
       </div>
 
       <div
-        v-for="version in rows"
+        v-for="version in sortedRows"
         :key="version.ver"
-        class="nx-mf-row"
+        :class="cardView ? 'nx-card' : 'nx-mf-row'"
       >
-        <span class="nx-mf-ver">{{ version.ver }}</span>
-        <span class="nx-mono nx-mf-date">{{ formatDate(version.date) }}</span>
-        <span
-          class="nx-mf-rating"
-          :title="version.rating"
-        >
-          <span
-            v-for="n in 5"
-            :key="n"
-            class="nx-mf-star"
-            :class="{
-              on: n <= version.filled,
-              half: version.half && n === version.filled + 1
-            }"
-          >★</span>
-        </span>
-        <span class="nx-mf-actions">
-          <a
-            v-if="urlFor(version, 'installer')"
-            class="nx-dl nx-dl-sm nx-dl-installer"
-            :class="{ 'is-warn': version.toolbar }"
-            :href="directUrl(version, 'installer')"
-            target="_blank"
-            rel="noopener"
-            :title="version.toolbar ? t('mfTable.toolbarAdware') : undefined"
-            @click="confirmToolbar(version, $event)"
-          >
-            <NxIcon name="download" :size="12" />
-            {{ t("mfTable.installer") }}
-          </a>
-          <a
-            v-if="urlFor(version, 'portable')"
-            class="nx-dl nx-dl-sm nx-dl-portable"
-            :href="directUrl(version, 'portable')"
-            target="_blank"
-            rel="noopener"
-          >
-            <NxIcon name="download" :size="12" />
-            {{ t("mfTable.portable") }}
-          </a>
-        </span>
+        <div :class="cardView ? 'nx-card-shot' : 'nx-thumb'">
+          <img
+            :src="version.screenshot"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div :class="cardView ? 'nx-card-body' : 'nx-mf-row-content'">
+          <span :class="cardView ? 'nx-card-name' : 'nx-row-name nx-mf-ver'">{{ version.ver }}</span>
+          <div :class="cardView ? 'nx-card-meta' : 'nx-mf-row-content'">
+            <span :class="cardView ? undefined : 'nx-cell nx-num nx-mf-date'">{{ formatDate(version.date) }}</span>
+            <span
+              class="nx-mf-rating"
+              role="img"
+              :aria-label="`${t('mfTable.rating')} ${version.rating}`"
+              :title="`${t('mfTable.rating')} ${version.rating}`"
+            >
+              <span
+                v-for="n in 5"
+                :key="n"
+                class="nx-mf-star"
+                aria-hidden="true"
+                :class="{
+                  on: n <= version.filled,
+                  half: version.half && n === version.filled + 1
+                }"
+              >★</span>
+            </span>
+          </div>
+          <span class="nx-mf-actions">
+            <a
+              v-if="urlFor(version, 'installer')"
+              class="nx-dl nx-dl-sm nx-dl-installer"
+              :class="{ 'is-warn': version.toolbar }"
+              :href="directUrl(version, 'installer')"
+              target="_blank"
+              rel="noopener"
+              :title="version.toolbar ? t('mfTable.toolbarAdware') : undefined"
+              @click="confirmToolbar(version, $event)"
+            >
+              <NxIcon name="download" :size="12" />
+              {{ t("mfTable.installer") }}
+            </a>
+            <a
+              v-if="urlFor(version, 'portable')"
+              class="nx-dl nx-dl-sm nx-dl-portable"
+              :href="directUrl(version, 'portable')"
+              target="_blank"
+              rel="noopener"
+            >
+              <NxIcon name="download" :size="12" />
+              {{ t("mfTable.portable") }}
+            </a>
+          </span>
+        </div>
       </div>
     </div>
-
-    <p class="nx-mf-note">
-      <NxIcon name="warning" />
-      <span>{{ t("mfTable.toolbarNote") }}</span>
-    </p>
   </div>
 </template>
 
 <style scoped>
   .nx-mf-table {
-    /* breathing room between the preceding paragraph and the version ledger */
-    margin-top: 20px;
+    margin: 14px 0 4px;
+    border: 1px solid var(--nx-line);
+    border-radius: var(--nx-r-lg);
+    background: var(--nx-canvas);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .nx-mf-view {
+    position: static;
+    background: var(--nx-pane);
+    padding: 5px 12px;
+  }
+
+  .nx-mf-controls {
+    margin-left: auto;
+    max-width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .nx-mf-view-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .nx-mf-view .nx-mf-sort {
+    display: none;
+  }
+
+  .nx-mf-card-view .nx-mf-sort {
+    display: flex;
+  }
+
+  .nx-mf-sort .nx-sort-btn {
+    white-space: nowrap;
+  }
+
+  .nx-mf-sort-arrow {
+    font-size: 8px;
+    color: inherit;
+  }
+
+  .nx-mf-row-content {
+    display: contents;
+  }
+
+  .nx-mf-table .nx-cards {
+    padding: 12px;
+  }
+
+  .nx-mf-table .nx-card {
+    cursor: default;
+  }
+
+  .nx-mf-table .nx-card:hover .nx-card-name {
+    color: inherit;
+  }
+
+  .nx-card-body .nx-mf-actions {
+    flex-flow: row wrap;
   }
 
   .nx-mf-row {
@@ -172,11 +351,11 @@ onMounted(async () => {
     /* A fixed width shared by every row: each row is its own grid, so a
        content-sized track would make long versions push the following columns
        out of alignment. 132px fits the widest version string on one line. */
-    grid-template-columns: 132px 100px 76px minmax(0, 1fr);
+    grid-template-columns: 48px 132px 100px 76px minmax(0, 1fr);
     align-items: center;
     gap: 12px;
     padding: 7px 14px;
-    border-bottom: 1px solid var(--nx-line-soft);
+    border-bottom: 1px solid var(--nx-line);
     font-size: 13px;
   }
 
@@ -184,30 +363,21 @@ onMounted(async () => {
     border-bottom: 0;
   }
 
-  .nx-mf-head {
-    background: var(--nx-panel-2);
+  .nx-mf-row.nx-mf-head {
+    position: static;
+    padding-block: 5px;
     border-bottom: 1px solid var(--nx-line);
-    font-family: var(--nx-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.05em;
-    color: var(--nx-muted);
+    font-size: 11px;
+    line-height: 1.3;
   }
 
-  .nx-mf-actions-head {
-    text-align: left;
+  .nx-mf-head > .nx-th:first-child {
+    grid-column: span 2;
   }
 
   .nx-mf-ver {
-    font-family: var(--nx-mono);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--nx-ink);
-    /* a version is one token — "v7.02_31 Beta" must never break across lines */
+    text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .nx-mf-date {
-    color: var(--nx-muted);
   }
 
   .nx-mf-rating {
@@ -322,44 +492,78 @@ onMounted(async () => {
 
   .nx-mf-note {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 6px;
-    margin-top: 9px;
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
     font-size: 11.5px;
     color: var(--nx-muted);
     line-height: 1.5;
   }
 
+  .nx-mf-note > svg {
+    flex: none;
+  }
+
   @media (max-width: 720px) {
+    .nx-mf-note {
+      flex-basis: 100%;
+    }
+
+    .nx-mf-controls {
+      display: flex;
+      flex-basis: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .nx-mf-view-controls {
+      display: contents;
+    }
+
+    .nx-mf-view .nx-mf-sort {
+      display: flex;
+    }
+
     .nx-mf-row {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
       grid-template-areas:
-        "ver actions"
-        "date actions"
-        "rating actions";
-      gap: 2px 10px;
+        "thumb ver actions"
+        "thumb date actions"
+        "thumb rating actions";
+      gap: 0 10px;
       padding: 9px 12px;
     }
 
-    .nx-mf-head {
+    .nx-mf-row.nx-mf-head {
       display: none;
+    }
+
+    .nx-mf-row .nx-thumb {
+      grid-area: thumb;
+      width: 64px;
+      height: 48px;
     }
 
     .nx-mf-ver {
       grid-area: ver;
+      line-height: 1.25;
     }
 
     .nx-mf-date {
       grid-area: date;
+      line-height: 1.25;
     }
 
     .nx-mf-rating {
       grid-area: rating;
     }
 
-    .nx-mf-actions {
+    .nx-mf-row .nx-mf-actions {
       grid-area: actions;
+      min-height: 53px;
       flex-direction: column;
+      justify-content: center;
       /* In the stacked layout this flex container is a column, so its cross
          axis is horizontal: align the buttons to the right edge of the cell. */
       align-items: flex-end;
