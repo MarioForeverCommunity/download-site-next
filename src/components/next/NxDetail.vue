@@ -2113,6 +2113,10 @@ function legacyCopy(text) {
 }
 
 function onDownloadClick(event, item) {
+  if (item.confirmToolbar && !window.confirm(t("mfTable.toolbarConfirm"))) {
+    event.preventDefault();
+    return;
+  }
   if (!item.code) return;
   // Copy the code, then let the link open as usual. The copy must happen inside
   // the click handler's synchronous turn for the clipboard permission to hold.

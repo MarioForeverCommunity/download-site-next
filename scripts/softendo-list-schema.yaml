@@ -12,6 +12,8 @@ definitions:
         anyOf:
           - type: 'null'
           - type: string
+      game_zh:
+        type: string
       name:
         anyOf:
           - type: 'null'

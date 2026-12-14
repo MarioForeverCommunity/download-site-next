@@ -62,7 +62,7 @@ Istnieje kilka oficjalnych i nieoficjalnych edytorów poziomów do Mario Forever
 
 Klasyczny Mario Worker, wcześniej znany jako Mario Forever Editor, to edytor poziomów do Mario Forever opracowany przez Buziol Games (Softendo). Umożliwia tworzenie, edytowanie, przesyłanie, pobieranie i odtwarzanie własnych poziomów Mario Forever. Znane są dwie zasadniczo różne gałęzie tego edytora: Mario Worker 1.0 i Mario Worker 1.1. Ta druga jest często określana zbiorczo w chińskiej społeczności Mario Forever jako Mario Worker 4.x.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%201.0.exe">Pobierz Mario Worker 1.0</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%204.4%20(2009).exe">Pobierz Mario Worker 1.1 (2009)</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%204.4%20(2011).exe">Pobierz Mario Worker 1.1 (2011)</a>
+<SoftendoEntry name="Mario Worker 1.0" download="portable" /><SoftendoEntry name="Mario Worker 1.1" ver="2011" download="portable" />
 
 Mario Worker 1.0 został wydany w 2004 roku i stworzony przy użyciu Multimedia Fusion 1.5. Autor nieumyślnie ujawnił jego kod źródłowy, który stał się podstawą większości współczesnych fanowskich gier Mario Forever. Mimo że Mario Worker 1.0 działa, jest stosunkowo niedopracowany i zawiera kilka błędów. Późniejszy Mario Worker Remake bazuje na tym kodzie źródłowym i jest obecnie jednym z najpopularniejszych wariantów Mario Worker. Istnienie Mario Worker 1.0 pozostawało w dużej mierze nieznane społeczności aż do około 2012 roku.
 

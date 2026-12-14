@@ -180,7 +180,7 @@ Mario Worker 是一款由波兰人 Michael Gdaniec 制作的马里奥同人关�
 - <span style="color:red">（Mario Worker 4.1，2008）</span>作者随 Mario Forever 4.1 一同发布的版本。较 Mario Worker 4.0 修复了一些 bug。
 - <span style="color:red">（Mario Worker 4.4，2009）</span>作者于 2009 年发布的版本。该版本是 GameMaker 版首次独立发布的版本，也是迄今为止官方发布的最后一版 Mario Worker。因同期作者也发布了 Mario Forever 4.4，故国内习惯上称该版本的 Mario Worker 为 4.4 版本。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/Mario%20Worker/%E5%8E%9F%E7%89%88%20Mario%20Worker%20%E4%B8%8B%E8%BD%BD/Mario%20Worker%201.0.zip">下载 Mario Worker 1.0</a><a class="md-button" target="_blank" href="https://file.marioforever.net/Mario%20Worker/%E5%8E%9F%E7%89%88%20Mario%20Worker%20%E4%B8%8B%E8%BD%BD/Mario%20Worker%204.4%20(2011).zip">下载 Mario Worker 4.4</a>
+<SoftendoEntry name="Mario Worker 1.0" download="portable" /><SoftendoEntry name="Mario Worker 1.1" ver="2011" download="portable" />
 
 ### 非官方兼容版本
 

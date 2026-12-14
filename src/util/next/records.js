@@ -1364,7 +1364,7 @@ export function buildSoftendoRecords(entries, lan) {
       const ver = verRaw[key] || {};
       const downloads = [];
       if (ver.installer_url) {
-        const toolbar = String(ver.installer_url).toLowerCase().includes("toolbar");
+        const toolbar = Boolean(ver.toolbar) || String(ver.installer_url).toLowerCase().includes("toolbar");
         downloads.push({
           label: `${tr(lan, "download.installer")}${toolbar ? tr(lan, "download.installerToolbar") : ""}`,
           shortLabel: tr(lan, "download.installer"),
@@ -1375,6 +1375,7 @@ export function buildSoftendoRecords(entries, lan) {
           primary: true,
           kind: "installer",
           toolbar,
+          confirmToolbar: Boolean(ver.toolbar),
         });
       }
       for (const item of ver.portable_urls || []) {
@@ -1447,7 +1448,7 @@ export function buildSoftendoRecords(entries, lan) {
       // `key` is the bare code so the pill can pick its own colour token
       // (`nx-dot-lang-en` / `nx-dot-lang-pl`).
       .map((code) => ({ key: code, label: tr(lan, LANGUAGE_TAG_KEYS[code]) }));
-    const image = getGameImageSync(entry, "softendo");
+    const image = entry.screenshot || getGameImageSync(entry, "softendo");
     // The tool a game was made with leads the type column, so it is built here
     // rather than in the row: the card view reuses exactly the same pills.
     const softwareList = entry.software
@@ -1468,8 +1469,8 @@ export function buildSoftendoRecords(entries, lan) {
     return {
       id: `softendo::${getSoftendoGameName(entry)}`,
       kind: "softendo",
-      name: getSoftendoGameName(entry),
-      nameZh: getSoftendoGameName(entry),
+      name: getSoftendoGameName(entry, lan),
+      nameZh: getSoftendoGameName(entry, lan),
       // `alias` holds abbreviations (e.g. "MFBP") used only by search; showing
       // one under the title would read as a second, competing name.
       nameAlt: null,
@@ -1501,7 +1502,7 @@ export function buildSoftendoRecords(entries, lan) {
       dataDownloads: [],
       versions,
       links: { home: null, source: null, repo: null, wiki: null, video: [] },
-      titleSearch: [getSoftendoGameName(entry), ...(entry.alias || [])],
+      titleSearch: [...new Set([getSoftendoGameName(entry, lan), getSoftendoGameName(entry), ...(entry.alias || [])])],
       authorSearch: [getSoftendoGameName(entry)],
       raw: entry,
     };

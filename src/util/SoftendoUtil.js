@@ -1,5 +1,8 @@
-import { dataLangOf, labelFrom } from "../i18n/index.js";
+import { dataLangOf, labelFrom, normalizeLocale } from "../i18n/index.js";
+import { getOriginalMfDownloadUrl } from "./OriginalMfUtil.js";
+import { readList } from "./ReadList.js";
 import { encodeResourceUrl } from "./ResourceUrl.js";
+import { getSoftendoWorkerBase } from "./SoftendoWorkerUrl.js";
 
 // Base URLs for Softendo downloads (English version - original)
 const BASE_URLS_EN = {
@@ -63,10 +66,12 @@ const NSMF_URLS_ZH = {
   portable: "https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/绿色版/"
 };
 
-function getBaseUrl(type, lan, nsmf) {
+function getBaseUrl(type, lan, nsmf, gameName) {
   // The File Hub paths are written in the content language, so a full locale
   // code (`zh-Hant`) resolves to the same tree as its language (`zh`).
   const language = dataLangOf(lan);
+  const workerBase = getSoftendoWorkerBase(gameName, language);
+  if (workerBase) return workerBase;
   // NSMF games use special URLs (Chinese only)
   if (nsmf && language === "zh") {
     return NSMF_URLS_ZH;
@@ -93,16 +98,16 @@ function processPortableItem(value, baseUrl, label) {
   return [];
 }
 
-export function getInstallerUrl(type, fileName, lan = "en", nsmf = false) {
+export function getInstallerUrl(type, fileName, lan = "en", nsmf = false, gameName) {
   if (!fileName) return null;
-  const urls = getBaseUrl(type, lan, nsmf);
+  const urls = getBaseUrl(type, lan, nsmf, gameName);
   if (!urls || !urls.installer) return null;
   return encodeResourceUrl(urls.installer + fileName);
 }
 
-export function getPortableUrls(type, portable, lan = "en", nsmf = false, verKey = null) {
+export function getPortableUrls(type, portable, lan = "en", nsmf = false, verKey = null, gameName) {
   if (!portable) return [];
-  const urls = getBaseUrl(type, lan, nsmf);
+  const urls = getBaseUrl(type, lan, nsmf, gameName);
   if (!urls) return [];
 
   // portable is a simple string filename
@@ -256,6 +261,50 @@ export function getSoftwareDefault(type, entry) {
   return "flash";
 }
 
+export async function readSoftendoCatalog() {
+  return Promise.all([
+    readList("list-softendo.yaml"),
+    readList("list-original-mf.yaml").catch((error) => {
+      console.error("Failed to load original MF versions:", error);
+      return [];
+    }),
+  ]);
+}
+
+export function normalizeSoftendoCatalog([list, originalMfVersions], lan) {
+  const games = normalizeSoftendoList(list, lan);
+  const originalMf = normalizeOriginalMfSoftendoEntry(originalMfVersions, lan);
+  return originalMf ? [originalMf, ...games] : games;
+}
+
+export function normalizeOriginalMfSoftendoEntry(originalMfVersions, lan) {
+  const versions = originalMfVersions.filter((version) => version.installer || version.portable).map((version) => {
+    const portableUrl = getOriginalMfDownloadUrl(version, "portable", lan);
+    return {
+      [version.ver]: {
+        ...version,
+        year: new Date(version.date).getUTCFullYear(),
+        installer_url: getOriginalMfDownloadUrl(version, "installer", lan),
+        portable_urls: portableUrl ? [{ label: "portable", url: portableUrl }] : [],
+      },
+    };
+  });
+  if (!versions.length) return null;
+
+  const [currentVerStr, currentVer] = Object.entries(versions[0])[0];
+  return {
+    game: "Mario Forever",
+    category: "softendo",
+    type: "mario",
+    software: "mmf",
+    genre: ["Platformer"],
+    screenshot: `${import.meta.env.BASE_URL}data/original-mf/MF_TitleScreen_4.4.webp`,
+    ver: versions,
+    currentVerStr,
+    currentVer,
+  };
+}
+
 export function normalizeSoftendoList(list, lan = "en") {
   const games = [];
   for (const entry of list) {
@@ -287,10 +336,10 @@ export function normalizeSoftendoList(list, lan = "en") {
           [verKey]: {
             ...verObj,
             year: verObj.year,
-            installer_url: getInstallerUrl(entry.type, verObj.installer, lan, isNsmf),
-            portable_urls: getPortableUrls(entry.type, verObj.portable, lan, isNsmf, verKey),
+            installer_url: getInstallerUrl(entry.type, verObj.installer, lan, isNsmf, game.game),
+            portable_urls: getPortableUrls(entry.type, verObj.portable, lan, isNsmf, verKey, game.game),
             // selfextract 的 URL 构建逻辑与 portable 相同
-            selfextract_urls: getPortableUrls(entry.type, verObj.selfextract, lan, isNsmf, verKey)
+            selfextract_urls: getPortableUrls(entry.type, verObj.selfextract, lan, isNsmf, verKey, game.game)
           }
         };
       });
@@ -306,10 +355,10 @@ export function normalizeSoftendoList(list, lan = "en") {
         year,
         installer: entry.installer,
         portable: entry.portable,
-        installer_url: getInstallerUrl(entry.type, entry.installer, lan, isNsmf),
-        portable_urls: getPortableUrls(entry.type, entry.portable, lan, isNsmf, String(year)),
+        installer_url: getInstallerUrl(entry.type, entry.installer, lan, isNsmf, game.game),
+        portable_urls: getPortableUrls(entry.type, entry.portable, lan, isNsmf, String(year), game.game),
         // selfextract 的 URL 构建逻辑与 portable 相同
-        selfextract_urls: getPortableUrls(entry.type, entry.selfextract, lan, isNsmf, String(year))
+        selfextract_urls: getPortableUrls(entry.type, entry.selfextract, lan, isNsmf, String(year), game.game)
       };
       game.ver = [{ [String(year)]: verObj }];
       game.currentVerStr = "";
@@ -322,7 +371,8 @@ export function normalizeSoftendoList(list, lan = "en") {
   return games;
 }
 
-export function getSoftendoGameName(entry) {
+export function getSoftendoGameName(entry, locale) {
+  if (entry.game_zh && normalizeLocale(locale) === "zh-Hans") return entry.game_zh;
   return entry.game || entry.name || "";
 }
 

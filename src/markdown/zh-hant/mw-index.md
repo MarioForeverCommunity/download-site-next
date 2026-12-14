@@ -62,7 +62,7 @@
 
 原版 Mario Worker 原名為 Mario Forever Editor，是由 Buziol Games（Softendo）開發的 Mario Forever 關卡編輯器。使用者可以透過它建立、編輯、上傳、下載及遊玩自訂的 Mario Forever 關卡。目前已知此編輯器存在兩個本質上不同的開發分支：Mario Worker 1.0 和 Mario Worker 1.1；後者在中文 Mario Forever 社群中通常統稱為 Mario Worker 4.x。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%201.0.exe">下載 Mario Worker 1.0</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%204.4%20(2009).exe">下載 Mario Worker 1.1（2009 年版）</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/original-mw/Mario%20Worker%204.4%20(2011).exe">下載 Mario Worker 1.1（2011 年版）</a>
+<SoftendoEntry name="Mario Worker 1.0" download="portable" /><SoftendoEntry name="Mario Worker 1.1" ver="2011" download="portable" />
 
 Mario Worker 1.0 於 2004 年發布，使用 Multimedia Fusion 1.5 製作。作者無意間洩漏了其原始碼，而這份原始碼也成為現今大多數 Mario Forever 同人遊戲的起源。雖然具備基本功能，但 MW 1.0 的完成度相對較低，且存在一些錯誤。後來推出的 Mario Worker Remake 便是以這份原始碼為基礎開發，目前也是最受歡迎的 Mario Worker 變體之一。直到約 2012 年，MW 1.0 的存在才逐漸為社群所知。
 

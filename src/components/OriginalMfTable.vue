@@ -1,5 +1,5 @@
 <script setup>
-import { encodeResourceUrl } from "../util/ResourceUrl.js";
+import { getOriginalMfDownloadUrl } from "../util/OriginalMfUtil.js";
 import { ref, onMounted, watch } from 'vue';
 import Icon from './icons/Icon.vue';
 import { readList } from '../util/ReadList.js';
@@ -15,20 +15,6 @@ const props = defineProps({
     required: true
   }
 });
-
-// 定义基础URL
-const baseUrls = {
-  'zh': {
-    installer: 'https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/',
-    portable: 'https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/',
-    nsmf_installer: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/'
-  },
-  'en': {
-    installer: 'https://file.marioforever.net/mario-forever/games/original-mf/installer/',
-    portable: 'https://file.marioforever.net/mario-forever/games/original-mf/portable/',
-    nsmf_installer: 'https://file.marioforever.net/mario-forever/games/softendo/installer/'
-  }
-};
 
 const versions = ref([]);
 
@@ -59,17 +45,7 @@ const formatDate = (dateString) => {
   return `${year}-${month}-${day}`;
 };
 
-// 获取下载链接
-const getDownloadUrl = (version, type) => {
-  const urls = baseUrls[props.lan];
-  if (type === 'installer' && version.installer) {
-    const baseUrl = version.nsmf ? urls.nsmf_installer : urls.installer;
-    return encodeResourceUrl(`${baseUrl}${version.installer}`);
-  } else if (type === 'portable' && version.portable) {
-    return encodeResourceUrl(`${urls.portable}${version.portable}`);
-  }
-  return null;
-};
+const getDownloadUrl = (version, type) => getOriginalMfDownloadUrl(version, type, props.lan);
 
 const useDirectLink = getUseDirectLink();
 

@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
+import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -864,7 +865,9 @@ const NSMF_ZH = {
   installer: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/',
   portable: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/绿色版/'
 };
-function softendoBaseUrl(type, lan, nsmf) {
+function softendoBaseUrl(type, lan, nsmf, gameName) {
+  const workerBase = getSoftendoWorkerBase(gameName, lan);
+  if (workerBase) return workerBase;
   if (nsmf && lan === 'zh') return NSMF_ZH;
   return lan === 'zh' ? SOFTENDO_BASE_ZH[type] : SOFTENDO_BASE_EN[type];
 }
@@ -878,9 +881,9 @@ function isKliktopiaRepackage(verKey) {
  * 不直接生成 URL，由调用方按 zh/en 分别构建
  * @returns {Array<{kind: string, fileName: string}>}
  */
-function portableEntries(type, portable, nsmf, verKey) {
+function portableEntries(type, portable, nsmf, verKey, gameName) {
   if (!portable) return [];
-  const urls = softendoBaseUrl(type, 'en', nsmf);
+  const urls = softendoBaseUrl(type, 'en', nsmf, gameName);
   if (!urls) return [];
 
   const processItem = (value, kind) => {
@@ -930,8 +933,8 @@ function portableEntries(type, portable, nsmf, verKey) {
 /**
  * 按分类（kind）为单个 portable / selfextract 文件构建指定语言的下载链接
  */
-function portableUrlFor(type, kind, fileName, lan, nsmf, verKey) {
-  const urls = softendoBaseUrl(type, lan, nsmf);
+function portableUrlFor(type, kind, fileName, lan, nsmf, verKey, gameName) {
+  const urls = softendoBaseUrl(type, lan, nsmf, gameName);
   if (!urls) return null;
   const useKliktopia = type === 'non-mario' && isKliktopiaRepackage(verKey);
   const defaultBaseUrl = useKliktopia ? (urls.kliktopia || urls.portable) : urls.portable;
@@ -949,9 +952,9 @@ function portableUrlFor(type, kind, fileName, lan, nsmf, verKey) {
   return encodeResourceUrl(baseUrl + fileName);
 }
 
-function installerUrl(type, fileName, lan, nsmf) {
+function installerUrl(type, fileName, lan, nsmf, gameName) {
   if (!fileName) return null;
-  const urls = softendoBaseUrl(type, lan, nsmf);
+  const urls = softendoBaseUrl(type, lan, nsmf, gameName);
   if (!urls || !urls.installer) return null;
   return encodeResourceUrl(urls.installer + fileName);
 }
@@ -1050,17 +1053,17 @@ function buildSoftendo() {
       const installer = installerFile
         ? [{
           fileName: installerFile,
-          zh: installerUrl(entry.type, installerFile, 'zh', out.isNsmf),
-          en: installerUrl(entry.type, installerFile, 'en', out.isNsmf)
+          zh: installerUrl(entry.type, installerFile, 'zh', out.isNsmf, out.name),
+          en: installerUrl(entry.type, installerFile, 'en', out.isNsmf, out.name)
         }]
         : [];
 
-      const buildPortable = (field) => portableEntries(entry.type, field, out.isNsmf, verKey).map(item => ({
+      const buildPortable = (field) => portableEntries(entry.type, field, out.isNsmf, verKey, out.name).map(item => ({
         fileName: item.fileName,
         // kind 表示文件形态：portable / exe / swf / zip 等
         kind: item.kind,
-        zh: portableUrlFor(entry.type, item.kind, item.fileName, 'zh', out.isNsmf, verKey),
-        en: portableUrlFor(entry.type, item.kind, item.fileName, 'en', out.isNsmf, verKey)
+        zh: portableUrlFor(entry.type, item.kind, item.fileName, 'zh', out.isNsmf, verKey, out.name),
+        en: portableUrlFor(entry.type, item.kind, item.fileName, 'en', out.isNsmf, verKey, out.name)
       }));
 
       return {

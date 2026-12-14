@@ -5,11 +5,10 @@ import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, useI18n } from "../../../i18n/index.js";
 import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
-import { readList } from "../../../util/ReadList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
 import { buildSoftendoRecords, makeFacet, softendoSoftwareLabel } from "../../../util/next/records.js";
-import { compareSoftendoYearRanges, normalizeSoftendoList } from "../../../util/SoftendoUtil.js";
+import { compareSoftendoYearRanges, normalizeSoftendoCatalog, readSoftendoCatalog } from "../../../util/SoftendoUtil.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -153,8 +152,8 @@ function randomGame() {
 async function load(language) {
   loading.value = true;
   try {
-    const [list] = await Promise.all([readList("list-softendo.yaml"), loadImageIndex().catch(() => null)]);
-    const normalized = normalizeSoftendoList(list, language);
+    const [data] = await Promise.all([readSoftendoCatalog(), loadImageIndex().catch(() => null)]);
+    const normalized = normalizeSoftendoCatalog(data, language);
     rawRecords.value = buildSoftendoRecords(normalized, language);
   } catch (error) {
     console.error("Failed to load Softendo catalog:", error);

@@ -59,7 +59,7 @@ const getGameImageSrc = () => {
   <div class="container card">
     <div class="first-line">
       <div class="game-name">
-        <span class="game-name-link" @click="handleGameNameClick"><SearchHighlight :text="getSoftendoGameName(game)" :query="query" /></span>
+        <span class="game-name-link" @click="handleGameNameClick"><SearchHighlight :text="getSoftendoGameName(game, lan)" :query="query" /></span>
       </div>
       <div v-if="languageFlags.length > 0" class="language-flags">
         <span v-if="languageFlags.includes('en')" class="flag-icon">🇬🇧</span>
@@ -81,7 +81,7 @@ const getGameImageSrc = () => {
       <div class="game-image" v-if="getGameImageSrc()">
         <img
           :src="getGameImageSrc()"
-          :alt="getSoftendoGameName(game)"
+          :alt="getSoftendoGameName(game, lan)"
           loading="lazy"
           decoding="async"
           @error="handleImageError"

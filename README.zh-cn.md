@@ -375,6 +375,7 @@ Softendo 游戏目录使用 yaml 编写，位于 `public/data/list-softendo.yaml
 | 字段名称 | 是否必需 | 类型 | 字段描述 |
 |---|---|---|---|
 | `game` | **是** | 字符串 | 游戏名称。 |
+| `game_zh` | 否 | 字符串 | 简体中文界面的显示名称。省略时使用原名称，静态 API 不提供此字段。 |
 | `alias` | 否 | 字符串列表 | 游戏的缩写或别名。 |
 | `type` | **是** | 字符串 | 游戏类型：`mario`（Mario 游戏）、`mff`（Mario Forever Flash）、`flash`（其他 Flash 游戏）、`non-mario`（非 Mario 游戏）、`banesoft`（Banesoft 游戏）。 |
 | `software` | 否 | 字符串 | 制作游戏的软件。对于 `flash`/`mff` 类型，默认为 `flash`，如果同时存在 exe 和 zip 则为 `["flash", "mmf"]`。 |

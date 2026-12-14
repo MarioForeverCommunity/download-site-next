@@ -173,7 +173,7 @@ const getGameImage = () => {
           <div class="entry-gallery single-image">
             <img
               :src="gallery[0]"
-              :alt="getSoftendoGameName(game)"
+              :alt="getSoftendoGameName(game, lan)"
               class="entry-image"
               loading="lazy"
               decoding="async"

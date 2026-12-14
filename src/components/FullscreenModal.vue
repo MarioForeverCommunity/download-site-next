@@ -107,7 +107,7 @@ const assetTypeLabel = computed(() => {
 const gameName = computed(() => {
   if (!props.game) return '';
   if (isSoftendo.value) {
-    return getSoftendoGameName(props.game);
+    return getSoftendoGameName(props.game, props.lan);
   }
   return getName(props.game, props.lan);
 });
@@ -132,7 +132,7 @@ const titleImage = computed(() => {
     return null;
   }
   if (isSoftendo.value) {
-    return getGameImageSync(props.game, 'softendo');
+    return props.game.screenshot || getGameImageSync(props.game, 'softendo');
   }
   return getModalImageSync(props.game, props.category);
 });
@@ -423,7 +423,7 @@ const downloadEntries = computed(() => {
       // Installer (安装版)
       const installerUrl = effectiveResourceUrl(ver.installer_url);
       if (installerUrl) {
-        const toolbarDetected = installerUrl.toLowerCase().includes('toolbar');
+        const toolbarDetected = ver.toolbar || installerUrl.toLowerCase().includes('toolbar');
         let installerLabel = props.lan === 'zh' ? `安装版 (${verKey})` : `Installer (${verKey})`;
         if (toolbarDetected) {
           installerLabel += props.lan === 'zh' ? ' (含广告插件)' : ' (with toolbar)';
@@ -434,7 +434,6 @@ const downloadEntries = computed(() => {
           isRepackaged: false,
           repacker: null,
           isData: false,
-          isSoftendoInstaller: true,
           hasToolbar: toolbarDetected
         });
       }
@@ -902,8 +901,7 @@ const clearUrl = () => {
 
 const updateTitle = () => {
   if (!props.game) return;
-  const name = getName(props.game, props.lan);
-  document.title = `${name} - ${originalTitle.value}`;
+  document.title = `${gameName.value} - ${originalTitle.value}`;
 };
 
 const restoreTitle = () => {
@@ -917,14 +915,11 @@ const openImagePreview = (url, index) => {
 };
 
 const handleSoftendoDownloadClick = (event, entry) => {
-  if (entry.isSoftendoInstaller && entry.url) {
-    const lowerUrl = entry.url.toLowerCase();
-    if (lowerUrl.includes('toolbar')) {
-      const messageZh = '该安装程序包含 Mario Forever Toolbar（广告插件），请在安装过程中取消勾选"Install the Mario Forever Toolbar"选项；建议优先下载绿色版。';
-      const messageEn = 'Warning: This installer includes the "Mario Forever Toolbar". Please make sure to uncheck the "Install the Mario Forever Toolbar" option to avoid installing it.';
-      if (!confirm(props.lan === 'zh' ? messageZh : messageEn)) {
-        event.preventDefault();
-      }
+  if (entry.hasToolbar) {
+    const messageZh = '该安装程序包含 Mario Forever Toolbar（广告插件），请在安装过程中取消勾选"Install the Mario Forever Toolbar"选项；建议优先下载绿色版。';
+    const messageEn = 'Warning: This installer includes the "Mario Forever Toolbar". Please make sure to uncheck the "Install the Mario Forever Toolbar" option to avoid installing it.';
+    if (!confirm(props.lan === 'zh' ? messageZh : messageEn)) {
+      event.preventDefault();
     }
   }
 };

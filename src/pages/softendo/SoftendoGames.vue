@@ -4,11 +4,10 @@ import DownloadHeader from "../../components/HeaderNav.vue";
 import { getLanguage, setLanguageZh, setLanguageEn, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js";
 import { navTop, setPageTitle } from "../../config.js";
 import SiteFooter from "../../components/SiteFooter.vue";
-import { readList } from "../../util/ReadList.js";
 import SoftendoGameCard from "../../components/SoftendoGameCard.vue";
 import PageBar from "../../components/PageBar.vue";
 import { usePagination } from "../../util/usePagination.js";
-import { compareSoftendoYearRanges, normalizeSoftendoList, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange, getSoftendoYears } from "../../util/SoftendoUtil.js";
+import { compareSoftendoYearRanges, normalizeSoftendoCatalog, readSoftendoCatalog, getSoftendoGameName, getSoftwareLabel, getFullTypeLabel, getSoftendoYearRange, getSoftendoYears } from "../../util/SoftendoUtil.js";
 import { createGameImageResolver } from "../../util/ImageUtil.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js";
 import Icon from "../../components/icons/Icon.vue";
@@ -36,27 +35,16 @@ setPageTitle(lan.value == "zh" ? titleZh : titleEn, lan.value);
 
 // Fetch game list.
 const games = ref([]);
-const rawList = ref(null);
-
 const imageResolver = createGameImageResolver('softendo');
+const catalogData = Promise.all([readSoftendoCatalog(), imageResolver.init()]);
 
 const loadGamesList = async () => {
-  if (!rawList.value) {
-    const list = await readList("list-softendo.yaml");
-    rawList.value = list;
-  }
-  games.value = [];
-  const normalized = normalizeSoftendoList(rawList.value, lan.value);
-  for (const entry of normalized) {
-    games.value.push(entry);
-  }
+  const [data] = await catalogData;
+  games.value = normalizeSoftendoCatalog(data, lan.value);
   defaultSort();
 };
 
-Promise.all([readList("list-softendo.yaml"), imageResolver.init()]).then(([list]) => {
-  rawList.value = list;
-  loadGamesList();
-});
+loadGamesList();
 
 const selectedGameDetail = ref(null);
 const showGenreModal = ref(false);
@@ -84,7 +72,7 @@ const { displayedSort, selectSort } = useLegacyCatalogSort(sort_option, "game", 
 
 function sortGamesByYear(list, asc) {
   list.sort((a, b) => compareSoftendoYearRanges(getSoftendoYearRange(a), getSoftendoYearRange(b), asc)
-    || getSoftendoGameName(a).localeCompare(getSoftendoGameName(b)));
+    || getSoftendoGameName(a, lan.value).localeCompare(getSoftendoGameName(b, lan.value)));
 }
 
 function sortGamesByType(list, asc) {
@@ -100,8 +88,8 @@ function defaultSort() {
   if (field === "game") {
     games.value.sort((a, b) =>
       asc
-        ? getSoftendoGameName(a).localeCompare(getSoftendoGameName(b))
-        : getSoftendoGameName(b).localeCompare(getSoftendoGameName(a))
+        ? getSoftendoGameName(a, lan.value).localeCompare(getSoftendoGameName(b, lan.value))
+        : getSoftendoGameName(b, lan.value).localeCompare(getSoftendoGameName(a, lan.value))
     );
   } else if (field === "type") {
     sortGamesByType(games.value, asc);
@@ -127,8 +115,8 @@ function sortByName() {
   }
   games.value = games.value.sort((a, b) =>
     sort_option.value.asc
-      ? getSoftendoGameName(a).localeCompare(getSoftendoGameName(b))
-      : getSoftendoGameName(b).localeCompare(getSoftendoGameName(a))
+      ? getSoftendoGameName(a, lan.value).localeCompare(getSoftendoGameName(b, lan.value))
+      : getSoftendoGameName(b, lan.value).localeCompare(getSoftendoGameName(a, lan.value))
   );
 }
 
@@ -205,6 +193,7 @@ const filteredGames = computed(() => {
     const nameMatch =
       query.trim() == "" ||
       matchText(name, query) ||
+      matchText(getSoftendoGameName(a, lan.value), query) ||
       (a.alias && a.alias.some((al) => normalizedIncludes(al, query)));
     const typeMatch =
       filter_option.value.type == "" ||
@@ -401,7 +390,7 @@ function removeGenreState(genre) {
 
 // Image utilities.
 const getGameImage = (game) => {
-  return imageResolver.resolve(game);
+  return game.screenshot || imageResolver.resolve(game);
 };
 </script>
 
