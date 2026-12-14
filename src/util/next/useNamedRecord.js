@@ -88,6 +88,7 @@ async function resolveMf(props, lan) {
     ...chosen,
     date: match.date,
     versionLabel: match.label,
+    detailVersionKey: match.verKey,
     downloads: match.downloads,
     dataDownloads: match.dataDownloads,
     // `<... ver="x" />` locks to that version; `defaultVer` only preselects it.

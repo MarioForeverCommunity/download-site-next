@@ -145,6 +145,8 @@ let lastPointerType = "";
 // Timestamp and position of the previous touch tap, for double-tap zooming.
 let lastTap = null;
 const activeVersion = ref(null);
+const versionsExpanded = ref(false);
+const versionPreviewLimit = 10;
 // The legacy download modal tailored its help text to phones; the drawer keeps
 // that split so a reader on a phone is not told to run an .exe.
 const isMobile = ref(false);
@@ -368,6 +370,8 @@ function codeCopyHint(item) {
   return isYsepan(item.url) ? text.value.codePasswordCopyHint : text.value.codeCopyHint;
 }
 
+watch(() => props.record?.id, () => { versionsExpanded.value = false; });
+
 watch([() => props.record, () => props.versionKey], ([next, versionKey]) => {
   const versions = next && next.versions ? next.versions : [];
   // A build named by the deep link wins over "latest", so a shared link opens
@@ -394,6 +398,13 @@ const version = computed(() => {
   if (record.expandedFrom && record.current) return record.current;
   return versions.find((v) => v.verKey === activeVersion.value) || versions[0];
 });
+
+const collapsedVersions = computed(() => (props.record?.versions || []).filter((v, index) => (
+  index < versionPreviewLimit || v.latest || v.verKey === activeVersion.value
+  || v.verKey === props.versionKey || v.verKey === props.record.detailVersionKey
+)));
+const hiddenVersionCount = computed(() => (props.record?.versions?.length || 0) - collapsedVersions.value.length);
+const visibleVersions = computed(() => versionsExpanded.value ? props.record?.versions || [] : collapsedVersions.value);
 
 // ── MF play instructions ───────────────────────────────────
 // The legacy download modal explained what to do with the file it handed out
@@ -1960,14 +1971,14 @@ const showVersionsSection = computed(() => {
 });
 
 // The MW and MWR drawers state the editor version in the runtime block and never
-// show a version picker, so their section is a plain list of downloads. MF and
-// Softendo choose between builds, so their heading names how many there are;
-// assets keep the neutral label.
+// show a version picker, so their section is a plain list of downloads. MF,
+// Softendo, and the embedded SMWP editor choose between builds, so their
+// heading names how many there are.
 const versionsLabel = computed(() => {
   const record = props.record;
   if (!record) return text.value.versions;
   if (isMwFamily(record) || record.kind === "mwr") return t("detail.downloads");
-  if (record.kind !== "mf" && record.kind !== "softendo") return text.value.versions;
+  if (record.kind !== "mf" && record.kind !== "softendo" && record.id !== "smwp") return text.value.versions;
   // A row from "list every version separately" stands for one build and hides the
   // picker, so its list holds only that build's files: naming the work's total
   // version count there would promise more than the panel shows.
@@ -2550,7 +2561,7 @@ onBeforeUnmount(() => {
               class="nx-picker"
             >
               <button
-                v-for="v in record.versions"
+                v-for="v in visibleVersions"
                 :key="v.verKey"
                 type="button"
                 class="nx-pick"
@@ -2562,6 +2573,15 @@ onBeforeUnmount(() => {
                   v-if="v.latest"
                   class="nx-pick-cur"
                 >{{ text.latest }}</span>
+              </button>
+              <button
+                v-if="hiddenVersionCount"
+                type="button"
+                class="nx-pick"
+                :aria-expanded="versionsExpanded"
+                @click="versionsExpanded = !versionsExpanded"
+              >
+                {{ versionsExpanded ? t("detail.collapseVersions") : t("detail.expandVersions", { n: hiddenVersionCount }) }}
               </button>
             </div>
 

@@ -308,6 +308,8 @@ export default {
       details: "資訊",
       tags: "標籤",
       versions: "版本與下載",
+      expandVersions: "展開其餘 {n} 個版本",
+      collapseVersions: "收起版本",
       calculatingFileSize: "取得中...",
       downloads: "下載",
       data: "資料包",

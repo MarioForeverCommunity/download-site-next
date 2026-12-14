@@ -44,7 +44,7 @@ Mario Worker Remake 是由 TheMarioVariable 開發、對 Mario Worker 1.0 關卡
 
 Super Mario Worker Project（SMWP）是由 INNOVATION LEAP 開發、以 Mario Worker 1.1 為基礎，並使用 Game Maker 8 製作的 Mario 關卡編輯器。
 
-<SmwpEntry :images="imagesSmwp" lan="zh" />
+<SmwpEntry :images="imagesSmwp" />
 
 SMWP 在保留原有物理特性及關卡格式結構的同時，透過加入新元素和修正各種錯誤，進一步改良並擴充了 MW 1.1。
 
@@ -64,30 +64,30 @@ Mario Worker: Community Edition 是由 Meteo Dream 開發、以 Godot 4 的 Thun
 
 Mario Worker 2 是由 Rubis et Cie 開發、類似 MW 1.1 的關卡編輯器，使用 GameMaker Studio 1 製作。它與 MW 1.1 及其他任何 MW 變體均不相容。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/Mario%20Worker%202.2.exe">下載 Mario Worker 2.2</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-worker-2">Mario Worker 2 官方網站</a>
+<AssetsEntry name="Mario Worker 2" variant="v2.2" />
 
 ### Mario Constructor Master
 
 Mario Constructor Master 是 Mario Worker 2 的後繼作品，由 Rubis et Cie 和 TheMarioVariable 共同開發。此專案採用 C++ 開發，並已開放原始碼。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip">下載 Mario Constructor Master 2.3</a><a class="md-button" target="_blank" href="https://rubisetcie.wixsite.com/rubisetcie/mario-constructor-master">Mario Constructor Master 官方網站</a><a class="md-button" target="_blank" href="https://github.com/RubisetCie/mario-constructor-master">Mario Constructor Master 原始碼儲存庫</a>
+<AssetsEntry name="Mario Constructor Master" variant="Portable" ver="v2.4" />
 
 ### Mario Worker Android
 
 Mario Worker Android 是由 Alexandro Games 開發、以 Mario Worker 1.0 為基礎製作的 Mario Forever 關卡編輯器。它與其他以 MW 1.0 為基礎的編輯器均不相容。
 
-<a class="md-button" target="_blank" href="https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file">下載 Mario Worker Android v1.3.1</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-android/mario-worker-android-v1.3.1.apk">下載 Mario Worker Android v1.3.1（社群資源網站）</a><a class="md-button" target="_blank" href="https://alexandrogames.altervista.org/mario-worker-android/">Mario Worker Android 官方網站</a>
+<AssetsEntry name="Mario Worker Android" />
 
 ### Mario Constructor Forever
 
 Mario Constructor Forever 是由 glider521al 開發、使用 GameMaker 7 製作的 Mario Forever 風格關卡編輯器，其物理特性與原版 Mario Forever 及 Mario Worker 4.x 不同。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/other-mw-programs/MarioConstructor1.7.zip">下載 Mario Constructor Forever</a>
+<AssetsEntry name="Mario Constructor Forever" />
 
 ## 常見問題
 
 **問：如何下載 Mario Worker 的關卡？**
-**答**：目前我們維護了兩個關卡目錄：[Mario Worker 1.1 與 Super Mario Worker Project](https://download.marioforever.net/mw-levels.html)，以及 [Mario Worker Remake](https://download.marioforever.net/mwr-levels.html)。
+**答**：目前我們維護了兩個關卡目錄：[Mario Worker 1.1 與 Super Mario Worker Project](mw-levels.html)，以及 [Mario Worker Remake](mwr-levels.html)。
 Mario Worker Remake 目錄收錄了來自 [Mario Worker Database](https://marioworkerdatabase.altervista.org/) 及其他社群管道的關卡。目前已收錄 Mario Worker Database 中的絕大部分關卡，但**目錄尚未完整，仍有部分來自其他管道的 Mario Worker Remake 作品尚未收錄**。
 其他版本的 Mario Worker 關卡尚不在本站的收錄範圍內，但你也可以透過網路搜尋關卡，例如 YouTube、Discord 伺服器及 Mario Forever 論壇。
 

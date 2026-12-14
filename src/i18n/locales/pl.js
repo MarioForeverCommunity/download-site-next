@@ -344,6 +344,8 @@ export default {
       mdw: "Wersja MWR",
       mdwId: "ID MWDB",
       latest: "najnowsza",
+      expandVersions: "Pokaż więcej wersji ({n})",
+      collapseVersions: "Pokaż mniej wersji",
       code: "Kod",
       codeCopyHint: "Pobierz plik i skopiuj kod",
       copied: "Kod został skopiowany",

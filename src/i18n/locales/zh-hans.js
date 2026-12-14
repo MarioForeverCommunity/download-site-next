@@ -300,6 +300,8 @@ export default {
       details: "信息",
       tags: "标签",
       versions: "版本与下载",
+      expandVersions: "展开其余 {n} 个版本",
+      collapseVersions: "收起版本",
       calculatingFileSize: "获取中...",
       downloads: "下载",
       data: "数据包",

@@ -360,6 +360,8 @@ export default {
       mdw: "MWR version",
       mdwId: "MWDB ID",
       latest: "latest",
+      expandVersions: "Show more versions ({n})",
+      collapseVersions: "Show fewer versions",
       code: "Code",
       codeCopyHint: "Download and copy code",
       copied: "Code copied",

@@ -14,7 +14,7 @@ const props = defineProps({
     default: "zh-Hans"
   },
   // Record kind ("mf" | "mw" | …) and, for assets, the asset type. Mario Worker
-  // levels and MW tools get their own mark, since a Mario Forever logo on them
+  // levels, MW tools, and editors get their own mark, since a Mario Forever logo on them
   // reads as the wrong product.
   kind: {
     type: String,
@@ -32,7 +32,7 @@ const props = defineProps({
 });
 
 const isWorkerMark = computed(() => props.kind === "mw"
-  || (props.kind === "asset" && props.assetType === "mwtool"));
+  || (props.kind === "asset" && ["mwtool", "editor"].includes(props.assetType)));
 
 // MWR (Mario Worker Remake) records are a different product from both Mario
 // Forever and classic Mario Worker, and many MWDB uploads ship no screenshot;

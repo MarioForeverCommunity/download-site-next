@@ -14,7 +14,7 @@
 // Scope: same-origin links to the known entry files only. Anything external,
 // anything with a modifier key, and anything carrying `target`/`download` falls
 // through to the browser.
-import { ref, shallowRef, markRaw } from "vue";
+import { ref, shallowRef, markRaw, nextTick } from "vue";
 import { syncLocaleFromUrl } from "../../i18n/index.js";
 
 // pageId -> { href, load }
@@ -169,21 +169,22 @@ function handleableLink(event, anchor) {
   return pageIdFromPath(url.pathname) !== null;
 }
 
-function onClick(event) {
+export function getNavigationLink(event) {
   const anchor = event.target.closest ? event.target.closest("a[href]") : null;
-  if (!handleableLink(event, anchor)) return;
+  if (!handleableLink(event, anchor)) return null;
   const url = new URL(anchor.getAttribute("href"), window.location.href);
-  const pageId = pageIdFromPath(url.pathname);
-  if (!pageId) return;
+  if (url.hash && url.pathname === window.location.pathname) return null;
+  return { anchor, pageId: pageIdFromPath(url.pathname) };
+}
+
+async function onClick(event) {
+  const link = getNavigationLink(event);
+  if (!link) return;
+  const { anchor, pageId } = link;
 
   // Always take over the click. Clicking the tab you are already on must not
   // fall through to the browser: that performs a real document load, which is
   // exactly what this router exists to avoid.
-  //
-  // Exception: an in-page anchor on the same document (`page.html#section`) is a
-  // scroll, not a navigation — let the browser handle it.
-  if (url.hash && url.pathname === window.location.pathname) return;
-
   event.preventDefault();
   if (pageId === currentPageId.value) {
     if (anchor.matches('.nx-rail-item[aria-current="page"]')) {
@@ -192,6 +193,7 @@ function onClick(event) {
       window.history.replaceState(window.history.state, "", currentUrl.href);
       pageRevision.value += 1;
     }
+    await nextTick();
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }

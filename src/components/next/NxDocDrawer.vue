@@ -8,7 +8,8 @@
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { pushBackGuard } from "../../util/backGuard.js";
+import { abandonBackGuard, pushBackGuard } from "../../util/backGuard.js";
+import { currentPageId, getNavigationLink } from "../../util/next/router.js";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -68,9 +69,15 @@ function cleanPanelHtml(raw) {
 
 function onDrawerClick(event) {
   const trigger = event.target.closest ? event.target.closest("a[id]") : null;
-  if (!trigger) return;
-  const config = PANEL_TARGETS[trigger.id];
-  if (!config) return;
+  const config = trigger && PANEL_TARGETS[trigger.id];
+  if (!config) {
+    const link = getNavigationLink(event);
+    if (link) {
+      if (link.pageId !== currentPageId.value) abandonBackGuard();
+      emit("close");
+    }
+    return;
+  }
   // The hidden block lives inside the document rendered here, so look it up in
   // this drawer rather than in the page behind.
   const scope = bodyRef.value || document;

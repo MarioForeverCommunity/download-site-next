@@ -186,14 +186,14 @@ Mario Worker 是一款由波兰人 Michael Gdaniec 制作的马里奥同人关�
 - <span style="color:red">（Mario Worker Village，简称 MWV，2009～2012）</span>由网友 _AgOH 针对 Mario Worker 4.4 制作的 Mario Worker 辅助制作程序。在代码调整与 mfs 编辑上较原版 Mario Worker 更易使用。
 - <span style="color:red">（Super Mario Worker Project，简称 SMWP，2016～）</span>由 Innovation Leap 基于 Mario Worker 4.1 制作的版本。目前分为一期工程（版本号为 0.x.x）和二期工程（版本号为 1.x.x）。一期工程着重于修复原来的 Mario Worker 所具有的 bug，二期工程在一期工程的基础上增加了许多新的素材，新的功能，新的玩法。Super Mario Worker Project 向下兼容Mario Worker 4.0、4.1 和 4.4，是目前国内主流的 Mario Worker 版本。最新版 Super Mario Worker Project 现已开源。
 
-<SmwpEntry :images="imagesSmwp" lan="zh" />
+<SmwpEntry :images="imagesSmwp" />
 
 ### 非官方不兼容版本
 
 - <span style="color:red">（Mario Worker 2，简称 MW2，2014～2015）</span>由法国玩家 Rubis et Cie 自制的 Mario Worker。手感与 Mario Worker 4.4 和 Mario Forever 均有差异，且有许多的 bug。Mario Worker 2 与其他版本的 Mario Worker 不兼容。
 - <span style="color:red">（Mario Worker Remake，简称 MWR，2014～）</span>由国外玩家 TheMarioVariable 等基于 Mario Worker 1.0 重制的版本，主要面向国外无法正常使用 Clickteam Fusion 制作 Mario Forever 关卡的玩家。该版本与 Mario Worker 4.0、4.1、4.4 以及 Super Mario Worker Project 不兼容。由于制作方向与使用 Clickteam Fusion 制作 Mario Forever 关卡基本重合，但功能不如 Clickteam Fusion 丰富，目前国内基本没有人使用、讨论。
 
-<AssetsEntry name="Mario Worker Remake" />
+<AssetsEntry name="Mario Worker Remake" /><AssetsEntry name="Mario Worker 2" variant="v2.2" />
 
 ### 文献教程
 
@@ -242,7 +242,7 @@ Mario Worker 杯，一般简称 MW 杯，是以百度 Marioworker 吧和 Mario F
 ## 实用工具
 
 以下为 Mario Worker 4.4 和 Super Mario Worker Project 的实用工具，主要为代码机器。
-<AssetsEntry name="MW吧12周年机器大礼包" /><AssetsEntry name="真强悍的智能实心机器" /><AssetsEntry name="MW全图机器" /><AssetsEntry name="MW文本提取器" />
+<AssetsEntry name="MW吧12周年机器大礼包" /><AssetsEntry name="真强悍的智能实心机器" /><AssetsEntry name="MW全图机器" /><AssetsEntry name="MW文本提取器" /><AssetsEntry name="Mario Worker Village" />
 
 </div>
 
