@@ -24,6 +24,7 @@ definitions:
         type: string
         enum:
           - engine
+          - editor
           - addon
           - sprite
           - effect
@@ -46,6 +47,7 @@ definitions:
           - type: 'null'
           - type: string
       source_url_alt:
+        description: Alternate release URL preferred by non-Chinese interfaces.
         anyOf:
           - type: 'null'
           - type: string
@@ -133,6 +135,7 @@ definitions:
           - type: 'null'
           - type: string
       source_url_alt:
+        description: Alternate release URL for this variant. Inherits the entry value when omitted.
         anyOf:
           - type: 'null'
           - type: string

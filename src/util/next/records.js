@@ -2,7 +2,7 @@ import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVid
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
-import { getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
+import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
 import { getUseDirectLink } from "../Language.js";
 import { downloadName, sourceName } from "../../config.js";
 import { dataLangOf, localizedField, localizeText, prefersAltLinks, tFor } from "../../i18n/index.js";
@@ -126,7 +126,7 @@ export function detectSoftware(entry, verObj) {
 }
 
 const SOFTWARE_KEYS = ["mmf", "godot", "gamemaker", "flash", "klik", "other"];
-const ASSET_TYPE_KEYS = ["engine", "addon", "effect", "sprite", "tool", "mwtool"];
+export const ASSET_TYPE_KEYS = ["engine", "editor", "addon", "effect", "sprite", "tool", "mwtool"];
 
 /**
  * Display name of a "made with" software slug (`mmf`, `godot`, …).
@@ -1216,8 +1216,8 @@ export function buildAssetRecords(entries, lan) {
         download_url_alt: verObj.download_url_alt ?? entry.download_url_alt,
         code: verObj.code ?? entry.code,
         code_alt: verObj.code_alt ?? entry.code_alt,
-        source_url: verObj.source_url ?? entry.source_url,
-        source_url_alt: verObj.source_url_alt ?? entry.source_url_alt,
+        source_url: verObj.source_url === undefined ? entry.source_url : verObj.source_url,
+        source_url_alt: verObj.source_url_alt === undefined ? entry.source_url_alt : verObj.source_url_alt,
       };
       out.push(buildAssetRecord(entry, merged, verKey, lan));
     }
@@ -1226,6 +1226,8 @@ export function buildAssetRecords(entries, lan) {
 }
 
 function buildAssetRecord(entry, variant, variantKey, lan) {
+  const source = releasePost(variant.source_url);
+  const sourceAlt = releasePost(variant.source_url_alt);
   // One file name per File Hub link, so the drawer can pair each name with its
   // own size just like the game catalogs do.
   const assetFileNames = (Array.isArray(variant.file_name) ? variant.file_name : variant.file_name ? [variant.file_name] : [])
@@ -1271,7 +1273,7 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     });
   }
 
-  const image = entry.image ? `/data/assets/${entry.image}` : null;
+  const images = getAssetImagesSync(entry.image);
   // Display-only fields: convert the Simplified source for a Traditional
   // interface, while `variantKey` / `id` below keep the original identity.
   const variantLabel = localizeText(variantKey
@@ -1305,8 +1307,8 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     assetType: entry.type,
     assetTypeLabel: assetTypeLabel(entry.type, lan),
     tags: [],
-    image,
-    images: image ? [image] : [],
+    image: images[0] || null,
+    images,
     description: localizeText(localizedField(entry, "description", lan) || "", lan) || null,
     downloads,
     dataDownloads: [],
@@ -1319,10 +1321,10 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
       date: toDate(variant.date || entry.date),
       downloads,
       dataDownloads: [],
-      source: releasePost(variant.source_url).url,
-      sourceAlt: releasePost(variant.source_url_alt).url,
-      sourceInvalid: releasePost(variant.source_url).invalid,
-      sourceAltInvalid: releasePost(variant.source_url_alt).invalid,
+      source: source.url,
+      sourceAlt: sourceAlt.url,
+      sourceInvalid: source.invalid,
+      sourceAltInvalid: sourceAlt.invalid,
       current: true,
       platform: null,
       software: null,
@@ -1330,10 +1332,10 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     }],
     links: {
       home: null,
-      source: releasePost(entry.source_url).url,
-      sourceAlt: releasePost(entry.source_url_alt).url,
-      sourceInvalid: releasePost(entry.source_url).invalid,
-      sourceAltInvalid: releasePost(entry.source_url_alt).invalid,
+      source: source.url,
+      sourceAlt: sourceAlt.url,
+      sourceInvalid: source.invalid,
+      sourceAltInvalid: sourceAlt.invalid,
       repo: entry.repo || null,
       wiki: null,
       video: [],
@@ -1600,14 +1602,13 @@ function mwrDuplicateSuffixes(entries) {
   return suffixes;
 }
 
-// Where each MWR version is obtained. MWR 3.0 is downloaded from the Community
-// File Hub; 2.5 and 2.0 only ever shipped bundled with Mario Forever Remake
-// (PAL), so they link to that record's matching version instead of a standalone
-// MWR download. Android and MCM are different editors entirely and have their
-// own official pages, so they must never receive an MWR link.
+// MWR 3.0 links to the Community File Hub. Older bundled versions link to
+// their corresponding Mario Forever Remake (PAL) builds. Android and MCM
+// link to their own releases.
 const MWR_EDITOR_URLS = {
   "3.0": "https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar",
   "2.5": "https://download.marioforever.net/mf-games.html?design=next&id=mf%3A%3AMario+Forever+Remake+%28PAL%29%3A%3ATheMarioVariable%3A%3Av3.7",
+  "2.1": "https://download.marioforever.net/mf-games.html?design=next&id=mf%3A%3AMario+Forever+Remake+%28PAL%29%3A%3ATheMarioVariable%3A%3Av3.1",
   "2.0": "https://download.marioforever.net/mf-games.html?design=next&id=mf%3A%3AMario+Forever+Remake+%28PAL%29%3A%3ATheMarioVariable%3A%3Av3.1",
   "Android": "https://www.mediafire.com/file/peppr8pao5sxfxd/Mario_Worker_Android_v1.3.1.apk/file",
   "MCM": "https://file.marioforever.net/mario-worker/mario-constructor-master/Mario.Constructor.Master.2.3.zip",

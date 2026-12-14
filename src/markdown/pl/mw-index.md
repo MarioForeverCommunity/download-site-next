@@ -1,25 +1,7 @@
 <script setup>
-  import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-  import NxGallery from '../../components/next/NxGallery.vue'
-
   defineProps({
       lastUpdate: String
   })
-
-  const currentTab = ref("remake")
-
-  const imagesRemake = [
-    "/data/mw-index/MWR1.webp",
-    "/data/mw-index/MWR2.webp",
-    "/data/mw-index/MWR3.webp",
-    "/data/mw-index/MWR4.webp",
-    "/data/mw-index/MWR5.webp",
-    "/data/mw-index/MWR6.webp",
-    "/data/mw-index/MWR7.webp",
-    "/data/mw-index/MWR8.webp",
-    "/data/mw-index/MWR9.webp",
-    "/data/mw-index/MWR10.webp",
-  ]
 
   const imagesSmwp = [
     "/data/mw-index/smwp-title.webp",
@@ -32,26 +14,6 @@
     "/data/mw-index/smwp-classicepic.webp",
     "/data/mw-index/smwp-muitfaceted.webp",
   ]
-
-  const currentImages = computed(() => {
-    if (currentTab.value === "remake") {
-      return imagesRemake
-    } else if (currentTab.value === "smwp") {
-      return imagesSmwp
-    }
-    return imagesRemake
-  })
-
-  const tabs = [
-    { id: "remake", label: "Mario Worker Remake" },
-    { id: "smwp", label: "Super Mario Worker Project" }
-  ]
-
-  onMounted(() => {
-  })
-
-  onBeforeUnmount(() => {
-  })
 </script>
 
 Istnieje kilka oficjalnych i nieoficjalnych edytorów poziomów do Mario Forever, powszechnie określanych mianem Mario Worker.
@@ -76,7 +38,7 @@ W 2009 roku Buziol (który w międzyczasie zmienił nazwę na Softendo) wydał s
 
 Mario Worker Remake to gruntownie przebudowany edytor poziomów Mario Worker 1.0, opracowany przez TheMarioVariable.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar">Pobierz Mario Worker Remake v3.03</a><a class="md-button" target="_blank" href="https://www.themariovariable.org/mario-forever/mario-worker-remake/">Strona internetowa Mario Worker Remake</a><a class="md-button" target="_blank" href="https://marioworkerdatabase.altervista.org/">Baza danych Mario Worker Remake</a>
+<AssetsEntry name="Mario Worker Remake" />
 
 W porównaniu z Mario Worker 1.0 Mario Worker Remake oferuje wiele nowych funkcji, takich jak dodatkowe obiekty, przeciwnicy, tła i muzyka, a także ustawienia umożliwiające między innymi automatyczne przewijanie ekranu (autoscroll) oraz edycję koloru gradientu tła.
 
@@ -86,7 +48,7 @@ Początkowo edytor był dystrybuowany razem z Mario Forever Remake, jednak od we
 
 Super Mario Worker Project (SMWP) to edytor poziomów do Mario, oparty na Mario Worker 1.1, opracowany przez INNOVATION LEAP i stworzony przy użyciu Game Maker 8.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/smwp">Pobierz Super Mario Worker Project</a><a class="md-button" target="_blank" href="https://smwp.marioforever.net/">Strona internetowa Super Mario Worker Project</a><a class="md-button" target="_blank" href="https://github.com/InnovationLeap/Super-Mario-Worker-Project-GM82">Repozytorium źródłowe Super Mario Worker Project</a>
+<SmwpEntry :images="imagesSmwp" lan="en" />
 
 Super Mario Worker Project rozwija i rozbudowuje Mario Worker 1.1, wprowadzając nowe elementy i naprawiając różne błędy, a jednocześnie zachowując oryginalne zasady fizyki oraz strukturę formatu poziomów.
 
@@ -98,23 +60,7 @@ Od wersji v1.7.13-beta1 Super Mario Worker Project korzysta z ulepszonego silnik
 
 Mario Worker: Community Edition to edytor poziomów do Mario Forever oparty na silniku Thunder Engine z Godot 4, opracowany przez Meteo Dream. Obecnie znajduje się na etapie prototypu.
 
-<a class="md-button" target="_blank" href="https://nx.wtf/s/aVtZ?path=Games%2FMario%20Worker%20-%20Community%20Edition">Pobierz Mario Worker: Community Edition</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-ce">Pobierz Mario Worker: Community Edition (kopia zapasowa)</a><a class="md-button" target="_blank" href="https://github.com/meteo-dream/mario-worker-ce">Repozytorium źródłowe Mario Worker: Community Edition</a>
-
-## Zrzuty ekranu
-<div class="radio-inputs">
-  <a
-    v-for="tab in tabs"
-    :key="tab.id"
-    class="radio"
-    :class="{ 'checked': currentTab === tab.id }"
-    @click="currentTab = tab.id"
-  >
-    <span class="radio-text">
-      {{ tab.label }}
-    </span>
-  </a>
-</div>
-<NxGallery :key="currentTab" :images="currentImages" alt="Mario Worker" :max-height="480" :autoplay="3000" />
+<AssetsEntry name="Mario Worker: Community Edition" variant="Windows" /><AssetsEntry name="Mario Worker: Community Edition" variant="Linux" />
 
 ## Inne warianty Mario Worker
 

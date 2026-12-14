@@ -32,7 +32,8 @@ const props = defineProps({
   notFoundLabel: {
     type: String,
     default: ""
-  }
+  },
+  embeddedOnly: { type: Boolean, default: false }
 });
 
 const { t } = useI18n(() => props.locale);
@@ -150,7 +151,8 @@ const repoUrl = computed(() => {
           </a>
           <a
             v-if="repoUrl"
-            class="nx-dl is-primary"
+            class="nx-dl"
+            :class="{ 'is-primary': !primary }"
             :href="repoUrl"
             target="_blank"
             rel="noopener"
@@ -221,6 +223,7 @@ const repoUrl = computed(() => {
     </template>
     <NxDetail
       :record="detailOpen ? props.record : null"
+      :embedded-only="embeddedOnly"
       :version-key="props.record?.detailVersionKey"
       :locale="locale"
       @close="detailOpen = false"

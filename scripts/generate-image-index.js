@@ -3,6 +3,7 @@ import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load } from 'js-yaml';
+import { buildAssetImageIndex } from './asset-image-index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -271,7 +272,8 @@ function generateImageIndex() {
     'mw-levels': mwMapping,
     'mwr-levels': mwrMapping,
     'softendo': softendoMapping,
-    'mwcup-levels': mwCupMapping
+    'mwcup-levels': mwCupMapping,
+    assets: buildAssetImageIndex(join(imagesDir, 'assets'), loadYamlList('list-assets.yaml'))
   };
 
   if (!existsSync(outputDir)) {

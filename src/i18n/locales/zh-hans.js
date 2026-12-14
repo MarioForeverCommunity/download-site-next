@@ -97,6 +97,8 @@ export default {
       imageMulti: "仅显示多图作品",
       imageNone: "仅显示无图作品",
       imageWithItem: "仅显示有图项目",
+      imageSingleItem: "仅显示单图项目",
+      imageMultiItem: "仅显示多图项目",
       imageNoneItem: "仅显示无图项目",
       last30: "30 天内",
       last90: "90 天内",
@@ -159,6 +161,7 @@ export default {
     },
     assetType: {
       engine: "引擎",
+      editor: "编辑器",
       addon: "拓展",
       effect: "特效",
       sprite: "素材",

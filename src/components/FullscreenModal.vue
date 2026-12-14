@@ -2,11 +2,11 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import axios from 'axios';
 import { getName, getAuthorList, processFileNamesWithVolumes, toResourceDirectUrl } from '../util/GameUtil.js';
-import { getShowcaseImagesSync, getModalImageSync, getTitleImageSync, hasLogoImageSync, getGameImageSync, getDescriptionSync } from '../util/ImageUtil.js';
+import { getAssetImagesSync, getShowcaseImagesSync, getModalImageSync, getTitleImageSync, hasLogoImageSync, getGameImageSync, getDescriptionSync } from '../util/ImageUtil.js';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
 import { batchFetchFileSizes } from '../util/OpenListApi.js';
 import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRange, isKliktopiaRepackage, getLanguageLabel } from '../util/SoftendoUtil.js';
-import { getAssetFileUrl } from '../util/AssetUtil.js';
+import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink } from '../util/Language.js';
 import { isExternalHref } from '../util/Misc.js';
@@ -29,7 +29,8 @@ const props = defineProps({
   category: {
     type: String,
     default: 'mf-games'
-  }
+  },
+  images: { type: Array, default: null }
 });
 
 const emit = defineEmits(['close']);
@@ -96,6 +97,7 @@ const assetTypeLabel = computed(() => {
   const types = {
     engine: props.lan === 'en' ? 'Engine' : '引擎',
     addon: props.lan === 'en' ? 'Addon' : '拓展',
+    editor: props.lan === 'en' ? 'Editor' : '编辑器',
     effect: props.lan === 'en' ? 'Effect' : '特效',
     sprite: props.lan === 'en' ? 'Sprite' : '素材',
     tool: props.lan === 'en' ? 'Tool' : '工具',
@@ -123,13 +125,12 @@ const smwpUrl = computed(() => {
   return useDirectLink.value ? toResourceDirectUrl(url) : url;
 });
 
+const assetImages = computed(() => isAssets.value ? props.images || getAssetImagesSync(props.game?.image) : []);
+
 const titleImage = computed(() => {
   if (!props.game) return null;
   if (isAssets.value) {
-    if (props.game.image) {
-      return `/data/assets/${props.game.image}`;
-    }
-    return null;
+    return assetImages.value[0] || null;
   }
   if (isSoftendo.value) {
     return props.game.screenshot || getGameImageSync(props.game, 'softendo');
@@ -139,7 +140,8 @@ const titleImage = computed(() => {
 
 const showcaseImages = computed(() => {
   if (!props.game) return [];
-  if (isAssets.value || isSoftendo.value) return [];
+  if (isAssets.value) return assetImages.value.map(url => ({ url }));
+  if (isSoftendo.value) return [];
 
   const showcases = getShowcaseImagesSync(props.game, props.category);
   const titleImage = getTitleImageSync(props.game, props.category);
@@ -170,14 +172,8 @@ const sourceUrls = computed(() => {
   }
 
   if (isAssets.value) {
-    if (props.game.source_url) {
-      return [{
-        url: props.game.source_url,
-        versionDisplay: '',
-        invalid: props.game.source_url_invalid || false
-      }];
-    }
-    return [];
+    const source = getAssetSource(props.game, props.lan);
+    return source ? [source] : [];
   }
 
   if (!props.game.ver) return [];
@@ -533,23 +529,23 @@ const downloadEntries = computed(() => {
 
   if (isAssets.value) {
     const entries = [];
-    // 英文路径使用英文子目录 path_alt（缺省回退 path）
-    const assetPath = props.lan === 'en'
-      ? (props.game.path_alt || props.game.path || '')
-      : (props.game.path || '');
+    const { type, path, path_alt: pathAlt } = props.game;
 
     if (props.game.ver && props.game.ver.length > 0) {
       for (const verRaw of props.game.ver) {
         const verKey = Object.keys(verRaw)[0];
         const ver = verRaw[verKey];
 
+        if (ver.file_url) {
+          entries.push({ version: verKey, url: effectiveResourceUrl(ver.file_url) });
+        }
         if (ver.file_name) {
           const fileNames = Array.isArray(ver.file_name)
             ? ver.file_name.filter(fn => fn != null)
             : [ver.file_name];
 
           for (const fileName of fileNames) {
-            const url = effectiveResourceUrl(getAssetFileUrl(props.game.type, fileName, assetPath, props.lan));
+            const url = effectiveResourceUrl(getAssetFileUrl(type, fileName, path, props.lan, pathAlt));
 
             if (url) {
               const variantDisplayName = (props.lan === 'en' && ver.variant_alt) ? ver.variant_alt : verKey;
@@ -578,7 +574,7 @@ const downloadEntries = computed(() => {
         : [props.game.currentVer.file_name];
 
       for (const fileName of fileNames) {
-        const url = effectiveResourceUrl(getAssetFileUrl(props.game.type, fileName, assetPath, props.lan));
+        const url = effectiveResourceUrl(getAssetFileUrl(type, fileName, path, props.lan, pathAlt));
 
         if (url) {
           const versionText = props.game.currentVer?.ver || (props.lan === 'zh' ? '下载' : 'Download');
@@ -1139,7 +1135,7 @@ onBeforeUnmount(() => {
             </ul>
           </div>
 
-          <div v-if="!isAssets && !isSoftendo" class="content-section">
+          <div v-if="!isSoftendo && (!isAssets || showcaseImages.length > 1)" class="content-section">
             <h3 class="section-title">{{ lan === 'zh' ? '图集' : 'Showcases' }}</h3>
             <div v-if="showcaseImages.length > 0" class="showcase-grid">
               <img

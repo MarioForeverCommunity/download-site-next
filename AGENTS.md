@@ -152,6 +152,7 @@ src/pages/<entry>/main.js
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
 - `<SoftendoEntry>` 的版本与下载参数配置新版卡片的下载按钮，`ver` / `default-ver` 同时指定新版详情打开时预选的版本。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本与下载方式，详见 [DESIGN.md](DESIGN.md#softendo-文档卡片)。
+- MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情组件，版本取自 `public/data/smwp-versions.yaml`，主下载选最新正式版，图集沿用 Markdown 的 `imagesSmwp` 顺序。版本表与卡片元数据不写入静态 API；MW 作品原有的运行环境链接由前端和 API 共用的 `SmwpCatalog.js` 生成。普通 `smwp_ver` 选同一主・次・修订号下的最新正式修复，无正式版时用该版本的最新测试版；明确指定后缀时精确匹配。
 - 文档页里连续的 MF / Assets / Softendo 条目由 `wrapEntryRows`（`vite.config.js` 的 `markdownSetup` 钩子）在 Markdown 编译时包进 `div.entry-row`；两套设计分别用 `src/assets/entry-cards.css` 与 `src/assets/next/base.css` 的 `.entry-row` grid 按可用宽度自动分列（最小列宽旧版 320px / 新版 340px，≥1200px 固定三列，两张一组仍为两列），因此第四张起、任意张数与换行后的行尾间距都一致，不能再用卡片自身的相邻选择器推导宽度。旧版手机上的卡片与 `<MwLevelsEntry>` 的 `card-container` 都贴到屏幕两侧。改排布时包裹逻辑与两处样式要一起看。
 - 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API（请求失败则隐藏该行），不是构建期注入。
 - **MWR 目录（`mwr-levels`）是五个目录页之一，规则与其它目录不同**：
@@ -159,7 +160,7 @@ src/pages/<entry>/main.js
   - 记录 id 是 `mwr::<game>::<author>`，重名追加 `::2`、`::3`——**不含日期、不含 MWDB id**，因为非 MWDB 作品没有 id，url 参数不能依赖它。
   - 下载按钮有两组：由「作者 + 文件名」推导的资源站链接（`getMwrLevelFileUrl`，`/mario-worker/levels/<作者>/<文件>`，作为 primary）与 YAML 里的原始 MWDB/网盘链接。资源站规则同样必须在 `generate-api.js` 的 `buildMwr()` 里镜像一份。
   - 详情抽屉的「浏览作者资源站目录」指向 `/mario-worker/levels/<作者>/`（`getMwrAuthorFolderUrl`），与下载链接同一棵目录树；作者名原样编码，即使源站数据是 mojibake 也不做修正。
-  - 运行环境区的编辑器链接按版本映射（`MWR_EDITOR_URLS`）：3.0 指向 File Hub 的 MWR 3.03；**2.5 / 2.0 没有独立下载**，分别指向 MF Remake (PAL) 的 v3.7 / v3.1 记录；Android 与 MCM 是另外的编辑器，指向各自的官方地址，绝不能用 MWR 链接。
+  - 运行环境区的编辑器链接按版本映射（`MWR_EDITOR_URLS`）：3.0 指向 File Hub 的 MWR 3.03；2.5 指向 MF Remake (PAL) v3.7，2.1 与 2.0 均指向 MF Remake (PAL) v3.1；Android 与 MCM 指向各自的官方地址。
   - `mwr_ver` 除数字版本外还有 `Android` / `MCM` 两个命名版本，任何「加 v 前缀」或「加 MWR 前缀」的地方都要先判断是否为数字。
 
 ### 6.5 状态与共享层
@@ -270,6 +271,8 @@ src/pages/<entry>/main.js
 字段较多，见 `README.zh-cn.md` 对应章节。要点：
 
 - Assets 的 `variants` 用于多版本/多变体；`download_url`、`code`、`source_url` 可被变体继承
+- `editor` 的资源站链接由前端和 API 共用的 `getAssetFileUrl` 生成。简繁中文用 `/Mario Worker/{path}/`，其他语言用 `/mario-worker/{path_alt}/`；只填一项时各语言使用该项对应的完整基址。
+- Assets 的 `image` 以 `/` 结尾时指向 `public/data/assets/` 下的图集目录，图片索引和 API 使用同一套文件筛选及排序规则；API 的 `image` 是封面，目录条目另有 `images` 数组。
 - Softendo 的 `portable` 可为字符串或 `{exe, swf, zip}` 对象，也支持数组
 - Softendo 的 `language` 表示游戏语言（列表页可按语言 / 国旗标识筛选）
 - Assets 的 `author_alt` / `variant_alt` / `description_alt` 提供英文界面下的英文显示

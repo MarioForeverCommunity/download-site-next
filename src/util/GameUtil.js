@@ -1,7 +1,7 @@
 import { sourceName, downloadName, videoName } from "../config.js"
 import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
-import { SmwpVersions } from "./SmwpVersions.js"
+import { SMWP_MW44_URL } from "./SmwpCatalog.js"
 import { localizedField } from "../i18n/index.js"
 
 export function getSourceLink(item, lan) {
@@ -442,8 +442,6 @@ const MW_LEVEL_EN_BASE_PATH = "https://file.marioforever.net/mario-worker/levels
 // MW 杯关卡单独托管在 Mario Worker 杯目录下，中英文资源站各有一个镜像路径。
 const MWCUP_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario%20Worker/Mario%20Worker%20%E6%9D%AF/"
 const MWCUP_LEVEL_BASE_PATH_EN = "https://file.marioforever.net/mario-worker/levels/Mario%20Worker%20Cup/"
-const SMWP_BASE_PATH = "https://file.marioforever.net/smwp/"
-const SMWP_MW44_URL = encodeResourceUrl("https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载")
 
 // Encode one path without escaping its separators: `file_name` may point into a
 // sub-folder ("116的小作/xxx.smwl").
@@ -505,47 +503,6 @@ export function toResourceDirectUrl(url) {
   if (url.endsWith("/")) return url;
   if (url === SMWP_MW44_URL) return url;
   return url.replace("https://file.marioforever.net/", "https://file.marioforever.net/d/");
-}
-
-/**
- * 构建 SMWP 下载链接
- * @param {object} entry - 关卡条目
- * @returns {string|null} SMWP 下载 URL
- */
-export function getSmwpUrl(entry) {
-  if (SmwpVersions[entry.smwp_ver]) {
-    return `${SMWP_BASE_PATH}${SmwpVersions[entry.smwp_ver]}`;
-  }
-  if (entry.smwp_ver === "MW 4.4") {
-    return SMWP_MW44_URL;
-  }
-  return null;
-}
-
-/**
- * 构建 SMWP 音乐包（数据包）下载链接
- * v1.5.0+: Data.7z；v1.4.0~1.4.5: Data.zip；更低版本和 MW 4.4 无数据包
- * @param {object} entry - 关卡条目
- * @returns {string|null} 数据包下载 URL
- */
-export function getSmwpDataUrl(entry) {
-  if (!entry.smwp_ver || entry.smwp_ver === "MW 4.4") return null;
-  if (!SmwpVersions[entry.smwp_ver]) return null;
-
-  const parts = entry.smwp_ver.replace(/^v/, "").split(".").map(Number);
-  const major = parts[0] || 0;
-  const minor = parts[1] || 0;
-
-  let dataFile;
-  if (major > 1 || (major === 1 && minor >= 5)) {
-    dataFile = "Data.7z";
-  } else if (major === 1 && minor === 4) {
-    dataFile = "Data.zip";
-  } else {
-    return null;
-  }
-
-  return `${SMWP_BASE_PATH}${dataFile}`;
 }
 
 export function getDataResourceURL(item, lan) {

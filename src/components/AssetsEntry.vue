@@ -12,6 +12,7 @@ import { disableScroll, enableScroll } from "../util/ScrollLock.js"
 import { useBackGuard } from "../util/useBackGuard.js"
 import { batchFetchFileSizes } from "../util/OpenListApi.js"
 import { getAssetResourceURLs } from "../util/AssetUtil.js"
+import { getAssetImagesSync } from "../util/ImageUtil.js"
 
 const FullscreenModal = defineAsyncComponent(() => import("./FullscreenModal.vue"))
 
@@ -226,8 +227,7 @@ watch([() => props.name, () => props.variant, () => props.ver], () => {
 
 function getAssetImage(assetEntry) {
   const img = assetEntry?.currentVer?.image || assetEntry?.image
-  if (!img) return null
-  return `/data/assets/${img}`
+  return getAssetImagesSync(img)[0] || null
 }
 
 </script>

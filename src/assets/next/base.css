@@ -2090,6 +2090,7 @@ body.nx-body .nx-rail-links-menu :focus-visible {
    design's tinted-dot pattern: the hue carries the type, the fill stays quiet. */
 .nx-type-engine { --nx-type: #a855f7; }
 .nx-type-addon { --nx-type: #3b82f6; }
+.nx-type-editor { --nx-type: #db2777; }
 .nx-type-effect { --nx-type: #06b6d4; }
 .nx-type-sprite { --nx-type: #22c55e; }
 .nx-type-tool { --nx-type: #64748b; }
@@ -3274,6 +3275,9 @@ html .nx-doc td {
 .nx-doc a {
   color: var(--nx-accent);
   text-decoration: none;
+}
+
+.nx-doc a:where(:not(.nx-dl)) {
   border-bottom: 1px solid transparent;
 }
 
@@ -3295,10 +3299,6 @@ html .nx-doc td {
 }
 
 /* Document link defaults yield to the download button tones, including on hover. */
-.nx-doc .nx-dl {
-  border-bottom-width: 1px;
-}
-
 .nx-doc .nx-dl:not(:where([class*="is-tone-"])) {
   color: var(--nx-ink-2);
 }

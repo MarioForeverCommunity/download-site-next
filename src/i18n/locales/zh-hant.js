@@ -105,6 +105,8 @@ export default {
       imageMulti: "僅顯示有多張圖片的遊戲",
       imageNone: "僅顯示無圖片的遊戲",
       imageWithItem: "僅顯示有圖片的項目",
+      imageSingleItem: "僅顯示有單張圖片的項目",
+      imageMultiItem: "僅顯示有多張圖片的項目",
       imageNoneItem: "僅顯示無圖片的項目",
       last30: "30 天內",
       last90: "90 天內",
@@ -167,6 +169,7 @@ export default {
     },
     assetType: {
       engine: "引擎",
+      editor: "編輯器",
       addon: "擴充",
       effect: "特效",
       sprite: "素材",

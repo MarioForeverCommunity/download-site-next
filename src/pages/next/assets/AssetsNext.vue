@@ -12,7 +12,7 @@ import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureAssetsList } from "../../../util/useAssetsList.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildAssetRecords, makeFacet } from "../../../util/next/records.js";
+import { ASSET_TYPE_KEYS, buildAssetRecords, makeFacet } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -33,12 +33,11 @@ const { t } = useI18n(() => locale.value);
 
 const title = computed(() => pageTitleFor(pageEntry, locale.value));
 
-// Assets are 项目 rather than 作品, so the image filter names them that way. Only
-// the two answers it can offer are reworded: every asset ships at most one
-// picture, which leaves "has images" and "none" (the pane drops the redundant
-// "exactly one" and never shows "several").
+// Use asset-specific wording for the image filters.
 const imageLabels = computed(() => ({
   with: t("filter.imageWithItem"),
+  single: t("filter.imageSingleItem"),
+  multi: t("filter.imageMultiItem"),
   none: t("filter.imageNoneItem"),
 }));
 
@@ -63,7 +62,7 @@ const facets = computed(() => [
     getter: (record) => record.assetType,
     options: {
       records: rawRecords.value,
-      list: ["engine", "addon", "effect", "sprite", "tool", "mwtool"].map((value) => ({
+      list: ASSET_TYPE_KEYS.map((value) => ({
         value,
         label: t(`assetType.${value}`),
       })),

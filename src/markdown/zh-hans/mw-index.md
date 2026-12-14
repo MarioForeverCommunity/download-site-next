@@ -1,7 +1,6 @@
 <script setup>
   import { ref, onMounted, watch } from 'vue'
   import { readTabParam, writeTabParam, clearTabParam } from "../../util/TabParam.js"
-  import NxGallery from '../../components/next/NxGallery.vue'
 
   defineProps({
       lastUpdate: String
@@ -187,23 +186,20 @@ Mario Worker 是一款由波兰人 Michael Gdaniec 制作的马里奥同人关�
 - <span style="color:red">（Mario Worker Village，简称 MWV，2009～2012）</span>由网友 _AgOH 针对 Mario Worker 4.4 制作的 Mario Worker 辅助制作程序。在代码调整与 mfs 编辑上较原版 Mario Worker 更易使用。
 - <span style="color:red">（Super Mario Worker Project，简称 SMWP，2016～）</span>由 Innovation Leap 基于 Mario Worker 4.1 制作的版本。目前分为一期工程（版本号为 0.x.x）和二期工程（版本号为 1.x.x）。一期工程着重于修复原来的 Mario Worker 所具有的 bug，二期工程在一期工程的基础上增加了许多新的素材，新的功能，新的玩法。Super Mario Worker Project 向下兼容Mario Worker 4.0、4.1 和 4.4，是目前国内主流的 Mario Worker 版本。最新版 Super Mario Worker Project 现已开源。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/smwp">下载 Super Mario Worker Project</a><a class="md-button" target="_blank" href="https://smwp.marioforever.net/">Super Mario Worker Project 官网</a><a class="md-button" target="_blank" href="https://github.com/InnovationLeap/Super-Mario-Worker-Project-GM82">SMWP 源代码仓库</a>
+<SmwpEntry :images="imagesSmwp" lan="zh" />
 
 ### 非官方不兼容版本
 
 - <span style="color:red">（Mario Worker 2，简称 MW2，2014～2015）</span>由法国玩家 Rubis et Cie 自制的 Mario Worker。手感与 Mario Worker 4.4 和 Mario Forever 均有差异，且有许多的 bug。Mario Worker 2 与其他版本的 Mario Worker 不兼容。
 - <span style="color:red">（Mario Worker Remake，简称 MWR，2014～）</span>由国外玩家 TheMarioVariable 等基于 Mario Worker 1.0 重制的版本，主要面向国外无法正常使用 Clickteam Fusion 制作 Mario Forever 关卡的玩家。该版本与 Mario Worker 4.0、4.1、4.4 以及 Super Mario Worker Project 不兼容。由于制作方向与使用 Clickteam Fusion 制作 Mario Forever 关卡基本重合，但功能不如 Clickteam Fusion 丰富，目前国内基本没有人使用、讨论。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar">下载 Mario Worker Remake v3.03</a><a class="md-button" target="_blank" href="https://www.themariovariable.org/mario-forever/mario-worker-remake/">Mario Worker Remake 官网</a>
+<AssetsEntry name="Mario Worker Remake" />
 
 ### 文献教程
 
 有关 Super Mario Worker Project 和 Mario Worker 4.4 的创作教程、理论、技巧、技术文献等，可在社区导航帖中找到它们的链接。
 
 <a class="md-button" target="_blank" href="https://www.marioforever.net/forum.php?mod=redirect&goto=findpost&ptid=141&pid=1441">Mario Worker 相关文献教程</a>
-
-### 截图
-<NxGallery :key="currentTab" :images="imagesSmwp" alt="Mario Worker" :max-height="480" :autoplay="3000" />
 
 </div>
 

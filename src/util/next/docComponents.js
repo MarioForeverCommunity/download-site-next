@@ -11,6 +11,7 @@ import MfGamesEntry from "../../components/next/NxEntryMf.vue";
 import MwLevelsEntry from "../../components/next/NxEntryMw.vue";
 import MwCupLevelsEntry from "../../components/next/NxEntryMwCup.vue";
 import AssetsEntry from "../../components/next/NxEntryAsset.vue";
+import SmwpEntry from "../../components/next/NxSmwpEntry.vue";
 import SoftendoEntry from "../../components/next/NxEntrySoftendo.vue";
 
 export const docComponents = {
@@ -18,5 +19,6 @@ export const docComponents = {
   MwLevelsEntry,
   MwCupLevelsEntry,
   AssetsEntry,
+  SmwpEntry,
   SoftendoEntry,
 };

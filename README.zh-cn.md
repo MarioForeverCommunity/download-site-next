@@ -296,10 +296,11 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
 | `name` | **是** | 字符串 | 资源名称。 |
 | `alias` | 否 | 字符串列表 | 资源的缩写或别名。 |
 | `author` | **是** | 字符串 | 作者名称。支持多作者。 |
-| `type` | **是** | 字符串 | 资源类型：<br>`engine`：制作模板（引擎）<br>`addon`：拓展资源包<br>`sprite`：素材<br>`effect`：特效<br>`tool`：工具程序<br>`mwtool`：MW 工具 |
+| `type` | **是** | 字符串 | 资源类型：<br>`engine`：制作模板（引擎）<br>`editor`：编辑器<br>`addon`：拓展资源包<br>`sprite`：素材<br>`effect`：特效<br>`tool`：工具程序<br>`mwtool`：MW 工具 |
 | `description` | 否 | 字符串 | 资源描述。 |
-| `image` | 否 | 字符串 | 资源图片文件名。 |
+| `image` | 否 | 字符串 | 相对于 `public/data/assets/` 的图片文件名或目录路径。以 `/` 结尾（如 `my-asset/`）会加载该目录直属的所有图片，按文件名自然排序，首张为封面。目录条目的 API 使用 `image` 返回封面、`images` 返回完整图集。 |
 | `source_url` | 否 | 字符串 | 资源的发布链接。<br>如果链接失效，可以在链接前加半角波浪号 `~` 进行标记。 |
+| `source_url_alt` | 否 | 字符串 | 外文发布链接。简繁中文优先使用 `source_url`，其他语言优先使用 `source_url_alt`。只有一个可用链接时，两边均可使用。 |
 | `download_url` | 否 | 字符串 | 资源的下载链接。 |
 | `download_url_alt` | 否 | 字符串 | 备用下载链接。 |
 | `code` | 否 | 字符串 | 下载提取码。 |
@@ -308,8 +309,8 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
 | `ver` | 否 | 字符串 | 版本号。 |
 | `date` | **是** | 日期 | 发布日期。请使用 `YYYY-MM-DD` 格式。 |
 | `file_name` | 否 | 字符串 | 资源在资源站中的文件名。通常由资源维护者填写。 |
-| `path` | 否 | 字符串 | 引擎文件夹下的子目录路径（仅 `type: engine` 时使用）。 |
-| `path_alt` | 否 | 字符串 | 引擎文件夹下的子目录英文路径（仅 `type: engine` 时使用）；缺省时回退到 `path`。 |
+| `path` | 否 | 字符串 | `engine` 或 `editor` 的资源站子目录。编辑器的中文下载基址为 `https://file.marioforever.net/Mario Worker/{path}/`。 |
+| `path_alt` | 否 | 字符串 | `engine` 或 `editor` 的资源站英文子目录。引擎缺省时回退到 `path`。编辑器的外文下载基址为 `https://file.marioforever.net/mario-worker/{path_alt}/`。两项均有时，简繁中文用 `path`，其他语言用 `path_alt`。只有一项时，所有语言使用该项对应的完整基址。 |
 
 对于包含多个版本或变体的资源，可以使用 `variants` 字段：
 
@@ -321,7 +322,7 @@ variants:
     file_name: 文件名.ext
 ```
 
-每个变体可以有自己的 `ver`、`date` 和 `file_name`。如果未在变体中指定，则继承父条目的 `download_url`、`code` 和 `source_url`。
+每个变体可以有自己的 `ver`、`date` 和 `file_name`。如果未在变体中指定，则继承父条目的 `download_url`、`code`、`source_url` 和 `source_url_alt`。
 
 ### Softendo / Buziol Games 游戏目录
 

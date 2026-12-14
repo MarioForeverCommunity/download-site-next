@@ -1,5 +1,16 @@
 import { encodeResourceUrl } from "./ResourceUrl.js"
 
+export function getAssetSource(asset, lan) {
+  const version = asset.currentVer || asset
+  const primary = { raw: version.source_url === undefined ? asset.source_url : version.source_url, invalid: version.source_url_invalid || asset.source_url_invalid }
+  const alt = { raw: version.source_url_alt === undefined ? asset.source_url_alt : version.source_url_alt, invalid: version.source_url_invalid_alt || asset.source_url_invalid_alt }
+  const links = (lan === "en" ? [alt, primary] : [primary, alt])
+    .filter(({ raw }) => raw)
+    .map(({ raw, invalid }) => ({ url: raw.replace(/^~/, ""), invalid: !!invalid || raw.startsWith("~") }))
+    .filter(({ url }) => url)
+  return links.find(({ invalid }) => !invalid) || links[0] || null
+}
+
 // Base paths for asset downloads from community resource site (社区资源站)
 const ASSET_BASE_PATHS = {
   effect: "https://file.marioforever.net/Mario Forever/引擎/CTF特效/",
@@ -25,16 +36,26 @@ const ENGINE_BASE_PATH_EN = "https://file.marioforever.net/mario-forever/engines
 
 /**
  * 根据资源类型、文件名（及可选路径）构建下载链接
- * @param {string} type - 资源类型 (effect/addon/engine/sprite/tool/mwtool)
+ * @param {string} type - 资源类型
  * @param {string} fileName - 文件名
- * @param {string} [path=""] - engine 类型下的子路径
+ * @param {string} [path=""] - 中文子路径
  * @param {string} [lan="zh"] - 语言 ("zh"/"en")，en 使用英文路径
+ * @param {string} [pathAlt=""] - 英文子路径
  * @returns {string|null} 完整的 URL
  */
-export function getAssetFileUrl(type, fileName, path = "", lan = "zh") {
+export function getAssetFileUrl(type, fileName, path = "", lan = "zh", pathAlt = "") {
   if (!fileName) return null
+  if (type === "editor") {
+    const zhPath = path?.trim().replace(/^\/+|\/+$/g, "")
+    const enPath = pathAlt?.trim().replace(/^\/+|\/+$/g, "")
+    if (enPath && (lan === "en" || !zhPath)) {
+      return encodeResourceUrl(`https://file.marioforever.net/mario-worker/${enPath}/${fileName}`)
+    }
+    return zhPath ? encodeResourceUrl(`https://file.marioforever.net/Mario Worker/${zhPath}/${fileName}`) : null
+  }
   if (type === "engine") {
-    const pathPart = path ? path + "/" : ""
+    const directory = lan === "en" ? pathAlt || path : path
+    const pathPart = directory ? directory + "/" : ""
     const basePath = lan === "en" ? ENGINE_BASE_PATH_EN : ENGINE_BASE_PATH
     return encodeResourceUrl(`${basePath}${pathPart}${fileName}`)
   }
@@ -68,19 +89,15 @@ export function getAssetResourceURLs(assetEntry, lan = "zh", baseName) {
     ? assetEntry.currentVer.file_name.filter(fn => fn != null)
     : [assetEntry.currentVer.file_name]
 
-  // 英文路径下 engine 类使用英文子目录 path_alt（缺省回退 path）
-  const path = lan === "en"
-    ? (assetEntry.path_alt || assetEntry.path || "")
-    : (assetEntry.path || "")
-
   const siteName = baseName || (lan === "en" ? "Community File Hub" : "社区资源站")
 
-  return fileNames.map((fileName) => {
-    const url = getAssetFileUrl(assetEntry.type, fileName, path, lan)
+  return fileNames.flatMap((fileName) => {
+    const url = getAssetFileUrl(assetEntry.type, fileName, assetEntry.path, lan, assetEntry.path_alt)
+    if (!url && assetEntry.type === "editor") return []
     const displayFileName = getAssetFileDisplayName(fileName)
-    return {
+    return [{
       name: fileNames.length > 1 ? `${siteName} (${displayFileName})` : siteName,
       url
-    }
+    }]
   })
 }

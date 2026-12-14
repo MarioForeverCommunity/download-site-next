@@ -12,8 +12,8 @@ import GlobalSettings from '../../components/GlobalSettings.vue'
 import SiteFooter from '../../components/SiteFooter.vue'
 import MwLevelsEntry from '../../components/MwLevelsEntry.vue'
 import AssetsEntry from '../../components/AssetsEntry.vue'
+import SmwpEntry from '../../components/SmwpEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
-import NxGallery from '../../components/next/NxGallery.vue'
 import { clearTabParam } from '../../util/TabParam.js'
 
 // MW 杯关卡列表仅新版展示；旧版共享同一篇 markdown，这里给一个空实现避免
@@ -25,8 +25,8 @@ if (instance) {
   instance.appContext.components.MwLevelsEntry = MwLevelsEntry
   instance.appContext.components.MwCupLevelsEntry = MwCupLevelsEntry
   instance.appContext.components.AssetsEntry = AssetsEntry
+  instance.appContext.components.SmwpEntry = SmwpEntry
   instance.appContext.components.SoftendoEntry = SoftendoEntry
-  instance.appContext.components.NxGallery = NxGallery
 }
 
 const lan = ref(getLanguage())

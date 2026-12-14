@@ -103,6 +103,8 @@ export default {
       imageMulti: "Tylko pozycje z kilkoma obrazkami",
       imageNone: "Tylko pozycje bez obrazków",
       imageWithItem: "Tylko pozycje z obrazkami",
+      imageSingleItem: "Tylko pozycje z jednym obrazkiem",
+      imageMultiItem: "Tylko pozycje z kilkoma obrazkami",
       imageNoneItem: "Tylko pozycje bez obrazków",
       last30: "30 dni",
       last90: "90 dni",
@@ -165,6 +167,7 @@ export default {
     },
     assetType: {
       engine: "Silnik",
+      editor: "Edytor",
       addon: "Dodatek",
       effect: "Efekt",
       sprite: "Grafika",

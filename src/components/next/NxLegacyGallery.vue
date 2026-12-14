@@ -41,7 +41,8 @@ const props = defineProps({
   autoplay: {
     type: Number,
     default: 0
-  }
+  },
+  showPagination: { type: Boolean, default: true }
 });
 
 // The visitor's global interval sets the speed in both designs; the `autoplay`
@@ -51,7 +52,7 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
 </script>
 
 <template>
-  <div class="nx-legacy-gallery">
+  <div class="nx-legacy-gallery" :class="{ 'has-pagination': showPagination }">
     <Carousel
       :autoplay="autoplayMs"
       :wrap-around="true"
@@ -71,7 +72,7 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
       </Slide>
       <template #addons>
         <Navigation />
-        <Pagination />
+        <Pagination v-if="showPagination" />
       </template>
     </Carousel>
   </div>
@@ -84,7 +85,7 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
     height: 100%;
   }
 
-  .nx-legacy-gallery {
+  .nx-legacy-gallery.has-pagination {
     /* Reserves the 24px gap plus the 4px pagination row that now sits below the
        carousel box, so the dots never overlap the text that follows. */
     padding-bottom: 28px;

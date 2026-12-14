@@ -1,5 +1,6 @@
 import { readList } from "./ReadList.js"
 import { parseVer } from "./Misc.js"
+import { loadImageIndex } from "./ImageUtil.js"
 
 let assetsListPromise = null
 let assetsListCache = null
@@ -27,8 +28,8 @@ const normalizeAssetEntry = (raw) => {
           download_url_alt: entry.download_url_alt,
           code: entry.code,
           code_alt: entry.code_alt,
-          source_url: entry.source_url,
-          source_url_alt: entry.source_url_alt
+          source_url: variantData?.source_url === undefined ? entry.source_url : variantData.source_url,
+          source_url_alt: variantData?.source_url_alt === undefined ? entry.source_url_alt : variantData.source_url_alt
         }
       }
     })
@@ -76,7 +77,8 @@ const normalizeKey = (value) => {
 
 export const ensureAssetsList = async () => {
   if (assetsListPromise) return assetsListPromise
-  assetsListPromise = readList("list-assets.yaml").then((list) => {
+  assetsListPromise = readList("list-assets.yaml").then(async (list) => {
+    if (list.some(entry => entry.image?.endsWith("/"))) await loadImageIndex()
     assetsListCache = list.map((entry) => normalizeAssetEntry(entry))
     assetsNameIndex = new Map()
     for (const entry of assetsListCache) {

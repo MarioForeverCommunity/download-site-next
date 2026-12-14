@@ -13,7 +13,11 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
+import { getAssetFileUrl } from '../src/util/AssetUtil.js';
+import { buildSmwpCatalog, getSmwpDownloadLinks } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
+import { resolveAssetImages } from '../src/util/AssetImages.js';
+import { buildAssetImageIndex } from './asset-image-index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -454,39 +458,6 @@ function buildMf() {
 const MW_BASE = 'https://file.marioforever.net/Mario Worker/';
 // 英文资源站把 MW 作品压平成 <作者>/，没有「吧友作品 / Mario Worker 4.4 作品」分层
 const MW_EN_BASE = 'https://file.marioforever.net/mario-worker/levels/';
-const SMWP_BASE = 'https://file.marioforever.net/smwp/';
-const SMWP_MW44_URL = 'https://file.marioforever.net/Mario Worker/原版 Mario Worker 下载';
-
-const SmwpVersions = {
-  'v0.2.4': 'SuperMarioWorkerProject_v0.2.4_Fix.rar',
-  'v1.2.2': 'SuperMarioWorkerProject_v1.2.2.zip',
-  'v1.2.7': 'SuperMarioWorkerProject_v1.2.7.zip',
-  'v1.3.0': 'SuperMarioWorkerProject_v1.3.0.zip',
-  'v1.3.1': 'SuperMarioWorkerProject_v1.3.1_Fix2.zip',
-  'v1.4.1': 'SuperMarioWorkerProject_v1.4.1.zip',
-  'v1.4.4': 'SuperMarioWorkerProject_v1.4.4.zip',
-  'v1.4.5': 'SuperMarioWorkerProject_v1.4.5.zip',
-  'v1.5.0': 'SuperMarioWorkerProject_v1.5.0.7z',
-  'v1.5.2': 'SuperMarioWorkerProject_v1.5.2_Fix2.7z',
-  'v1.6.0': 'SuperMarioWorkerProject_v1.6.0.7z',
-  'v1.6.1': 'SuperMarioWorkerProject_v1.6.1.7z',
-  'v1.6.2': 'SuperMarioWorkerProject_v1.6.2_Fix.7z',
-  'v1.6.5': 'SuperMarioWorkerProject_v1.6.5.7z',
-  'v1.7.0': 'SuperMarioWorkerProject_v1.7.0.7z',
-  'v1.7.2': 'SuperMarioWorkerProject_v1.7.2_Fix.7z',
-  'v1.7.3': 'SuperMarioWorkerProject_v1.7.3.7z',
-  'v1.7.4': 'SuperMarioWorkerProject_v1.7.4.7z',
-  'v1.7.5': 'SuperMarioWorkerProject_v1.7.5.7z',
-  'v1.7.6': 'SuperMarioWorkerProject_v1.7.6.7z',
-  'v1.7.7': 'smwp-1.7.7.7z',
-  'v1.7.8': 'smwp-1.7.8.7z',
-  'v1.7.9': 'smwp-1.7.9.7z',
-  'v1.7.10': 'smwp-1.7.10.7z',
-  'v1.7.11': 'smwp-1.7.11.7z',
-  'v1.7.12': 'smwp-1.7.12.7z',
-  'v1.7.12.1': 'smwp-1.7.12.1.7z',
-  'v1.7.13': 'smwp-1.7.13-beta1.7z'
-};
 
 function mwFileUrl(entry, fname) {
   const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
@@ -503,31 +474,9 @@ function mwFileUrlEn(entry, fname) {
   return `${MW_EN_BASE}${author}/${fname}`;
 }
 
-function mwSmwpUrl(entry) {
-  if (SmwpVersions[entry.smwp_ver]) {
-    return `${SMWP_BASE}${SmwpVersions[entry.smwp_ver]}`;
-  }
-  if (entry.smwp_ver === 'MW 4.4') {
-    return SMWP_MW44_URL;
-  }
-  return null;
-}
-
-function mwSmwpDataUrl(entry) {
-  if (!entry.smwp_ver || entry.smwp_ver === 'MW 4.4') return null;
-  if (!SmwpVersions[entry.smwp_ver]) return null;
-  const parts = entry.smwp_ver.replace(/^v/, '').split('.').map(Number);
-  const major = parts[0] || 0;
-  const minor = parts[1] || 0;
-  let dataFile;
-  if (major > 1 || (major === 1 && minor >= 5)) dataFile = 'Data.7z';
-  else if (major === 1 && minor === 4) dataFile = 'Data.zip';
-  else return null;
-  return `${SMWP_BASE}${dataFile}`;
-}
-
 function buildMw() {
   const list = loadYaml('list-mw.yaml');
+  const smwpCatalog = buildSmwpCatalog(loadYaml('smwp-versions.yaml'));
   const imageIndex = loadJson('image-index.json');
 
   return list.map(entry => {
@@ -592,8 +541,9 @@ function buildMw() {
 
     // SMWP 与数据包链接
     if (entry.smwp_ver && !entry.has_bundled_smwp) {
-      out.smwp = { zh: encodeResourceUrl(mwSmwpUrl(entry)) };
-      out.smwpData = { zh: encodeResourceUrl(mwSmwpDataUrl(entry)) };
+      const { smwp_url, smwp_data_url } = getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog);
+      out.smwp = { zh: smwp_url || null };
+      out.smwpData = { zh: smwp_data_url || null };
     } else {
       out.smwp = null;
       out.smwpData = null;
@@ -668,41 +618,12 @@ function buildMwr() {
 }
 
 // ---------------------------------------------------------------------------
-// Assets（镜像 src/util/AssetUtil.js getAssetFileUrl）
+// Assets
 // ---------------------------------------------------------------------------
-
-const ASSET_BASE = {
-  effect: 'https://file.marioforever.net/Mario Forever/引擎/CTF特效/',
-  addon: 'https://file.marioforever.net/Mario Forever/引擎/拓展资源包/',
-  sprite: 'https://file.marioforever.net/Mario Forever/游戏素材/',
-  tool: 'https://file.marioforever.net/Mario Forever/游戏工具/',
-  mwtool: 'https://file.marioforever.net/Mario Worker/辅助工具/'
-};
-const ENGINE_BASE = 'https://file.marioforever.net/Mario Forever/引擎/';
-
-// 英文路径（后缀与原对象存储 CDN 一致，域名换为资源站 file.marioforever.net）
-const ASSET_BASE_EN = {
-  effect: 'https://file.marioforever.net/mario-forever/engines/clickteam-fusion-effects/',
-  addon: 'https://file.marioforever.net/mario-forever/engines/resource-packs/',
-  sprite: 'https://file.marioforever.net/mario-forever/resources/',
-  tool: 'https://file.marioforever.net/mario-forever/tools/',
-  mwtool: 'https://file.marioforever.net/mario-worker/tools/'
-};
-const ENGINE_BASE_EN = 'https://file.marioforever.net/mario-forever/engines/';
-
-function assetFileUrl(type, fileName, path = '', lan = 'zh') {
-  if (!fileName) return null;
-  if (type === 'engine') {
-    const pathPart = path ? path + '/' : '';
-    const base = lan === 'en' ? ENGINE_BASE_EN : ENGINE_BASE;
-    return encodeResourceUrl(`${base}${pathPart}${fileName}`);
-  }
-  const baseUrl = lan === 'en' ? ASSET_BASE_EN[type] : ASSET_BASE[type];
-  return baseUrl ? encodeResourceUrl(baseUrl + fileName) : null;
-}
 
 function buildAssets() {
   const list = loadYaml('list-assets.yaml');
+  const imageDirectories = buildAssetImageIndex(join(dataDir, 'assets'), list);
   const imageFiles = existsSync(join(dataDir, 'assets'))
     ? readdirSync(join(dataDir, 'assets')).filter(f => IMAGE_EXTS.includes(extOf(f)))
     : [];
@@ -745,14 +666,13 @@ function buildAssets() {
       const rawFileName = v?.file_name;
       const fileNames = Array.isArray(rawFileName) ? rawFileName.filter(f => f != null) : (rawFileName ? [rawFileName] : []);
       // 结构参考 mf.json 的 resource：每项含 fileName 与 zh/en 链接
-      // zh 使用中文路径 path；en 使用英文路径，engine 类子目录用 path_alt（缺省回退 path）
       const resource = fileNames.map(fn => {
         return {
           fileName: fn,
-          zh: assetFileUrl(entry.type, fn, entry.path, 'zh'),
-          en: assetFileUrl(entry.type, fn, entry.path_alt || entry.path || '', 'en')
+          zh: getAssetFileUrl(entry.type, fn, entry.path, 'zh', entry.path_alt),
+          en: getAssetFileUrl(entry.type, fn, entry.path, 'en', entry.path_alt)
         };
-      });
+      }).filter(item => entry.type !== 'editor' || item.zh || item.en);
       return {
         variant: variantKey || null,
         variantAlt: v?.variant_alt || null,
@@ -790,7 +710,10 @@ function buildAssets() {
     // 图片：entry.image 或 name 匹配 data/assets 下的文件
     const imgName = entry.image || null;
     if (imgName) {
-      out.image = imagePath('assets', '', imgName);
+      const images = resolveAssetImages(imgName, imageDirectories)
+        .map(path => `https://download.marioforever.net${path}`);
+      out.image = images[0] || null;
+      if (imgName.endsWith('/')) out.images = images;
     } else {
       const baseName = sanitizeName(entry.name);
       const match = imageFiles.find(f => sanitizeName(f) === baseName);

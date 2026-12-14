@@ -1,5 +1,7 @@
 import { readList } from "./ReadList.js"
-import { processFileNamesWithVolumes, getMwLevelFileUrl, getSmwpUrl, getSmwpDataUrl } from "./GameUtil.js"
+import { processFileNamesWithVolumes, getMwLevelFileUrl } from "./GameUtil.js"
+import { loadSmwpCatalog } from "./SmwpEntry.js"
+import { getSmwpDownloadLinks } from "./SmwpCatalog.js"
 
 let mwListPromise = null
 let mwListCache = null
@@ -12,7 +14,7 @@ const normalizeDate = (value) => {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-const normalizeMwEntry = (raw) => {
+const normalizeMwEntry = (raw, smwpCatalog) => {
   const entry = { ...raw }
   entry.category = "mw"
   entry.date = normalizeDate(entry.date)
@@ -43,14 +45,7 @@ const normalizeMwEntry = (raw) => {
   }
 
   if (entry.smwp_ver && !entry.has_bundled_smwp) {
-    const smwpUrl = getSmwpUrl(entry)
-    if (smwpUrl) {
-      entry.smwp_url = smwpUrl
-    }
-    const smwpDataUrl = getSmwpDataUrl(entry)
-    if (smwpDataUrl) {
-      entry.smwp_data_url = smwpDataUrl
-    }
+    Object.assign(entry, getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog))
   }
 
   if (!entry.data_file_url) {
@@ -130,8 +125,8 @@ const normalizeKey = (value) => {
 
 export const ensureMwList = async () => {
   if (mwListPromise) return mwListPromise
-  mwListPromise = readList("list-mw.yaml").then((list) => {
-    mwListCache = list.map((entry) => normalizeMwEntry(entry))
+  mwListPromise = Promise.all([readList("list-mw.yaml"), loadSmwpCatalog()]).then(([list, smwpCatalog]) => {
+    mwListCache = list.map((entry) => normalizeMwEntry(entry, smwpCatalog))
     mwNameIndex = new Map()
     for (const entry of mwListCache) {
       for (const n of getCandidateNames(entry)) {

@@ -1,25 +1,7 @@
 <script setup>
-  import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-  import NxGallery from '../../components/next/NxGallery.vue'
-
   defineProps({
       lastUpdate: String
   })
-
-  const currentTab = ref("remake")
-
-  const imagesRemake = [
-    "/data/mw-index/MWR1.webp",
-    "/data/mw-index/MWR2.webp",
-    "/data/mw-index/MWR3.webp",
-    "/data/mw-index/MWR4.webp",
-    "/data/mw-index/MWR5.webp",
-    "/data/mw-index/MWR6.webp",
-    "/data/mw-index/MWR7.webp",
-    "/data/mw-index/MWR8.webp",
-    "/data/mw-index/MWR9.webp",
-    "/data/mw-index/MWR10.webp",
-  ]
 
   const imagesSmwp = [
     "/data/mw-index/smwp-title.webp",
@@ -32,26 +14,6 @@
     "/data/mw-index/smwp-classicepic.webp",
     "/data/mw-index/smwp-muitfaceted.webp",
   ]
-
-  const currentImages = computed(() => {
-    if (currentTab.value === "remake") {
-      return imagesRemake
-    } else if (currentTab.value === "smwp") {
-      return imagesSmwp
-    }
-    return imagesRemake
-  })
-
-  const tabs = [
-    { id: "remake", label: "Mario Worker Remake" },
-    { id: "smwp", label: "Super Mario Worker Project" }
-  ]
-
-  onMounted(() => {
-  })
-
-  onBeforeUnmount(() => {
-  })
 </script>
 
 There are several official and unofficial Mario Forever level editors, commonly referred to as Mario Worker.
@@ -70,7 +32,7 @@ Mario Worker 1.1 represents a separate redevelopment of the editor. The first bu
 ## Download Mario Worker Remake
 Mario Worker Remake is a complete revamp of the Mario Worker 1.0 level editor, developed by TheMarioVariable.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar">Download Mario Worker Remake v3.03</a><a class="md-button" target="_blank" href="https://www.themariovariable.org/mario-forever/mario-worker-remake/">Mario Worker Remake website</a><a class="md-button" target="_blank" href="https://marioworkerdatabase.altervista.org/">Mario Worker Remake Database</a>
+<AssetsEntry name="Mario Worker Remake" />
 
 Mario Worker Remake contains a bunch of new features compared to MW 1.0, such as objects, enemies, backgrounds, music, and preferences like autoscroll and editable background gradient color.
 
@@ -79,7 +41,7 @@ The editor was originally distributed alongside Mario Forever Remake, but starti
 ## Download Super Mario Worker Project
 Super Mario Worker Project (SMWP) is a Mario level editor based on Mario Worker 1.1, developed by INNOVATION LEAP, built with Game Maker 8.
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/smwp">Download Super Mario Worker Project</a><a class="md-button" target="_blank" href="https://smwp.marioforever.net/">Super Mario Worker Project website</a><a class="md-button" target="_blank" href="https://github.com/InnovationLeap/Super-Mario-Worker-Project-GM82">SMWP source repository</a>
+<SmwpEntry :images="imagesSmwp" lan="en" />
 
 SMWP enhances and expands upon MW 1.1 by introducing new elements and fixing various bugs, while preserving its original physics behavior and level format structure.
 
@@ -90,23 +52,7 @@ Since v1.7.13-beta1, SMWP has used an upgraded [Game Maker 8.2](https://gm82.che
 ## Download Mario Worker: Community Edition
 Mario Worker: Community Edition is a Mario Forever level editor based on Godot 4's Thunder Engine, developed by Meteo Dream. It's currently in prototype stage.
 
-<a class="md-button" target="_blank" href="https://nx.wtf/s/aVtZ?path=Games%2FMario%20Worker%20-%20Community%20Edition">Download Mario Worker: Community Edition</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-ce">Download Mario Worker: Community Edition (Mirror)</a><a class="md-button" target="_blank" href="https://github.com/meteo-dream/mario-worker-ce">MW:CE source repository</a>
-
-## Screenshots
-<div class="radio-inputs">
-  <a
-    v-for="tab in tabs"
-    :key="tab.id"
-    class="radio"
-    :class="{ 'checked': currentTab === tab.id }"
-    @click="currentTab = tab.id"
-  >
-    <span class="radio-text">
-      {{ tab.label }}
-    </span>
-  </a>
-</div>
-<NxGallery :key="currentTab" :images="currentImages" alt="Mario Worker" :max-height="480" :autoplay="3000" />
+<AssetsEntry name="Mario Worker: Community Edition" variant="Windows" /><AssetsEntry name="Mario Worker: Community Edition" variant="Linux" />
 
 ## Other Mario Worker variants
 ### Mario Worker 2

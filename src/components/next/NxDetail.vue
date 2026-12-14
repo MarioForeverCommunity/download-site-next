@@ -26,6 +26,7 @@ import { prepareConversion } from "../../i18n/convert.js";
 import { isExternalHref } from "../../util/Misc.js";
 
 const props = defineProps({
+  embeddedOnly: { type: Boolean, default: false },
   record: {
     type: Object,
     default: null
@@ -2032,9 +2033,8 @@ function mwrRuntimeName(value) {
 // Label of the editor download button. The button always names the thing the
 // link actually downloads: an MWR build reads "MWR v3.0", while Android and MCM
 // are separate editors and read their full product names.
-// 2.5 and 2.0 never shipped as a standalone editor: they only exist inside
-// Mario Forever Remake, so the button says which MFR build carries them.
-const MFR_BUNDLE_VERSION = { "2.5": "3.7", "2.0": "3.1" };
+// For bundled editor downloads, include the Mario Forever Remake version.
+const MFR_BUNDLE_VERSION = { "2.5": "3.7", "2.1": "3.1", "2.0": "3.1" };
 
 function mwrDownloadLabel(value) {
   const v = String(value || "").trim();
@@ -2287,7 +2287,7 @@ const showVersionMeta = computed(() => {
     && !isMwFamily(props.record)
     && props.record.kind !== "mwr"
     && !!v.date;
-  return !!(hasDate || version.value?.rating || versionFilePairs.value.length);
+  return !!(hasDate || v.rating || versionFilePairs.value.length);
 });
 
 watch([() => props.record, activeVersion], () => {
@@ -2439,7 +2439,7 @@ onBeforeUnmount(() => {
             <!-- Share sits to the left of close: it copies the drawer's own deep
                  link, so the recipient lands on this record. -->
             <button
-              v-if="KIND_PAGE[record.kind]"
+              v-if="!embeddedOnly && KIND_PAGE[record.kind]"
               class="nx-close"
               type="button"
               :aria-label="text.share"
@@ -2575,6 +2575,7 @@ onBeforeUnmount(() => {
                   class="nx-version-name"
                 >
                   <span v-if="versionLineLabel">{{ versionLineLabel }}</span>
+                  <span v-if="version.lts" class="nx-tag">LTS</span>
                   <span
                     v-if="version.repacker"
                     class="nx-dot nx-dot-warn"

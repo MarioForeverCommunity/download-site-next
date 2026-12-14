@@ -117,6 +117,8 @@ export default {
       imageMulti: "Only entries with multiple images",
       imageNone: "Only entries without images",
       imageWithItem: "Only entries with images",
+      imageSingleItem: "Only entries with single image",
+      imageMultiItem: "Only entries with multiple images",
       imageNoneItem: "Only entries without images",
       last30: "30 days",
       last90: "90 days",
@@ -180,6 +182,7 @@ export default {
     },
     assetType: {
       engine: "Engine",
+      editor: "Editor",
       addon: "Addon",
       effect: "Effect",
       sprite: "Sprite",

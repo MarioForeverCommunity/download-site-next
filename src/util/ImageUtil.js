@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { resolveAssetImages } from './AssetImages.js';
 
 let imageIndex = null;
 let indexLoading = false;
@@ -412,3 +413,7 @@ export function createGameImageResolver(category) {
 }
 
 export { loadImageIndex };
+
+export function getAssetImagesSync(image) {
+  return resolveAssetImages(image, imageIndex?.assets);
+}

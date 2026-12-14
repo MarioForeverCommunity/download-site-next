@@ -12,13 +12,14 @@ import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import Icon from "../../components/icons/Icon.vue";
 import introZh from '../../markdown/zh-hans/mw-levels.md';
-import { getAuthor, getDownloadLink, getDownloadDesc, getDownloadCode, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, getSmwpUrl, getSmwpDataUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
+import { getAuthor, getDownloadLink, getDownloadDesc, getDownloadCode, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
 import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js"
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
-import { SmwpVersions } from "../../util/SmwpVersions.js"
+import { loadSmwpCatalog } from "../../util/SmwpEntry.js"
+import { getSmwpDownloadLinks } from "../../util/SmwpCatalog.js"
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
 import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
@@ -49,7 +50,7 @@ const games = ref([]);
 
 const imageResolver = createGameImageResolver('mw-levels');
 
-Promise.all([readList("list-mw.yaml"), imageResolver.init()]).then(([list]) => {
+Promise.all([readList("list-mw.yaml"), loadSmwpCatalog(), imageResolver.init()]).then(([list, smwpCatalog]) => {
   for (const entry of list) {
     entry.category = "mw";
 
@@ -84,14 +85,7 @@ Promise.all([readList("list-mw.yaml"), imageResolver.init()]).then(([list]) => {
     }
 
     if (entry.smwp_ver && !entry.has_bundled_smwp) {
-      const smwpUrl = getSmwpUrl(entry);
-      if (smwpUrl) {
-        entry.smwp_url = smwpUrl;
-      }
-      const smwpDataUrl = getSmwpDataUrl(entry);
-      if (smwpDataUrl) {
-        entry.smwp_data_url = smwpDataUrl;
-      }
+      Object.assign(entry, getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog));
     }
 
     // Generate data file URLs if data_file_name is provided.
@@ -455,9 +449,9 @@ const showOnlyBundledSmwp = ref(false);
 
 const smwpVersionOptions = computed(() => {
   // 收集所有 SMWP 版本（如 v1.7.12、v1.8.0-beta.1），去掉 v 前缀
-  const allVers = Object.keys(SmwpVersions)
-    .map(v => v.replace(/^v/, ""))
-    .filter(v => /^\d+\.\d+\.\d+/.test(v));
+  const allVers = [...new Set(games.value.map(entry => entry.smwp_ver))]
+    .filter(v => /^v\d+\.\d+\.\d+/.test(v))
+    .map(v => v.slice(1));
   // 语义版本排序函数（去掉 -beta.X 后缀后比较主版本号，相同时比较预发布后缀）
   function semverDesc(a, b) {
     const pa = a.replace(/-.*$/, '').split('.').map(Number);

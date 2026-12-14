@@ -1,7 +1,9 @@
 <script setup>
+import { computed } from "vue";
 import Icon from "./icons/Icon.vue";
 import { getName, getAuthorList, hasDownloadableContent } from "../util/GameUtil.js";
 import { getVariantDisplayName } from "../util/useAssetsList.js";
+import { getAssetSource } from "../util/AssetUtil.js";
 import { sourceName } from "../config.js";
 import Tooltip from "./ToolTip.vue";
 import SearchHighlight from "./SearchHighlight.vue";
@@ -20,6 +22,7 @@ const props = defineProps({
     type: String,
     default: "zh"
   },
+  downloadHref: { type: String, default: null },
   // Search needle of the catalog page; highlights the printed name / authors.
   query: {
     type: String,
@@ -37,16 +40,10 @@ const getAssetImage = () => {
   return props.getAssetImage ? props.getAssetImage(props.asset) : null;
 };
 
-const getAssetSourceLink = (asset) => {
-  return asset.source_url || null;
-};
+const source = computed(() => getAssetSource(props.asset, props.lan));
 
-const getAssetSourceLinkValidity = (asset) => {
-  return !asset.source_url_invalid;
-};
-
-const getAssetSourceDesc = (asset) => {
-  const link = getAssetSourceLink(asset);
+const getAssetSourceDesc = () => {
+  const link = source.value?.url;
   if (!link) {
     return null;
   }
@@ -61,7 +58,7 @@ const getAssetSourceDesc = (asset) => {
 };
 
 const handleSourceClick = (event) => {
-  const sourceUrl = getAssetSourceLink(props.asset);
+  const sourceUrl = source.value?.url;
   if (sourceUrl && sourceUrl.includes('tieba.baidu.com/p/')) {
     const postId = sourceUrl.match(/\/p\/(\d+)/);
     if (postId) {
@@ -82,6 +79,7 @@ const getTypeLabel = (type) => {
   const types = {
     engine: props.lan === 'en' ? 'Engine' : '引擎',
     addon: props.lan === 'en' ? 'Addon' : '拓展',
+    editor: props.lan === 'en' ? 'Editor' : '编辑器',
     effect: props.lan === 'en' ? 'Effect' : '特效',
     sprite: props.lan === 'en' ? 'Sprite' : '素材',
     tool: props.lan === 'en' ? 'Tool' : '工具',
@@ -94,6 +92,7 @@ const getTypeClass = (type) => {
   const classes = {
     engine: 'engine-dot',
     addon: 'addon-dot',
+    editor: 'editor-dot',
     effect: 'effect-dot',
     sprite: 'sprite-dot',
     tool: 'tool-dot',
@@ -106,6 +105,7 @@ const getTypeTooltip = (type) => {
   const tooltips = {
     engine: props.lan === 'en' ? 'Engine' : '制作模板 (引擎)',
     addon: props.lan === 'en' ? 'Addon' : '拓展资源',
+    editor: props.lan === 'en' ? 'Editor' : '编辑器',
     effect: props.lan === 'en' ? 'Effect' : '特效',
     sprite: props.lan === 'en' ? 'Sprite' : '素材',
     tool: props.lan === 'en' ? 'Tool' : '工具程序',
@@ -163,14 +163,16 @@ const getAssetDescription = (asset) => {
       </div>
       <p v-if="asset.description">{{ getAssetDescription(asset) }}</p>
     </div>
-    <div class="asset-image" v-if="getAssetImage()">
-      <img
-        :src="getAssetImage()"
-        :alt="getName(asset, 'zh')"
-        loading="lazy"
-        decoding="async"
-        @error="handleImageError"
-      />
+    <div class="asset-image" v-if="$slots.image || getAssetImage()">
+      <slot name="image">
+        <img
+          :src="getAssetImage()"
+          :alt="getName(asset, 'zh')"
+          loading="lazy"
+          decoding="async"
+          @error="handleImageError"
+        />
+      </slot>
     </div>
     <div class="last-line-padding">
       &nbsp;
@@ -208,14 +210,14 @@ const getAssetDescription = (asset) => {
         </Tooltip>
       </div>
       <div class="asset-options">
-        <Tooltip v-if="getAssetSourceLink(asset)">
-          <a :href="getAssetSourceLink(asset)" target="_blank" @click="handleSourceClick">
-            <Icon name="link" class="icon button" :class="getAssetSourceLinkValidity(asset) ? '' : 'invalid'"></Icon>
+        <Tooltip v-if="source">
+          <a :href="source.url" target="_blank" @click="handleSourceClick">
+            <Icon name="link" class="icon button" :class="{ invalid: source.invalid }"></Icon>
           </a>
           <template #popper>
             <span class="content-center">
               {{ props.lan === 'en' ? 'Source' : '发布页' }}
-              <span v-if="getAssetSourceDesc(asset)" class="small"><br>({{ getAssetSourceDesc(asset) }})</span>
+              <span v-if="getAssetSourceDesc()" class="small"><br>({{ getAssetSourceDesc() }})</span>
             </span>
           </template>
         </Tooltip>
@@ -226,7 +228,20 @@ const getAssetDescription = (asset) => {
           <template #popper>{{ props.lan === 'en' ? 'Source Code' : '源代码' }}</template>
         </Tooltip>
         <Tooltip v-if="hasDownloadableContent(asset)">
-          <Icon name="download" class="icon button" @click="$emit('selectDownload', asset)"></Icon>
+          <a
+            v-if="downloadHref"
+            :href="downloadHref"
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="download" class="icon button"></Icon>
+          </a>
+          <Icon
+            v-else
+            name="download"
+            class="icon button"
+            @click="$emit('selectDownload', asset)"
+          ></Icon>
           <template #popper>{{ props.lan === 'en' ? 'Download' : '下载链接' }}</template>
         </Tooltip>
       </div>
@@ -435,6 +450,11 @@ const getAssetDescription = (asset) => {
     border: 1.5px solid #6a1b9a;
   }
 
+  .dot.editor-dot {
+    background: #be185d;
+    border: 1.5px solid #9d174d;
+  }
+
   .dot.addon-dot {
     background: #2196f3;
     border: 1.5px solid #1565c0;
@@ -461,6 +481,7 @@ const getAssetDescription = (asset) => {
   }
 
   body.dark .dot.engine-dot,
+  body.dark .dot.editor-dot,
   body.dark .dot.addon-dot,
   body.dark .dot.effect-dot,
   body.dark .dot.sprite-dot,
@@ -472,6 +493,10 @@ const getAssetDescription = (asset) => {
 
   body.dark .dot.engine-dot .dot-text {
     color: #ab47bc;
+  }
+
+  body.dark .dot.editor-dot .dot-text {
+    color: #831843;
   }
 
   body.dark .dot.addon-dot .dot-text {

@@ -27,6 +27,7 @@ import { useBackGuard } from '../../util/useBackGuard.js';
 import FullscreenModal from '../../components/FullscreenModal.vue';
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getAssetResourceURLs } from "../../util/AssetUtil.js";
+import { getAssetImagesSync, loadImageIndex } from "../../util/ImageUtil.js";
 const originalLan = ref(getLanguage());
 
 const lan = ref("zh");
@@ -44,7 +45,8 @@ setPageTitle(titleZh, "zh");
 
 const assets = ref([]);
 
-readList("list-assets.yaml").then((list) => {
+readList("list-assets.yaml").then(async (list) => {
+  if (list.some(entry => entry.image?.endsWith("/"))) await loadImageIndex();
   for (let i = 0; i < list.length; i++) {
     const entry = list[i];
     entry._originalIndex = i;
@@ -59,8 +61,8 @@ readList("list-assets.yaml").then((list) => {
             download_url_alt: variantData.download_url_alt ?? entry.download_url_alt,
             code: variantData.code ?? entry.code,
             code_alt: variantData.code_alt ?? entry.code_alt,
-            source_url: variantData.source_url ?? entry.source_url,
-            source_url_alt: variantData.source_url_alt ?? entry.source_url_alt
+            source_url: variantData.source_url === undefined ? entry.source_url : variantData.source_url,
+            source_url_alt: variantData.source_url_alt === undefined ? entry.source_url_alt : variantData.source_url_alt
           }
         };
       });
@@ -368,10 +370,7 @@ function getSingleFileSize(download) {
 }
 
 function getAssetImage(asset) {
-  if (asset.image) {
-    return `/data/assets/${asset.image}`;
-  }
-  return null;
+  return getAssetImagesSync(asset.image)[0] || null;
 }
 
 // Optimized tooltip.
@@ -432,6 +431,7 @@ const { floatingStyles } = useFloating(reference, floating,
           <select v-model="filter_option.type">
             <option value="">全部</option>
             <option value="engine">制作模板 (引擎)</option>
+            <option value="editor">编辑器</option>
             <option value="addon">拓展资源</option>
             <option value="sprite">素材</option>
             <option value="effect">特效</option>

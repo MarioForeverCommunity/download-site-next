@@ -298,10 +298,11 @@ The fields are explained below.
 | `name` | **Yes** | String | The name of the asset. |
 | `alias` | No | String List | Abbreviations or aliases of the asset. |
 | `author` | **Yes** | String | The author's name. Multiple authors are supported. |
-| `type` | **Yes** | String | Asset type: <br>`engine`: Game engines/templates <br>`addon`: Extension packs/addons <br>`sprite`: Graphics/sprites <br>`effect`: Visual effects/shaders <br>`tool`: General tools <br>`mwtool`: Mario Worker tools |
+| `type` | **Yes** | String | Asset type: <br>`engine`: Game engines/templates <br>`editor`: Editors <br>`addon`: Extension packs/addons <br>`sprite`: Graphics/sprites <br>`effect`: Visual effects/shaders <br>`tool`: General tools <br>`mwtool`: Mario Worker tools |
 | `description` | No | String | Description of the asset. |
-| `image` | No | String | Image file name for the asset. |
+| `image` | No | String | A file name or a directory path under `public/data/assets/`. End the path with `/` (e.g. `my-asset/`) to load all images directly inside it. Images are sorted by file name with numeric order, and the first is the cover. The API returns the cover in `image` and the gallery in `images` for directory entries. |
 | `source_url` | No | String | The release link. <br>If a link is invalid, prefix it with a half-width tilde `~`. |
+| `source_url_alt` | No | String | Alternate release link. Chinese interfaces prefer `source_url` and other languages prefer `source_url_alt`. All languages can use the only available link. |
 | `download_url` | No | String | The download link. |
 | `download_url_alt` | No | String | An alternative download link. |
 | `code` | No | String | Extraction code for the download. |
@@ -310,7 +311,8 @@ The fields are explained below.
 | `ver` | No | String | Version number. |
 | `date` | **Yes** | Date | The release date. Use the `YYYY-MM-DD` format. |
 | `file_name` | No | String | The file name on the Community File Hub. Usually filled in by the site maintainer. |
-| `path` | No | String | Subdirectory path under the engines folder (only for `type: engine`). |
+| `path` | No | String | File Hub subdirectory for `engine` or `editor`. For editors, the Chinese base is `https://file.marioforever.net/Mario Worker/{path}/`. |
+| `path_alt` | No | String | Alternate File Hub subdirectory for `engine` or `editor`. For editors, the alternate base is `https://file.marioforever.net/mario-worker/{path_alt}/`. When both paths exist, Simplified and Traditional Chinese use `path`, and other languages use `path_alt`. When only one exists, every language uses its corresponding base. |
 
 For assets with multiple variants (e.g. different versions or editions), use the `variants` field:
 
@@ -322,7 +324,7 @@ variants:
     file_name: filename.ext
 ```
 
-Each variant can have its own `ver`, `date`, and `file_name`. If not specified in a variant, the parent entry's `download_url`, `code`, and `source_url` are inherited.
+Each variant can have its own `ver`, `date`, and `file_name`. If not specified in a variant, the parent entry's `download_url`, `code`, `source_url`, and `source_url_alt` are inherited.
 
 ### Softendo / Buziol Games Catalog
 

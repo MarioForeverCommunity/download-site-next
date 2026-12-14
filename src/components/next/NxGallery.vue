@@ -25,6 +25,7 @@ import { getGalleryAutoplay } from "../../util/Language.js";
 const NxLegacyGallery = defineAsyncComponent(() => import("./NxLegacyGallery.vue"));
 
 const props = defineProps({
+  legacyPagination: { type: Boolean, default: true },
   images: {
     type: Array,
     default: () => []
@@ -644,6 +645,7 @@ onBeforeUnmount(() => {
   >
     <NxLegacyGallery
       v-if="isLegacy && count > 0"
+      :show-pagination="legacyPagination"
       :images="images"
       :alt="alt"
       :autoplay="autoplay"

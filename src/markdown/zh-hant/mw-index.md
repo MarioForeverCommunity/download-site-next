@@ -1,25 +1,7 @@
 <script setup>
-  import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-  import NxGallery from '../../components/next/NxGallery.vue'
-
   defineProps({
       lastUpdate: String
   })
-
-  const currentTab = ref("remake")
-
-  const imagesRemake = [
-    "/data/mw-index/MWR1.webp",
-    "/data/mw-index/MWR2.webp",
-    "/data/mw-index/MWR3.webp",
-    "/data/mw-index/MWR4.webp",
-    "/data/mw-index/MWR5.webp",
-    "/data/mw-index/MWR6.webp",
-    "/data/mw-index/MWR7.webp",
-    "/data/mw-index/MWR8.webp",
-    "/data/mw-index/MWR9.webp",
-    "/data/mw-index/MWR10.webp",
-  ]
 
   const imagesSmwp = [
     "/data/mw-index/smwp-title.webp",
@@ -32,26 +14,6 @@
     "/data/mw-index/smwp-classicepic.webp",
     "/data/mw-index/smwp-muitfaceted.webp",
   ]
-
-  const currentImages = computed(() => {
-    if (currentTab.value === "remake") {
-      return imagesRemake
-    } else if (currentTab.value === "smwp") {
-      return imagesSmwp
-    }
-    return imagesRemake
-  })
-
-  const tabs = [
-    { id: "remake", label: "Mario Worker Remake" },
-    { id: "smwp", label: "Super Mario Worker Project" }
-  ]
-
-  onMounted(() => {
-  })
-
-  onBeforeUnmount(() => {
-  })
 </script>
 
 這裡有數款 Mario Forever 的官方及非官方關卡編輯器，通常統稱為 Mario Worker。
@@ -72,7 +34,7 @@ Mario Worker 1.1 則代表了另一個獨立重新開發的編輯器分支。其
 
 Mario Worker Remake 是由 TheMarioVariable 開發、對 Mario Worker 1.0 關卡編輯器進行全面改造的版本。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-remake/MWRemake%20v3.03.rar">下載 Mario Worker Remake v3.03</a><a class="md-button" target="_blank" href="https://www.themariovariable.org/mario-forever/mario-worker-remake/">Mario Worker Remake 官方網站</a><a class="md-button" target="_blank" href="https://marioworkerdatabase.altervista.org/">Mario Worker Remake Database</a>
+<AssetsEntry name="Mario Worker Remake" />
 
 與 MW 1.0 相比，Mario Worker Remake 增加了許多新功能，例如新的物件、敵人、背景、音樂，以及自動捲動畫面、可編輯背景漸層色彩等設定。
 
@@ -82,7 +44,7 @@ Mario Worker Remake 是由 TheMarioVariable 開發、對 Mario Worker 1.0 關卡
 
 Super Mario Worker Project（SMWP）是由 INNOVATION LEAP 開發、以 Mario Worker 1.1 為基礎，並使用 Game Maker 8 製作的 Mario 關卡編輯器。
 
-<a class="md-button" target="_blank" href="https://file.marioforever.net/smwp">下載 Super Mario Worker Project</a><a class="md-button" target="_blank" href="https://smwp.marioforever.net/">Super Mario Worker Project 官方網站</a><a class="md-button" target="_blank" href="https://github.com/InnovationLeap/Super-Mario-Worker-Project-GM82">SMWP 原始碼儲存庫</a>
+<SmwpEntry :images="imagesSmwp" lan="zh" />
 
 SMWP 在保留原有物理特性及關卡格式結構的同時，透過加入新元素和修正各種錯誤，進一步改良並擴充了 MW 1.1。
 
@@ -94,24 +56,7 @@ SMWP 預設使用 `.smwl` 格式儲存關卡，並向下相容舊版 SMWP 製作
 
 Mario Worker: Community Edition 是由 Meteo Dream 開發、以 Godot 4 的 Thunder Engine 為基礎製作的 Mario Forever 關卡編輯器。目前仍處於原型開發階段。
 
-<a class="md-button" target="_blank" href="https://nx.wtf/s/aVtZ?path=Games%2FMario%20Worker%20-%20Community%20Edition">下載 Mario Worker: Community Edition</a><a class="md-button" target="_blank" href="https://file.marioforever.net/mario-worker/mario-worker-ce">下載 Mario Worker: Community Edition（社群資源網站）</a><a class="md-button" target="_blank" href="https://github.com/meteo-dream/mario-worker-ce">MW:CE 原始碼儲存庫</a>
-
-## 截圖預覽
-
-<div class="radio-inputs">
-  <a
-    v-for="tab in tabs"
-    :key="tab.id"
-    class="radio"
-    :class="{ 'checked': currentTab === tab.id }"
-    @click="currentTab = tab.id"
-  >
-    <span class="radio-text">
-      {{ tab.label }}
-    </span>
-  </a>
-</div>
-<NxGallery :key="currentTab" :images="currentImages" alt="Mario Worker" :max-height="480" :autoplay="3000" />
+<AssetsEntry name="Mario Worker: Community Edition" variant="Windows" /><AssetsEntry name="Mario Worker: Community Edition" variant="Linux" />
 
 ## 其他 Mario Worker 變體
 

@@ -1,5 +1,6 @@
 import { readList } from "./ReadList.js"
-import { getSmwpUrl, getSmwpDataUrl } from "./GameUtil.js"
+import { loadSmwpCatalog } from "./SmwpEntry.js"
+import { getSmwpDownloadLinks } from "./SmwpCatalog.js"
 
 let mwCupListPromise = null
 let mwCupListCache = null
@@ -13,7 +14,7 @@ const normalizeDate = (value) => {
 
 // list-mwcup.yaml 由官网 index.json 生成；这里只补齐新版目录需要的归一化字段。
 // path 是官网相对路径，下载链接由 GameUtil.getMwCupLevelFileUrl 拼接。
-const normalizeMwCupEntry = (raw) => {
+const normalizeMwCupEntry = (raw, smwpCatalog) => {
   const entry = { ...raw }
   entry.category = "mwcup"
   entry.date = normalizeDate(entry.date)
@@ -22,11 +23,8 @@ const normalizeMwCupEntry = (raw) => {
   // 发布来源统一归到 MW 杯官网，供新版“发布来源”筛选使用。
   entry.source_url = entry.homepage
 
-  if (entry.smwp_ver) {
-    const smwpUrl = getSmwpUrl(entry)
-    if (smwpUrl) entry.smwp_url = smwpUrl
-    const smwpDataUrl = getSmwpDataUrl(entry)
-    if (smwpDataUrl) entry.smwp_data_url = smwpDataUrl
+  if (entry.smwp_ver && !entry.has_bundled_smwp) {
+    Object.assign(entry, getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog))
   }
 
   entry.currentVer = {
@@ -41,8 +39,8 @@ const normalizeMwCupEntry = (raw) => {
 
 export const ensureMwCupList = async () => {
   if (mwCupListPromise) return mwCupListPromise
-  mwCupListPromise = readList("list-mwcup.yaml").then((list) => {
-    mwCupListCache = list.map(normalizeMwCupEntry)
+  mwCupListPromise = Promise.all([readList("list-mwcup.yaml"), loadSmwpCatalog()]).then(([list, smwpCatalog]) => {
+    mwCupListCache = list.map(entry => normalizeMwCupEntry(entry, smwpCatalog))
     return mwCupListCache
   })
   return mwCupListPromise
