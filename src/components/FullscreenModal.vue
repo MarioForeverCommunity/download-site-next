@@ -9,10 +9,10 @@ import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRan
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink } from '../util/Language.js';
-import { isExternalHref } from '../util/Misc.js';
+import { getMfSoftware } from '../util/Misc.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
-import MarkdownIt from 'markdown-it';
+import { createDescriptionMarkdown } from '../util/DescriptionMarkdown.js';
 
 const props = defineProps({
   show: {
@@ -37,33 +37,7 @@ const props = defineProps({
 
 const emit = defineEmits(['close']);
 
-const md = new MarkdownIt({
-  breaks: true,
-  linkify: true,
-  html: false
-});
-
-// 渲染 markdown 中的资源站链接：非斜杠结尾的链接跟随直链开关转换
-const defaultLinkOpen = md.renderer.rules.link_open
-  || function (tokens, idx, options, env, self) {
-    return self.renderToken(tokens, idx, options);
-  };
-md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
-  const token = tokens[idx];
-  const hrefIndex = token.attrIndex('href');
-  if (hrefIndex >= 0) {
-    const href = token.attrs[hrefIndex][1];
-    if (useDirectLink.value) {
-      token.attrs[hrefIndex][1] = toResourceDirectUrl(href);
-    }
-    // 外部链接新窗口打开，避免离开当前详情窗口
-    if (isExternalHref(token.attrs[hrefIndex][1])) {
-      token.attrSet('target', '_blank');
-      token.attrSet('rel', 'noopener noreferrer');
-    }
-  }
-  return defaultLinkOpen(tokens, idx, options, env, self);
-};
+const md = createDescriptionMarkdown((href) => useDirectLink.value ? toResourceDirectUrl(href) : href);
 const showImagePreview = ref(false);
 const previewImageUrl = ref('');
 const previewImageIndex = ref(0);
@@ -759,22 +733,9 @@ const renderedDescription = computed(() => {
   return md.render(markdownContent.value);
 });
 
-// 检测 software，支持版本级别优先
-function detectSoftware(entry, verObj) {
-  // 版本级别优先
-  if (verObj && verObj.software) {
-    return verObj.software;
-  }
-  // 游戏级别
-  if (entry.software) {
-    return entry.software;
-  }
-  return "mmf";
-}
-
 const softwareLabel = computed(() => {
   if (!props.game) return null;
-  const software = detectSoftware(props.game, props.game.currentVer);
+  const software = getMfSoftware(props.game, props.game.currentVer);
   const labels = {
     mmf: { zh: 'Multimedia Fusion / Clickteam Fusion', en: 'Multimedia Fusion / Clickteam Fusion' },
     godot: { zh: 'Godot Engine', en: 'Godot Engine' },

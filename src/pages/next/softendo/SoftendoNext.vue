@@ -11,8 +11,7 @@ import { buildSoftendoRecords, makeFacet, softendoSoftwareLabel } from "../../..
 import { compareSoftendoYearRanges, normalizeSoftendoCatalog, readSoftendoCatalog } from "../../../util/SoftendoUtil.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 const docs = discoverDocs(import.meta.glob("../../../markdown/*/softendo.md", {
   eager: true, import: "default",

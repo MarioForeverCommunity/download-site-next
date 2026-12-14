@@ -14,9 +14,9 @@ import NxIcon from "./NxIcon.vue";
 import { getLocale, localeNeedsConversion, useI18n } from "../../i18n/index.js";
 import { prepareConversion } from "../../i18n/convert.js";
 import { shellConfig } from "../../util/next/shellStore.js";
-import { ensureMwList, findMwByName } from "../../util/useMwList.js";
+import { ensureMwList, resolveMwLevel } from "../../util/useMwList.js";
 import { buildMwRecords } from "../../util/next/records.js";
-import { loadImageIndex, getGameImageSync, getShowcaseImagesSync } from "../../util/ImageUtil.js";
+import { loadImageIndex } from "../../util/ImageUtil.js";
 import { searchWithFuzzyFallback, fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js";
 import { getDefaultSort, getDisplayModeState, setDisplayModeCard, setDisplayModeLine } from "../../util/Language.js";
 import { navigateTo } from "../../util/next/router.js";
@@ -58,38 +58,6 @@ const records = ref([]);
 const missing = ref([]);
 const loading = ref(true);
 
-function authorNames(entry) {
-  const list = [];
-  for (const value of [entry.author, entry.author_alt]) {
-    if (Array.isArray(value)) list.push(...value.filter(Boolean));
-    else if (value) list.push(value);
-  }
-  return list;
-}
-
-// One name can match several records (an alias, or a title two authors used).
-// Prefer the one with artwork, then the newest — the same rule the legacy card
-// used, so the list shows the work a reader expects.
-function pickCandidate(candidates, author) {
-  let list = candidates;
-  if (author) {
-    const needle = String(author).trim().toLowerCase();
-    const matched = list.filter((entry) => authorNames(entry)
-      .some((name) => String(name).trim().toLowerCase() === needle));
-    if (matched.length) list = matched;
-  }
-  if (list.length <= 1) return list[0] || null;
-
-  const scored = list.map((entry) => {
-    const title = getGameImageSync(entry, "mw-levels");
-    const showcases = getShowcaseImagesSync(entry, "mw-levels");
-    const imageCount = (title ? 1 : 0) + (showcases ? showcases.length : 0);
-    return { entry, imageCount, time: entry.date instanceof Date ? entry.date.getTime() : -1 };
-  });
-  scored.sort((a, b) => (b.imageCount - a.imageCount) || (b.time - a.time));
-  return scored[0].entry;
-}
-
 async function load() {
   loading.value = true;
   try {
@@ -103,7 +71,7 @@ async function load() {
       const name = typeof item === "string" ? item : item && item.name;
       const author = typeof item === "string" ? null : item && item.author;
       if (!name) continue;
-      const chosen = pickCandidate(findMwByName(name), author);
+      const chosen = resolveMwLevel(name, author);
       if (!chosen) {
         missingNames.push(name);
         continue;

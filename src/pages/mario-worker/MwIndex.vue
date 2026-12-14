@@ -14,7 +14,7 @@ import MwLevelsEntry from '../../components/MwLevelsEntry.vue'
 import AssetsEntry from '../../components/AssetsEntry.vue'
 import SmwpEntry from '../../components/SmwpEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
-import { clearTabParam } from '../../util/TabParam.js'
+import { clearTabParam } from '../../util/UrlParams.js'
 
 // MW 杯关卡列表仅新版展示；旧版共享同一篇 markdown，这里给一个空实现避免
 // Vue 解析警告，同时保证旧版页面不出现该区块。

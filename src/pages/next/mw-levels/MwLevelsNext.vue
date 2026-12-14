@@ -19,8 +19,7 @@ import { useCatalog } from "../../../util/useCatalog.js";
 import { buildMwRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Each locale-specific write-up becomes an available interface language and
 // appears in the shell menu automatically; the legacy page imports zh-hans only.

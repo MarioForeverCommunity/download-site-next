@@ -17,8 +17,7 @@ import { useCatalog } from "../../../util/useCatalog.js";
 import { buildMfRecords, expandMfRecord, makeFacet, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Optional per-locale write-ups: adding `mf-games-<locale>.md` is enough for that
 // language to get its own document and its own entry in the language menu.

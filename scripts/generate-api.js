@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
+import { getMfSoftware } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
 import { buildSmwpCatalog, getSmwpDownloadLinks } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
@@ -262,8 +263,7 @@ function buildMf() {
     out.author = entry.author == null ? [] : toArray(entry.author);
     out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
     out.type = entry.type || '';
-    // 制作软件：游戏级别 software，未指定则默认 mmf（与前端 detectSoftware 一致）
-    out.software = entry.software || 'mmf';
+    out.software = getMfSoftware(entry);
     out.tags = toArray(entry.tag);
     out.wiki = { zh: entry.wiki_zh_url || null, en: entry.wiki_en_url || null };
     out.homepage = {
@@ -400,8 +400,7 @@ function buildMf() {
         date: normDate(ver.date),
         // current 已在解析阶段确定（currentKeys）
         current: currentKeys.has(verKey),
-        // 单版本级别制作软件：显式指定则用之，否则回退到游戏级 software（未指定时为 mmf）
-        software: ver.software || entry.software || 'mmf',
+        software: getMfSoftware(entry, ver),
         source: {
           url: srcUrl || null,
           urlAlt: srcUrlAlt || null,

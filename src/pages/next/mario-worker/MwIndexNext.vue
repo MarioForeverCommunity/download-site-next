@@ -6,10 +6,9 @@ import { ref, computed, watch, watchEffect } from "vue";
 import { navTop, setPageTitle } from "../../../config.js";
 import { applyLocale, getLocale } from "../../../i18n/index.js";
 import { getMwDocLastUpdated } from "../../../util/next/docUpdated.js";
-import { clearTabParam } from "../../../util/TabParam.js";
+import { clearTabParam } from "../../../util/UrlParams.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // `mw-<locale>.md` files define this page's languages. `mw-levels-*.md` does not
 // match the `<locale>` shape and is ignored. Adding another language later needs

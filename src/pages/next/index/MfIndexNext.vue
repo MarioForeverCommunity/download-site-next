@@ -9,11 +9,10 @@ import { ref, computed, watch, watchEffect } from "vue";
 import NxDocPanels from "../../../components/next/NxDocPanels.vue";
 import { applyLocale, getLocale } from "../../../i18n/index.js";
 import { getMfDocLastUpdated } from "../../../util/next/docUpdated.js";
-import { clearTabParam } from "../../../util/TabParam.js";
+import { clearTabParam } from "../../../util/UrlParams.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Any `mf-<locale>.md` file is picked up automatically; adding a language needs
 // no page or shell change.

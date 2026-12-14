@@ -6,8 +6,8 @@ import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
 import { getUseDirectLink } from "../util/Language.js"
-import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
-import { ensureMwList, findMwByName } from "../util/useMwList.js"
+import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"
+import { ensureMwList, resolveMwLevel } from "../util/useMwList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
 import GameCard from "./GameCard.vue"
 import { disableScroll, enableScroll } from "../util/ScrollLock.js"
@@ -203,50 +203,6 @@ function getSingleDataFileSize(download) {
   return fileSizeMap.value[url] || null
 }
 
-const selectBestCandidate = (candidates) => {
-  const scored = candidates.map((entry) => {
-    const titleImage = getGameImageSync(entry, "mw-levels")
-    const showcases = getShowcaseImagesSync(entry, "mw-levels")
-    const imageCount = (titleImage ? 1 : 0) + (showcases ? showcases.length : 0)
-    const date = entry?.date instanceof Date ? entry.date.getTime() : -1
-    return {
-      entry,
-      hasImage: imageCount > 0,
-      imageCount,
-      date
-    }
-  })
-
-  scored.sort((a, b) => {
-    if (a.hasImage !== b.hasImage) return a.hasImage ? -1 : 1
-    if (a.imageCount !== b.imageCount) return b.imageCount - a.imageCount
-    return b.date - a.date
-  })
-
-  return scored[0]?.entry || null
-}
-
-const levelAuthorNames = (entry) => {
-  const names = []
-  for (const value of [entry.author, entry.author_alt]) {
-    if (Array.isArray(value)) names.push(...value.filter(Boolean))
-    else if (value) names.push(value)
-  }
-  return names
-}
-
-const pickCandidate = (candidates, author) => {
-  if (candidates.length === 0) return null
-  let list = candidates
-  if (author) {
-    const needle = String(author).trim().toLowerCase()
-    const matched = list.filter((entry) => levelAuthorNames(entry)
-      .some((name) => String(name).trim().toLowerCase() === needle))
-    if (matched.length) list = matched
-  }
-  return list.length === 1 ? list[0] : selectBestCandidate(list)
-}
-
 const loadLevels = async () => {
   isLoading.value = true
   await ensureMwList()
@@ -258,7 +214,7 @@ const loadLevels = async () => {
     const name = typeof item === "string" ? item : item && item.name
     const author = typeof item === "string" ? null : item && item.author
     if (!name) continue
-    const chosen = pickCandidate(findMwByName(name), author)
+    const chosen = resolveMwLevel(name, author)
     if (!chosen) {
       missingNames.push(name)
       continue

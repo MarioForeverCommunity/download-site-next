@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { mfRatingScore } from "../../util/OriginalMfUtil.js";
 
 const props = defineProps({
-  rating: String,
+  rating: { type: String, default: "" },
   label: { type: String, required: true },
 });
 
@@ -11,8 +11,18 @@ const score = computed(() => mfRatingScore(props.rating));
 </script>
 
 <template>
-  <span class="nx-mf-rating" role="img" :aria-label="`${label} ${rating}`" :title="`${label} ${rating}`">
-    <span v-for="n in 5" :key="n" aria-hidden="true" :class="{ on: n <= score, half: n - score === 0.5 }">★</span>
+  <span
+    class="nx-mf-rating"
+    role="img"
+    :aria-label="`${label} ${rating}`"
+    :title="`${label} ${rating}`"
+  >
+    <span
+      v-for="n in 5"
+      :key="n"
+      aria-hidden="true"
+      :class="{ on: n <= score, half: n - score === 0.5 }"
+    >★</span>
   </span>
 </template>
 

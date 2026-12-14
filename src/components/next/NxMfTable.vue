@@ -349,7 +349,6 @@ onMounted(async () => {
     white-space: nowrap;
   }
 
-
   .nx-mf-actions {
     display: flex;
     gap: 5px;

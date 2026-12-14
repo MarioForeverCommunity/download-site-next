@@ -1243,6 +1243,7 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 
 .nx-check-count {
   margin-left: auto;
+  white-space: nowrap;
   font-size: 10.5px;
   color: var(--nx-faint);
   font-variant-numeric: tabular-nums;

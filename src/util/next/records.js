@@ -1,4 +1,5 @@
-import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform } from "../GameUtil.js";
+import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform, matchSourceEntry } from "../GameUtil.js";
+import { getMfSoftware } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
@@ -113,17 +114,7 @@ function mwCupTagLabel(tag, locale) {
 
 // ── shared helpers ────────────────────────────────────────────
 // The redesigned pages read the same YAML as the legacy pages, so platform and
-// software detection must stay identical to `src/pages/mf-games/MfGames.vue`.
-// Platform rules live in GameUtil.js (`detectPlatform`) and are shared by both
-// designs; software detection below is the redesigned counterpart.
-
 export { detectPlatform };
-
-export function detectSoftware(entry, verObj) {
-  if (verObj && verObj.software) return verObj.software;
-  if (entry && entry.software) return entry.software;
-  return "mmf";
-}
 
 const SOFTWARE_KEYS = ["mmf", "godot", "gamemaker", "flash", "klik", "other"];
 export const ASSET_TYPE_KEYS = ["engine", "editor", "addon", "effect", "sprite", "tool", "mwtool"];
@@ -337,20 +328,8 @@ export function netdiskServiceName(url, lan) {
 
 // Same lookup for a release post, using config.js's `sourceName` table.
 export function sourceServiceName(url, lan) {
-  if (!url) return null;
-  for (const entry of sourceName) {
-    const domain = entry.domain;
-    let matched;
-    try {
-      matched = typeof domain === "string" ? url.includes(domain) : domain.test(url);
-    } catch (_e) {
-      matched = false;
-    }
-    if (matched) {
-      return siteNameOf(entry, lan);
-    }
-  }
-  return null;
+  const entry = matchSourceEntry(url);
+  return entry ? siteNameOf(entry, lan) : null;
 }
 
 // Sources missing from config.js's `sourceName` table are grouped into one
@@ -362,18 +341,8 @@ const OTHER_SOURCE_KEY = "other";
 // back into a label.
 function sourceSite(url) {
   if (!url) return null;
-  const value = String(url);
-  for (const entry of sourceName) {
-    const domain = entry.domain;
-    let matched;
-    try {
-      matched = typeof domain === "string" ? value.includes(domain) : domain.test(value);
-    } catch (_e) {
-      matched = false;
-    }
-    if (matched) return entry.desc_en || entry.desc_zh || OTHER_SOURCE_KEY;
-  }
-  return OTHER_SOURCE_KEY;
+  const entry = matchSourceEntry(String(url));
+  return entry?.desc_en || entry?.desc_zh || OTHER_SOURCE_KEY;
 }
 
 // Deduplicate the sites of a build's primary and alternate release posts.
@@ -579,7 +548,7 @@ function mfVersions(entry, lan) {
     const verKey = Object.keys(verRaw)[0];
     const ver = verRaw[verKey] || {};
     const platform = detectPlatform(verKey, ver.file_name);
-    const software = detectSoftware(entry, ver);
+    const software = getMfSoftware(entry, ver);
     const fileKey = isContentZh(lan) ? "file_url_zh" : "file_url_en";
     const dataKey = isContentZh(lan) ? "data_file_url_zh" : "data_file_url_en";
     const downloads = [];

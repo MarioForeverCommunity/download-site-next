@@ -15,8 +15,7 @@ import { useCatalog } from "../../../util/useCatalog.js";
 import { ASSET_TYPE_KEYS, buildAssetRecords, makeFacet } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // `assets.md` is the Simplified original; adding `assets-<locale>.md` later adds
 // that language automatically, including its menu option.

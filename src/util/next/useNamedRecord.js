@@ -1,5 +1,5 @@
 import { ref, watch } from "vue";
-import { ensureMfList } from "../useMfList.js";
+import { ensureMfList, findMfByName } from "../useMfList.js";
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw } from "../useAssetsList.js";
 import { readList } from "../ReadList.js";
 import { normalizeSoftendoList, findSoftendoEntry, selectSoftendoDownloadVersion } from "../SoftendoUtil.js";
@@ -51,13 +51,9 @@ async function resolveMf(props, lan) {
   // Doc previews use the same record builder as the catalog, which converts MF
   // titles/descriptions for a Traditional interface.
   if (localeNeedsConversion(lan)) await prepareConversion(true);
-  const list = await ensureMfList();
-  const target = String(props.name || "").trim().toLowerCase();
-  const matches = list.filter((entry) => {
-    const aliases = Array.isArray(entry.alias) ? entry.alias : (entry.alias ? [entry.alias] : []);
-    const names = [entry.game, entry.game_alt, ...aliases];
-    return names.some((name) => String(name || "").trim().toLowerCase() === target);
-  });
+  await ensureMfList();
+  // An entry can be indexed under the same key by both its title and an alias.
+  const matches = [...new Set(findMfByName(props.name))];
   if (matches.length === 0) return null;
 
   // Prefer a candidate with images, then the newest one — the same rule the

@@ -1,18 +1,11 @@
-import { readList } from "./ReadList.js"
+import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { processFileNamesWithVolumes, getMwLevelFileUrl } from "./GameUtil.js"
 import { loadSmwpCatalog } from "./SmwpEntry.js"
 import { getSmwpDownloadLinks } from "./SmwpCatalog.js"
+import { getGameImageSync, getShowcaseImagesSync } from "./ImageUtil.js"
 
 let mwListPromise = null
-let mwListCache = null
 let mwNameIndex = null
-
-const normalizeDate = (value) => {
-  if (!value) return null
-  if (value instanceof Date) return value
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : date
-}
 
 const normalizeMwEntry = (raw, smwpCatalog) => {
   const entry = { ...raw }
@@ -104,50 +97,33 @@ const normalizeMwEntry = (raw, smwpCatalog) => {
   return entry
 }
 
-const getCandidateNames = (entry) => {
-  const names = []
-  if (entry.game) names.push(entry.game)
-  if (entry.game_alt) names.push(entry.game_alt)
-  const alias = entry.alias
-  if (Array.isArray(alias)) {
-    for (const a of alias) {
-      if (a) names.push(a)
-    }
-  } else if (typeof alias === "string" && alias) {
-    names.push(alias)
-  }
-  return names
-}
-
-const normalizeKey = (value) => {
-  return String(value || "").trim().toLowerCase()
-}
-
 export const ensureMwList = async () => {
   if (mwListPromise) return mwListPromise
   mwListPromise = Promise.all([readList("list-mw.yaml"), loadSmwpCatalog()]).then(([list, smwpCatalog]) => {
-    mwListCache = list.map((entry) => normalizeMwEntry(entry, smwpCatalog))
-    mwNameIndex = new Map()
-    for (const entry of mwListCache) {
-      for (const n of getCandidateNames(entry)) {
-        const key = normalizeKey(n)
-        if (!key) continue
-        if (!mwNameIndex.has(key)) {
-          mwNameIndex.set(key, [entry])
-        } else {
-          mwNameIndex.get(key).push(entry)
-        }
-      }
-    }
-    return mwListCache
+    const entries = list.map((entry) => normalizeMwEntry(entry, smwpCatalog))
+    mwNameIndex = buildNameIndex(entries, "game", "game_alt")
+    return entries
   })
   return mwListPromise
 }
 
-export const getMwList = () => mwListCache
-export const getMwNameIndex = () => mwNameIndex
+export function resolveMwLevel(name, author) {
+  let candidates = mwNameIndex?.get(normalizeKey(name)) || []
+  if (author) {
+    const target = normalizeKey(author)
+    const matches = candidates.filter((entry) => [entry.author, entry.author_alt]
+      .flat().some((value) => value && normalizeKey(value) === target))
+    if (matches.length) candidates = matches
+  }
+  if (candidates.length <= 1) return candidates[0] || null
 
-export const findMwByName = (name) => {
-  const target = normalizeKey(name)
-  return mwNameIndex?.get(target) || []
+  const scored = candidates.map((entry) => {
+    const title = getGameImageSync(entry, "mw-levels")
+    const showcases = getShowcaseImagesSync(entry, "mw-levels")
+    const imageCount = (title ? 1 : 0) + (showcases ? showcases.length : 0)
+    const date = entry.date instanceof Date ? entry.date.getTime() : -1
+    return { entry, imageCount, date }
+  })
+  scored.sort((a, b) => (b.imageCount - a.imageCount) || (b.date - a.date))
+  return scored[0].entry
 }

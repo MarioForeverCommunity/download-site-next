@@ -50,11 +50,14 @@ URL 参数可直接指定当前这次访问的设计：
 
 - **底色区分**：左导航 `#f5f4f1`、筛选面板 `#faf9f7`、主区域纯白。
 - **顶栏**：页面标题 + 双搜索 + 动作区，整条 sticky。动作区顺序为说明（页面有文档时）→ 语言 → 深色模式 → 全局设置（四点图标）。侧栏按钮按断点切换：桌面端切换完整侧栏 / 图标栏，移动端打开 / 关闭全屏面板。
-- **语言菜单**：选项由页面实际拥有的 Markdown 文件决定：说明文档统一放在 `src/markdown/<locale>/<page>.md`（目录名即 locale），`util/next/docFiles.js` 的 `discoverDocs()` 用 `import.meta.glob("markdown/*/<page>.md")` 按目录收集语言，页面把语言码发布到外壳，**只有一个语言时菜单隐藏**。因此创作资源只有简体（不显示菜单）；MW 关卡、MWR 目录与 MW 资源页提供简体 / 繁體 / English / Polski 四种（MW 关卡的旧版设计仍仅中文）；引擎页目前是 English / Polski / 繁體中文，其余文档页是四种语言；以后在某个语言目录里新增 `<page>.md` 即自动出现在页面和菜单里，无需改逻辑。菜单按语言代号排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称。繁体中文的界面文案、站点名与站点说明正文都由 `*_zh_hant` 字段 / `markdown/zh-hant/<page>.md` 提供；`opencc-js` 按需用于更新履历、MF 与 MW 记录的指定显示字段 / 描述（含作品级长描述）、Assets 的作品名 / 描述 / 作者名 / 变体名 / 版本号；`id`、`verKey`、原始版本值、`authorZh` 和作者文件夹 URL 保持原文。MF 与 MW 搜索索引在繁中下追加转换后的标题 / 作者变体（原值保留，两种字形都可搜）；其它目录不加载转换器。Assets 下载按钮的「社群資源網站」来自 i18n 而非转换器。
+- **语言菜单**：选项由页面实际拥有的 Markdown 文件决定：说明文档统一放在 `src/markdown/<locale>/<page>.md`（目录名即 locale），`util/next/pageLocale.js` 的 `discoverDocs()` 用 `import.meta.glob("markdown/*/<page>.md")` 按目录收集语言，页面把语言码发布到外壳，**只有一个语言时菜单隐藏**。因此创作资源只有简体（不显示菜单）；MW 关卡、MWR 目录与 MW 资源页提供简体 / 繁體 / English / Polski 四种（MW 关卡的旧版设计仍仅中文）；引擎页目前是 English / Polski / 繁體中文，其余文档页是四种语言；以后在某个语言目录里新增 `<page>.md` 即自动出现在页面和菜单里，无需改逻辑。菜单按语言代号排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称。繁体中文的界面文案、站点名与站点说明正文都由 `*_zh_hant` 字段 / `markdown/zh-hant/<page>.md` 提供；`opencc-js` 按需用于更新履历、MF 与 MW 记录的指定显示字段 / 描述（含作品级长描述）、Assets 的作品名 / 描述 / 作者名 / 变体名 / 版本号；`id`、`verKey`、原始版本值、`authorZh` 和作者文件夹 URL 保持原文。MF 与 MW 搜索索引在繁中下追加转换后的标题 / 作者变体（原值保留，两种字形都可搜）；其它目录不加载转换器。Assets 下载按钮的「社群資源網站」来自 i18n 而非转换器。
 - **左栏**：目录、站外链接，以及页脚（更新履历、源码、版本号、构建时间与提交，简体中文另在最下面一行以小字链接给出「网站状态」）。条目的显隐由 `config.js` 的 `show_zh` / `show_en` / `show_new` / `show_zh_hant` 控制（规则见 `util/next/entryVisibility.js`）；繁中界面的站内目录与英文 / 波兰语显示同一组页面，站外链接仍按中文规则显示（并隐去 `show_zh_hant: false` 的大陆专属入口），标签可逐语言用 `name_zh_hant_new` 覆盖。桌面端 244px，861–1024px 收为 208px；桌面端顶栏最左侧的侧边栏按钮（与移动端相同的 `menu` 图标）可将左栏切换为 64px 的**图标导航栏**：保留带图标的站内导航（含关于、履历与源码），并增加 Links 图标按钮弹出外链菜单；菜单图标居中为 18px，标签以提示和无障碍名称保留；站点 Logo、无图标的站外链接、页脚和底部分割线隐藏。展开态仍直接显示 Links 列表，移动端全屏面板不受影响。再次点击恢复完整侧栏，状态写入 localStorage `railCollapsed`；手机在 860px 及以下展开为覆盖整个视口的全屏面板，面板右上角提供关闭按钮且 Logo 行在滚动时吸顶、不露出背后内容，关闭按钮与 Logo 和 Download Portal 文字垂直居中，并采用与详情面板关闭按钮相同的描边白底样式，菜单项显示各语言的完整 `title` 文案；同为 860px 以下的平板或窄桌面窗口改用原来的 244px 普通抽屉，菜单项用精简标签、顶栏用完整标题；861–1024px 仍保持窄桌面端的 208px 内联侧栏与原有标题规则，桌面图标栏状态不影响这三类窄屏。面板关闭时，主内容区可向右滑动打开（起点避开最左侧 32px 浏览器历史手势区；链接、按钮及标题栏搜索框也可作为起手点，只有明确横向拖动才开抽屉且会吞掉拖动后的合成点击；其它输入框、图库与可横向滚动区域不触发）；面板打开时，可在导航栏或拖动露出的遮罩上向左滑动关闭，垂直手势仍交给页面滚动；筛选抽屉打开期间禁用左侧面板的右滑开启；筛选抽屉自身及遮罩覆盖的抽屉外可见区域均可向右滑动关闭，判定与左侧导航一致：快速轻扫 24px 以上或超过抽屉宽度四分之一即关闭，不足时回弹。真实手机的筛选面板同样覆盖整个视口并在标题栏提供关闭按钮与放大的 Filters 标题，关闭按钮沿用详情面板的描边白底样式；它和全屏导航面板一样不移动隐藏页面的滚动位置，关闭时不会出现跳回；页面本来就在顶部时仍可下拉刷新。≤860px 非手机仍用原来的右侧抽屉。视口由移动端跨入桌面端时，面板自动关闭并释放滚动锁 / 返回键守卫；左栏与主区域共用两列网格，断点切换时占位列从 0 平滑过渡到当前桌面断点的侧栏宽度，主区域同步一次性让位，不再先按 244px 侧栏重排、再扩展到 208px 侧栏对应的宽度。
 - **双搜索**：第一个匹配标题 / 别名 / 文件名，第二个只匹配作者，互不干扰。Softendo 目录没有真实作者，隐藏第二个搜索框（`showAuthorSearch: false`）。
 - **筛选常驻**：地区、平台 / 制作软件、MW 版本等均为**多选**（同一组内为「或」关系）；MW 版本以胶囊形式呈现。MWR 目录的版本组标题是「MWR 版本」，胶囊值为 `v3.0` / `v2.5` / `v2.0` 加两个命名版本 `MCM` / `Android`（命名版本不加 `v`）；作品类型组是「单关 / 多关 / 地图」加「未指定」。每组标题右侧有折叠箭头（`chevronDown`，收起时旋转为 `chevronRight` 方向），点击标题行即可折叠该组；折叠状态只存在于当前页面，不写入 localStorage，也不影响「重置」按钮的显隐。
 - **标签三态**：OR（主题色，含任一）→ AND（绿，`+`，含全部）→ NOT（红，`−`，排除）；颜色与符号双重编码，灰阶下仍可辨。
+- **筛选计数**：选中任意筛选条件后，列表式单选和复选选项显示「当前结果中符合该选项的条数 / 目录中符合该选项的总条数」。「全部」显示当前结果数与目录总数。胶囊只显示当前匹配数，NOT 标签显示保留其他条件时由该标签排除的条数。计数为 0 的胶囊仍显示并可点击，清空筛选后各选项恢复显示总数。
+- **筛选计数**：选中任意筛选条件后，列表式单选和复选选项显示「当前结果中符合该选项的条数 / 目录中符合该选项的总条数」。「全部」显示当前结果数与目录总数。胶囊仍显示各选项的总条数，筛选清空后列表式选项恢复只显示总数。
+- **筛选计数**：选中任意筛选条件后，列表式单选和复选选项显示「当前结果中符合该选项的条数 / 目录中符合该选项的总条数」。「全部」显示当前结果数与目录总数。胶囊仍显示各选项的总条数，筛选清空后列表式选项恢复只显示总数。
 - **发布时间筛选**：「年份」多选与「日期区间」二选一；日期区间可精确到日（含起止），并提供今年 / 去年 / 近 30 天快捷项。Softendo 只提供年份多选，选项取自记录的首发年和版本年份，排除 Kliktopia 重打包版本。命中任一已选年份即显示作品。新旧版 Softendo 从其他列切到年份时均先升序，按首发年从早到晚排列。降序按末年从新到旧排列，末年相同则首发较早的在前。
 - **密度**：列表固定为紧凑、卡片固定为舒适，不再提供手动切换——密度由当前视图决定（`Theme.js` 的 `setViewDensity`）。
 - **分页**：结果下方显示分页；每页条数在全局设置中选择 25 / 50 / 100 / 200 或全部显示（localStorage `pageSize`，新旧版共用，列表与卡片共用）。筛选、搜索或排序变化回到第一页；通过分享链接或「随机游戏」打开的记录会自动翻到其所在页。当前页码写入 URL（`?page=`，第 1 页时省略），刷新或复制链接后回到同一页。
@@ -74,12 +77,21 @@ URL 参数可直接指定当前这次访问的设计：
 src/i18n/index.js                多语言核心：locale 注册表、t()/useI18n()、字段回退、旧版语言映射、alt 链接规则
 src/i18n/convert.js              简→繁转换（opencc-js 按需懒加载：更新履历 + MF / MW / Assets 指定显示字段与描述）
 src/i18n/locales/*.js            各语言文案与元数据（新增语言只需加一个文件 + 登记）
-src/util/next/pageLocale.js      页面可呈现的 locale、文档语言选择、语言菜单条目
+src/util/next/pageLocale.js      页面可呈现的 locale、Markdown 发现与语言选择、语言菜单条目
 src/util/next/entryVisibility.js 左栏目录与站外链接的显隐（show_zh / show_en / show_new / show_zh_hant）
 src/util/Design.js               设计选择状态（URL → localStorage → 默认）
 src/util/Theme.js                明暗主题与密度（localStorage，同步 body.dark）
+src/util/ReadList.js             YAML 读取、日期归一化、名称索引
+src/util/UrlParams.js            新旧版共用 page / tab 查询参数
+src/util/TagUtil.js              标签文案、配色、三态切换和筛选匹配
+src/util/Misc.js                 版本对象读取、MF 制作软件判定等纯工具
+src/util/DescriptionMarkdown.js  两套详情共用的 Markdown 渲染和外链处理
+src/util/GameUtil.js             游戏数据工具与发布来源匹配
 src/util/useCatalog.js           目录状态：双搜索 / 筛选 / 三态标签 / 日期区间 / 排序 / 分页
-src/util/usePagination.js        旧版目录的分页（与新版共用 pageSize）
+src/util/usePagination.js        新旧版共用的分页状态与经典版分页入口
+src/util/useMwList.js            MW 目录加载、名称索引与文档条目同名消歧
+src/util/useMwList.js            MW 目录加载、名称索引与文档条目同名消歧
+src/util/useMwList.js            MW 目录加载、名称索引与文档条目同名消歧
 src/boot/entry.js                按设计分发到 bootLegacy / bootNext（两者动态加载）
 src/boot/legacy.js               旧版启动：dark-mode.css + 滚动锁
 src/boot/next.js                 新版启动：base.css、主题、文档组件、路由
@@ -90,10 +102,10 @@ src/util/useMwrList.js           MWR 目录数据源：合并 list-mwr-db.yaml +
 src/util/next/records.js         统一记录模型（与旧版页面、API 脚本规则一致）
 src/util/next/useNamedRecord.js  文档页按名称解析单条记录
 src/util/next/docComponents.js   Markdown 条目组件 → 新版预览组件的映射
-src/util/next/docFiles.js        按目录自动发现各语言 Markdown（markdown/<locale>/<page>.md）
 src/util/next/docUpdated.js      运行时查询 GitHub commits API 的「最后更新」
 src/util/next/scrollLock.js      共享滚动锁（保留文档滚动容器）
-src/util/next/backGuard.js       Android 返回键先关闭抽屉（history 哨兵）
+src/util/backGuard.js            两套界面共用的 Android 返回键守卫（history 哨兵）
+src/util/useBackGuard.js         将 Vue 浮层状态接到返回键守卫
 
 src/assets/next/base.css         新版全部令牌与样式（含深色主题、轮播修复）
 src/components/DesignSwitch.vue  切换控件（chip / menu / row 三种形态）
@@ -131,7 +143,7 @@ src/pages/next/<page>/           9 个页面的新版实现（只渲染内容，
 - **字体只用 Inter**（旧版已随 `assets/fonts.css` 加载），不再引入任何新字体；小号数字用 tabular-nums 而非等宽字体。
 - **图标统一走 Font Awesome**：名称在 `iconMap.js` 登记，旧版 `<Icon>`、新版 `<NxIcon>` 渲染。`fa.js` 关闭了 FA 自动 CSS，因此尺寸与 `overflow: visible` 必须由组件自身保证；不要新增单图标组件、内联 `<svg>` 或 emoji 图标。
 - **hover 不加下划线**：界面内链接靠颜色与背景区分，正文链接同样默认无下划线，仅 hover 时出现。
-- **记录模型是共享层**：`records.js` 的平台 / 制作软件 / old-versions / variant 规则须与 `MfGames.vue`、`scripts/generate-api.js` 保持一致。
+- **记录模型**：MF 制作软件由 `Misc.js` 的 `getMfSoftware()` 统一判定，经典版、新版和静态 API 共用。调整平台、`old-versions` 或 variant 拆分规则时，核对 `records.js`、`MfGames.vue` 与 `scripts/generate-api.js` 的对应行为。
 - **构建期常量**：`BUILD_TIME` / `COMMIT_HASH` 由 `vite.config.js` 注入，用于左栏页脚与源码链接。
 - **「最后更新」在运行时查询**：`docUpdated.js` 向 GitHub commits API 取每个数据 / 文档文件的最后提交日期，请求失败则隐藏该行，与旧版行为一致；数据文件单独部署、不重新构建时也能反映最新提交。
 
@@ -158,7 +170,7 @@ MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情布局。默认下载
 - `?id=<record id>` 为新版直达链接；`?id=<record id>::<verKey>` 会额外选中该版本。
 - 旧版 `?game=` / `?asset=` slug 仍被识别，任一界面复制的链接在另一界面也能打开。
 - `?author=<name>` 供文档页「查看该作者的全部作品」跳转到目录时预填作者搜索。
-- `?page=<n>` 记录目录当前页码，新旧版共用同一参数（`src/util/PageParam.js`）；第 1 页不写参数，进入目录的其他入口或筛选变化会回到内置的第一页并移除该参数。
+- `?page=<n>` 记录目录当前页码，新旧版共用同一参数（`src/util/UrlParams.js`）；第 1 页不写参数，进入目录的其他入口或筛选变化会回到内置的第一页并移除该参数。
 - 详情抽屉的分享按钮复制 `?design=next&id=...`：收件人即使原本停留在旧版，也会打开新版目录并展开该记录。
 - 下载链接规则、直链开关、文件大小查询全部沿用 `src/util/*`，两套界面共用，未做分叉。
 - 分页在两个设计中共用 `pageSize` 设置；新旧版切换后页码与条数行为一致。
@@ -174,7 +186,6 @@ MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情布局。默认下载
 
 - **默认仍是旧版**：`3.0.0` 稳定版发布前，默认设计是旧版，`3.0.0` 正式发布后自动切到新版；不要为了验收手动改 `DEFAULT_DESIGN`，用 `?design=next` 即可。
 - **任何共享改动都要双向验证**：数据加载、下载链接、直链开关、语言、排序、分页等都在 `src/util/*`，改动后必须同时检查 `?design=legacy` 与 `?design=next`。
-- **记录模型三处同步**：`src/util/next/records.js`、`src/pages/mf-games/MfGames.vue`、`scripts/generate-api.js`。新增字段或改判定规则时不要只改一处。
 - **新增页面**：`vite.config.js` 的 `input` → `src/util/next/router.js` 的 `ROUTES` → `src/config.js` 的 `navTop` → `src/pages/next/<page>/` 与 `src/pages/<page>/main.js`；新版页面只渲染内容并 `publishShell`。
 - **URL 与 history**：写 URL 一律 `replaceState` 且保留其他参数；抽屉的哨兵条目与路由导航必须按 `backGuard.js` 的约定配合，不要额外 `history.back()`。
 - **已知取舍**：密度不可手动切换；年份与日期区间互斥；Softendo 的搜索只按标题，时间筛选以年为单位；创作资源 variant 不合并；关于页仅新版。

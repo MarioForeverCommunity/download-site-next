@@ -111,6 +111,7 @@ export default {
       anyYear: "All years",
       rangeHint: "Inclusive, exact to the day.",
       tagHint: "Click to cycle: OR → AND (+) → NOT (-) → off",
+      excludedCount: "Results excluded by this tag with the other filters still applied",
       image: "Images",
       imageWith: "Only entries with images",
       imageSingle: "Only entries with single image",

@@ -1,17 +1,9 @@
-import { readList } from "./ReadList.js"
+import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { parseVer } from "./Misc.js"
 import { loadImageIndex } from "./ImageUtil.js"
 
 let assetsListPromise = null
-let assetsListCache = null
 let assetsNameIndex = null
-
-const normalizeDate = (value) => {
-  if (!value) return null
-  if (value instanceof Date) return value
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : date
-}
 
 const normalizeAssetEntry = (raw) => {
   const entry = { ...raw }
@@ -56,49 +48,16 @@ const normalizeAssetEntry = (raw) => {
   return entry
 }
 
-const getCandidateNames = (entry) => {
-  const names = []
-  if (entry.name) names.push(entry.name)
-  if (entry.name_alt) names.push(entry.name_alt)
-  const alias = entry.alias
-  if (Array.isArray(alias)) {
-    for (const a of alias) {
-      if (a) names.push(a)
-    }
-  } else if (typeof alias === "string" && alias) {
-    names.push(alias)
-  }
-  return names
-}
-
-const normalizeKey = (value) => {
-  return String(value || "").trim().toLowerCase()
-}
-
 export const ensureAssetsList = async () => {
   if (assetsListPromise) return assetsListPromise
   assetsListPromise = readList("list-assets.yaml").then(async (list) => {
     if (list.some(entry => entry.image?.endsWith("/"))) await loadImageIndex()
-    assetsListCache = list.map((entry) => normalizeAssetEntry(entry))
-    assetsNameIndex = new Map()
-    for (const entry of assetsListCache) {
-      for (const n of getCandidateNames(entry)) {
-        const key = normalizeKey(n)
-        if (!key) continue
-        if (!assetsNameIndex.has(key)) {
-          assetsNameIndex.set(key, [entry])
-        } else {
-          assetsNameIndex.get(key).push(entry)
-        }
-      }
-    }
-    return assetsListCache
+    const entries = list.map((entry) => normalizeAssetEntry(entry))
+    assetsNameIndex = buildNameIndex(entries, "name", "name_alt")
+    return entries
   })
   return assetsListPromise
 }
-
-export const getAssetsList = () => assetsListCache
-export const getAssetsNameIndex = () => assetsNameIndex
 
 export const findAssetsByName = (name) => {
   const target = normalizeKey(name)

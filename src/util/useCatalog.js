@@ -1,7 +1,9 @@
 import { ref, computed, watch } from "vue";
-import { getDefaultSort, getDisplayMode, getNextCatalogSort, getPageSize, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
-import { readPageParam, writePageParam } from "./PageParam.js";
+import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
+import { writePageParam } from "./UrlParams.js";
+import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
+import { matchTagStates, nextTagState } from "./TagUtil.js";
 
 /**
  * Catalog state for the redesigned list pages.
@@ -71,16 +73,6 @@ export function useCatalog({
     sort.value = { field, asc: match[2] === "asc" };
   });
   const activeId = ref(null);
-  // Pagination: the page size is a global preference (settings drawer), 0 means
-  // "show everything". The page index is per-catalog state and is mirrored in
-  // the URL (`?page=`); any filter or sort change starts over from the first
-  // page (see the `filtered` watcher).
-  const pageSize = getPageSize();
-  // Records load after this composable is created, so the page named by the URL
-  // is held here until the first non-empty result arrives.
-  const requestedPage = readPageParam();
-  const page = ref(requestedPage);
-  let pageFromUrlPending = requestedPage > 1;
   // Stable id so form labels in the filter pane can point at their inputs.
   const uid = Math.random().toString(36).slice(2, 8);
 
@@ -138,16 +130,18 @@ export function useCatalog({
   const hasRangeFilter = computed(() => dateFilter === true && dateMode.value === "range" && (!!rangeFrom.value || !!rangeTo.value));
   const hasDateFilter = computed(() => hasYearFilter.value || hasRangeFilter.value);
 
-  const yearCounts = computed(() => {
+  function countYears(list) {
     const counts = new Map();
-    for (const record of records.value) {
+    for (const record of list) {
       for (const value of getYears(record)) {
         const year = String(value);
         counts.set(year, (counts.get(year) || 0) + 1);
       }
     }
     return counts;
-  });
+  }
+
+  const yearCounts = computed(() => countYears(records.value));
   const yearOptions = computed(() => [...yearCounts.value.keys()].sort((a, b) => Number(b) - Number(a)));
 
   // Earliest/latest dates present, so the range inputs can hint real bounds.
@@ -260,18 +254,8 @@ export function useCatalog({
     return active;
   });
 
-  function matchesTags(recordTags) {
-    const states = tagStates.value;
-    const keys = Object.keys(states);
-    if (keys.length === 0) return true;
-    const tagsOfRecord = (recordTags || []).length === 0 ? ["Untagged"] : recordTags.map((t) => t.key);
-    const orTags = keys.filter((t) => states[t] === "or");
-    const andTags = keys.filter((t) => states[t] === "and");
-    const notTags = keys.filter((t) => states[t] === "not");
-    const orOk = orTags.length === 0 || orTags.some((t) => tagsOfRecord.includes(t));
-    const andOk = andTags.length === 0 || andTags.every((t) => tagsOfRecord.includes(t));
-    const notOk = notTags.length === 0 || notTags.every((t) => !tagsOfRecord.includes(t));
-    return orOk && andOk && notOk;
+  function recordTagKeys(recordTags) {
+    return recordTags?.length ? recordTags.map((tag) => tag.key) : ["Untagged"];
   }
 
   // ── search ─────────────────────────────────────────────────
@@ -318,13 +302,14 @@ export function useCatalog({
     return count > 0;
   }
 
-  const filtered = computed(() => {
+  function collectMatches(states) {
     const titleNeedle = query.value.trim();
     const authorNeedle = authorQuery.value.trim();
     const activeFacetDefs = facetDefs.value.filter((f) => (facetValues.value[f.key] || []).length > 0);
 
     const hasTextSearch = !!titleNeedle || !!authorNeedle;
-    let list = searchWithFuzzyFallback(records.value, (record, fuzzy) => {
+    const hasTagFilter = resolveTags() && Object.keys(states).length > 0;
+    return searchWithFuzzyFallback(records.value, (record, fuzzy) => {
       const textMatcher = fuzzy ? fuzzyMatch : normalizedIncludes;
       if (titleNeedle
         && !fieldsMatch(record, titleFields, titleNeedle, textMatcher)
@@ -336,10 +321,15 @@ export function useCatalog({
         if (!values.some((value) => facet.test(record, value))) return false;
       }
       if (!matchesImageFilter(record)) return false;
-      if (resolveTags() && !matchesTags(record.tags)) return false;
+      if (hasTagFilter && !matchTagStates(recordTagKeys(record.tags), states)) return false;
       if (!matchesDate(record)) return false;
       return true;
     }, { enabled: hasTextSearch }).items;
+  }
+
+  const matchingRecords = computed(() => collectMatches(tagStates.value));
+  const filtered = computed(() => {
+    let list = matchingRecords.value;
 
     const field = sort.value.field;
     if (field) {
@@ -358,6 +348,25 @@ export function useCatalog({
       }
     }
     return list;
+  });
+
+  const filteredYearCounts = computed(() => countYears(matchingRecords.value));
+  const filteredTagCounts = computed(() => {
+    const counts = new Map();
+    for (const record of matchingRecords.value) {
+      for (const tag of new Set(recordTagKeys(record.tags))) {
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      }
+    }
+    for (const [tag, state] of Object.entries(tagStates.value)) {
+      if (state !== "not") continue;
+      const remainingStates = { ...tagStates.value };
+      delete remainingStates[tag];
+      const excluded = collectMatches(remainingStates)
+        .filter((record) => recordTagKeys(record.tags).includes(tag));
+      counts.set(tag, excluded.length);
+    }
+    return counts;
   });
 
   // ── mutators ───────────────────────────────────────────────
@@ -437,10 +446,8 @@ export function useCatalog({
 
   function cycleTag(tag) {
     const next = { ...tagStates.value };
-    const state = next[tag];
-    if (!state) next[tag] = "or";
-    else if (state === "or") next[tag] = "and";
-    else if (state === "and") next[tag] = "not";
+    const state = nextTagState(next[tag]);
+    if (state) next[tag] = state;
     else delete next[tag];
     tagStates.value = next;
   }
@@ -466,16 +473,7 @@ export function useCatalog({
   const total = computed(() => records.value.length);
 
   // ── pagination ─────────────────────────────────────────────
-  const pageCount = computed(() => {
-    if (!pageSize.value) return 1;
-    return Math.max(1, Math.ceil(count.value / pageSize.value));
-  });
-
-  const pageRecords = computed(() => {
-    if (!pageSize.value) return filtered.value;
-    const start = (page.value - 1) * pageSize.value;
-    return filtered.value.slice(start, start + pageSize.value);
-  });
+  const { page, pageSize, pageCount, paged: pageRecords, setPage, resetForList, clampPage } = usePaginationState(filtered);
 
   // The page a record sits on, so an opened record can be kept in view.
   function pageOfRecord(list, id) {
@@ -484,19 +482,10 @@ export function useCatalog({
     return index < 0 ? 1 : Math.floor(index / pageSize.value) + 1;
   }
 
-  function setPage(value) {
-    const next = Math.floor(Number(value) || 1);
-    page.value = Math.min(Math.max(1, next), pageCount.value);
-  }
-
   // Keep the address in step with the visible page so a reload or a copied link
-  // returns to the same page (both designs read it back through PageParam.js).
-  watch(page, (value) => writePageParam(value));
-
-  // A larger page size can leave the index past the end of the list.
-  watch(pageSize, () => {
-    page.value = Math.min(page.value, pageCount.value);
-  });
+  // returns to the same page (both designs read it back through UrlParams.js).
+  watch(page, writePageParam);
+  watch(pageSize, clampPage);
 
   // Deep links and the random button can open a record from any page; showing
   // its page makes the highlighted row findable in the list behind the drawer.
@@ -507,14 +496,7 @@ export function useCatalog({
 
   // A filtered-out record must not stay open with stale content.
   watch(filtered, (list) => {
-    if (pageFromUrlPending && list.length > 0) {
-      // The list arriving for the first time is not a filter change: keep the
-      // page the URL asked for instead of resetting to the first one.
-      pageFromUrlPending = false;
-      page.value = Math.min(requestedPage, pageCount.value);
-    } else {
-      page.value = 1;
-    }
+    resetForList(list);
     if (activeId.value == null) return;
     if (!list.some((record) => record.id === activeId.value)) {
       activeId.value = null;
@@ -535,6 +517,7 @@ export function useCatalog({
     facetDefs,
     tagStates,
     tagList,
+    filteredTagCounts,
     activeTagCount,
     activeFacets,
     toggleFacet,
@@ -554,6 +537,7 @@ export function useCatalog({
     rangeTo,
     yearOptions,
     yearCounts,
+    filteredYearCounts,
     dateBounds,
     hasDateFilter,
     hasYearFilter,

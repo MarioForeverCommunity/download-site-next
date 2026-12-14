@@ -11,7 +11,7 @@ import GameLineHeader from '../../components/GameLineHeader.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getAuthor, getName, getAuthorList } from "../../util/GameUtil.js";
-import { parseVer } from "../../util/Misc.js";
+import { getMfSoftware, parseVer } from "../../util/Misc.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
@@ -463,18 +463,6 @@ const tagGameCount = computed(() => {
   return countMap;
 });
 
-function detectSoftware(entry, verObj) {
-  // 版本级别优先
-  if (verObj && verObj.software) {
-    return verObj.software;
-  }
-  // 游戏级别
-  if (entry.software) {
-    return entry.software;
-  }
-  return "mmf";
-}
-
 function clearName() {
   filter_option.value.name = "";
 }
@@ -631,7 +619,7 @@ const filteredGames = computed(() => {
       // Pre-check: entry must have at least one version matching software
       && (!hasSoftwareFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
         const verObj = verRaw[Object.keys(verRaw)[0]];
-        return detectSoftware(a, verObj) === software;
+        return getMfSoftware(a, verObj) === software;
       })));
   };
   const strictEntries = games.value.filter((a) => matchesEntry(a, false));
@@ -675,7 +663,7 @@ const filteredGames = computed(() => {
               match = match && detectPlatform(verKey, verObj.file_name) === platform;
             }
             if (hasSoftwareFilter) {
-              match = match && detectSoftware(entry, verObj) === software;
+              match = match && getMfSoftware(entry, verObj) === software;
             }
             return match;
           });
@@ -762,7 +750,7 @@ const filteredGames = computed(() => {
           const typeMatch = filter_option.value.type === "" || typeVal == filter_option.value.type || filter_option.value.force;
           const platformVal = detectPlatform(verKey, verObj.file_name);
           const platformMatch = filter_option.value.platform === "" || platformVal === filter_option.value.platform;
-          const softwareVal = detectSoftware(entry, verObj);
+          const softwareVal = getMfSoftware(entry, verObj);
           const softwareMatch = filter_option.value.software === "" || softwareVal === filter_option.value.software;
           const entryTags = entry.tag ? (Array.isArray(entry.tag) ? entry.tag : [entry.tag]) : [];
           const tagMatch = Object.keys(filter_option.value.tags).length === 0

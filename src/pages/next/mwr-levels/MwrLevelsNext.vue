@@ -23,8 +23,7 @@ import { useCatalog } from "../../../util/useCatalog.js";
 import { buildMwrRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Only `markdown/zh-hans/mwr-levels.md` exists for now; dropping a
 // `mwr-levels-<locale>.md` into another directory enables that language with no

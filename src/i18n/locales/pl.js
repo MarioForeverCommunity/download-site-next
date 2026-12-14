@@ -97,6 +97,7 @@ export default {
       anyYear: "Wszystkie lata",
       rangeHint: "Zakres obejmuje obie daty i jest dokładny co do dnia.",
       tagHint: "Klikaj, aby przełączać: OR → AND (+) → NOT (-) → wyłączone",
+      excludedCount: "Wyniki wykluczone przez ten tag przy pozostałych aktywnych filtrach",
       image: "Obrazki",
       imageWith: "Tylko pozycje z obrazkami",
       imageSingle: "Tylko pozycje z jednym obrazkiem",

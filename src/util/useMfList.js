@@ -1,17 +1,9 @@
-import { readList } from "./ReadList.js"
+import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { parseVer } from "./Misc.js"
 import { getMfFileUrl } from "./GameUtil.js"
 
 let mfListPromise = null
-let mfListCache = null
 let mfNameIndex = null
-
-const normalizeDate = (value) => {
-  if (!value) return null
-  if (value instanceof Date) return value
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : date
-}
 
 // 前端自动派生的标签（见下方 `withAutoTags`）在读取 YAML 后追加，不写回数据文件，
 // 也不进入 JSON API（scripts/generate-api.js 直接读源数据，不经过这里的归一化）。
@@ -288,48 +280,15 @@ const normalizeMfEntry = (raw) => {
   return entry
 }
 
-const getCandidateNames = (entry) => {
-  const names = []
-  if (entry.game) names.push(entry.game)
-  if (entry.game_alt) names.push(entry.game_alt)
-  const alias = entry.alias
-  if (Array.isArray(alias)) {
-    for (const a of alias) {
-      if (a) names.push(a)
-    }
-  } else if (typeof alias === "string" && alias) {
-    names.push(alias)
-  }
-  return names
-}
-
-const normalizeKey = (value) => {
-  return String(value || "").trim().toLowerCase()
-}
-
 export const ensureMfList = async () => {
   if (mfListPromise) return mfListPromise
   mfListPromise = readList("list-mf.yaml").then((list) => {
-    mfListCache = list.map((entry) => normalizeMfEntry(entry))
-    mfNameIndex = new Map()
-    for (const entry of mfListCache) {
-      for (const n of getCandidateNames(entry)) {
-        const key = normalizeKey(n)
-        if (!key) continue
-        if (!mfNameIndex.has(key)) {
-          mfNameIndex.set(key, [entry])
-        } else {
-          mfNameIndex.get(key).push(entry)
-        }
-      }
-    }
-    return mfListCache
+    const entries = list.map((entry) => normalizeMfEntry(entry))
+    mfNameIndex = buildNameIndex(entries, "game", "game_alt")
+    return entries
   })
   return mfListPromise
 }
-
-export const getMfList = () => mfListCache
-export const getMfNameIndex = () => mfNameIndex
 
 export const findMfByName = (name) => {
   const target = normalizeKey(name)

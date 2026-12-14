@@ -98,6 +98,18 @@ export function pageTitleFor(entry, code) {
   return localizedField(entry, "title", code) || entry.title || "";
 }
 
+/** Convert a page's eager Markdown glob to a map keyed by canonical locale. */
+export function discoverDocs(modules) {
+  const docs = {};
+  for (const [path, component] of Object.entries(modules || {})) {
+    const match = /\/markdown\/([^/]+)\/[^/]+\.md$/.exec(path);
+    if (!match) continue;
+    const code = normalizeLocale(match[1]);
+    if (code) docs[code] = component;
+  }
+  return docs;
+}
+
 /**
  * Pick the markdown write-up matching a locale's content language.
  *

@@ -78,14 +78,17 @@ public/data/                  YAML 数据 + 各作品图片
 ├── list-assets.yaml          创作资源
 ├── list-softendo.yaml        Softendo 游戏
 ├── list-original-mf.yaml     原版 MF 版本
+├── smwp-versions.yaml        SMWP 运行环境与下载版本
 ├── image-index.json          （生成物）图片索引
-├── mf-games|mw-levels|mwr-levels|assets|softendo/   各作品图片目录
+├── mf-games|mw-levels|mwcup-levels|mwr-levels|assets|original-mf|softendo/  各目录的图片等静态资料
 └── mf-index|mw-index/        首页图库图片（原版 / MF Remake / MFCE、MW）
 public/api/                   （生成物）静态 JSON API
 scripts/
-├── generate-api.js           API 生成（与 src/util/* 镜像）
-├── generate-mwcup-list.js    MW 杯关卡列表生成（list-mwcup.yaml 的唯一来源）
+├── generate-api.js           静态 JSON API 生成，复用可在 Node 中直接导入的规则
+├── generate-mwcup-list.js     MW 杯关卡列表生成（本地维护工具，未随 Git 仓库分发）
 ├── generate-image-index.js   图片索引生成
+├── asset-image-index.js      创作资源图片目录索引
+├── generate-monthly-report.js 社区目录月报生成
 ├── compress-data.js          构建产物压缩
 ├── check_yaml.py             YAML 校验（CI 使用）
 ├── mf-list-schema.yaml       MF 列表 JSON Schema
@@ -103,11 +106,23 @@ src/
 ├── data/                     站点自身静态数据（changelog.js 更新履历）
 ├── i18n/                     多语言核心：locale 注册表（index.js）、各语言文案（locales/*.js）、更新履历按需转换（convert.js）
 ├── markdown/<locale>/        各语言页面说明文档（zh-hans / zh-hant / en / pl；.md 经 unplugin-vue-markdown 按 Vue 组件编译渲染）
-├── pages/                    每个入口的旧版页面
+├── pages/                    各 HTML 入口的 main.js 与可用的旧版页面
 │   └── next/                 每个入口的新版页面（只渲染内容，不包裹外壳）
-├── util/                     ReadList / use*List / GameUtil 等
-│   └── next/                 路由、外壳状态、记录模型、滚动锁等新版共享层
+├── util/                     跨页面工具与经典版辅助模块
+│   ├── ReadList.js           YAML 读取、日期归一化、名称索引
+│   ├── use*List.js           各目录的数据加载、缓存与字段归一化
+│   ├── UrlParams.js          新旧版共享的 page / tab 查询参数
+│   ├── TagUtil.js            标签文案、配色和三态筛选规则
+│   ├── Misc.js               版本对象读取、MF 制作软件判定等纯工具
+│   ├── DescriptionMarkdown.js 两套详情的 Markdown 渲染和外链处理
+│   ├── usePagination.js      新旧版共用的分页状态
+│   ├── useCatalog.js         新版目录的搜索、筛选、排序及选中记录
+│   └── next/                 新版路由、外壳状态、记录模型、文档语言和滚动锁
 └── config.js                 站点配置（顶栏、导航、链接识别、页面标题）
+server/                       可选 Bun 查询服务，从 public/api/ 读取静态目录
+skills/mf-data-query/         查询目录数据的中英文使用指南
+.github/workflows/            CI 的 YAML 校验工作流
+dist/                         生产构建输出
 DESIGN.md                     新版设计的布局、交互与交接说明（改 UI 前先读）
 ```
 
@@ -148,8 +163,8 @@ src/pages/<entry>/main.js
 ### 6.4 目录、详情与文档
 
 - 新版详情的下载版本胶囊超过 10 个时默认显示前 10 个，并保留标记为最新、当前选中和卡片指定的版本，可展开其余版本或重新收起。
-- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/PageParam.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
-- 记录模型在 `src/util/next/records.js`：平台、制作软件、`old-versions`、variant 拆分等规则必须与旧版 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 保持一致；三处同步修改。
+- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/UrlParams.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
+- 记录模型在 `src/util/next/records.js`。MF 制作软件由 `src/util/Misc.js` 的 `getMfSoftware()` 统一判定，经典版、新版和静态 API 共用。调整平台、`old-versions` 或 variant 拆分等规则时，核对 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 对应行为。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
 - `<SoftendoEntry>` 的版本与下载参数配置新版卡片的下载按钮，`ver` / `default-ver` 同时指定新版详情打开时预选的版本。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本与下载方式，详见 [DESIGN.md](DESIGN.md#softendo-文档卡片)。
@@ -339,7 +354,7 @@ src/pages/<entry>/main.js
 - **「最后更新」统一由页面提供**：所有文档 md 只声明 `lastUpdate*` prop 并渲染 `.last-update` 行，不在 md 里发 GitHub API 请求。旧版 `Engines.vue` 与其它旧版文档页一样在页面内取 `markdown/en/engines.md` 的提交时间再传给 `<introEn :lastUpdate="…" />`（旧版没有波兰语，仍只用英文文档）。
 - 链接 alt 规则：`prefersAltLinks(locale)`（中文 → 主链接优先，其它语言 → `_alt` 优先）。
 - 页面：`pageLocale(pageId)` 给出该页面能呈现的 locale（单语言页面会自动落到对应语言的默认 locale），随后 `watchEffect` 里 `publishShell({ locale })` 发布给外壳；语言菜单的切换回调是 `publishShellHandlers({ changeLocale })`，页面在其中调用 `applyLocale(code)` 并重建记录。
-- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/docFiles.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——创作资源只有简体，菜单隐藏；MW 关卡、MWR 目录、首页、MF 作品、Softendo 与 MW 资源页是四种语言；引擎页目前是 `en` / `pl` / `zh-Hant`。MW 关卡的旧版设计仍仅中文。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
+- **语言菜单完全由页面实际拥有的文案决定**：每个文档页用 `src/util/next/pageLocale.js` 的 `discoverDocs(import.meta.glob(".../markdown/*/<page>.md", { eager: true, import: "default" }))` 得到 `{ localeCode: 组件 }`，把 `Object.keys(docs)` 作为 `locales` 发布到外壳；"关于页"没有 md，发布全部注册语言。`NxShell` 只在 `locales.length > 1` 时显示菜单——创作资源只有简体，菜单隐藏；MW 关卡、MWR 目录、首页、MF 作品、Softendo 与 MW 资源页是四种语言；引擎页目前是 `en` / `pl` / `zh-Hant`。MW 关卡的旧版设计仍仅中文。**在某个语言目录里新增 `<page>.md` 即自动出现在页面与菜单里，无需改任何逻辑**；`localeForLocales()` 负责把访客的语言落到实际存在的文案上（精确匹配 → 同书写语言 → 基础语言回退）。
 - 外壳的 `displayLocale` 以页面发布的 `locale` 为准（只有尚未发布时才回退到 `pageLocale()`）；因此页面切换语言后，繁体文案、导航显隐与文档选择不会互相打架。菜单可见时页面必须注册 `publishShellHandlers({ changeLocale })`，否则点击只会关闭菜单。
 - 菜单选项按**规范语言代号**排序（`en` → `pl` → `zh-Hans` → `zh-Hant`），不按语言全称或浏览器 collation 排序；`NxShell` 的 `byLocaleCode` 负责这一点。
 - 品牌图按**界面语言**而非内容语言选择：只有简体中文用中文 logo（左栏 `logo_new.png`、占位图 `logo_hd.png`），繁中与英文 / 波兰语统一用 `logo2_hd.png`（MW 记录仍用 `marioworker.png`）。旧版 HeaderNav 没有繁中，保持原样。

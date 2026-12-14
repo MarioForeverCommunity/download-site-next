@@ -1,16 +1,8 @@
-import { readList } from "./ReadList.js"
+import { normalizeDate, readList } from "./ReadList.js"
 import { loadSmwpCatalog } from "./SmwpEntry.js"
 import { getSmwpDownloadLinks } from "./SmwpCatalog.js"
 
 let mwCupListPromise = null
-let mwCupListCache = null
-
-const normalizeDate = (value) => {
-  if (!value) return null
-  if (value instanceof Date) return value
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : date
-}
 
 // list-mwcup.yaml 由官网 index.json 生成；这里只补齐新版目录需要的归一化字段。
 // path 是官网相对路径，下载链接由 GameUtil.getMwCupLevelFileUrl 拼接。
@@ -39,11 +31,7 @@ const normalizeMwCupEntry = (raw, smwpCatalog) => {
 
 export const ensureMwCupList = async () => {
   if (mwCupListPromise) return mwCupListPromise
-  mwCupListPromise = Promise.all([readList("list-mwcup.yaml"), loadSmwpCatalog()]).then(([list, smwpCatalog]) => {
-    mwCupListCache = list.map(entry => normalizeMwCupEntry(entry, smwpCatalog))
-    return mwCupListCache
-  })
+  mwCupListPromise = Promise.all([readList("list-mwcup.yaml"), loadSmwpCatalog()])
+    .then(([list, smwpCatalog]) => list.map(entry => normalizeMwCupEntry(entry, smwpCatalog)))
   return mwCupListPromise
 }
-
-export const getMwCupList = () => mwCupListCache

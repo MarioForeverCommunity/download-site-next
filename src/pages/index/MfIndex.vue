@@ -15,7 +15,7 @@ import AssetsEntry from '../../components/AssetsEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js'
 import { useBackGuard } from '../../util/useBackGuard.js'
-import { clearTabParam } from '../../util/TabParam.js'
+import { clearTabParam } from '../../util/UrlParams.js'
 
 const instance = getCurrentInstance()
 if (instance) {

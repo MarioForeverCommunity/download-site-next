@@ -1,6 +1,6 @@
 <script setup>
   import { ref, onMounted, watch } from 'vue'
-  import { readTabParam, writeTabParam, clearTabParam } from "../../util/TabParam.js"
+  import { readTabParam, writeTabParam, clearTabParam } from "../../util/UrlParams.js"
 
   defineProps({
       lastUpdate: String
@@ -8,7 +8,7 @@
 
   // 页面的四节内容各自成为一个 tab。用户点击后才把选择写入 URL 的 `?tab=`，
   // 直接打开本页（默认 tab）地址保持干净；带参数的地址在加载时自动切到对应
-  // 一节，非法值在挂载后清掉。切到其它语言时由页面清除该参数（见 TabParam.js）。
+  // 一节，非法值在挂载后清掉。切到其它语言时由页面清除该参数（见 UrlParams.js）。
   const tabs = [
     { id: "editor", label: "Mario Worker 编辑器" },
     { id: "smwp", label: "Super Mario Worker Project 优秀作品" },

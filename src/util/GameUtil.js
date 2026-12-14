@@ -18,16 +18,27 @@ export function getSourceLinkValidity(item, lan) {
   return !item.currentVer.source_url_invalid;
 }
 
+function sourceDomainMatches(url, domain) {
+  try {
+    return typeof domain === "string" ? url.includes(domain) : domain.test(url);
+  } catch {
+    return false;
+  }
+}
+
+export function matchSourceEntry(url, matches = sourceDomainMatches) {
+  if (!url) return null;
+  return sourceName.find((entry) => matches(url, entry.domain)) || null;
+}
+
 export function getSourceDesc(item, lan) {
   const link = getSourceLink(item, lan);
   if (!link) {
     return null;
   }
-  for (const entry of sourceName) {
-    if (link.match(entry.domain)) {
-      return lan == "zh" && entry.desc_zh ? entry.desc_zh : entry.desc_en;
-    }
-  }
+  // Keep the classic view's String.match semantics for configured domains.
+  const entry = matchSourceEntry(link, (url, domain) => url.match(domain));
+  if (entry) return lan == "zh" && entry.desc_zh ? entry.desc_zh : entry.desc_en;
   return link.match(/http[s]?:\/\/([-a-zA-Z0-9@:%._+~#=]{2,256}\.[a-z]{2,6})\b[-a-zA-Z0-9@:%_+.~#?&//=]*/)[1];
 }
 

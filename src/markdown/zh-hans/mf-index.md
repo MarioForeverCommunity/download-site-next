@@ -3,7 +3,7 @@
   import DownloadButton from "../../components/ButtonDownload.vue"
   import OriginalMfTable from '../../components/DesignMfTable.vue'
   import NxGallery from '../../components/next/NxGallery.vue'
-  import { readTabParam, writeTabParam, clearTabParam } from "../../util/TabParam.js"
+  import { readTabParam, writeTabParam, clearTabParam } from "../../util/UrlParams.js"
 
   defineProps({
     lastUpdateZh: String
@@ -34,7 +34,7 @@
 
   // 用户点击 tab 时才把选择写入 URL 的 `?tab=`（包括默认 tab），直接打开首页
   // 不带参数；带参数的地址在加载时自动切到对应 tab。切到其它语言时由页面
-  // 清除该参数（见 TabParam.js）。
+  // 清除该参数（见 UrlParams.js）。
   const DEFAULT_TAB = tabs[0].id
   const TAB_IDS = tabs.map(tab => tab.id)
 

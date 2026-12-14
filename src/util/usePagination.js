@@ -1,20 +1,9 @@
 import { ref, computed, watch } from "vue";
 import { getPageSize } from "./Language.js";
-import { readPageParam, writePageParam } from "./PageParam.js";
+import { readPageParam, writePageParam } from "./UrlParams.js";
 
-/**
- * Client-side pagination for the legacy catalog pages.
- *
- * The page size is the same global setting the redesigned catalogs read (the
- * settings dialog's "records per page"), so a visitor's choice applies to both
- * designs. A size of 0 means "show everything".
- *
- * The current page is mirrored in the URL (`?page=`) through PageParam.js, the
- * same parameter the redesigned catalogs use.
- *
- * @param {import("vue").ComputedRef<Array>} list - the filtered list to page
- */
-export function usePagination(list) {
+/** Shared page state. Each catalog registers its watchers in catalog order. */
+export function usePaginationState(list) {
   const pageSize = getPageSize();
   // The list is filled asynchronously after the page mounts, so the page named
   // by the URL is held here until the first non-empty result arrives.
@@ -42,23 +31,29 @@ export function usePagination(list) {
 
   // A new filter, search or sort result starts over from the first page — but
   // the list arriving for the first time keeps the page the URL asked for.
-  watch(list, () => {
-    if (pageFromUrlPending && list.value.length > 0) {
+  function resetForList(items) {
+    if (pageFromUrlPending && items.length > 0) {
       pageFromUrlPending = false;
       page.value = Math.min(requestedPage, pageCount.value);
     } else {
       page.value = 1;
     }
-  });
+  }
 
   // A larger page size can leave the index past the end of the list.
-  watch(pageSize, () => {
+  function clampPage() {
     page.value = Math.min(page.value, pageCount.value);
-  });
+  }
 
-  // Keep the address in step with the visible page so a reload or a copied link
-  // returns to the same page.
-  watch(page, (value) => writePageParam(value));
+  return { page, pageSize, pageCount, paged, setPage, resetForList, clampPage };
+}
+
+/** Client-side pagination for the classic catalog pages. */
+export function usePagination(list) {
+  const { page, pageSize, pageCount, paged, setPage, resetForList, clampPage } = usePaginationState(list);
+  watch(list, resetForList);
+  watch(pageSize, clampPage);
+  watch(page, writePageParam);
 
   return { page, pageCount, paged, setPage };
 }

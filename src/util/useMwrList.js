@@ -1,4 +1,4 @@
-import { readList } from "./ReadList.js";
+import { normalizeDate, readList } from "./ReadList.js";
 
 // Mario Worker Remake (MWR) catalog.
 //
@@ -18,14 +18,6 @@ import { readList } from "./ReadList.js";
 const MWR_SOURCES = ["list-mwr-db.yaml", "list-mwr-other.yaml"];
 
 let mwrListPromise = null;
-let mwrListCache = null;
-
-const normalizeDate = (value) => {
-  if (!value) return null;
-  if (value instanceof Date) return value;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date;
-};
 
 const normalizeMwrEntry = (raw, source) => {
   const entry = { ...raw };
@@ -46,10 +38,7 @@ export const ensureMwrList = async () => {
         // `readList` returns undefined for a file that holds only comments.
         for (const raw of list || []) merged.push(normalizeMwrEntry(raw, MWR_SOURCES[index]));
       });
-      mwrListCache = merged;
-      return mwrListCache;
+      return merged;
     });
   return mwrListPromise;
 };
-
-export const getMwrListSync = () => mwrListCache;

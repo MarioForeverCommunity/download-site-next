@@ -7,7 +7,7 @@
 // pagination rendered in normal flow beneath the track instead of overlapping it.
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
 import axios from "axios";
-import MarkdownIt from "markdown-it";
+import { createDescriptionMarkdown } from "../../util/DescriptionMarkdown.js";
 import NxIcon from "./NxIcon.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
@@ -23,7 +23,6 @@ import { pushBackGuard } from "../../util/backGuard.js";
 import { buildPageUrl } from "../../util/next/router.js";
 import { dataLangOf, localeNeedsConversion, localizeText, prefersAltLinks, useI18n } from "../../i18n/index.js";
 import { prepareConversion } from "../../i18n/convert.js";
-import { isExternalHref } from "../../util/Misc.js";
 
 const props = defineProps({
   embeddedOnly: { type: Boolean, default: false },
@@ -196,21 +195,7 @@ function onLightboxResize() {
 // (description.md / .txt from the data folder) on top of the YAML blurb. The
 // drawer restores it: without it, records whose write-up lives in a file showed
 // only a one-line summary.
-const md = new MarkdownIt({ breaks: true, linkify: true, html: false });
-// A write-up links out to author pages and source threads. Those open in a new
-// tab so the drawer — and the catalog behind it — keeps its place; in-site
-// anchors and relative links stay in the current tab.
-const defaultLinkOpen = md.renderer.rules.link_open
-  || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
-md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
-  const token = tokens[idx];
-  const hrefIndex = token.attrIndex("href");
-  if (hrefIndex >= 0 && isExternalHref(token.attrs[hrefIndex][1])) {
-    token.attrSet("target", "_blank");
-    token.attrSet("rel", "noopener noreferrer");
-  }
-  return defaultLinkOpen(tokens, idx, options, env, self);
-};
+const md = createDescriptionMarkdown();
 const longDescription = ref("");
 const longDescriptionHtml = computed(() => (longDescription.value ? md.render(longDescription.value) : ""));
 

@@ -266,11 +266,9 @@ const imageOptions = computed(() => [
   { value: "none", label: props.imageLabels.none || t("filter.imageNone") },
 ]);
 
-// How many records each answer would keep, counted over the whole catalog like
-// the other facet counts (not narrowed by the active filters).
-const imageCounts = computed(() => {
+function countImageOptions(records) {
   const counts = { all: 0, with: 0, single: 0, multi: 0, none: 0 };
-  for (const record of catalog.value.allRecords.value) {
+  for (const record of records) {
     const n = catalog.value.imageCount(record);
     counts.all += 1;
     if (n === 0) counts.none += 1;
@@ -281,7 +279,48 @@ const imageCounts = computed(() => {
     }
   }
   return counts;
+}
+
+const imageCounts = computed(() => countImageOptions(catalog.value.allRecords.value));
+const hasActiveFilters = computed(() => catalog.value.imageFilter.value !== "all"
+  || catalog.value.activeFacets.value.length > 0);
+
+const filteredImageCounts = computed(() => countImageOptions(catalog.value.filtered.value));
+
+const filteredFacetCounts = computed(() => {
+  const counts = new Map();
+  if (!hasActiveFilters.value) return counts;
+  const records = catalog.value.filtered.value;
+  for (const facet of choiceFacets.value) {
+    const options = new Map();
+    for (const option of facet.options) {
+      if (option.count == null) continue;
+      let count = 0;
+      for (const record of records) {
+        if (facet.test(record, option.value)) count += 1;
+      }
+      options.set(option.value, count);
+    }
+    counts.set(facet.key, options);
+  }
+  return counts;
 });
+
+function formatCheckCount(total, filtered) {
+  return hasActiveFilters.value ? `${filtered} / ${total}` : total;
+}
+
+function formatFacetCount(facet, option) {
+  return formatCheckCount(option.count, filteredFacetCounts.value.get(facet.key)?.get(option.value) ?? 0);
+}
+
+function chipCount(total, filtered) {
+  return hasActiveFilters.value ? (filtered ?? 0) : total;
+}
+
+function formatImageCount(value) {
+  return formatCheckCount(imageCounts.value[value], hasActiveFilters.value ? filteredImageCounts.value[value] : 0);
+}
 
 // An answer that matches nothing, or everything, would not narrow the list at all:
 // the first would only ever show an empty catalog and the second changes nothing,
@@ -446,7 +485,7 @@ function selectSingle(facet, value) {
             <span
               v-if="option.count != null"
               class="nx-chip-n"
-            >{{ option.count }}</span>
+            >{{ chipCount(option.count, filteredFacetCounts.get(facet.key)?.get(option.value)) }}</span>
           </button>
         </div>
 
@@ -479,7 +518,7 @@ function selectSingle(facet, value) {
               />
             </span>
             <span>{{ text.all }}</span>
-            <span class="nx-check-count">{{ catalog.total.value }}</span>
+            <span class="nx-check-count">{{ formatCheckCount(catalog.total.value, catalog.count.value) }}</span>
           </button>
 
           <button
@@ -510,7 +549,7 @@ function selectSingle(facet, value) {
             <span
               v-if="option.count != null"
               class="nx-check-count"
-            >{{ option.count }}</span>
+            >{{ formatFacetCount(facet, option) }}</span>
           </button>
         </div>
       </div>
@@ -581,7 +620,7 @@ function selectSingle(facet, value) {
             @click="catalog.toggleYear(year)"
           >
             {{ year }}
-            <span class="nx-chip-n">{{ catalog.yearCounts.value.get(year) || 0 }}</span>
+            <span class="nx-chip-n">{{ chipCount(catalog.yearCounts.value.get(year), catalog.filteredYearCounts.value.get(year)) }}</span>
           </button>
         </div>
 
@@ -685,7 +724,10 @@ function selectSingle(facet, value) {
               class="nx-chip-mark"
             >−</span>
             {{ item.label }}
-            <span class="nx-chip-n">{{ item.count }}</span>
+            <span
+              class="nx-chip-n"
+              :title="tagState(item.tag) === 'not' ? t('filter.excludedCount') : undefined"
+            >{{ chipCount(item.count, catalog.filteredTagCounts.value.get(item.tag)) }}</span>
           </button>
         </div>
       </div>
@@ -737,7 +779,7 @@ function selectSingle(facet, value) {
               :class="{ on: catalog.imageFilter.value === 'all' }"
             />
             <span>{{ text.all }}</span>
-            <span class="nx-check-count">{{ imageCounts.all }}</span>
+            <span class="nx-check-count">{{ formatImageCount('all') }}</span>
           </button>
           <button
             v-for="option in visibleImageOptions"
@@ -752,7 +794,7 @@ function selectSingle(facet, value) {
               :class="{ on: catalog.imageFilter.value === option.value }"
             />
             <span>{{ option.label }}</span>
-            <span class="nx-check-count">{{ imageCounts[option.value] }}</span>
+            <span class="nx-check-count">{{ formatImageCount(option.value) }}</span>
           </button>
         </div>
       </div>

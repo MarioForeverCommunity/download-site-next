@@ -6,8 +6,7 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { applyLocale, getLocale } from "../../../i18n/index.js";
 import { getEngineDocLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
-import { discoverDocs } from "../../../util/next/docFiles.js";
+import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Any `engines-<locale>.md` file is picked up: no locale list lives in this page.
 const docs = discoverDocs(import.meta.glob("../../../markdown/*/engines.md", {
