@@ -424,14 +424,14 @@ function hasDataDownload(download) {
           </div>
         </template>
         <template v-else-if="gallery.length > 1" #gallery>
-          <div class="entry-gallery">
+          <div class="entry-gallery" :class="{ 'is-wide': !shouldUseCompactSlide }">
             <Carousel
               :autoplay="galleryAutoplay"
               v-model="currentImageIndex"
               :items-to-show="itemsToShow"
               :wrap-around="true"
             >
-              <Slide v-for="img in gallery" :key="img" :style="shouldUseCompactSlide ? '' : 'width: 50%; aspect-ratio: 4/3;'">
+              <Slide v-for="img in gallery" :key="img">
                 <img
                   :src="img"
                   :alt="getName(game, lan)"
@@ -689,6 +689,10 @@ function hasDataDownload(download) {
   max-height: 400px;
 }
 
+.entry-gallery.is-wide :deep(.carousel__slide) {
+  aspect-ratio: 4 / 3;
+}
+
 .entry-gallery.single-image .entry-image {
   width: 100%;
   max-height: 400px;
@@ -701,9 +705,13 @@ body.dark .entry-gallery {
 
 .entry-image {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
+}
+
+.entry-gallery.is-wide .entry-image {
+  height: 100%;
 }
 
 .floating-obj {

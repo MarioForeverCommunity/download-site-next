@@ -265,14 +265,14 @@ watch(galleryRef, (element, _previous, onCleanup) => {
         @open-modal="(entry) => { selectedAssetDetail = entry }"
       >
         <template v-if="images.length > 1" #image>
-          <div ref="galleryRef" class="asset-carousel">
+          <div ref="galleryRef" class="asset-carousel" :class="{ 'is-wide': !compactGallery }">
             <Carousel
               :key="images[0]"
               :autoplay="galleryAutoplay"
               :items-to-show="compactGallery ? 1 : 2"
               :wrap-around="true"
             >
-              <Slide v-for="image in images" :key="image" :style="compactGallery ? '' : 'width: 50%; aspect-ratio: 4/3;'">
+              <Slide v-for="image in images" :key="image">
                 <img
                   :src="image"
                   :alt="getName(asset, lan)"
@@ -406,11 +406,14 @@ watch(galleryRef, (element, _previous, onCleanup) => {
 .asset-carousel img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
 }
 
+.asset-carousel.is-wide img { height: 100%; }
+
 .asset-carousel :deep(.carousel) { z-index: auto; }
+.asset-carousel.is-wide :deep(.carousel__slide) { aspect-ratio: 4 / 3; }
 .asset-carousel :deep(.carousel__prev) { margin-left: 8px; }
 .asset-carousel :deep(.carousel__next) { margin-right: 8px; }
 

@@ -52,7 +52,7 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
 </script>
 
 <template>
-  <div class="nx-legacy-gallery" :class="{ 'has-pagination': showPagination }">
+  <div class="nx-legacy-gallery" :class="{ 'has-pagination': showPagination, 'is-wide': !isMobile }">
     <Carousel
       :autoplay="autoplayMs"
       :wrap-around="true"
@@ -61,7 +61,6 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
       <Slide
         v-for="image in images"
         :key="image"
-        :style="isMobile ? '' : 'width: 50%; aspect-ratio: 4 / 3;'"
       >
         <img
           :src="image"
@@ -79,9 +78,17 @@ const autoplayMs = computed(() => (props.autoplay ? galleryAutoplay.value : 0));
 </template>
 
 <style scoped>
+  .nx-legacy-gallery.is-wide :deep(.carousel__slide) {
+    aspect-ratio: 4 / 3;
+  }
+
   .nx-legacy-gallery img {
     display: block;
     width: 100%;
+    height: auto;
+  }
+
+  .nx-legacy-gallery.is-wide img {
     height: 100%;
   }
 
