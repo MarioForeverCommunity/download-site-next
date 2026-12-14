@@ -9,6 +9,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue"
 import axios from "axios";
 import MarkdownIt from "markdown-it";
 import NxIcon from "./NxIcon.vue";
+import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
@@ -2149,7 +2150,10 @@ function shareUrl() {
   if (!record) return "";
   const pageId = KIND_PAGE[record.kind];
   if (!pageId) return "";
-  return buildPageUrl(pageId, { design: "next", id: record.id });
+  const id = record.id === "softendo::Mario Forever" && version.value
+    ? `${record.id}::${version.value.verKey}`
+    : record.id;
+  return buildPageUrl(pageId, { design: "next", id });
 }
 
 function onShare() {
@@ -2283,7 +2287,7 @@ const showVersionMeta = computed(() => {
     && !isMwFamily(props.record)
     && props.record.kind !== "mwr"
     && !!v.date;
-  return !!(hasDate || versionFilePairs.value.length);
+  return !!(hasDate || version.value?.rating || versionFilePairs.value.length);
 });
 
 watch([() => props.record, activeVersion], () => {
@@ -2414,7 +2418,7 @@ onBeforeUnmount(() => {
             <div class="nx-drawer-sub">
               <!-- A multi-author level is labelled 合作作品 here like it is in the
                    list; the facts section below still names every author. -->
-              <span>{{ record.displayAuthor || record.author }}</span>
+              <span v-if="record.displayAuthor || record.author">{{ record.displayAuthor || record.author }}</span>
               <!-- A row listing one build at a time has no version picker below,
                    so the build it stands for is stated here. -->
               <template v-if="isExpandedVersion && record.versionLabel">
@@ -2422,7 +2426,7 @@ onBeforeUnmount(() => {
                 <span class="nx-num">{{ record.versionLabel }}</span>
               </template>
               <template v-if="record.date">
-                <span>·</span>
+                <span v-if="record.displayAuthor || record.author || (isExpandedVersion && record.versionLabel)">·</span>
                 <span class="nx-num">{{ formatIsoDate(record.date) }}</span>
               </template>
               <template v-if="record.kind === 'softendo' && record.yearLabel">
@@ -2435,6 +2439,7 @@ onBeforeUnmount(() => {
             <!-- Share sits to the left of close: it copies the drawer's own deep
                  link, so the recipient lands on this record. -->
             <button
+              v-if="KIND_PAGE[record.kind]"
               class="nx-close"
               type="button"
               :aria-label="text.share"
@@ -2596,6 +2601,7 @@ onBeforeUnmount(() => {
                        one is (date, file name, file size). An MW level has no date
                        here because the drawer header and runtime block carry it. -->
                   <span v-if="version.date && !isMwFamily(record) && record.kind !== 'mwr'">{{ formatIsoDate(version.date) }}</span>
+                  <NxMfRating v-if="version.rating" :rating="version.rating" :label="t('mfTable.rating')" />
                   <span
                     v-if="versionFilePairs.length"
                     class="nx-file-list"

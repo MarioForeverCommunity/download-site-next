@@ -1429,6 +1429,7 @@ export function buildSoftendoRecords(entries, lan) {
         displayLabel: key,
         year: ver.year || null,
         date: toDate(ver.date),
+        rating: ver.rating,
         downloads,
         dataDownloads: [],
         source: null,

@@ -135,6 +135,8 @@ src/pages/next/<page>/           9 个页面的新版实现（只渲染内容，
 - **构建期常量**：`BUILD_TIME` / `COMMIT_HASH` 由 `vite.config.js` 注入，用于左栏页脚与源码链接。
 - **「最后更新」在运行时查询**：`docUpdated.js` 向 GitHub commits API 取每个数据 / 文档文件的最后提交日期，请求失败则隐藏该行，与旧版行为一致；数据文件单独部署、不重新构建时也能反映最新提交。
 
+新版首页的原版 MF 版本表沿用 MW 文档条目的交互，点击整行或整张卡片打开与 Softendo 目录共用的原版 MF 详情抽屉，并预选点击的版本。两处抽屉均可切换版本，推荐度随所选版本更新。表格内的下载按钮独立操作。
+
 ### Softendo 文档卡片
 
 `<SoftendoEntry>` 的 `ver` 使用 YAML 版本键锁定新版卡片下载按钮的版本，`default-ver` 优先选择指定版本。`download="installer"` 选择安装包，`download="portable"` 选择便携版。`portable-branch` 使用 `portable` 的键名，可单独指定。按钮链接到第一个匹配的文件，无匹配时隐藏。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本及下载方式。新版详情每次打开时按 `ver`、`default-ver` 的优先顺序预选版本，版本键缺失或无匹配时沿用原有默认选项。

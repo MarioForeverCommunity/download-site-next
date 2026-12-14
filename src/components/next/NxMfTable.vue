@@ -1,5 +1,5 @@
 <script setup>
-import { encodeResourceUrl } from "../../util/ResourceUrl.js";
+import { getOriginalMfDownloadUrl, mfRatingScore } from "../../util/OriginalMfUtil.js";
 // Original Mario Forever version table, redesigned.
 //
 // Behaviour preserved from OriginalMfTable.vue: the toolbar-adware confirmation
@@ -8,11 +8,15 @@ import { encodeResourceUrl } from "../../util/ResourceUrl.js";
 // rating becomes a five-mark meter, downloads are explicit inline actions instead
 // of a modal, and the table reads as a data ledger rather than prose.
 import { ref, computed, onMounted } from "vue";
+import NxDetail from "./NxDetail.vue";
 import NxIcon from "./NxIcon.vue";
+import NxMfRating from "./NxMfRating.vue";
 import { readList } from "../../util/ReadList.js";
+import { normalizeOriginalMfSoftendoEntry } from "../../util/SoftendoUtil.js";
+import { buildSoftendoRecords } from "../../util/next/records.js";
 import { toResourceDirectUrl } from "../../util/GameUtil.js";
 import { getDisplayModeState, getUseDirectLink, setDisplayModeCard, setDisplayModeLine } from "../../util/Language.js";
-import { dataLangOf, useI18n } from "../../i18n/index.js";
+import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
   // Interface locale (see src/i18n/locales/*).
@@ -24,26 +28,9 @@ const props = defineProps({
 
 const { t } = useI18n(() => props.locale);
 
-// The download folders on the File Hub are named in the content language, so the
-// base URLs follow that rather than the interface language: a Traditional Chinese
-// page still downloads from the Chinese folder tree.
-const contentLang = computed(() => dataLangOf(props.locale));
-
-const BASE_URLS = {
-  zh: {
-    installer: "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/",
-    portable: "https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/",
-    nsmf_installer: "https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/",
-  },
-  en: {
-    installer: "https://file.marioforever.net/mario-forever/games/original-mf/installer/",
-    portable: "https://file.marioforever.net/mario-forever/games/original-mf/portable/",
-    nsmf_installer: "https://file.marioforever.net/mario-forever/games/softendo/installer/",
-  },
-};
-
 const useDirectLink = getUseDirectLink();
 const versions = ref([]);
+const selectedVersion = ref(null);
 const cardView = computed(() => getDisplayModeState().value === "card");
 const viewLabel = computed(() => t(cardView.value ? "catalog.listView" : "catalog.cardView"));
 const sort = ref(null);
@@ -100,13 +87,8 @@ function sortArrow(key) {
 }
 
 const rows = computed(() => versions.value.map((version) => {
-  const marks = String(version.rating || "").replace(/[^★☆]/g, "");
-  const filled = marks.split("").filter((c) => c === "★").length;
-  // A trailing hollow mark is a half star, so "★★★☆" (3.5) must not collapse
-  // into the same meter as "★★★" (3).
-  const half = marks.includes("☆");
   const screenshot = `${import.meta.env.BASE_URL}data/original-mf/MF_TitleScreen_${screenshotKey(version.ver)}.webp`;
-  return { ...version, filled, half, screenshot };
+  return { ...version, screenshot };
 }));
 
 const sortedRows = computed(() => {
@@ -116,7 +98,7 @@ const sortedRows = computed(() => {
     const dateOrder = new Date(a.date).getTime() - new Date(b.date).getTime();
     if (key === "date") return direction * dateOrder;
     if (key === "ver") return direction * compareVersions(a, b);
-    const ratingOrder = (a.filled + Number(a.half) / 2) - (b.filled + Number(b.half) / 2);
+    const ratingOrder = mfRatingScore(a.rating) - mfRatingScore(b.rating);
     return direction * ratingOrder || dateOrder;
   });
 });
@@ -132,21 +114,18 @@ function formatDate(value) {
 }
 
 function urlFor(version, type) {
-  const urls = BASE_URLS[contentLang.value] || BASE_URLS.en;
-  if (type === "installer" && version.installer) {
-    const base = version.nsmf ? urls.nsmf_installer : urls.installer;
-    return encodeResourceUrl(`${base}${version.installer}`);
-  }
-  if (type === "portable" && version.portable) {
-    return encodeResourceUrl(`${urls.portable}${version.portable}`);
-  }
-  return null;
+  return getOriginalMfDownloadUrl(version, type, props.locale);
 }
 
 function directUrl(version, type) {
   const url = urlFor(version, type);
   return useDirectLink.value ? toResourceDirectUrl(url) : url;
 }
+
+const originalMfRecord = computed(() => {
+  const entry = normalizeOriginalMfSoftendoEntry(versions.value, props.locale);
+  return entry ? buildSoftendoRecords([entry], props.locale)[0] : null;
+});
 
 function confirmToolbar(version, event) {
   if (!version.toolbar) return;
@@ -216,7 +195,14 @@ onMounted(async () => {
       <div
         v-for="version in sortedRows"
         :key="version.ver"
-        :class="cardView ? 'nx-card' : 'nx-mf-row'"
+        :class="[cardView ? 'nx-card' : 'nx-row nx-mf-row', { 'is-active': selectedVersion?.ver === version.ver }]"
+        role="button"
+        tabindex="0"
+        aria-haspopup="dialog"
+        :aria-label="`${t('entry.details')} · Mario Forever ${version.ver}`"
+        @click="selectedVersion = version"
+        @keydown.enter.self.prevent="selectedVersion = version"
+        @keydown.space.self.prevent="selectedVersion = version"
       >
         <div :class="cardView ? 'nx-card-shot' : 'nx-thumb'">
           <img
@@ -230,44 +216,29 @@ onMounted(async () => {
           <span :class="cardView ? 'nx-card-name' : 'nx-row-name nx-mf-ver'">{{ version.ver }}</span>
           <div :class="cardView ? 'nx-card-meta' : 'nx-mf-row-content'">
             <span :class="cardView ? undefined : 'nx-cell nx-num nx-mf-date'">{{ formatDate(version.date) }}</span>
-            <span
-              class="nx-mf-rating"
-              role="img"
-              :aria-label="`${t('mfTable.rating')} ${version.rating}`"
-              :title="`${t('mfTable.rating')} ${version.rating}`"
-            >
-              <span
-                v-for="n in 5"
-                :key="n"
-                class="nx-mf-star"
-                aria-hidden="true"
-                :class="{
-                  on: n <= version.filled,
-                  half: version.half && n === version.filled + 1
-                }"
-              >★</span>
-            </span>
+            <NxMfRating class="nx-mf-table-rating" :rating="version.rating" :label="t('mfTable.rating')" />
           </div>
           <span class="nx-mf-actions">
             <a
               v-if="urlFor(version, 'installer')"
-              class="nx-dl nx-dl-sm nx-dl-installer"
-              :class="{ 'is-warn': version.toolbar }"
+              class="nx-dl"
+              :class="version.toolbar ? 'is-tone-toolbar is-warn' : 'is-tone-installer'"
               :href="directUrl(version, 'installer')"
               target="_blank"
               rel="noopener"
               :title="version.toolbar ? t('mfTable.toolbarAdware') : undefined"
-              @click="confirmToolbar(version, $event)"
+              @click.stop="confirmToolbar(version, $event)"
             >
               <NxIcon name="download" :size="12" />
               {{ t("mfTable.installer") }}
             </a>
             <a
               v-if="urlFor(version, 'portable')"
-              class="nx-dl nx-dl-sm nx-dl-portable"
+              class="nx-dl is-tone-archive"
               :href="directUrl(version, 'portable')"
               target="_blank"
               rel="noopener"
+              @click.stop
             >
               <NxIcon name="download" :size="12" />
               {{ t("mfTable.portable") }}
@@ -276,6 +247,12 @@ onMounted(async () => {
         </div>
       </div>
     </div>
+    <NxDetail
+      :record="selectedVersion ? originalMfRecord : null"
+      :version-key="selectedVersion?.ver"
+      :locale="locale"
+      @close="selectedVersion = null"
+    />
   </div>
 </template>
 
@@ -334,14 +311,6 @@ onMounted(async () => {
     padding: 12px;
   }
 
-  .nx-mf-table .nx-card {
-    cursor: default;
-  }
-
-  .nx-mf-table .nx-card:hover .nx-card-name {
-    color: inherit;
-  }
-
   .nx-card-body .nx-mf-actions {
     flex-flow: row wrap;
   }
@@ -380,24 +349,6 @@ onMounted(async () => {
     white-space: nowrap;
   }
 
-  .nx-mf-rating {
-    display: inline-flex;
-    gap: 1px;
-    font-size: 10.5px;
-    line-height: 1;
-    color: var(--nx-line);
-  }
-
-  .nx-mf-star.on {
-    color: var(--nx-accent);
-  }
-
-  /* Half star: the accent at reduced strength, so 3.5 reads as one step lighter
-     than a full star without looking like an empty one. */
-  .nx-mf-star.half {
-    color: var(--nx-accent);
-    opacity: 0.35;
-  }
 
   .nx-mf-actions {
     display: flex;
@@ -407,87 +358,6 @@ onMounted(async () => {
        clipping their bottom border */
     align-items: center;
     min-height: 24px;
-  }
-
-  .nx-dl-sm {
-    /* min-height rather than height: a fixed height inside a grid row with a
-       taller line box let the bottom border be cut off */
-    height: auto;
-    min-height: 24px;
-    padding: 0 7px;
-    font-size: 11.5px;
-    line-height: 22px;
-    flex: none;
-  }
-
-  /* An installer that bundles the toolbar is the one row that deserves a loud
-     colour: a warning orange, clearly apart from the plain installer's blue. */
-  .nx-dl.is-warn {
-    border-color: color-mix(in srgb, #f76707 55%, var(--nx-line));
-    color: #c2410c;
-  }
-
-  .nx-dl.is-warn:hover {
-    border-color: #f76707;
-    color: #9a3412;
-    background: color-mix(in srgb, #f76707 19%, var(--nx-canvas));
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl.is-warn {
-    border-color: color-mix(in srgb, #ff922b 52%, var(--nx-line));
-    color: #ffa94d;
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl.is-warn:hover {
-    border-color: #ff922b;
-    background: color-mix(in srgb, #ff922b 18%, var(--nx-canvas));
-  }
-
-  /* A plain installer is blue, a portable build green: on a dense ledger the
-     colour is the quickest way to tell the two apart. An installer that bundles
-     the toolbar keeps its warning colour, so that case is excluded. */
-  .nx-dl-installer:not(.is-warn) {
-    border-color: color-mix(in srgb, #1f6fd0 42%, var(--nx-line));
-    color: #1f6fd0;
-  }
-
-  .nx-dl-installer:not(.is-warn):hover {
-    border-color: #1f6fd0;
-    color: #17539b;
-    background: color-mix(in srgb, #1f6fd0 10%, var(--nx-canvas));
-  }
-
-  /* The doubled class is deliberate: this table lives inside a document, where
-     `.nx-doc .nx-dl` resets the text to neutral ink at the same specificity as a
-     single class, so a plain `.nx-dl-portable` would lose the green in the light
-     theme. Same trick as the tone classes in base.css. */
-  .nx-dl.nx-dl-portable {
-    border-color: color-mix(in srgb, #00a83c 42%, var(--nx-line));
-    color: #007a2b;
-  }
-
-  .nx-dl.nx-dl-portable:hover {
-    border-color: #00a83c;
-    color: #005e21;
-    background: color-mix(in srgb, #00a83c 10%, var(--nx-canvas));
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl-installer:not(.is-warn) {
-    border-color: color-mix(in srgb, #7cb0ea 45%, var(--nx-line));
-    color: #7cb0ea;
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl-installer:not(.is-warn):hover {
-    background: color-mix(in srgb, #7cb0ea 15%, var(--nx-canvas));
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl.nx-dl-portable {
-    border-color: color-mix(in srgb, #63c295 45%, var(--nx-line));
-    color: #63c295;
-  }
-
-  :root[data-nx-theme="dark"] .nx-dl.nx-dl-portable:hover {
-    background: color-mix(in srgb, #63c295 15%, var(--nx-canvas));
   }
 
   .nx-mf-note {
@@ -555,7 +425,7 @@ onMounted(async () => {
       line-height: 1.25;
     }
 
-    .nx-mf-rating {
+    .nx-mf-table-rating {
       grid-area: rating;
     }
 

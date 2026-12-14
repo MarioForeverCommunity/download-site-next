@@ -3277,7 +3277,7 @@ html .nx-doc td {
   border-bottom: 1px solid transparent;
 }
 
-.nx-doc a:hover {
+.nx-doc a:where(:not(.nx-dl)):hover {
   color: var(--nx-accent-hover);
   border-bottom-color: currentColor;
 }
@@ -3294,21 +3294,24 @@ html .nx-doc td {
   border-bottom: 0;
 }
 
-/* Download buttons keep their designed colors inside documents too. */
+/* Document link defaults yield to the download button tones, including on hover. */
 .nx-doc .nx-dl {
-  color: var(--nx-ink-2);
   border-bottom-width: 1px;
 }
 
-.nx-doc .nx-dl:hover {
+.nx-doc .nx-dl:not(:where([class*="is-tone-"])) {
+  color: var(--nx-ink-2);
+}
+
+.nx-doc .nx-dl:not(:where([class*="is-tone-"])):hover {
   color: var(--nx-ink);
 }
 
-.nx-doc .nx-dl.is-primary {
+.nx-doc .nx-dl.is-primary:not(:where([class*="is-tone-"])) {
   color: #fff;
 }
 
-.nx-doc .nx-dl.is-primary:hover {
+.nx-doc .nx-dl.is-primary:not(:where([class*="is-tone-"])):hover {
   color: #fff;
 }
 
