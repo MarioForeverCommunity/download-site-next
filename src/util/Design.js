@@ -1,6 +1,7 @@
 import { ref } from "vue";
 import packageJson from "../../package.json";
-import { getLocale } from "../i18n/index.js";
+import { navTop } from "../config.js";
+import { getLocale, legacyLangOf } from "../i18n/index.js";
 
 // Design variants of this site.
 //
@@ -85,16 +86,14 @@ function storeDesign(value) {
 
 function readInitialDesign() {
   const fromUrl = readUrlDesign();
-  if (fromUrl) {
-    // Only an explicit switch inside the site writes the preference (see
-    // `setDesign`). Opening a page with `?design=legacy` (a shared link, a
-    // bookmark, or a pre-3.0.0 acceptance run where the legacy UI is still the
-    // default) must not pin the visitor to the legacy design: once the new
-    // design becomes the default, those visitors have to follow it.
-    if (fromUrl === NEXT_DESIGN) storeDesign(fromUrl);
-    return fromUrl;
+  // Only an explicit switch inside the site writes the legacy preference (see
+  // `setDesign`). An English page that requires the new design leaves that preference intact.
+  if (fromUrl === NEXT_DESIGN) storeDesign(fromUrl);
+  const selected = fromUrl || readStoredDesign() || DEFAULT_DESIGN;
+  if (selected === LEGACY_DESIGN && typeof window !== "undefined" && requiresNextDesign(window.location.pathname)) {
+    return NEXT_DESIGN;
   }
-  return readStoredDesign() || DEFAULT_DESIGN;
+  return selected;
 }
 
 const design = ref(readInitialDesign());
@@ -138,8 +137,15 @@ const LEGACY_ENTRY_FILES = new Set([
   "assets.html", "engines.html", "mario-worker.html", "softendo.html",
 ]);
 
+function requiresNextDesign(pathname) {
+  if (legacyLangOf(getLocale()) !== "en") return false;
+  const file = pathname.split("/").pop();
+  return navTop.some((entry) => entry.show_legacy_en === false && entry.link.split("/").pop() === file);
+}
+
 export function hasLegacyPage(pathname = typeof window === "undefined" ? "" : window.location.pathname) {
-  return LEGACY_ENTRY_FILES.has(String(pathname || "").split("/").pop() || "");
+  const path = String(pathname || "");
+  return LEGACY_ENTRY_FILES.has(path.split("/").pop() || "") && !requiresNextDesign(path);
 }
 
 /**
