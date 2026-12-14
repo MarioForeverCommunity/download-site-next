@@ -19,7 +19,7 @@ export const changelog = [
       "The redesigned Softendo catalog adds a year filter with multiple selections. The legacy Softendo and Creative Assets catalogs gain a year dropdown. Softendo matches recorded first-release and version years",
       "Download buttons in the redesigned Softendo details show the file size in parentheses",
       "Softendo game cards in write-ups can link directly to an installer or portable download for a specific version, and opening the redesigned details preselects the version specified by the card",
-      "API v2 lets third-party tools and Discord bots search and filter across catalogs, pick random works, look up details and statistics, and fetch pages of summaries or selected fields. Static API endpoints remain unchanged. Both APIs now return ready-to-use File Hub, image and description file URLs, with no need to add a domain or encode them again"
+      "API v2 lets third-party tools and Discord bots search and filter across catalogs, pick random games, look up details and statistics, and fetch pages of summaries or selected fields. Static API endpoints remain unchanged. Both APIs now return ready-to-use File Hub, image and description file URLs, with no need to add a domain or encode them again"
     ],
     improvements: [
       "新版手机界面的导航与筛选面板改为全屏，导航菜单显示完整页面名称：侧滑收起面板更顺手，竖向滚动时也更少误触",
@@ -39,7 +39,7 @@ export const changelog = [
       "Legacy catalogs show the default sort arrow as soon as they open. Each click on the default sort column reverses the order",
       "Selecting the current catalog again in the redesigned sidebar clears search and filters and returns to the first page",
       "The gallery in the redesigned details stays on the same image as you page through the lightbox",
-      "External links in work descriptions open in a new tab in both designs"
+      "External links in game descriptions open in a new tab in both designs"
     ],
     misc: [],
     misc_en: []
@@ -53,8 +53,8 @@ export const changelog = [
       "Mario Worker 关卡目录新增对 Mario Worker 杯关卡的支持"
     ],
     features_en: [
-      "Search results now highlight the matched keywords: the matching part of a work's name or author is marked, characters reached only through typo tolerance use a different style",
-      "The Mario Worker page gains a Simplified Chinese write-up: introductions to each Mario Worker editors, recommended MW 1.1 and Super Mario Worker Project levels, and tools. In the redesigned UI the work list is a small catalog — title/author search, sorting by name, author or date, list and card views, and a detail drawer per work — while the legacy page lays the levels out as cards in date order",
+      "Search results now highlight the matched keywords: the matching part of a game's name or author is marked, characters reached only through typo tolerance use a different style",
+      "The Mario Worker page gains a Simplified Chinese write-up: introductions to each Mario Worker editors, recommended MW 1.1 and Super Mario Worker Project levels, and tools. In the redesigned UI the game list is a small catalog — title/author search, sorting by name, author or date, list and card views, and a detail drawer per game — while the legacy page lays the levels out as cards in date order",
       "The MW 1.1 and SMWP level catalog now includes Mario Worker Cup contest levels"
     ],
     fixes: [
