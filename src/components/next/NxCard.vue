@@ -147,6 +147,12 @@ const versionText = computed(() => {
   if (!r.expandedFrom) return "";
   return r.versionLabel || "";
 });
+
+// Only meaningful when every version is listed separately: a collapsed card
+// shows no version line at all, so a badge would have nothing to qualify. The
+// list row prints the same badge in its tags column.
+const showLatestBadge = computed(() => !!props.record.expandedFrom
+  && props.record.isLatestVersion === true);
 </script>
 
 <template>
@@ -211,13 +217,19 @@ const versionText = computed(() => {
         >{{ regionLabel }}</span>
       </div>
       <div
-        v-if="versionText || versionTags.length || mwrTypePills.length || mwLevelTypes.length"
+        v-if="versionText || showLatestBadge || versionTags.length || mwrTypePills.length || mwLevelTypes.length"
         class="nx-card-version"
       >
         <span
           v-if="versionText"
           class="nx-card-version-text"
         >{{ versionText }}</span>
+        <!-- The latest build of an expanded catalog carries the same "latest"
+             badge the list row prints, here right beside its version number. -->
+        <span
+          v-if="showLatestBadge"
+          class="nx-dot nx-dot-cur nx-card-latest"
+        >{{ t("badge.latest") }}</span>
         <!-- MWR puts its level-format classification right after the version
              string; the MW catalog keeps its raw extensions *after* the runtime
              badges, matching the list row. -->
@@ -285,6 +297,12 @@ const versionText = computed(() => {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* The badge must survive a long version string: the text beside it ellipses
+     instead of pushing it out of the clipped line. */
+  .nx-card-version .nx-card-latest {
+    flex: none;
   }
 
   .nx-card-author-row {

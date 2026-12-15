@@ -115,6 +115,18 @@ export function getUseDirectLink() {
   return useDirectLink;
 }
 
+// MF 目录「展开所有版本 / 每个版本单独列出」开关（全局共享状态，新旧版共用，
+// localStorage 持久化）。两套设计读写同一个键，切换设计或刷新后都沿用。
+const expandAllVersions = ref(readSetting("expandAllVersions") === "true");
+
+watch(expandAllVersions, (value) => {
+  writeSetting("expandAllVersions", value);
+});
+
+export function getExpandAllVersions() {
+  return expandAllVersions;
+}
+
 // 全局默认排序（全局共享状态，localStorage 持久化），缺省值为日期倒序
 const DEFAULT_SORT_VALUES = ["name_asc", "name_desc", "author_asc", "author_desc", "date_asc", "date_desc"];
 const savedDefaultSort = readSetting("defaultSort");

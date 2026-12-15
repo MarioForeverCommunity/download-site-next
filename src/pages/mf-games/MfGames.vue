@@ -16,7 +16,7 @@ import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
 import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js"
+import { getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -544,7 +544,8 @@ function removeTagState(tag) {
   tempTagStates.value = newStates;
 }
 
-const expandAllVersions = ref(false);
+// Remembered across visits and shared with the redesigned catalog's option.
+const expandAllVersions = getExpandAllVersions();
 
 // 「有多张图片」：统计除 logo 外的全部图片（各版本的标题图与 showcase 截图）是否超过 1 张
 function hasMultipleImages(game) {
