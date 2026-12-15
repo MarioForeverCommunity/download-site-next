@@ -4,8 +4,9 @@ import axios from 'axios';
 const OPENLIST_BASE_URL = 'https://file.marioforever.net';
 
 // 生产站（download.marioforever.net）与 OpenList 同机部署，OpenList 的 5244 端口
-// 不暴露公网，由站点自身的运行时后端（/api/v2/filesize）转发。开发环境与
-// Cloudflare 部署（next.download.marioforever.net）没有这个后端，继续直连资源站。
+// 不暴露公网，由站点自身的运行时后端（/api/v2/filesize）转发；后端不可用时回退到
+// 资源站直连。开发环境与 Cloudflare 部署（next.download.marioforever.net）没有
+// 这个后端，继续直连资源站。
 const SAME_ORIGIN_PROXY_HOSTS = new Set(['download.marioforever.net']);
 
 function usesSameOriginProxy() {
@@ -83,9 +84,7 @@ export async function getFileInfo(path) {
   }
 
   try {
-    const fileInfo = usesSameOriginProxy()
-      ? await fetchFileInfoFromSite(path)
-      : await fetchFileInfoFromOpenList(path);
+    const fileInfo = await fetchFileInfoWithFallback(path);
 
     if (fileInfo) {
       // Cache the result
@@ -103,6 +102,29 @@ export async function getFileInfo(path) {
     console.warn('OpenList API request failed:', _e.message);
     return null;
   }
+}
+
+/**
+ * 生产站优先走同源后端；后端请求失败（5xx / 网络错误 / 超时）或未取到文件大小时，
+ * 回退到资源站直连，避免后端故障时页面完全丢失文件大小。
+ * @param {string} path - 资源站上的实际路径
+ * @returns {Promise<Object|null>}
+ */
+async function fetchFileInfoWithFallback(path) {
+  if (!usesSameOriginProxy()) {
+    return fetchFileInfoFromOpenList(path);
+  }
+
+  try {
+    const fileInfo = await fetchFileInfoFromSite(path);
+    if (fileInfo) {
+      return fileInfo;
+    }
+  } catch (_e) {
+    console.warn('Site filesize API request failed, falling back to OpenList:', _e.message);
+  }
+
+  return fetchFileInfoFromOpenList(path);
 }
 
 /**
