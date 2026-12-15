@@ -80,10 +80,11 @@ All download links are unified into **link objects** containing the file name an
 | `fileName` | String \| null | The original file name on the Community File Hub |
 | `zh` | String \| null | Community File Hub link (Chinese path) |
 | `en` | String \| null | Community File Hub link (English path) |
+| `size` | Number \| null | **v2 query endpoints only**: file size in bytes, or `null` when unavailable; the static JSON does not include this field |
 
 Note that:
 
-- `zh` and `en` point to **the same file**; only the directory naming of the Community File Hub differs (the Chinese site uses Chinese directory names). Pick one based on the user interface language.
+- `zh` and `en` point to **the same file**; only the directory naming of the Community File Hub differs (the Chinese site uses Chinese directory names). Pick one based on the user interface language. `size` is looked up through one of the two paths only.
 - MW levels (`mw.json`) use a **flattened** English tree: `https://file.marioforever.net/mario-worker/levels/<author>/<file>` (no `吧友作品` / `Mario Worker 4.4 作品` tiers); collaborations keep the `合作作品` folder name.
 - Both v1 and v2 return **encoded absolute HTTPS URLs** for File Hub downloads, images and `description.files`. Use them as returned: do not prepend a domain or encode them again. `fileName`, `fileNames` and `images.dir` remain metadata, not URLs. Third-party links are passed through.
 
@@ -661,7 +662,7 @@ another reverse proxy) in front of it at `/api/v2/`. JSON changes are detected o
 
 ### Query endpoints
 
-`GET https://download.marioforever.net/api/v2/` lists catalogs and endpoints. `/api/v2/health` checks the process.
+`GET https://download.marioforever.net/api/v2/` lists catalogs and endpoints. `/api/v2/health` checks the process. `/api/v2/filesize?path=…` returns `{ok,path,size}` with the file size in bytes (`size` is `null` when unavailable); it forwards to the local OpenList at `OPENLIST_URL` (default `http://127.0.0.1:5244`) and exists so the production site can reach the non-public OpenList port same-origin. Records returned by `search`, `record` and `random` also carry `size` on every File Hub link object (bytes, or `null` when unavailable); facet endpoints return no records and have no such field.
 
 `GET /api/v2/{catalog}/search` accepts these parameters. `/api/v2/search?catalog=all`
 is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
@@ -678,11 +679,11 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 - `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: boolean filters
 - `sort`: `name`, `author`, `date`, `id`, or `random`; `order`: `asc` or `desc`
 - `offset`: default `0`
-- `limit`: default `20`, maximum `100`
+- `limit`: default `10`, maximum `100`
 - `summary=1`: return compact record summaries
 - `fields=name,author,download`: return only selected top-level fields
 - `random=1`: randomize the result order; responses are not cacheable
-- `count`: random result count, default `20`, maximum `100`
+- `count`: random result count, default `10`, maximum `100`
 
 Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,results}`. Random samples without replacement; `count` overrides `limit`. Use `record?id=…` for `{ok,catalog,result}` (404 if absent). Copy `id` from results, not the page URL. MWDB IDs are numeric (strings in summaries); other IDs include the catalog and position and can change after a rebuild. Unknown parameters and malformed ranges return 400 with `{ok:false,error}`.
 

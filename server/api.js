@@ -8,6 +8,155 @@ const endpoints = ["search", "record", "random", ...Object.keys(facets)];
 const cache = new Map();
 const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
+// 文件大小查询：生产站（download.marioforever.net）由同源后端转发到本机 OpenList，
+// 5244 端口不暴露公网，浏览器无法直连。地址可用 OPENLIST_URL 覆盖。
+const openlistUrl = env.OPENLIST_URL || "http://127.0.0.1:5244";
+const OPENLIST_TIMEOUT_MS = 5000;
+const FILE_SIZE_CACHE_MS = 5 * 60 * 1000;
+const FILE_SIZE_MISS_CACHE_MS = 60 * 1000;
+const FILE_SIZE_CONCURRENCY = 8;
+const FILE_SIZE_BUDGET_MS = 2000;
+const fileSizeCache = new Map();
+const fileSizePending = new Map();
+let openlistDownUntil = 0;
+
+async function fetchFileSize(path) {
+  const cached = fileSizeCache.get(path);
+  if (cached && cached.expiresAt > Date.now()) return cached.size;
+  if (Date.now() < openlistDownUntil) return null;
+  const pending = fileSizePending.get(path);
+  if (pending) return pending;
+
+  const request = (async () => {
+    try {
+      const response = await fetch(`${openlistUrl}/api/fs/get`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path, password: "" }),
+        signal: AbortSignal.timeout(OPENLIST_TIMEOUT_MS),
+      });
+      if (!response.ok) {
+        if (response.status >= 500) openlistDownUntil = Date.now() + 30000;
+        return null;
+      }
+      const payload = await response.json();
+      const size = payload?.code === 200 ? payload.data?.size : null;
+      if (typeof size === "number" && size > 0) {
+        fileSizeCache.set(path, { size, expiresAt: Date.now() + FILE_SIZE_CACHE_MS });
+        return size;
+      }
+      // 资源站明确查不到时短暂缓存 null，避免同一缺失文件被反复请求
+      if (payload?.code !== 200) fileSizeCache.set(path, { size: null, expiresAt: Date.now() + FILE_SIZE_MISS_CACHE_MS });
+      return null;
+    } catch (error) {
+      openlistDownUntil = Date.now() + 30000;
+      console.warn("OpenList filesize lookup failed:", error?.message || error);
+      return null;
+    } finally {
+      fileSizePending.delete(path);
+    }
+  })();
+
+  fileSizePending.set(path, request);
+  return request;
+}
+
+// 资源站链接对象的键集合（mf / mw / assets / softendo / original 的 {fileName,zh,en}、
+// mw 的 {zh}、mwr 的 {fileName,url} 等）。其余对象即使带同名键也不当作文件链接。
+const FILE_LINK_KEYS = new Set(["fileName", "zh", "en", "url", "kind", "nsmf", "toolbar"]);
+const FILE_HUB_HOST = "file.marioforever.net";
+
+// 识别资源站文件链接对象；返回 { path }（path 可为 null，表示无文件的占位对象）。
+// zh 与 en 指向资源站上的同一个文件（只是目录命名不同），优先取 zh，只请求一个。
+function fileLink(node) {
+  if (!node || typeof node !== "object" || Array.isArray(node)) return null;
+  const keys = Object.keys(node);
+  if (!keys.length || !keys.every(key => FILE_LINK_KEYS.has(key))) return null;
+  const url = [node.zh, node.en, node.url].find(value => typeof value === "string" && value.includes(FILE_HUB_HOST));
+  if (!url) {
+    // 无 URL 的占位链接（如 dataResource: { fileName: null, zh: null, en: null }、
+    // smwpData: { zh: null }）也补 size: null；wiki: { zh: null, en: null } 不算文件链接
+    const placeholder = Object.hasOwn(node, "fileName") || Object.hasOwn(node, "url") || (keys.length === 1 && keys[0] === "zh");
+    return placeholder ? { path: null } : null;
+  }
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== FILE_HUB_HOST) return null;
+    let path = decodeURIComponent(parsed.pathname);
+    // 资源站直链（/d/ 前缀）需去掉前缀后才是实际路径（与前端 extractPathFromUrl 一致）
+    if (path.startsWith("/d/")) path = path.slice(3);
+    return { path };
+  } catch {
+    return null;
+  }
+}
+
+function collectFileLinks(node, links) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (const item of node) collectFileLinks(item, links);
+    return;
+  }
+  const link = fileLink(node);
+  if (link) {
+    if (link.path) links.push(link.path);
+    return;
+  }
+  for (const value of Object.values(node)) collectFileLinks(value, links);
+}
+
+async function resolveFileSizes(paths) {
+  const sizes = new Map();
+  const queue = [...new Set(paths)];
+  let index = 0;
+  const workers = Array.from({ length: Math.min(FILE_SIZE_CONCURRENCY, queue.length) }, async () => {
+    while (index < queue.length) {
+      const path = queue[index++];
+      sizes.set(path, await fetchFileSize(path));
+    }
+  });
+  let timer;
+  await Promise.race([
+    Promise.all(workers),
+    new Promise(resolve => { timer = setTimeout(resolve, FILE_SIZE_BUDGET_MS); }),
+  ]);
+  clearTimeout(timer);
+  return sizes;
+}
+
+function cloneWithFileSizes(node, sizes) {
+  if (Array.isArray(node)) {
+    let changed = false;
+    const next = node.map(item => {
+      const cloned = cloneWithFileSizes(item, sizes);
+      if (cloned !== item) changed = true;
+      return cloned;
+    });
+    return changed ? next : node;
+  }
+  if (!node || typeof node !== "object") return node;
+  const link = fileLink(node);
+  if (link) return { ...node, size: link.path ? sizes.get(link.path) ?? null : null };
+  let changed = false;
+  const copy = {};
+  for (const [key, value] of Object.entries(node)) {
+    const cloned = cloneWithFileSizes(value, sizes);
+    if (cloned !== value) changed = true;
+    copy[key] = cloned;
+  }
+  return changed ? copy : node;
+}
+
+// 给查询结果中的资源站链接对象补上 size（字节；不可用时为 null）。
+// 返回新对象，不改动 load() 缓存中的原始记录。
+async function withFileSizes(value) {
+  const paths = [];
+  collectFileLinks(value, paths);
+  if (!paths.length) return cloneWithFileSizes(value, new Map());
+  const sizes = await resolveFileSizes(paths);
+  return cloneWithFileSizes(value, sizes);
+}
+
 async function load(category) {
   const file = category === "original" ? "original-mf" : category;
   const path = join(import.meta.dir, "../public/api", `${file}.json`);
@@ -24,11 +173,11 @@ async function load(category) {
   }
 }
 
-function reply(body, status = 200, random = false) {
+function reply(body, status = 200, noStore = false) {
   return new Response(status === 204 ? null : JSON.stringify({ ok: status < 400, ...body }), { status, headers: {
     "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS", "Access-Control-Allow-Headers": "Content-Type",
-    "Cache-Control": random || status !== 200 ? "no-store" : "public, max-age=60",
+    "Cache-Control": noStore || status !== 200 ? "no-store" : "public, max-age=60",
   } });
 }
 
@@ -65,8 +214,14 @@ async function route(request) {
   if (!["GET", "HEAD"].includes(request.method)) return reply({ error: "GET only" }, 405);
   const { pathname, searchParams: params } = new URL(request.url);
   const path = pathname.replace(/\/$/, "");
-  if (path === "/api/v2") return reply({ version: 2, catalogs, endpoints });
+  if (path === "/api/v2") return reply({ version: 2, catalogs, endpoints: [...endpoints, "filesize"] });
   if (["/api/health", "/api/v2/health"].includes(path)) return reply({ version: 2, service: "download-site-runtime-api" });
+  if (path === "/api/v2/filesize") {
+    const filePath = params.get("path");
+    check(typeof filePath === "string" && filePath.startsWith("/") && filePath.length <= 1024 && !filePath.includes("\0") && !filePath.split("/").includes(".."), "Invalid path");
+    const size = await fetchFileSize(filePath);
+    return reply({ path: filePath, size }, 200, size == null);
+  }
   const match = path === "/api/query" ? [path, null, "search"] : path.match(/^\/api\/v2\/(?:([^/]+)\/)?([^/]+)$/);
   if (!match || !endpoints.includes(match[2])) return reply({ error: "Not found" }, 404);
   const [, scope, endpoint] = match;
@@ -88,13 +243,13 @@ async function route(request) {
   const random = boolean(params, "random") || endpoint === "random" || sort === "random";
   const fields = split(params, "fields");
   const offset = integer(params, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
-  const pageSize = integer(params, "limit", 20, 1, 100);
+  const pageSize = integer(params, "limit", 10, 1, 100);
   check(random || !params.has("count"), "count requires random results");
-  const limit = random ? integer(params, "count", pageSize, 1, 100) : pageSize;
+  const limit = random ? integer(params, "count", 10, 1, 100) : pageSize;
   const rows = filter((await Promise.all(categories.map(load))).flat());
   if (endpoint === "record") {
     if (!rows.length) return reply({ error: "Record not found" }, 404);
-    return reply({ catalog, result: project(rows[0], summary, fields) });
+    return reply({ catalog, result: await withFileSizes(project(rows[0], summary, fields)) });
   }
   if (Object.hasOwn(facets, endpoint)) {
     const counts = new Map();
@@ -110,7 +265,7 @@ async function route(request) {
     if (catalog === "all" && !summary && (!fields.length || fields.includes("catalog"))) result.catalog = row.category;
     return result;
   });
-  return reply({ catalog, total: rows.length, offset, limit, results }, 200, random);
+  return reply({ catalog, total: rows.length, offset, limit, results: await withFileSizes(results) }, 200, random);
 }
 
 export async function handle(request) {

@@ -3,6 +3,15 @@ import axios from 'axios';
 // OpenList API configuration
 const OPENLIST_BASE_URL = 'https://file.marioforever.net';
 
+// 生产站（download.marioforever.net）与 OpenList 同机部署，OpenList 的 5244 端口
+// 不暴露公网，由站点自身的运行时后端（/api/v2/filesize）转发。开发环境与
+// Cloudflare 部署（next.download.marioforever.net）没有这个后端，继续直连资源站。
+const SAME_ORIGIN_PROXY_HOSTS = new Set(['download.marioforever.net']);
+
+function usesSameOriginProxy() {
+  return typeof window !== 'undefined' && SAME_ORIGIN_PROXY_HOSTS.has(window.location.hostname);
+}
+
 // Cache for file info to avoid repeated requests
 const fileInfoCache = new Map();
 const CACHE_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
@@ -74,21 +83,11 @@ export async function getFileInfo(path) {
   }
 
   try {
-    // Use POST /api/fs/get to get file info
-    const response = await axios.post(
-      `${OPENLIST_BASE_URL}/api/fs/get`,
-      { path, password: '' },
-      {
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        timeout: 5000 // 5 seconds timeout
-      }
-    );
+    const fileInfo = usesSameOriginProxy()
+      ? await fetchFileInfoFromSite(path)
+      : await fetchFileInfoFromOpenList(path);
 
-    if (response.data && response.data.code === 200 && response.data.data) {
-      const fileInfo = response.data.data;
-
+    if (fileInfo) {
       // Cache the result
       fileInfoCache.set(path, {
         data: fileInfo,
@@ -104,6 +103,46 @@ export async function getFileInfo(path) {
     console.warn('OpenList API request failed:', _e.message);
     return null;
   }
+}
+
+/**
+ * 生产站：同源后端转发到本机 OpenList
+ * @param {string} path - 资源站上的实际路径
+ * @returns {Promise<Object|null>}
+ */
+async function fetchFileInfoFromSite(path) {
+  const response = await axios.get('/api/v2/filesize', {
+    params: { path },
+    timeout: 5000 // 5 seconds timeout
+  });
+
+  const size = response.data && response.data.size;
+  return typeof size === 'number' && size > 0 ? { size } : null;
+}
+
+/**
+ * 开发环境 / Cloudflare 部署：直连资源站的 OpenList API
+ * @param {string} path - 资源站上的实际路径
+ * @returns {Promise<Object|null>}
+ */
+async function fetchFileInfoFromOpenList(path) {
+  // Use POST /api/fs/get to get file info
+  const response = await axios.post(
+    `${OPENLIST_BASE_URL}/api/fs/get`,
+    { path, password: '' },
+    {
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      timeout: 5000 // 5 seconds timeout
+    }
+  );
+
+  if (response.data && response.data.code === 200 && response.data.data) {
+    return response.data.data;
+  }
+
+  return null;
 }
 
 /**

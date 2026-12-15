@@ -94,6 +94,7 @@ const API_ENDPOINTS = [
   { path: "/api/v2/mw/random", query: "?type=smwp&count=3", label: "about.endpointRandom" },
   { path: "/api/v2/mwr/tags", query: "?version=3.0", label: "about.endpointTags" },
   { path: "/api/v2/mwr/record", query: "?id=1985", label: "about.endpointRecord" },
+  { path: "/api/v2/filesize", query: "?path=/mario-worker/levels/zekotron/Ten%20Levels%20Part%20VII.zip", label: "about.endpointFilesize" },
   { path: "/api/v2/assets/search", query: "?type=engine&limit=5", label: "about.exampleAssets" },
   { path: "/api/v2/softendo/search", query: "?genre=Puzzle&year=2008&summary=1", label: "about.exampleSoftendo" },
   { path: "/api/v2/original/search", query: "?sort=date&order=desc&limit=5", label: "about.exampleOriginal" },

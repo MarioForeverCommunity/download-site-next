@@ -80,10 +80,11 @@ for (const ep of manifest.endpoints) {
 | `fileName` | 字符串 \| null | 在资源站中的原始文件名 |
 | `zh` | 字符串 \| null | 社区资源站（中文路径）链接 |
 | `en` | 字符串 \| null | 社区资源站（英文路径）链接 |
+| `size` | 数字 \| null | **仅 v2 查询接口**：资源站文件大小（字节），不可用时为 `null`；静态 JSON 不含此字段 |
 
 需要注意：
 
-- `zh` 与 `en` 指向**同一份文件**，只是资源站的目录命名不同（中文站用中文目录名）。按用户界面语言择一即可。
+- `zh` 与 `en` 指向**同一份文件**，只是资源站的目录命名不同（中文站用中文目录名）。按用户界面语言择一即可；`size` 也只查其中一个路径。
 - MW 作品（`mw.json`）的英文路径是**压平**的：`https://file.marioforever.net/mario-worker/levels/<作者>/<文件名>`（没有「吧友作品 / Mario Worker 4.4 作品」分层），合作作品仍用 `合作作品` 目录名。
 - v1 和 v2 的资源站下载、图片与 `description.files` 均返回**已编码的绝对 HTTPS URL**，请直接使用，不要拼接域名或再次编码。`fileName`、`fileNames` 和 `images.dir` 是原始元数据，不是 URL。第三方链接保持原样。
 
@@ -650,6 +651,8 @@ for g in games:
 - `GET /api/v2/{catalog}/authors`：统计作者
 - `GET /api/v2/{catalog}/record`：按 `id` 获取单条记录
 - `GET /api/v2/health`：健康检查
+- `GET /api/v2/filesize?path=…`：查询资源站文件大小，返回 `{ok,path,size}`（`size` 为字节数，取不到时为 `null`）。由服务端转发到本机 OpenList（`OPENLIST_URL`，默认 `http://127.0.0.1:5244`），仅用于生产站同源访问未暴露公网的 OpenList
+- `search`、`record`、`random` 返回的记录里，每个资源站链接对象都附带 `size`（字节，不可用时为 `null`）；`facets` 统计端点不返回记录，因此不含该字段
 
 所有查询可省略路径中的目录，默认查询全部，也可用 `catalog=mf,mwr` 或重复传参指定多个目录。不包含 MW 杯。搜索和随机返回 `{ok,catalog,total,offset,limit,results}`，随机不重复抽取，`count` 优先于 `limit`。`record` 必须传一个 ID，返回 `{ok,catalog,result}`，未找到返回 404。请使用查询结果中的 ID 而非网页深链；MWDB 编号为数字（摘要中为字符串），其他 ID 包含目录和位置，重新构建后可能变化。
 
@@ -668,11 +671,11 @@ for g in games:
 - `date_in`、`date_not`：可重复的 `起始:结束` 区间，任一端可留空
 - `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`、`featured`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
 - `sort`：`name`、`author`、`date`、`id` 或 `random`；`order`：`asc` 或 `desc`
-- `limit`：默认 20，最大 100；`offset`：分页偏移量
+- `limit`：默认 10，最大 100；`offset`：分页偏移量
 - `fields`：仅返回指定顶层字段，例如 `fields=id,name,author`
 - `summary=1`：返回适合机器人列表展示的精简记录
 - `random=1`：随机排序；该请求不缓存
-- `count`：随机结果数，默认 20，最多 100
+- `count`：随机结果数，默认 10，最多 100
 
 MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示自带音乐和编辑器；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
