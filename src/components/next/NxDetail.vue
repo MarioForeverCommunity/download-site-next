@@ -2199,8 +2199,11 @@ async function fetchDownloadSizes(version) {
 
   downloadSizeLoading.value = true;
   try {
-    const sizes = await batchFetchFileSizes(urls);
-    if (request === downloadSizeRequest) downloadSizeMap.value = sizes;
+    await batchFetchFileSizes(urls, (url, size) => {
+      if (request === downloadSizeRequest) {
+        downloadSizeMap.value = { ...downloadSizeMap.value, [url]: size };
+      }
+    });
   } catch (_e) {
     // Silent: sizes are a nicety, not a prerequisite for downloading.
   } finally {
@@ -2209,6 +2212,7 @@ async function fetchDownloadSizes(version) {
 }
 
 async function fetchDataSizes(version) {
+  const request = ++dataSizeRequest;
   dataSizeMap.value = {};
   dataSizeLoading.value = false;
   const urls = ((version && version.dataDownloads) || [])
@@ -2216,11 +2220,13 @@ async function fetchDataSizes(version) {
     .filter(canFetchFileSize);
   if (urls.length === 0) return;
 
-  const request = ++dataSizeRequest;
   dataSizeLoading.value = true;
   try {
-    const sizes = await batchFetchFileSizes(urls);
-    if (request === dataSizeRequest) dataSizeMap.value = sizes;
+    await batchFetchFileSizes(urls, (url, size) => {
+      if (request === dataSizeRequest) {
+        dataSizeMap.value = { ...dataSizeMap.value, [url]: size };
+      }
+    });
   } catch (_e) {
     // Silent for the same reason as above.
   } finally {
@@ -2234,7 +2240,7 @@ async function fetchDataSizes(version) {
 // A record may already carry the size (the MWDB mirror records do: the size was
 // measured while downloading the file, and that site offers no metadata endpoint
 // to query), so `item.size` is used before falling back to the fetched map.
-function fileSizePairs(downloads, sizeMap, loading) {
+function fileSizePairs(downloads, sizeMap) {
   // One record can expose the same file through several hosts (MWR entries have
   // both a File Hub copy and the original MWDB / netdisk link). The file list
   // describes the *files*, not the buttons, so repeat names collapse into one
@@ -2249,7 +2255,7 @@ function fileSizePairs(downloads, sizeMap, loading) {
     pairs.push({
       key: `${item.url}::${name}`,
       name,
-      size: item.size || (loading ? "" : (sizeMap[item.url] || "")),
+      size: item.size || sizeMap[item.url] || "",
     });
   }
   return pairs;
@@ -2262,14 +2268,12 @@ const versionFilePairs = computed(() => {
   return fileSizePairs(
     version.value && version.value.downloads,
     downloadSizeMap.value,
-    downloadSizeLoading.value,
   );
 });
 
 const dataFilePairs = computed(() => fileSizePairs(
   dataDownloads.value,
   dataSizeMap.value,
-  dataSizeLoading.value,
 ));
 
 // The meta line only exists when it has something to say; hiding an empty one

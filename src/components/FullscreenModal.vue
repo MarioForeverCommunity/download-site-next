@@ -45,6 +45,7 @@ const markdownContent = ref('');
 const originalTitle = ref(document.title);
 const fileSizeMap = ref({});
 const fileSizeLoading = ref(false);
+let fileSizeRequest = 0;
 const useDirectLink = getUseDirectLink();
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
@@ -788,13 +789,20 @@ const loadMarkdownDescription = async () => {
 };
 
 const fetchFileSizes = async () => {
+  const request = ++fileSizeRequest;
   const urls = downloadEntries.value.map(entry => entry.url);
   const dataUrls = dataDownloadEntries.value.map(entry => entry.url);
   const allUrls = [...urls, ...dataUrls];
+  fileSizeMap.value = {};
   fileSizeLoading.value = true;
-  const sizes = await batchFetchFileSizes(allUrls);
-  fileSizeMap.value = sizes;
-  fileSizeLoading.value = false;
+  try {
+    await batchFetchFileSizes(allUrls, (url, size) => {
+      if (request !== fileSizeRequest) return;
+      fileSizeMap.value = { ...fileSizeMap.value, [url]: size };
+    });
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false;
+  }
 };
 
 watch(() => [props.game, props.lan], () => {
@@ -881,6 +889,9 @@ watch(() => props.show, (open, wasOpen) => {
     enableScroll();
     clearUrl();
     restoreTitle();
+    fileSizeRequest++;
+    fileSizeMap.value = {};
+    fileSizeLoading.value = false;
   }
 }, { immediate: true });
 

@@ -284,6 +284,7 @@ const selectedDownload = ref(null); // For download modal.
 const selectedFileSize = ref(null); // File size for download modal.
 const selectedDataFileSize = ref(null); // Data file size for download modal.
 const fileSizeLoading = ref(false); // Loading state for file size.
+let fileSizeRequest = 0;
 const selectedVideo = ref(null); // For download modal.
 const tiebaDialog = ref(null); // For tieba dialog.
 const selectedGameDetail = ref(null); // For game detail modal.
@@ -304,6 +305,7 @@ watch(selectedDownload, (newDownload) => {
   if (newDownload) {
     fetchFileSize(newDownload);
   } else {
+    fileSizeRequest++;
     selectedFileSize.value = null;
     selectedDataFileSize.value = null;
     fileSizeLoading.value = false;
@@ -970,6 +972,7 @@ function getDownloadEntriesForView(game) {
 }
 
 async function fetchFileSize(game) {
+  const request = ++fileSizeRequest;
   if (!game) {
     selectedFileSize.value = null;
     selectedDataFileSize.value = null;
@@ -980,21 +983,26 @@ async function fetchFileSize(game) {
   selectedFileSize.value = null;
   selectedDataFileSize.value = null;
 
-  // 获取主文件大小（失败时静默跳过）
+  // 获取主文件与数据包大小（失败时静默跳过，各自完成后立即展示）
   const resourceUrl = getResourceURL(game, lan.value);
-  if (resourceUrl) {
-    const size = await getFormattedFileSize(resourceUrl);
-    selectedFileSize.value = size;
-  }
-
-  // Get data file size if available
   const dataResourceUrl = getDataResourceURL(game, lan.value);
-  if (dataResourceUrl) {
-    const dataSize = await getFormattedFileSize(dataResourceUrl);
-    selectedDataFileSize.value = dataSize;
-  }
 
-  fileSizeLoading.value = false;
+  try {
+    await Promise.all([
+      (async () => {
+        if (!resourceUrl) return;
+        const size = await getFormattedFileSize(resourceUrl);
+        if (request === fileSizeRequest) selectedFileSize.value = size;
+      })(),
+      (async () => {
+        if (!dataResourceUrl) return;
+        const dataSize = await getFormattedFileSize(dataResourceUrl);
+        if (request === fileSizeRequest) selectedDataFileSize.value = dataSize;
+      })()
+    ]);
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false;
+  }
 }
 
 function handleSelectVersion(filteredGame, newVersion) {
@@ -1387,8 +1395,8 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
           </Tooltip>
         </div>
         <div v-if="fileSizeLoading || selectedFileSize" class="file-size-info">
-          <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取游戏大小中...' }}</span>
-          <span v-else-if="selectedFileSize" class="file-size-text">{{ lan == 'en' ? 'File size' : '游戏大小' }}: {{ selectedFileSize }}</span>
+          <span v-if="selectedFileSize" class="file-size-text">{{ lan == 'en' ? 'File size' : '游戏大小' }}: {{ selectedFileSize }}</span>
+          <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取游戏大小中...' }}</span>
         </div>
         <div class="button-line">
           <a
@@ -1411,8 +1419,8 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
           <span class="download-title">{{ lan == 'en' ? `Download ${getName(selectedDownload, lan)} ${selectedDownload.currentVerStrAlt || selectedDownload.currentVerStr || ''} Data` : `下载 ${getName(selectedDownload, lan)} ${selectedDownload.currentVerStr || ''} 数据包` }}</span>
         </div>
         <div v-if="hasDataDownload(selectedDownload) && (fileSizeLoading || selectedDataFileSize)" class="file-size-info">
-          <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
-          <span v-else-if="selectedDataFileSize" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ selectedDataFileSize }}</span>
+          <span v-if="selectedDataFileSize" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ selectedDataFileSize }}</span>
+          <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
         </div>
         <div v-if="hasDataDownload(selectedDownload)" class="button-line">
           <template v-if="selectedDownload.currentVer.data_download_url">

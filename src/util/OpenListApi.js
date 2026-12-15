@@ -200,28 +200,33 @@ export async function getFormattedFileSize(url) {
 /**
  * Batch fetch file sizes for multiple URLs
  * @param {string[]} urls - Array of URLs
- * @returns {Promise<Map<string, string>>} - Map of URL to formatted size
+ * @param {(url: string, size: string) => void} [onResult] - Called as soon as a single URL resolves, so callers can render it without waiting for the rest
+ * @returns {Promise<Object>} - Map of URL to formatted size
  */
-export async function batchFetchFileSizes(urls) {
+export async function batchFetchFileSizes(urls, onResult) {
   const result = {};
 
   if (!urls || urls.length === 0) return result;
 
-  // Filter URLs that are from resource site
-  const validUrls = urls.filter(url => url && url.includes('file.marioforever.net'));
+  // Filter URLs that are from resource site and drop duplicates
+  const validUrls = [...new Set(urls.filter(url => url && url.includes('file.marioforever.net')))];
 
-  // Fetch in parallel with limit of 5 concurrent requests
-  const batchSize = 5;
-  for (let i = 0; i < validUrls.length; i += batchSize) {
-    const batch = validUrls.slice(i, i + batchSize);
-    const promises = batch.map(async (url) => {
+  // Keep at most 5 requests in flight; start the next one as soon as any finishes
+  let nextIndex = 0;
+  const worker = async () => {
+    while (nextIndex < validUrls.length) {
+      const url = validUrls[nextIndex++];
       const size = await getFormattedFileSize(url);
       if (size) {
         result[url] = size;
+        if (typeof onResult === 'function') {
+          onResult(url, size);
+        }
       }
-    });
-    await Promise.all(promises);
-  }
+    }
+  };
+
+  await Promise.all(Array.from({ length: Math.min(5, validUrls.length) }, () => worker()));
 
   return result;
 }

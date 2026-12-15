@@ -33,8 +33,10 @@ watch(downloadOpen, async (open, _previous, onCleanup) => {
   fileSizes.value = {};
   loadingSizes.value = true;
   try {
-    const result = await batchFetchFileSizes(downloads.value.map(item => item.rawUrl));
-    if (!closed) fileSizes.value = result;
+    await batchFetchFileSizes(downloads.value.map(item => item.rawUrl), (url, size) => {
+      if (closed) return;
+      fileSizes.value = { ...fileSizes.value, [url]: size };
+    });
   } finally {
     if (!closed) loadingSizes.value = false;
   }
@@ -101,8 +103,8 @@ useLegacyDetailLink(() => catalog.value ? [asset.value] : [], "assets", () => pr
             <template v-for="item in downloads" :key="item.rawUrl">
               <div v-if="item.title" class="button-line" style="margin-top: 8px;">{{ item.title }}</div>
               <div v-if="loadingSizes || fileSizes[item.rawUrl]" class="file-size-info">
-                <span v-if="loadingSizes" class="file-size-loading">{{ item.loadingLabel }}</span>
-                <span v-else class="file-size-text">{{ item.sizeLabel }}: {{ fileSizes[item.rawUrl] }}</span>
+                <span v-if="fileSizes[item.rawUrl]" class="file-size-text">{{ item.sizeLabel }}: {{ fileSizes[item.rawUrl] }}</span>
+                <span v-else-if="loadingSizes" class="file-size-loading">{{ item.loadingLabel }}</span>
               </div>
               <div class="button-line">
                 <a

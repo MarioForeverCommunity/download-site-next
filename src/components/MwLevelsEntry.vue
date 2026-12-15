@@ -51,6 +51,7 @@ const selectedDownload = ref(null)
 const selectedSmwp = ref(null)
 const fileSizeMap = ref({})
 const fileSizeLoading = ref(false)
+let fileSizeRequest = 0
 const selectedVideo = ref(null)
 const tiebaDialog = ref(null)
 const selectedGameDetail = ref(null)
@@ -101,6 +102,7 @@ watch(selectedDownload, (newDownload) => {
   if (newDownload) {
     fetchFileSizes(newDownload)
   } else {
+    fileSizeRequest++
     fileSizeMap.value = {}
     fileSizeLoading.value = false
   }
@@ -110,6 +112,7 @@ watch(selectedSmwp, async (newSmwp) => {
   if (newSmwp) {
     await fetchSmwpFileSize(newSmwp)
   } else {
+    fileSizeRequest++
     fileSizeMap.value = {}
     fileSizeLoading.value = false
   }
@@ -118,27 +121,20 @@ watch(selectedSmwp, async (newSmwp) => {
 async function fetchSmwpFileSize(smwp) {
   if (!smwp || !smwp.smwp_url) return
 
+  const request = ++fileSizeRequest
   fileSizeLoading.value = true
   fileSizeMap.value = {}
 
-  const resourceUrl = smwp.smwp_url
-  const dataResourceUrl = smwp.smwp_data_url
-  const sizes = {}
+  const urls = [smwp.smwp_url, smwp.smwp_data_url].filter(Boolean)
 
-  // SMWP 主体
-  if (resourceUrl) {
-    const resourceSizes = await batchFetchFileSizes([resourceUrl])
-    Object.assign(sizes, resourceSizes)
+  try {
+    await batchFetchFileSizes(urls, (url, size) => {
+      if (request !== fileSizeRequest) return
+      fileSizeMap.value = { ...fileSizeMap.value, [url]: size }
+    })
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false
   }
-
-  // 数据包
-  if (dataResourceUrl) {
-    const dataSizes = await batchFetchFileSizes([dataResourceUrl])
-    Object.assign(sizes, dataSizes)
-  }
-
-  fileSizeMap.value = sizes
-  fileSizeLoading.value = false
 }
 
 function getSmwpFileSize() {
@@ -159,6 +155,7 @@ async function fetchFileSizes(download) {
     return
   }
 
+  const request = ++fileSizeRequest
   fileSizeLoading.value = true
   fileSizeMap.value = {}
 
@@ -185,10 +182,14 @@ async function fetchFileSizes(download) {
     urls.push(download.currentVer.data_download_url)
   }
 
-  const sizes = await batchFetchFileSizes(urls)
-
-  fileSizeMap.value = sizes
-  fileSizeLoading.value = false
+  try {
+    await batchFetchFileSizes(urls, (url, size) => {
+      if (request !== fileSizeRequest) return
+      fileSizeMap.value = { ...fileSizeMap.value, [url]: size }
+    })
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false
+  }
 }
 
 function getSingleFileSize(download) {
@@ -282,8 +283,8 @@ const getGameImage = (game) => {
           </div>
           <!-- Single file: show file size above buttons -->
           <div v-if="!selectedDownload.file_urls || selectedDownload.file_urls.length <= 1" class="file-size-info">
-            <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
-            <span v-else-if="getSingleFileSize(selectedDownload)" class="file-size-text">{{ lan == 'en' ? 'File size' : '文件大小' }}: {{ getSingleFileSize(selectedDownload) }}</span>
+            <span v-if="getSingleFileSize(selectedDownload)" class="file-size-text">{{ lan == 'en' ? 'File size' : '文件大小' }}: {{ getSingleFileSize(selectedDownload) }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
           </div>
           <!-- Multiple files: show loading indicator -->
           <div v-if="selectedDownload.file_urls && selectedDownload.file_urls.length > 1 && fileSizeLoading" class="file-size-loading">
@@ -335,8 +336,8 @@ const getGameImage = (game) => {
           </div>
           <!-- Single data file: show file size above buttons -->
           <div v-if="selectedDownload.currentVer && selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length <= 1 && (fileSizeLoading || getSingleDataFileSize(selectedDownload))" class="file-size-info">
-            <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
-            <span v-else-if="getSingleDataFileSize(selectedDownload)" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ getSingleDataFileSize(selectedDownload) }}</span>
+            <span v-if="getSingleDataFileSize(selectedDownload)" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ getSingleDataFileSize(selectedDownload) }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
           </div>
           <!-- Multiple data files: show loading indicator -->
           <div v-if="selectedDownload.currentVer && selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 1 && fileSizeLoading" class="file-size-loading">
@@ -411,8 +412,8 @@ const getGameImage = (game) => {
             {{ lan == 'en' ? 'Download' : '下载' }} {{ smwpDownloadTitle(selectedSmwp) }}
           </div>
           <div v-if="fileSizeLoading || getSmwpFileSize()" class="file-size-info">
-            <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
-            <span v-else-if="getSmwpFileSize()" class="file-size-text">{{ lan == 'en' ? 'File size:' : '文件大小:' }} {{ getSmwpFileSize() }}</span>
+            <span v-if="getSmwpFileSize()" class="file-size-text">{{ lan == 'en' ? 'File size:' : '文件大小:' }} {{ getSmwpFileSize() }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
           </div>
           <div class="button-line">
             <a class="download" :href="resourceUrl(selectedSmwp.smwp_url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>
@@ -422,8 +423,8 @@ const getGameImage = (game) => {
               <span>{{ lan == 'en' ? 'Download Data' : '下载数据包' }}</span>
             </div>
             <div v-if="fileSizeLoading || getSmwpDataFileSize()" class="file-size-info">
-              <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data size...' : '获取数据包大小中...' }}</span>
-              <span v-else-if="getSmwpDataFileSize()" class="file-size-text">{{ lan == 'en' ? 'Data size:' : '数据包大小:' }} {{ getSmwpDataFileSize() }}</span>
+              <span v-if="getSmwpDataFileSize()" class="file-size-text">{{ lan == 'en' ? 'Data size:' : '数据包大小:' }} {{ getSmwpDataFileSize() }}</span>
+              <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data size...' : '获取数据包大小中...' }}</span>
             </div>
             <div class="button-line">
               <a class="download" :href="resourceUrl(selectedSmwp.smwp_data_url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>

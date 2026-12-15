@@ -91,6 +91,7 @@ readList("list-assets.yaml").then(async (list) => {
 const selectedDownload = ref(null);
 const fileSizeMap = ref({});
 const fileSizeLoading = ref(false);
+let fileSizeRequest = 0;
 const tiebaDialog = ref(null);
 const selectedAssetDetail = ref(null);
 
@@ -332,6 +333,7 @@ watch(selectedDownload, (newDownload) => {
   if (newDownload) {
     fetchFileSizes(newDownload);
   } else {
+    fileSizeRequest++;
     fileSizeMap.value = {};
     fileSizeLoading.value = false;
   }
@@ -343,6 +345,7 @@ async function fetchFileSizes(download) {
     return;
   }
 
+  const request = ++fileSizeRequest;
   fileSizeLoading.value = true;
   fileSizeMap.value = {};
 
@@ -356,10 +359,14 @@ async function fetchFileSizes(download) {
   const entries = getDownloadEntries(download, lan.value);
   urls.push(...entries.map(e => e.url));
 
-  const sizes = await batchFetchFileSizes(urls);
-
-  fileSizeMap.value = sizes;
-  fileSizeLoading.value = false;
+  try {
+    await batchFetchFileSizes(urls, (url, size) => {
+      if (request !== fileSizeRequest) return;
+      fileSizeMap.value = { ...fileSizeMap.value, [url]: size };
+    });
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false;
+  }
 }
 
 function getSingleFileSize(download) {
@@ -521,8 +528,8 @@ const { floatingStyles } = useFloating(reference, floating,
         </div>
         <!-- Single file: show file size above buttons -->
         <div v-if="getAssetResourceURLs(selectedDownload).length <= 1" class="file-size-info">
-          <span v-if="fileSizeLoading" class="file-size-loading">获取文件大小中...</span>
-          <span v-else-if="getSingleFileSize(selectedDownload)" class="file-size-text">文件大小: {{ getSingleFileSize(selectedDownload) }}</span>
+          <span v-if="getSingleFileSize(selectedDownload)" class="file-size-text">文件大小: {{ getSingleFileSize(selectedDownload) }}</span>
+          <span v-else-if="fileSizeLoading" class="file-size-loading">获取文件大小中...</span>
         </div>
         <!-- Multiple files: show loading indicator -->
         <div v-if="getAssetResourceURLs(selectedDownload).length > 1 && fileSizeLoading" class="file-size-loading">

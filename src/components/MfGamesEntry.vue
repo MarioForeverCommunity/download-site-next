@@ -65,6 +65,7 @@ const selectedDownload = ref(null)
 const selectedFileSize = ref(null)
 const selectedDataFileSize = ref(null)
 const fileSizeLoading = ref(false)
+let fileSizeRequest = 0
 const selectedVideo = ref(null)
 const tiebaDialog = ref(null)
 const selectedGameDetail = ref(null)
@@ -125,6 +126,7 @@ watch(selectedDownload, (newDownload) => {
   if (newDownload) {
     fetchFileSize(newDownload)
   } else {
+    fileSizeRequest++
     selectedFileSize.value = null
     selectedDataFileSize.value = null
     fileSizeLoading.value = false
@@ -132,6 +134,7 @@ watch(selectedDownload, (newDownload) => {
 })
 
 async function fetchFileSize(download) {
+  const request = ++fileSizeRequest
   if (!download) {
     selectedFileSize.value = null
     selectedDataFileSize.value = null
@@ -142,20 +145,26 @@ async function fetchFileSize(download) {
   selectedFileSize.value = null
   selectedDataFileSize.value = null
 
-  // 优先获取主文件大小的展示（失败时静默跳过）
+  // 优先获取主文件与数据包大小（失败时静默跳过，各自完成后立即展示）
   const resourceUrl = getResourceURL(download, lan.value)
-  if (resourceUrl) {
-    const size = await getFormattedFileSize(resourceUrl)
-    selectedFileSize.value = size
-  }
-
   const dataResourceUrl = getDataResourceURL(download, lan.value)
-  if (dataResourceUrl) {
-    const dataSize = await getFormattedFileSize(dataResourceUrl)
-    selectedDataFileSize.value = dataSize
-  }
 
-  fileSizeLoading.value = false
+  try {
+    await Promise.all([
+      (async () => {
+        if (!resourceUrl) return
+        const size = await getFormattedFileSize(resourceUrl)
+        if (request === fileSizeRequest) selectedFileSize.value = size
+      })(),
+      (async () => {
+        if (!dataResourceUrl) return
+        const dataSize = await getFormattedFileSize(dataResourceUrl)
+        if (request === fileSizeRequest) selectedDataFileSize.value = dataSize
+      })()
+    ])
+  } finally {
+    if (request === fileSizeRequest) fileSizeLoading.value = false
+  }
 }
 
 const selectBestCandidate = (candidates, desiredVerStr) => {
@@ -533,8 +542,8 @@ function hasDataDownload(download) {
             </Tooltip>
           </div>
           <div v-if="fileSizeLoading || selectedFileSize" class="file-size-info">
-            <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取游戏大小中...' }}</span>
-            <span v-else-if="selectedFileSize" class="file-size-text">{{ lan == 'en' ? 'File size' : '游戏大小' }}: {{ selectedFileSize }}</span>
+            <span v-if="selectedFileSize" class="file-size-text">{{ lan == 'en' ? 'File size' : '游戏大小' }}: {{ selectedFileSize }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取游戏大小中...' }}</span>
           </div>
           <div class="button-line">
             <a
@@ -557,8 +566,8 @@ function hasDataDownload(download) {
             <span class="download-title">{{ lan == 'en' ? `Download ${getName(selectedDownload, lan)} ${selectedDownload.currentVerStrAlt || selectedDownload.currentVerStr || ''} Data` : `下载 ${getName(selectedDownload, lan)} ${selectedDownload.currentVerStr || ''} 数据包` }}</span>
           </div>
           <div v-if="hasDataDownload(selectedDownload) && (fileSizeLoading || selectedDataFileSize)" class="file-size-info">
-            <span v-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
-            <span v-else-if="selectedDataFileSize" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ selectedDataFileSize }}</span>
+            <span v-if="selectedDataFileSize" class="file-size-text">{{ lan == 'en' ? 'Data file size' : '数据包大小' }}: {{ selectedDataFileSize }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
           </div>
           <div v-if="hasDataDownload(selectedDownload)" class="button-line">
             <template v-if="selectedDownload.currentVer.data_download_url">
