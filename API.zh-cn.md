@@ -676,6 +676,7 @@ for g in games:
 - `summary=1`：返回适合机器人列表展示的精简记录
 - `random=1`：随机排序；该请求不缓存
 - `count`：随机结果数，默认 10，最多 100
+- `filesize`：默认开启，返回结果中的资源站链接对象附带 `size`；传 `filesize=0`（或 `false`）跳过文件大小查询，结果不含 `size` 字段
 
 MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示自带音乐和编辑器；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 

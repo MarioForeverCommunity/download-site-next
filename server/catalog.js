@@ -78,7 +78,7 @@ function range(value) {
 
 export function query(params, ids) {
   const tests = [];
-  const allowed = new Set("catalog category q title author creator fuzzy id ids date_from date_to date_in date_not sort order offset limit count summary random fields".split(" "));
+  const allowed = new Set("catalog category q title author creator fuzzy id ids date_from date_to date_in date_not sort order offset limit count summary random fields filesize".split(" "));
   if (ids.length) tests.push(row => ids.includes(String(row.id)));
   for (const field of Object.values(facets).filter(field => field !== "author")) {
     for (const suffix of ["", "_all", "_not"]) {

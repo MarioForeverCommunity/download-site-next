@@ -484,7 +484,7 @@ export default {
       api: "公开 API",
       apiDesc: "使用 v2 可查询一个或多个目录，无需下载整份数据。搭建镜像站或离线工具仍可使用原有静态 JSON。两者均可直接 GET，无需密钥。",
       endpoints: "端点",
-      apiNote: "v2 中，tag 匹配任一标签，tag_all 要求全部包含，tag_not 排除指定标签。可组合 date_in 和 date_not 日期区间，按日期排序，并用 fields 选取字段。搜索默认每页 10 条，最多 100 条。search、record 和 random 返回的资源站链接对象会附带 size（字节，不可用时为 null）；静态 JSON 不含该字段。",
+      apiNote: "v2 中，tag 匹配任一标签，tag_all 要求全部包含，tag_not 排除指定标签。可组合 date_in 和 date_not 日期区间，按日期排序，并用 fields 选取字段。搜索默认每页 10 条，最多 100 条。search、record 和 random 返回的资源站链接对象会附带 size（字节，不可用时为 null；传 filesize=0 可跳过）；静态 JSON 不含该字段。",
       apiUsage: "调用示例",
       endpointSearch: "跨目录搜索标题、别名和作者。",
       endpointRandom: "随机抽取三个 MW 加密 Scenario。",

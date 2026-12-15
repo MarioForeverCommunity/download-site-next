@@ -684,6 +684,7 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 - `fields=name,author,download`: return only selected top-level fields
 - `random=1`: randomize the result order; responses are not cacheable
 - `count`: random result count, default `10`, maximum `100`
+- `filesize`: enabled by default, adds `size` to File Hub link objects in the results; pass `filesize=0` (or `false`) to skip size lookups and omit `size`
 
 Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,results}`. Random samples without replacement; `count` overrides `limit`. Use `record?id=…` for `{ok,catalog,result}` (404 if absent). Copy `id` from results, not the page URL. MWDB IDs are numeric (strings in summaries); other IDs include the catalog and position and can change after a rebuild. Unknown parameters and malformed ranges return 400 with `{ok:false,error}`.
 

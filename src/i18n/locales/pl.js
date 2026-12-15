@@ -483,7 +483,7 @@ export default {
       api: "Publiczne API",
       apiDesc: "API v2 pozwala przeszukiwać jeden lub kilka katalogów bez pobierania całej kolekcji. Statyczne pliki JSON nadal są dostępne dla kopii lustrzanych i narzędzi offline. Obie wersje obsługują GET bez klucza.",
       endpoints: "Punkty końcowe",
-      apiNote: "W v2 tag wymaga dowolnego z podanych tagów, tag_all wszystkich, a tag_not wyklucza wskazane tagi. Możesz łączyć zakresy date_in i date_not, sortować według daty i wybierać pola przez fields. Domyślnie wyszukiwanie zwraca 10 wyników na stronę, maksymalnie 100. Obiekty linków do File Hub zwracane przez search, record i random zawierają size w bajtach (null, gdy niedostępny); statyczne pliki JSON go nie zawierają.",
+      apiNote: "W v2 tag wymaga dowolnego z podanych tagów, tag_all wszystkich, a tag_not wyklucza wskazane tagi. Możesz łączyć zakresy date_in i date_not, sortować według daty i wybierać pola przez fields. Domyślnie wyszukiwanie zwraca 10 wyników na stronę, maksymalnie 100. Obiekty linków do File Hub zwracane przez search, record i random zawierają size w bajtach (null, gdy niedostępny; przekaż filesize=0, aby pominąć); statyczne pliki JSON go nie zawierają.",
       apiUsage: "Przykład",
       endpointSearch: "Szukaj tytułów, aliasów i autorów w wielu katalogach.",
       endpointRandom: "Wylosuj trzy chronione pliki MW typu Scenario.",

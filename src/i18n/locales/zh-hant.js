@@ -493,7 +493,7 @@ export default {
       api: "公開 API",
       apiDesc: "使用 v2 可查詢一個或多個目錄，不必下載完整資料。架設鏡像站或製作離線工具仍可使用原有的靜態 JSON。兩者皆可直接 GET，無須金鑰。",
       endpoints: "端點",
-      apiNote: "v2 中，tag 符合任一標籤即可，tag_all 要求全部包含，tag_not 排除指定標籤。可組合 date_in 和 date_not 日期區間，依日期排序，並用 fields 選取欄位。搜尋預設每頁 10 筆，最多 100 筆。search、record 和 random 回傳的資源網站連結物件會附帶 size（位元組，不可用時為 null）；靜態 JSON 不含該欄位。",
+      apiNote: "v2 中，tag 符合任一標籤即可，tag_all 要求全部包含，tag_not 排除指定標籤。可組合 date_in 和 date_not 日期區間，依日期排序，並用 fields 選取欄位。搜尋預設每頁 10 筆，最多 100 筆。search、record 和 random 回傳的資源網站連結物件會附帶 size（位元組，不可用時為 null；傳 filesize=0 可略過）；靜態 JSON 不含該欄位。",
       apiUsage: "呼叫範例",
       endpointSearch: "跨目錄搜尋標題、別名和作者。",
       endpointRandom: "隨機抽出三個 MW 加密 Scenario。",

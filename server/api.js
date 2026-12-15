@@ -240,6 +240,7 @@ async function route(request) {
   const order = params.get("order") ?? "asc";
   check(["name", "author", "date", "id", "random"].includes(sort) && ["asc", "desc"].includes(order), "Invalid sort or order");
   const summary = boolean(params, "summary");
+  const includeSizes = boolean(params, "filesize") ?? true;
   const random = boolean(params, "random") || endpoint === "random" || sort === "random";
   const fields = split(params, "fields");
   const offset = integer(params, "offset", 0, 0, Number.MAX_SAFE_INTEGER);
@@ -249,7 +250,8 @@ async function route(request) {
   const rows = filter((await Promise.all(categories.map(load))).flat());
   if (endpoint === "record") {
     if (!rows.length) return reply({ error: "Record not found" }, 404);
-    return reply({ catalog, result: await withFileSizes(project(rows[0], summary, fields)) });
+    const result = project(rows[0], summary, fields);
+    return reply({ catalog, result: includeSizes ? await withFileSizes(result) : result });
   }
   if (Object.hasOwn(facets, endpoint)) {
     const counts = new Map();
@@ -265,7 +267,7 @@ async function route(request) {
     if (catalog === "all" && !summary && (!fields.length || fields.includes("catalog"))) result.catalog = row.category;
     return result;
   });
-  return reply({ catalog, total: rows.length, offset, limit, results: await withFileSizes(results) }, 200, random);
+  return reply({ catalog, total: rows.length, offset, limit, results: includeSizes ? await withFileSizes(results) : results }, 200, random);
 }
 
 export async function handle(request) {

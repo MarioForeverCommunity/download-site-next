@@ -499,7 +499,7 @@ export default {
       api: "Public API",
       apiDesc: "Use v2 to query one or more catalogs without downloading the entire collection. For mirrors and offline tools, the original static JSON files remain available. Both accept GET without a key.",
       endpoints: "Endpoints",
-      apiNote: "In v2, tag matches any listed tag, tag_all requires every tag and tag_not excludes matches. Combine date_in and date_not ranges, sort by date and choose fields. Search returns 10 records by default, up to 100 per page. File Hub link objects returned by search, record and random carry size in bytes (null when unavailable); the static JSON files do not include it.",
+      apiNote: "In v2, tag matches any listed tag, tag_all requires every tag and tag_not excludes matches. Combine date_in and date_not ranges, sort by date and choose fields. Search returns 10 records by default, up to 100 per page. File Hub link objects returned by search, record and random carry size in bytes (null when unavailable; pass filesize=0 to skip); the static JSON files do not include it.",
       apiUsage: "Example",
       endpointSearch: "Search titles, aliases and authors across catalogs.",
       endpointRandom: "Pick three random protected MW scenarios.",
