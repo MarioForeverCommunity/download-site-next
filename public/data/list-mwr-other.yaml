@@ -15,6 +15,16 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Underground V2.6
+  author: PB Games
+  date: 2026-12-14
+  tags:
+  - Underground
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/0w8wfpvph2w7tsp/XXX_Underground_V2.6.rar/file
+  file_name: XXX Underground V2.6.rar
 - game: XXX Lava Snow V2.6
   author: PB Games
   date: 2026-12-13
