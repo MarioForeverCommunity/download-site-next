@@ -13,7 +13,7 @@ import { usePagination } from '../../util/usePagination.js';
 import Icon from "../../components/icons/Icon.vue";
 import introZh from '../../markdown/zh-hans/mw-levels.md';
 import { getAuthor, getDownloadLink, getDownloadDesc, getDownloadCode, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js"
+import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js"
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
@@ -34,6 +34,7 @@ const originalLan = ref(getLanguage());
 const lan = "zh"
 
 const useDirectLink = getUseDirectLink()
+const showFileSize = getShowFileSize()
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const resourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url
@@ -264,12 +265,28 @@ watch(selectedSmwp, async (newSmwp) => {
   }
 });
 
+watch(showFileSize, (enabled) => {
+  if (!enabled) {
+    fileSizeRequest++;
+    fileSizeMap.value = {};
+    fileSizeLoading.value = false;
+    return;
+  }
+  if (selectedDownload.value) {
+    fetchFileSizes(selectedDownload.value);
+  } else if (selectedSmwp.value) {
+    fetchSmwpFileSize(selectedSmwp.value);
+  }
+});
+
 async function fetchSmwpFileSize(smwp) {
   if (!smwp || !smwp.smwp_url) return;
 
   const request = ++fileSizeRequest;
-  fileSizeLoading.value = true;
   fileSizeMap.value = {};
+  fileSizeLoading.value = false;
+  if (!showFileSize.value) return;
+  fileSizeLoading.value = true;
 
   const urls = [smwp.smwp_url, smwp.smwp_data_url].filter(Boolean);
 
@@ -302,8 +319,10 @@ async function fetchFileSizes(download) {
   }
 
   const request = ++fileSizeRequest;
-  fileSizeLoading.value = true;
   fileSizeMap.value = {};
+  fileSizeLoading.value = false;
+  if (!showFileSize.value) return;
+  fileSizeLoading.value = true;
 
   const urls = [];
 

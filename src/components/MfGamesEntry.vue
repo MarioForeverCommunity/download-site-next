@@ -5,7 +5,7 @@ import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { parseVer } from "../util/Misc.js"
 import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink, getGalleryAutoplay } from "../util/Language.js"
+import { getUseDirectLink, getGalleryAutoplay, getShowFileSize } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMfList, findMfByName, resolveVerRaw } from "../util/useMfList.js"
 import { Carousel, Slide, Navigation } from "vue3-carousel"
@@ -50,6 +50,7 @@ const ensureImageIndex = async () => {
 const lan = ref(getLanguage())
 
 const useDirectLink = getUseDirectLink()
+const showFileSize = getShowFileSize()
 // The legacy design keeps working with the shared autoplay setting (0 = off).
 const galleryAutoplay = getGalleryAutoplay()
 
@@ -133,11 +134,28 @@ watch(selectedDownload, (newDownload) => {
   }
 })
 
+watch(showFileSize, (enabled) => {
+  if (enabled && selectedDownload.value) {
+    fetchFileSize(selectedDownload.value)
+  } else {
+    fileSizeRequest++
+    selectedFileSize.value = null
+    selectedDataFileSize.value = null
+    fileSizeLoading.value = false
+  }
+})
+
 async function fetchFileSize(download) {
   const request = ++fileSizeRequest
   if (!download) {
     selectedFileSize.value = null
     selectedDataFileSize.value = null
+    return
+  }
+  if (!showFileSize.value) {
+    selectedFileSize.value = null
+    selectedDataFileSize.value = null
+    fileSizeLoading.value = false
     return
   }
 

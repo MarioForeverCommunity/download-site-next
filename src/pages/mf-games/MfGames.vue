@@ -16,7 +16,7 @@ import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
 import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort } from "../../util/Language.js"
+import { getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -37,6 +37,7 @@ import { getFormattedFileSize } from '../../util/OpenListApi.js';
 const lan = ref(getLanguage());
 
 const useDirectLink = getUseDirectLink();
+const showFileSize = getShowFileSize();
 
 const pageId = "mf-games"
 
@@ -304,6 +305,17 @@ watch([selectedDownload, selectedVideo, tiebaDialog, selectedGameDetail, showCre
 watch(selectedDownload, (newDownload) => {
   if (newDownload) {
     fetchFileSize(newDownload);
+  } else {
+    fileSizeRequest++;
+    selectedFileSize.value = null;
+    selectedDataFileSize.value = null;
+    fileSizeLoading.value = false;
+  }
+});
+
+watch(showFileSize, (enabled) => {
+  if (enabled && selectedDownload.value) {
+    fetchFileSize(selectedDownload.value);
   } else {
     fileSizeRequest++;
     selectedFileSize.value = null;
@@ -977,6 +989,12 @@ async function fetchFileSize(game) {
   if (!game) {
     selectedFileSize.value = null;
     selectedDataFileSize.value = null;
+    return;
+  }
+  if (!showFileSize.value) {
+    selectedFileSize.value = null;
+    selectedDataFileSize.value = null;
+    fileSizeLoading.value = false;
     return;
   }
 

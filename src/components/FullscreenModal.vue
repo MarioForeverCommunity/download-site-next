@@ -8,7 +8,7 @@ import { batchFetchFileSizes } from '../util/OpenListApi.js';
 import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRange, isKliktopiaRepackage, getLanguageLabel } from '../util/SoftendoUtil.js';
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
-import { getUseDirectLink } from '../util/Language.js';
+import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
 import { getMfSoftware } from '../util/Misc.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
@@ -47,6 +47,7 @@ const fileSizeMap = ref({});
 const fileSizeLoading = ref(false);
 let fileSizeRequest = 0;
 const useDirectLink = getUseDirectLink();
+const showFileSize = getShowFileSize();
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const effectiveResourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url;
@@ -790,10 +791,12 @@ const loadMarkdownDescription = async () => {
 
 const fetchFileSizes = async () => {
   const request = ++fileSizeRequest;
+  fileSizeMap.value = {};
+  fileSizeLoading.value = false;
+  if (!showFileSize.value) return;
   const urls = downloadEntries.value.map(entry => entry.url);
   const dataUrls = dataDownloadEntries.value.map(entry => entry.url);
   const allUrls = [...urls, ...dataUrls];
-  fileSizeMap.value = {};
   fileSizeLoading.value = true;
   try {
     await batchFetchFileSizes(allUrls, (url, size) => {
@@ -814,6 +817,12 @@ watch(() => [props.game, props.lan], () => {
 }, { immediate: true });
 
 watch(useDirectLink, () => {
+  if (props.show) {
+    fetchFileSizes();
+  }
+});
+
+watch(showFileSize, () => {
   if (props.show) {
     fetchFileSizes();
   }

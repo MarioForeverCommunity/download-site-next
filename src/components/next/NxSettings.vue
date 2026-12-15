@@ -6,7 +6,7 @@
 // and the hand-off to the legacy design. Mirrors the legacy Global Settings
 // dialog's options, in the new design's idiom.
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { getDefaultSort, setDefaultSort, getUseDirectLink, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
+import { getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import DesignSwitch from "../DesignSwitch.vue";
 import NxIcon from "./NxIcon.vue";
@@ -52,6 +52,9 @@ const text = computed(() => ({
   direct: t("settings.direct"),
   directText: t("settings.directText"),
   directHint: t("settings.directHint"),
+  fileSize: t("settings.fileSize"),
+  fileSizeText: t("settings.fileSizeText"),
+  fileSizeHint: t("settings.fileSizeHint"),
   design: t("settings.design"),
   legacy: t("settings.legacy"),
   close: t("settings.close"),
@@ -67,12 +70,14 @@ const text = computed(() => ({
 
 const defaultSort = getDefaultSort();
 const useDirectLink = getUseDirectLink();
+const showFileSize = getShowFileSize();
 const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 
 // Edited in the drawer, committed on close — same model as the legacy dialog.
 const tempSort = ref("date_desc");
 const tempDirect = ref(false);
+const tempShowFileSize = ref(true);
 const tempPageSize = ref(50);
 const tempGalleryAutoplay = ref(3000);
 
@@ -90,12 +95,14 @@ watch(() => props.show, (open) => {
   if (open) {
     tempSort.value = defaultSort.value;
     tempDirect.value = useDirectLink.value;
+    tempShowFileSize.value = showFileSize.value;
     tempPageSize.value = pageSize.value;
     tempGalleryAutoplay.value = galleryAutoplay.value;
   } else {
     // commit on close
     setDefaultSort(tempSort.value);
     useDirectLink.value = tempDirect.value;
+    showFileSize.value = tempShowFileSize.value;
     setPageSize(tempPageSize.value);
     setGalleryAutoplay(tempGalleryAutoplay.value);
   }
@@ -258,6 +265,29 @@ onBeforeUnmount(() => {
             </button>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.directHint }}
+            </p>
+          </section>
+
+          <section class="nx-section">
+            <div class="nx-section-label">{{ text.fileSize }}</div>
+            <button
+              type="button"
+              class="nx-check"
+              :class="{ on: tempShowFileSize }"
+              :aria-pressed="tempShowFileSize"
+              @click="tempShowFileSize = !tempShowFileSize"
+            >
+              <span class="nx-check-box">
+                <NxIcon
+                  v-if="tempShowFileSize"
+                  name="check"
+                  :size="10"
+                />
+              </span>
+              <span>{{ text.fileSizeText }}</span>
+            </button>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.fileSizeHint }}
             </p>
           </section>
 

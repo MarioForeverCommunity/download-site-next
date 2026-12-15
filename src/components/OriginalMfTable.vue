@@ -5,7 +5,7 @@ import Icon from './icons/Icon.vue';
 import { readList } from '../util/ReadList.js';
 import { getFormattedFileSize } from '../util/OpenListApi.js';
 import { toResourceDirectUrl } from '../util/GameUtil.js';
-import { getUseDirectLink } from '../util/Language.js';
+import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 
@@ -48,6 +48,7 @@ const formatDate = (dateString) => {
 const getDownloadUrl = (version, type) => getOriginalMfDownloadUrl(version, type, props.lan);
 
 const useDirectLink = getUseDirectLink();
+const showFileSize = getShowFileSize();
 
 // 根据直链开关返回资源站链接（开启时转换为直链）
 const getDownloadDirectUrl = (version, type) => {
@@ -82,8 +83,12 @@ const handleDownloadClick = (event) => {
 const fetchFileSize = async () => {
   if (!selectedDownload.value) return;
 
-  fileSizeLoading.value = true;
   fileSize.value = null;
+  if (!showFileSize.value) {
+    fileSizeLoading.value = false;
+    return;
+  }
+  fileSizeLoading.value = true;
 
   const { version, type } = selectedDownload.value;
   const fetchUrl = getDownloadUrl(version, type);
@@ -94,6 +99,15 @@ const fetchFileSize = async () => {
 
   fileSizeLoading.value = false;
 };
+
+watch(showFileSize, (enabled) => {
+  if (enabled && selectedDownload.value) {
+    fetchFileSize();
+  } else {
+    fileSize.value = null;
+    fileSizeLoading.value = false;
+  }
+});
 
 watch(selectedDownload, (newVal) => {
   if (newVal) {

@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { getLanguage, getUseDirectLink, getDefaultSort, setDefaultSort, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from '../util/Language.js';
+import { getLanguage, getUseDirectLink, getShowFileSize, getDefaultSort, setDefaultSort, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from '../util/Language.js';
 import DesignSwitch from './DesignSwitch.vue';
 import Icon from './icons/Icon.vue';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
@@ -9,12 +9,14 @@ import { useBackGuard } from '../util/useBackGuard.js';
 const lan = ref(getLanguage());
 const showSettings = ref(false);
 const useDirectLink = getUseDirectLink();
+const showFileSize = getShowFileSize();
 const defaultSort = getDefaultSort();
 const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 
 // 临时值：弹框内编辑，确定后提交，取消则丢弃
 const tempUseDirectLink = ref(false);
+const tempShowFileSize = ref(true);
 const tempDefaultSort = ref('date_desc');
 const tempPageSize = ref(50);
 const tempGalleryAutoplay = ref(3000);
@@ -65,6 +67,7 @@ function toggleSettings() {
   showSettings.value = !showSettings.value;
   if (showSettings.value) {
     tempUseDirectLink.value = useDirectLink.value;
+    tempShowFileSize.value = showFileSize.value;
     tempDefaultSort.value = defaultSort.value;
     tempPageSize.value = pageSize.value;
     tempGalleryAutoplay.value = galleryAutoplay.value;
@@ -76,6 +79,7 @@ function toggleSettings() {
 
 function confirmSettings() {
   useDirectLink.value = tempUseDirectLink.value;
+  showFileSize.value = tempShowFileSize.value;
   setDefaultSort(tempDefaultSort.value);
   setPageSize(tempPageSize.value);
   setGalleryAutoplay(tempGalleryAutoplay.value);
@@ -131,6 +135,10 @@ useBackGuard(() => showSettings.value, cancelSettings);
           <label class="settings-item">
             <input type="checkbox" v-model="tempUseDirectLink" />
             <span>{{ lan === 'zh' ? '资源站使用直链' : 'Use direct link for Community File Hub' }}</span>
+          </label>
+          <label class="settings-item">
+            <input type="checkbox" v-model="tempShowFileSize" />
+            <span>{{ lan === 'zh' ? '显示文件大小' : 'Show file sizes' }}</span>
           </label>
           <div class="settings-item settings-item-design">
             <span>{{ lan === 'zh' ? '界面设计' : 'Interface' }}</span>

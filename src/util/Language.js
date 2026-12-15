@@ -115,6 +115,18 @@ export function getUseDirectLink() {
   return useDirectLink;
 }
 
+// 文件大小提示开关（全局共享状态，新旧版共用，localStorage 持久化）。
+// 默认开启；关闭后不再请求文件大小，也不显示「获取中……」与大小提示。
+const showFileSize = ref(readSetting("showFileSize") !== "false");
+
+watch(showFileSize, (value) => {
+  writeSetting("showFileSize", value);
+});
+
+export function getShowFileSize() {
+  return showFileSize;
+}
+
 // MF 目录「展开所有版本 / 每个版本单独列出」开关（全局共享状态，新旧版共用，
 // localStorage 持久化）。两套设计读写同一个键，切换设计或刷新后都沿用。
 const expandAllVersions = ref(readSetting("expandAllVersions") === "true");

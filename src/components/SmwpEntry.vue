@@ -3,7 +3,7 @@ import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import AssetCard from "./AssetCard.vue";
 import NxGallery from "./next/NxGallery.vue";
 import FullscreenModal from "./FullscreenModal.vue";
-import { getUseDirectLink } from "../util/Language.js";
+import { getUseDirectLink, getShowFileSize } from "../util/Language.js";
 import { toResourceDirectUrl } from "../util/GameUtil.js";
 import { smwpEditor, loadSmwpCatalog } from "../util/SmwpEntry.js";
 import { getSmwpDataPackageUrl } from "../util/SmwpCatalog.js";
@@ -21,8 +21,9 @@ const downloadOpen = ref(false);
 const closeDownload = () => { downloadOpen.value = false; };
 const fileSizes = shallowRef({});
 const loadingSizes = ref(false);
+const showFileSize = getShowFileSize();
 useBackGuard(() => downloadOpen.value, closeDownload);
-watch(downloadOpen, async (open, _previous, onCleanup) => {
+watch([downloadOpen, showFileSize], async ([open, enabled], _previous, onCleanup) => {
   if (!open) return;
   disableScroll();
   let closed = false;
@@ -31,6 +32,10 @@ watch(downloadOpen, async (open, _previous, onCleanup) => {
     enableScroll();
   });
   fileSizes.value = {};
+  if (!enabled) {
+    loadingSizes.value = false;
+    return;
+  }
   loadingSizes.value = true;
   try {
     await batchFetchFileSizes(downloads.value.map(item => item.rawUrl), (url, size) => {

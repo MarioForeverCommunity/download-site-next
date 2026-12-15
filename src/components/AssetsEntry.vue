@@ -5,7 +5,7 @@ import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { parseVer } from "../util/Misc.js"
 import { getName, getDownloadEntries, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink } from "../util/Language.js"
+import { getUseDirectLink, getShowFileSize } from "../util/Language.js"
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw, getVariantDisplayName } from "../util/useAssetsList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
 import AssetCard from "./AssetCard.vue"
@@ -38,6 +38,7 @@ const props = defineProps({
 const lan = ref(getLanguage())
 
 const useDirectLink = getUseDirectLink()
+const showFileSize = getShowFileSize()
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const resourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url
@@ -107,6 +108,18 @@ watch(selectedDownload, (newDownload) => {
   }
 })
 
+watch(showFileSize, (enabled) => {
+  if (!enabled) {
+    fileSizeRequest++
+    fileSizeMap.value = {}
+    fileSizeLoading.value = false
+    return
+  }
+  if (selectedDownload.value) {
+    fetchFileSizes(selectedDownload.value)
+  }
+})
+
 async function fetchFileSizes(download) {
   if (!download) {
     fileSizeMap.value = {}
@@ -114,8 +127,10 @@ async function fetchFileSizes(download) {
   }
 
   const request = ++fileSizeRequest
-  fileSizeLoading.value = true
   fileSizeMap.value = {}
+  fileSizeLoading.value = false
+  if (!showFileSize.value) return
+  fileSizeLoading.value = true
 
   const urls = []
 

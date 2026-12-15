@@ -8,7 +8,7 @@ import AssetCard from '../../components/AssetCard.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getUseDirectLink, useLegacyCatalogSort } from "../../util/Language.js";
+import { getUseDirectLink, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js";
 import Icon from "../../components/icons/Icon.vue";
 import { filterList, getStrFromList } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
@@ -33,6 +33,7 @@ const originalLan = ref(getLanguage());
 const lan = ref("zh");
 
 const useDirectLink = getUseDirectLink()
+const showFileSize = getShowFileSize()
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const resourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url
@@ -339,6 +340,18 @@ watch(selectedDownload, (newDownload) => {
   }
 });
 
+watch(showFileSize, (enabled) => {
+  if (!enabled) {
+    fileSizeRequest++;
+    fileSizeMap.value = {};
+    fileSizeLoading.value = false;
+    return;
+  }
+  if (selectedDownload.value) {
+    fetchFileSizes(selectedDownload.value);
+  }
+});
+
 async function fetchFileSizes(download) {
   if (!download) {
     fileSizeMap.value = {};
@@ -346,8 +359,10 @@ async function fetchFileSizes(download) {
   }
 
   const request = ++fileSizeRequest;
-  fileSizeLoading.value = true;
   fileSizeMap.value = {};
+  fileSizeLoading.value = false;
+  if (!showFileSize.value) return;
+  fileSizeLoading.value = true;
 
   const urls = [];
 

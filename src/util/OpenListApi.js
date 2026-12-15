@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getShowFileSize } from './Language.js';
 
 // OpenList API configuration
 const OPENLIST_BASE_URL = 'https://file.marioforever.net';
@@ -75,7 +76,7 @@ export function extractPathFromUrl(url) {
  * @returns {Promise<Object|null>} - File info object with size, name, etc.
  */
 export async function getFileInfo(path) {
-  if (!path) return null;
+  if (!path || !getShowFileSize().value) return null;
 
   // Check cache first
   const cachedInfo = fileInfoCache.get(path);
@@ -206,7 +207,7 @@ export async function getFormattedFileSize(url) {
 export async function batchFetchFileSizes(urls, onResult) {
   const result = {};
 
-  if (!urls || urls.length === 0) return result;
+  if (!urls || urls.length === 0 || !getShowFileSize().value) return result;
 
   // Filter URLs that are from resource site and drop duplicates
   const validUrls = [...new Set(urls.filter(url => url && url.includes('file.marioforever.net')))];

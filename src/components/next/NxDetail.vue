@@ -18,6 +18,7 @@ import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
+import { getShowFileSize } from "../../util/Language.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
 import { buildPageUrl } from "../../util/next/router.js";
@@ -2173,6 +2174,7 @@ let downloadSizeRequest = 0;
 const dataSizeMap = ref({});
 const dataSizeLoading = ref(false);
 let dataSizeRequest = 0;
+const showFileSize = getShowFileSize();
 
 function canFetchFileSize(url) {
   return url && String(url).includes("file.marioforever.net");
@@ -2192,6 +2194,7 @@ async function fetchDownloadSizes(version) {
   const request = ++downloadSizeRequest;
   downloadSizeMap.value = {};
   downloadSizeLoading.value = false;
+  if (!showFileSize.value) return;
   const urls = ((version && version.downloads) || [])
     .map((item) => item.url)
     .filter(canFetchFileSize);
@@ -2215,6 +2218,7 @@ async function fetchDataSizes(version) {
   const request = ++dataSizeRequest;
   dataSizeMap.value = {};
   dataSizeLoading.value = false;
+  if (!showFileSize.value) return;
   const urls = ((version && version.dataDownloads) || [])
     .map((item) => item.url)
     .filter(canFetchFileSize);
@@ -2240,7 +2244,7 @@ async function fetchDataSizes(version) {
 // A record may already carry the size (the MWDB mirror records do: the size was
 // measured while downloading the file, and that site offers no metadata endpoint
 // to query), so `item.size` is used before falling back to the fetched map.
-function fileSizePairs(downloads, sizeMap) {
+function fileSizePairs(downloads, sizeMap, loading) {
   // One record can expose the same file through several hosts (MWR entries have
   // both a File Hub copy and the original MWDB / netdisk link). The file list
   // describes the *files*, not the buttons, so repeat names collapse into one
@@ -2252,10 +2256,12 @@ function fileSizePairs(downloads, sizeMap) {
     const name = String(item.file);
     if (seen.has(name)) continue;
     seen.add(name);
+    const size = item.size || sizeMap[item.url] || "";
     pairs.push({
       key: `${item.url}::${name}`,
       name,
-      size: item.size || sizeMap[item.url] || "",
+      size,
+      loading: !size && !!loading && canFetchFileSize(item.url),
     });
   }
   return pairs;
@@ -2268,12 +2274,14 @@ const versionFilePairs = computed(() => {
   return fileSizePairs(
     version.value && version.value.downloads,
     downloadSizeMap.value,
+    downloadSizeLoading.value,
   );
 });
 
 const dataFilePairs = computed(() => fileSizePairs(
   dataDownloads.value,
   dataSizeMap.value,
+  dataSizeLoading.value,
 ));
 
 // The meta line only exists when it has something to say; hiding an empty one
@@ -2290,7 +2298,7 @@ const showVersionMeta = computed(() => {
   return !!(hasDate || v.rating || versionFilePairs.value.length);
 });
 
-watch([() => props.record, activeVersion], () => {
+watch([() => props.record, activeVersion, showFileSize], () => {
   fetchDownloadSizes(version.value);
   fetchDataSizes(version.value);
 }, { immediate: true });
@@ -2629,6 +2637,10 @@ onBeforeUnmount(() => {
                           v-if="item.size"
                           class="nx-file-size"
                         >{{ item.size }}</span>
+                        <span
+                          v-else-if="item.loading"
+                          class="nx-file-size nx-file-size-loading"
+                        >({{ t("detail.calculatingFileSize") }})</span>
                       </span>
                     </template>
                   </span>
@@ -2737,6 +2749,10 @@ onBeforeUnmount(() => {
                             v-if="item.size"
                             class="nx-file-size"
                           >{{ item.size }}</span>
+                          <span
+                            v-else-if="item.loading"
+                            class="nx-file-size nx-file-size-loading"
+                          >({{ t("detail.calculatingFileSize") }})</span>
                         </span>
                       </template>
                     </span>

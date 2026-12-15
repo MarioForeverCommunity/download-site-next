@@ -5,7 +5,7 @@ import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vu
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink } from "../util/Language.js"
+import { getUseDirectLink, getShowFileSize } from "../util/Language.js"
 import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMwList, resolveMwLevel } from "../util/useMwList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
@@ -35,6 +35,7 @@ const ensureImageIndex = async () => {
 const lan = ref(getLanguage())
 
 const useDirectLink = getUseDirectLink()
+const showFileSize = getShowFileSize()
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const resourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url
@@ -118,12 +119,28 @@ watch(selectedSmwp, async (newSmwp) => {
   }
 })
 
+watch(showFileSize, (enabled) => {
+  if (!enabled) {
+    fileSizeRequest++
+    fileSizeMap.value = {}
+    fileSizeLoading.value = false
+    return
+  }
+  if (selectedDownload.value) {
+    fetchFileSizes(selectedDownload.value)
+  } else if (selectedSmwp.value) {
+    fetchSmwpFileSize(selectedSmwp.value)
+  }
+})
+
 async function fetchSmwpFileSize(smwp) {
   if (!smwp || !smwp.smwp_url) return
 
   const request = ++fileSizeRequest
-  fileSizeLoading.value = true
   fileSizeMap.value = {}
+  fileSizeLoading.value = false
+  if (!showFileSize.value) return
+  fileSizeLoading.value = true
 
   const urls = [smwp.smwp_url, smwp.smwp_data_url].filter(Boolean)
 
@@ -156,8 +173,10 @@ async function fetchFileSizes(download) {
   }
 
   const request = ++fileSizeRequest
-  fileSizeLoading.value = true
   fileSizeMap.value = {}
+  fileSizeLoading.value = false
+  if (!showFileSize.value) return
+  fileSizeLoading.value = true
 
   const urls = []
 
