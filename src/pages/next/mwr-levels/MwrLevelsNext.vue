@@ -15,7 +15,7 @@
 import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, useI18n } from "../../../i18n/index.js";
-import { getDefaultSort } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
@@ -62,11 +62,11 @@ const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: fa
 //
 // Versions sort newest-first: the current editor is what visitors look for.
 // Values are bare version numbers — the YAML stores `mwr_ver: 3.0`.
-const VERSION_ORDER = ["3.0", "2.5", "2.0", "1.7", "1.2"];
+const VERSION_ORDER = ["3.0", "2.5", "2.1", "2.0", "1.7", "1.2"];
 // Level-file extensions: the YAML stores the raw extension names (mfel, mfsc,
 // mfem, …) produced by the package scan, the same approach as MW levels' Type
 // field. Order follows the scan's output: Level group first, then Scenario, then Map.
-const MWR_TYPE_OPTIONS = ["mfel", "mfes", "mlws", "cml", "mfsc", "mfs", "mwws", "mfem"];
+const MWR_TYPE_OPTIONS = ["mfel", "mfes", "mlws", "mfs", "cml", "mfsc", "mwws", "mfem"];
 const TYPE_UNKNOWN = "__mwr_type_unspecified__";
 const typeValue = (record) => (record.mwrType && record.mwrType.length)
   ? record.mwrType : [TYPE_UNKNOWN];
@@ -179,6 +179,10 @@ async function load() {
 }
 
 onMounted(load);
+
+// Records bake their File Hub links when built, so apply a direct-link toggle
+// immediately instead of waiting for the next visit.
+watch(getUseDirectLink(), () => load());
 
 // The catalog's own write-up, opened from the topbar; null hides the button.
 const doc = computed(() => pickDoc(locale.value, docs));

@@ -2151,6 +2151,8 @@ function onDownloadClick(event, item) {
 const KIND_PAGE = {
   mf: "mf-games",
   mw: "mw-levels",
+  mwcup: "mw-levels",
+  mwr: "mwr-levels",
   asset: "assets",
   softendo: "softendo",
 };

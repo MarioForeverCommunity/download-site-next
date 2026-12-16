@@ -289,7 +289,7 @@ export default {
       mfsc: "Scenariusz (mfsc)",
       mfem: "Mapa (mfem)",
       mfes: "Poziom (mfes)",
-      mfs: "Scenariusz (mfs)",
+      mfs: "Poziom (mfs)",
       cml: "Poziom (cml)",
       mwws: "Scenariusz (mwws)",
       mlws: "Poziom (mlws)",

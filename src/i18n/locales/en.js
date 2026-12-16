@@ -304,7 +304,7 @@ export default {
       mfsc: "Scenario (mfsc)",
       mfem: "Map (mfem)",
       mfes: "Level (mfes)",
-      mfs: "Scenario (mfs)",
+      mfs: "Level (mfs)",
       cml: "Level (cml)",
       mwws: "Scenario (mwws)",
       mlws: "Level (mlws)",
