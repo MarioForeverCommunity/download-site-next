@@ -127,7 +127,7 @@ Mario Forever 作品目录使用 yaml（这是一种人类便于阅读和编辑�
 | `description_zh` | 否 | 字符串 | 作品在中文页面中的描述（如果有内容需要在列表网页中说明）。 |
 | `description_en` | 否 | 字符串 | 作品在英文页面中的描述（如果有内容需要在列表网页中说明）。 |
 | `type` | **是** | 字符串 | 支持两种字段，用于过滤功能检索：<br>`chinese` 由中文 Mario Forever 社区用户制作、发布在中文页面的作品。<br>`international` 由国际 Mario Forever 社区用户制作的作品。 |
-| `software` | 否 | 字符串 | 用于创建游戏的软件。如果未指定，则默认为 `mmf`。支持的值：<br>`mmf`：Multimedia Fusion / Clickteam Fusion <br>`godot`：Godot Engine <br>`gamemaker`：GameMaker <br>`flash`：Flash <br>`other`：其他 |
+| `software` | 否 | 字符串或字符串数组 | 用于创建游戏的软件，可填写单个值或数组（如 `["mmf", "godot"]`）。版本级 `software` 会覆盖作品级值。如果未指定，则默认为 `mmf`。支持的值：<br>`mmf`：Multimedia Fusion / Clickteam Fusion <br>`godot`：Godot Engine <br>`gamemaker`：GameMaker <br>`flash`：Flash <br>`other`：其他 |
 | `wiki_zh_url` | 否 | 字符串 | 作品在中文 Mario Forever Wiki 中的链接。 |
 | `wiki_en_url` | 否 | 字符串 | 作品在英文 Mario Forever Wiki 中的链接。 |
 | `homepage_zh` | 否 | 字符串 | 作品的中文主页链接。 |
@@ -144,6 +144,7 @@ Mario Forever 作品目录使用 yaml（这是一种人类便于阅读和编辑�
 | `ver_alt` | 否 | 字符串 | 如果版本名称为中文，可以在这里填写对应版本的英文名称。 |
 | `date` | **是** | 日期 | 作品或版本的发布日期。请使用 `YYYY-MM-DD` 格式便于软件解析。 |
 | `current` | 否 | 布尔值 | 标记该版本是否为「当前版本」。当一个作品有多个并列的最新版本（如 Windows 版与 Android 版）时，可对多个版本都填写 `true`。 |
+| `software` | 否 | 字符串或字符串数组 | 该版本使用的制作软件，可填写单个值或数组。指定后会覆盖作品级 `software`。 |
 | `source_url` | 否 | 字符串 | 作品的**发布链接**（注意不是下载链接），如在论坛的发布贴、YouTube 的发布视频，等等。<br>官方发布视频请填写至此处，请勿在 `video_zh` 或 `video_en` 字段下扩展。<br>如果链接已经失效，你可以在链接前加入半角波浪号 `~` 进行标记（下同）。 |
 | `source_url_alt` | 否 | 字符串 | 如果作品同时在中文**和**英文网站上进行发布，请在 `source_url` 填写中文发布链接、`source_url_alt` 填写英文发布链接，从而让作品列表为不同语言展示对应语言的链接。<br>如果作品只在中文**或**英文网站进行发布，则只填写 `source_url` 字段；如果没有发布链接（如通过即时信息软件、Discord 服务器等渠道发布），则留空。 |
 | `download_url` | 否 | 字符串 | 作者提供的**官方下载链接**。 |

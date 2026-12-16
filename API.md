@@ -187,7 +187,7 @@ Top-level fields:
 | `authorAlt` | String array \| null | Authors' English names |
 | `firstAuthor` | String \| null | The primary author name used to build Community File Hub paths |
 | `type` | String | `chinese` (games made by Chinese community members) / `international` (international games) |
-| `software` | String | Software used to create the game, game-level: `mmf`/`godot`/`gamemaker`/`flash`/`other`; defaults to `"mmf"` when unspecified |
+| `software` | String \| string array | Software used to create the game, game-level: `mmf`/`godot`/`gamemaker`/`flash`/`other`. Accepts a single value or an array such as `["mmf", "godot"]`; duplicate array values are removed. Defaults to `"mmf"` when unspecified. |
 | `engine` | String \| string array | Game template identifiers, such as `"rainbow-engine"` or `["cauldron-engine", "mario-stg-engine"]`. Defaults to `"other"` when unspecified. |
 | `tags` | String array | Tags such as `Single Level`, `Speedrun`, `Horror` |
 | `wiki` | Object | `{ zh, en }` Wiki links |
@@ -207,7 +207,7 @@ Each version in `versions`:
 | `versionAlt` | String \| null | English version name/alias |
 | `date` | String \| null | Release date |
 | `current` | Boolean | Whether this version is the current version |
-| `software` | String | Software used to create this version: used if explicitly specified, otherwise falls back to the game-level `software` (`"mmf"` if ultimately unspecified) |
+| `software` | String \| string array | Software used to create this version. Accepts a single value or an array, with duplicate array values removed. Used if explicitly specified, otherwise falls back to the game-level `software` (`"mmf"` if ultimately unspecified). |
 | `engine` | String \| string array | This version's template identifiers. A version-level value overrides the game-level value. If neither is specified, the value is `"other"`. |
 | `source` | Object | Release link, see "Expired Link Flags" |
 | `download` | Object | Official download link and extraction code (including alternative code `codeAlt`) |
@@ -693,6 +693,8 @@ Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,r
 Replace `search` with `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `engines`, `genres` or `languages` for all `{value,count}` buckets after filtering, ordered by count. `total` counts matching records. A record counts once per distinct value. Pagination and projection apply to lists, not buckets.
 
 For MF records, `engine`, `engine_all`, and `engine_not` match the effective template identifiers across all versions of a work. `engine=other` matches a work with a version whose effective value is `other`. MF summaries include the game-level `engine`.
+
+For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 
 MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` are MW flags. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 

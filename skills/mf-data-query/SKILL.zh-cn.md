@@ -99,7 +99,7 @@ https://download.marioforever.net/api/{endpoint}.json
   "author": ["作者1", "作者2"],             // 数组；多人为合作作品
   "authorAlt": ["English Author"],          // 数组或 null
   "type": "chinese | international",
-  "software": "mmf",                        // 未指定时默认 "mmf"
+  "software": "mmf",                        // 未指定时默认 "mmf"；字符串或数组，如 ["mmf", "godot"]
   "tags": ["Horror", "Single Level"],       // 作品标签
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -113,7 +113,7 @@ https://download.marioforever.net/api/{endpoint}.json
       "versionAlt": "Version 1.0",
       "date": "2026-01-01",
       "current": true,                      // 预计算的「当前 / 最新」标记
-      "software": "mmf",
+      "software": "mmf",                    // 字符串或数组；版本级值覆盖作品级值
       "source": {
         "url": "https://...", "urlAlt": null,
         "invalid": false, "invalidAlt": false
@@ -423,7 +423,7 @@ https://download.marioforever.net/api/{endpoint}.json
 | Wiki 词条 | `wiki.zh` / `wiki.en`（mf）/ `wiki`（mw） | Wiki 页面直链 |
 | 主页/仓库 | `homepage.zh/en/repo`（mf）/ `homepage`（mw）/ `repo`（assets） | 主页与源码仓库 |
 | 视频 | — | API 中无视频字段 |
-| 制作软件 | `software` | mmf / flash / gamemaker / godot 等；条目级（mf、softendo）或版本级（mf） |
+| 制作软件 | `software` | mmf / flash / gamemaker / godot 等，字符串或数组；条目级（mf、softendo）或版本级（mf） |
 | 详细说明 | `description.default/zh/en` | 内嵌 Markdown 内容（mf、mw） |
 | 简短介绍 | `inlineDescription`（assets 另有 `Alt`） | 短文本备注；与 Markdown 说明配合使用 |
 | 游戏类型 (Softendo) | `genre` | 游戏类型列表 |

@@ -573,6 +573,9 @@
   - ultra-edition
   - rainbow-engine
   - thunder-engine
+  software:
+  - mmf
+  - godot
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -994,6 +997,9 @@
   engine:
   - ultra-edition
   - thunder-engine
+  software:
+  - mmf
+  - godot
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5154,6 +5160,9 @@
   - lake-thorn-engine
   - mario-forever-berry-editor
   - mario-forever-mole-editor
+  software:
+  - mmf
+  - godot
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5772,6 +5781,9 @@
   - rainbow-engine
   - lake-thorn-engine
   - thunder-engine
+  software:
+  - mmf
+  - godot
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14356,6 +14368,7 @@
   - Lost World 3:
       ver_alt:
       date: 2018-07-30
+      engine: rainbow-engine
       software: mmf
       source_url:
       source_url_alt:
@@ -14367,6 +14380,7 @@
   - Lost World 2:
       ver_alt:
       date: 2018-04-17
+      engine: rainbow-engine
       software: mmf
       source_url:
       source_url_alt:
@@ -14378,6 +14392,7 @@
   - Lost World 1:
       ver_alt:
       date: 2018-04-16
+      engine: rainbow-engine
       software: mmf
       source_url:
       source_url_alt:
@@ -21395,7 +21410,10 @@
   author: b20020702d
   author_alt:
   type: chinese
-  engine: rainbow-engine
+  engine:
+  - rainbow-engine
+  - rainbow-engine-pro
+  - neverland-engine
   wiki_zh_url:
   wiki_en_url:
   ver:

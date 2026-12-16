@@ -97,7 +97,7 @@ Each entry represents one fangame. Versions are normalized into an array; per-ve
   "author": ["作者1", "作者2"],             // array; multiple = collab
   "authorAlt": ["English Author"],          // array or null
   "type": "chinese | international",
-  "software": "mmf",                        // defaults to "mmf" when unspecified
+  "software": "mmf",                        // defaults to "mmf" when unspecified; string or array, e.g. ["mmf", "godot"]
   "tags": ["Horror", "Single Level"],       // work tags
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -111,7 +111,7 @@ Each entry represents one fangame. Versions are normalized into an array; per-ve
       "versionAlt": "Version 1.0",
       "date": "2026-01-01",
       "current": true,                      // pre-computed current/latest flag
-      "software": "mmf",
+      "software": "mmf",                    // string or array; a version-level value overrides the game-level value
       "source": {
         "url": "https://...", "urlAlt": null,
         "invalid": false, "invalidAlt": false
@@ -421,7 +421,7 @@ When responding, always include the game/level name as context so the user knows
 | Wiki 词条 | `wiki.zh` / `wiki.en` (mf) / `wiki` (mw) | Direct wiki page URLs |
 | 主页/仓库 | `homepage.zh/en/repo` (mf) / `homepage` (mw) / `repo` (assets) | Homepage and source repository |
 | 视频 | — | Not in the API (mf.json has no video fields) |
-| 制作软件 | `software` | mmf / flash / gamemaker / godot etc.; per-entry (mf, softendo) or per-version (mf) |
+| 制作软件 | `software` | mmf / flash / gamemaker / godot etc., string or array; per-entry (mf, softendo) or per-version (mf) |
 | 详细说明 | `description.default/zh/en` | Embedded markdown content (mf, mw) |
 | 简短介绍 | `inlineDescription` (＋`Alt` for assets) | Short text note; supplementary alongside the markdown description |
 | 游戏类型 (Softendo) | `genre` | Genre list |

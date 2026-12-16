@@ -1792,7 +1792,7 @@ const facts = computed(() => {
     const softwareValues = Array.isArray(record.software) ? record.software : record.software ? [record.software] : [];
     rows.push({
       label: t.madeWith,
-      value: softwareValues.map((item) => softendoSoftwareLabel(item, props.locale)).join(", "),
+      value: softwareValues.map((item) => softendoSoftwareLabel(item, props.locale)).join(" / "),
     });
     if (record.languageLabel) rows.push({ label: t.language, value: record.languageLabel });
     rows.push({ label: t.years, value: record.yearLabel });
@@ -1863,11 +1863,15 @@ const facts = computed(() => {
     }
     if (record.mwrId != null) rows.push({ label: t.mdwId, value: String(record.mwrId) });
   }
-  if (record.software) {
-    rows.push({ label: t.madeWith, value: softwareLabel(record.software, props.locale) });
+  const isMf = record.kind === "mf";
+  const showAllMfMetadata = isMf && !isExpandedVersion.value && record.versions.length > 1;
+  const software = showAllMfMetadata ? record.softwares : ((isMf ? version.value?.software : null) ?? record.software);
+  if (software) {
+    rows.push({ label: t.madeWith, value: softwareLabel(software, props.locale) });
   }
-  if (record.kind === "mf") {
-    rows.push({ label: t.engine, value: formatMfEngines(version.value?.engine ?? "other", props.locale) });
+  if (isMf) {
+    const engine = showAllMfMetadata ? record.engines : (version.value?.engine ?? "other");
+    rows.push({ label: t.engine, value: formatMfEngines(engine, props.locale) });
   }
   // Every version's platform, not just the selected one: a fangame may ship a
   // Windows build for its current version and a Linux build for an older one.

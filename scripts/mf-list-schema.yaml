@@ -11,6 +11,25 @@ definitions:
     - type: array
       items:
         type: string
+  Software:
+    oneOf:
+    - type: string
+      enum:
+        - mmf
+        - godot
+        - gamemaker
+        - flash
+        - other
+    - type: array
+      minItems: 1
+      items:
+        type: string
+        enum:
+          - mmf
+          - godot
+          - gamemaker
+          - flash
+          - other
   GameElement:
     allOf:
     - type: object
@@ -77,13 +96,7 @@ definitions:
             - chinese
             - international
         software:
-          type: string
-          enum:
-            - mmf
-            - godot
-            - gamemaker
-            - flash
-            - other
+          "$ref": "#/definitions/Software"
         engine:
           "$ref": "#/definitions/Engine"
       required:
@@ -186,13 +199,7 @@ definitions:
         - type: 'null'
         - type: string
       software:
-        type: string
-        enum:
-          - mmf
-          - godot
-          - gamemaker
-          - flash
-          - other
+        "$ref": "#/definitions/Software"
       engine:
         "$ref": "#/definitions/Engine"
     required:

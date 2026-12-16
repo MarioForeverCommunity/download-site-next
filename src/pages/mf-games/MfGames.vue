@@ -605,6 +605,7 @@ const filteredGames = computed(() => {
   const hasPlatformFilter = platform !== "";
   const hasSoftwareFilter = software !== "";
   const matchesEngine = (entry, version) => !engine || [getMfEngine(entry, version)].flat().includes(engine);
+  const matchesSoftware = (entry, version) => !software || [getMfSoftware(entry, version)].flat().includes(software);
 
   const query = filter_option.value.name.trim();
   const matchesEntry = (a, fuzzy) => {
@@ -651,7 +652,7 @@ const filteredGames = computed(() => {
       // Pre-check: entry must have at least one version matching software
       && (!hasSoftwareFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
         const verObj = verRaw[Object.keys(verRaw)[0]];
-        return getMfSoftware(a, verObj) === software;
+        return matchesSoftware(a, verObj);
       })));
   };
   const strictEntries = games.value.filter((a) => matchesEntry(a, false));
@@ -695,7 +696,7 @@ const filteredGames = computed(() => {
               match = match && detectPlatform(verKey, verObj.file_name) === platform;
             }
             if (hasSoftwareFilter) {
-              match = match && getMfSoftware(entry, verObj) === software;
+              match = match && matchesSoftware(entry, verObj);
             }
             return match && matchesEngine(entry, verObj);
           });
@@ -782,8 +783,7 @@ const filteredGames = computed(() => {
           const typeMatch = filter_option.value.type === "" || typeVal == filter_option.value.type || filter_option.value.force;
           const platformVal = detectPlatform(verKey, verObj.file_name);
           const platformMatch = filter_option.value.platform === "" || platformVal === filter_option.value.platform;
-          const softwareVal = getMfSoftware(entry, verObj);
-          const softwareMatch = filter_option.value.software === "" || softwareVal === filter_option.value.software;
+          const softwareMatch = matchesSoftware(entry, verObj);
           const entryTags = entry.tag ? (Array.isArray(entry.tag) ? entry.tag : [entry.tag]) : [];
           const tagMatch = Object.keys(filter_option.value.tags).length === 0
           || (() => {
@@ -1543,6 +1543,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
     :show="selectedGameDetail != null"
     :game="selectedGameDetail"
     :lan="lan"
+    :single-mf-version="expandAllVersions"
     category="mf-games"
     @close="selectedGameDetail = null"
   />

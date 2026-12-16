@@ -123,14 +123,16 @@ export const ASSET_TYPE_KEYS = ["engine", "editor", "addon", "effect", "sprite",
 /**
  * Display name of a "made with" software slug (`mmf`, `godot`, …).
  *
- * @param {string} software
+ * @param {string|string[]} software
  * @param {string} locale - interface locale
  */
 export function softwareLabel(software, locale) {
   if (!software) return "";
-  return SOFTWARE_KEYS.includes(software)
-    ? tr(locale, `software.${software}`)
-    : String(software);
+  return [software].flat().filter(Boolean).map((value) => (
+    SOFTWARE_KEYS.includes(value)
+      ? tr(locale, `software.${value}`)
+      : String(value)
+  )).join(" / ");
 }
 
 /**
@@ -695,7 +697,7 @@ export function buildMfRecords(entries, lan) {
       // fangame may ship a Linux build that is not its current version, and the
       // platform filter must still find it.
       platforms: Array.from(new Set(versions.map((v) => v.platform).filter(Boolean))),
-      softwares: Array.from(new Set(versions.map((v) => v.software).filter(Boolean))),
+      softwares: Array.from(new Set(versions.flatMap((v) => [v.software].flat()).filter(Boolean))),
       engines: Array.from(new Set(versions.flatMap((v) => v.engine))),
       // Release-source filter values also span every version, matching the
       // platform/software facets above.
@@ -787,7 +789,7 @@ export function expandMfRecord(record) {
       // the Linux row of the same game (and vice versa) once versions were
       // listed separately.
       platforms: version.platform ? [version.platform] : [],
-      softwares: version.software ? [version.software] : [],
+      softwares: [version.software].flat().filter(Boolean),
       engines: [version.engine].flat(),
       sources: version.sources || [],
       downloads: version.downloads,

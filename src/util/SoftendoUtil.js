@@ -497,5 +497,5 @@ const LANGUAGE_LABELS = {
 export function getLanguageLabel(language, lan) {
   if (!language) return "";
   const langs = Array.isArray(language) ? language : [language];
-  return langs.map((l) => labelFrom(LANGUAGE_LABELS[l], lan) || l).join(", ");
+  return langs.map((l) => labelFrom(LANGUAGE_LABELS[l], lan) || l).join(" / ");
 }

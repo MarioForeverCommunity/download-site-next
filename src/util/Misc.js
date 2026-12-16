@@ -2,9 +2,18 @@ export function parseVer(ver) {
   return ver[Object.keys(ver)[0]];
 }
 
-// A version can override its game's authoring software.
+function normalizeSoftware(software) {
+  if (Array.isArray(software)) {
+    const values = [...new Set(software.map((value) => typeof value === "string" ? value.trim() : "").filter(Boolean))];
+    return values.length ? values : undefined;
+  }
+  return typeof software === "string" ? software.trim() || undefined : undefined;
+}
+
+// A version can override its game's authoring software. Scalar values stay
+// strings; arrays are normalized to a deduplicated list of software names.
 export function getMfSoftware(entry, version) {
-  return version?.software || entry?.software || "mmf";
+  return normalizeSoftware(version?.software) || normalizeSoftware(entry?.software) || "mmf";
 }
 
 function normalizeEngine(engine) {

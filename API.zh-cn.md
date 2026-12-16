@@ -187,7 +187,7 @@ function getDescription(item, lan = 'zh') {
 | `authorAlt` | 字符串数组 \| null | 作者英文名 |
 | `firstAuthor` | 字符串 \| null | 用于构建资源站路径的主作者名 |
 | `type` | 字符串 | `chinese`（国内作品）/ `international`（国外作品） |
-| `software` | 字符串 | 制作软件，游戏级别：`mmf`/`godot`/`gamemaker`/`flash`/`other`；未指定时默认 `"mmf"` |
+| `software` | 字符串 \| 字符串数组 | 制作软件，游戏级别：`mmf`/`godot`/`gamemaker`/`flash`/`other`；支持单个值或数组（如 `["mmf", "godot"]`），数组会去重。未指定时默认 `"mmf"` |
 | `engine` | 字符串 \| 字符串数组 | 作品所用的制作模板标识，例如 `"rainbow-engine"` 或 `["cauldron-engine", "mario-stg-engine"]`。未指定时为 `"other"`。 |
 | `tags` | 字符串数组 | 标签，如 `Single Level`、`Speedrun`、`Horror` |
 | `wiki` | 对象 | `{ zh, en }` Wiki 链接 |
@@ -207,7 +207,7 @@ function getDescription(item, lan = 'zh') {
 | `versionAlt` | 字符串 \| null | 版本英文名/别名 |
 | `date` | 字符串 \| null | 发布日期 |
 | `current` | 布尔 | 该版本是否为当前版本 |
-| `software` | 字符串 | 该版本的制作软件：显式指定则用之，否则回退到游戏级 `software`（最终未指定时为 `"mmf"`） |
+| `software` | 字符串 \| 字符串数组 | 该版本的制作软件，支持单个值或数组（数组会去重）：显式指定则用之，否则回退到游戏级 `software`（最终未指定时为 `"mmf"`） |
 | `engine` | 字符串 \| 字符串数组 | 该版本所用的制作模板标识。版本级取值覆盖作品级取值，两处都未指定时为 `"other"`。 |
 | `source` | 对象 | 发布链接，见「失效链接标记」 |
 | `download` | 对象 | 官方下载链接与提取码（含备用提取码 `codeAlt`） |
@@ -685,6 +685,8 @@ MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled`
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 
 MF 的 `engine`、`engine_all` 和 `engine_not` 按作品所有版本的有效引擎标识匹配。只要某个版本的有效引擎值为 `other`，`engine=other` 就会命中该作品。MF 精简记录返回作品级 `engine`。
+
+MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本的有效制作软件匹配。任一作品级或版本级 `software` 数组中的值都会参与匹配和统计。
 
 示例：
 

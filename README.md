@@ -129,7 +129,7 @@ The fields below are explained next. Because the site is available in both Chine
 | `description_zh` | No | String | The description shown on the Chinese page (when the list page needs extra explanation). |
 | `description_en` | No | String | The description shown on the English page (when the list page needs extra explanation). |
 | `type` | **Yes** | String | Used by the filter feature. <br>`chinese`: games made by Chinese community members. <br>`international`: games made by international Mario Forever community members. |
-| `software` | No | String | The software used to create the game. Defaults to `mmf` if unspecified. Supported values: <br>`mmf`: Multimedia Fusion / Clickteam Fusion <br>`godot`: Godot Engine <br>`gamemaker`: GameMaker <br>`flash`: Flash <br>`other`: Other |
+| `software` | No | String or string array | The software used to create the game. Use a single value or an array (for example, `["mmf", "godot"]`). A version-level `software` overrides the game-level value. Defaults to `mmf` if unspecified. Supported values: <br>`mmf`: Multimedia Fusion / Clickteam Fusion <br>`godot`: Godot Engine <br>`gamemaker`: GameMaker <br>`flash`: Flash <br>`other`: Other |
 | `wiki_zh_url` | No | String | The game's page in the Chinese Mario Forever Wiki. |
 | `wiki_en_url` | No | String | The game's page in the English Mario Forever Wiki. |
 | `homepage_zh` | No | String | The game's Chinese homepage link. |
@@ -146,6 +146,7 @@ The following fields apply to a specific version. For single-version games, writ
 | `ver_alt` | No | String | If the version name is in Chinese, its English name can be given here. |
 | `date` | **Yes** | Date | The release date of the game or version. Use the `YYYY-MM-DD` format for software parsing. |
 | `current` | No | Boolean | Mark this version as the "current version". When several versions are equally current (e.g. a Windows build and an Android build), set `true` on all of them. |
+| `software` | No | String or string array | Software used to create this version. Use a single value or an array. When specified, it overrides the game-level `software`. |
 | `source_url` | No | String | The **release link** of the game (not the download link), such as a forum release post or a YouTube release video. <br>Official release videos belong here and should not be duplicated under `video_zh` or `video_en`. <br>If a link has expired, prefix it with a half-width tilde `~` (same for the other links below). |
 | `source_url_alt` | No | String | If the game is released on both Chinese and English sites, put the Chinese link in `source_url` and the English link in `source_url_alt`, so each language displays its corresponding link. <br>If the game was only released on one site, fill in only `source_url`; leave it empty if there is no release link (e.g. released via messaging apps or Discord). |
 | `download_url` | No | String | The **official download link** provided by the author. |

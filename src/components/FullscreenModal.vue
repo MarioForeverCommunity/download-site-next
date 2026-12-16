@@ -9,7 +9,7 @@ import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRan
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
-import { getMfEngine, getMfSoftware } from '../util/Misc.js';
+import { getMfEngine, getMfSoftware, parseVer } from '../util/Misc.js';
 import { formatMfEngines } from '../util/MfEngineLabels.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
@@ -33,6 +33,7 @@ const props = defineProps({
     type: String,
     default: 'mf-games'
   },
+  singleMfVersion: Boolean,
   images: { type: Array, default: null },
   dataPackages: { type: Array, default: null }
 });
@@ -706,22 +707,35 @@ const renderedDescription = computed(() => {
   return md.render(markdownContent.value);
 });
 
+const mfMetadataVersions = computed(() => {
+  const game = props.game;
+  if (!game) return [];
+  // Catalog filters can trim the row's version list to matching builds.
+  const versions = (game._original ?? game).ver;
+  if (props.singleMfVersion || !Array.isArray(versions) || versions.length <= 1) {
+    return [game.currentVer];
+  }
+  return versions.map(parseVer);
+});
+
 const softwareLabel = computed(() => {
   if (!props.game) return null;
-  const software = getMfSoftware(props.game, props.game.currentVer);
+  const software = [...new Set(mfMetadataVersions.value.flatMap((version) => getMfSoftware(props.game, version)))];
   const labels = {
-    mmf: { zh: 'Multimedia Fusion / Clickteam Fusion', en: 'Multimedia Fusion / Clickteam Fusion' },
+    mmf: { zh: 'Clickteam Fusion', en: 'Clickteam Fusion' },
     godot: { zh: 'Godot Engine', en: 'Godot Engine' },
     gamemaker: { zh: 'GameMaker', en: 'GameMaker' },
     flash: { zh: 'Flash', en: 'Flash' },
     klik: { zh: 'Klik & Play / The Games Factory', en: 'Klik & Play / The Games Factory' },
     other: { zh: '其他', en: 'Other' }
   };
-  return labels[software] ? labels[software][props.lan] : software;
+  return software.map((value) => (
+    labels[value] ? labels[value][props.lan] : value
+  )).join(" / ");
 });
 
 const engineLabel = computed(() => formatMfEngines(
-  getMfEngine(props.game, props.game?.currentVer),
+  [...new Set(mfMetadataVersions.value.flatMap((version) => getMfEngine(props.game, version)))],
   props.lan === 'en' ? 'en' : 'zh-Hans',
 ));
 
@@ -973,7 +987,7 @@ onBeforeUnmount(() => {
 
           <div v-if="isSoftendo" class="software-info">
             <span class="software-label">{{ lan === 'zh' ? '制作软件' : 'Made with' }}: </span>
-            <span class="software-value">{{ Array.isArray(getSoftwareLabel(game.software)) ? getSoftwareLabel(game.software).join(", ") : getSoftwareLabel(game.software) }}</span>
+            <span class="software-value">{{ [getSoftwareLabel(game.software)].flat().join(" / ") }}</span>
             <span v-if="game.language" class="language-text">
               <span class="software-label"> &middot; {{ lan === 'zh' ? '语言' : 'Language' }}: </span>
               <span class="software-value">{{ getLanguageLabel(game.language, lan) }}</span>

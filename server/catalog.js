@@ -3,7 +3,7 @@ import { getMfEngine } from "../src/util/Misc.js";
 import { normalizedIncludes, fuzzyMatch, searchWithFuzzyFallback } from "../src/util/SearchUtil.js";
 
 export const facets = { tags: "tag", types: "type", versions: "version", platforms: "platform", software: "software", engines: "engine", years: "year", authors: "author", languages: "language", genres: "genre" };
-const list = (...values) => [...new Set(values.flat().filter(value => value != null && value !== "").map(String))];
+const list = (...values) => [...new Set(values.flat(Infinity).filter(value => value != null && value !== "").map(String))];
 
 function downloadable(entry) {
   if (!entry) return false;
