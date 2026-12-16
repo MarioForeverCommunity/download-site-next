@@ -779,7 +779,9 @@
   author: 有名氏
   author_alt: YMS
   description: 关卡《树莓根下》音乐包可选；关卡《危途疑踪》SMWP 版本为 v1.7.9
-  smwp_ver: v1.7.10
+  smwp_ver:
+  - v1.7.9
+  - v1.7.10
   Type: smwl
   date: 2025-01-13
   source_url: https://www.marioforever.net/thread-3480-1-1.html
@@ -797,6 +799,9 @@
   author_alt: Green Sweet
   description: SMWP版本从 v1.4 至 v1.6 之间
   smwp_ver:
+  - v1.4.1
+  - v1.5.2
+  - v1.6.5
   Type: smwl
   date: 2024-12-15
   source_url: https://www.marioforever.net/thread-3463-1-1.html
@@ -3088,7 +3093,9 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   description: W1、W2 SMWP 版本为 v1.7.6，W3~W8 SMWP 版本为 v1.7.8
-  smwp_ver: v1.7.8
+  smwp_ver:
+  - v1.7.6
+  - v1.7.8
   Type: smwp
   date: 2021-04-16
   source_url: https://www.marioforever.net/thread-1075-1-1.html
@@ -4243,7 +4250,9 @@
   - ChloePrime
   - mlaalm
   description: For xfx (By zqh) 附带音乐、SMWP 版本为 v1.6.1
-  smwp_ver: v1.6.2
+  smwp_ver:
+  - v1.6.1
+  - v1.6.2
   Type:
   - smws
   - smwp
@@ -4658,8 +4667,10 @@
 - game: SAVE ZQH全集修正版V1.2
   author: zqh——123
   author_alt:
-  description: World 8使用SMWP v0.2版本
-  smwp_ver: MW 4.4
+  description: World 8使用SMWP v0.2.4版本
+  smwp_ver:
+  - MW 4.4
+  - v0.2.4
   Type: mfs
   date: 2017-07-05
   source_url: https://tieba.baidu.com/p/5186590287

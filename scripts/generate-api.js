@@ -15,7 +15,7 @@ import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
 import { getMfEngine, getMfSoftware } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
-import { buildSmwpCatalog, getSmwpDownloadLinks } from '../src/util/SmwpCatalog.js';
+import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions, usesMw44Folder } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
 import { resolveAssetImages } from '../src/util/AssetImages.js';
 import { buildAssetImageIndex } from './asset-image-index.js';
@@ -462,7 +462,7 @@ const MW_EN_BASE = 'https://file.marioforever.net/mario-worker/levels/';
 
 function mwFileUrl(entry, fname) {
   const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
-  if (entry.smwp_ver === 'MW 4.4' || entry.smwp_ver === 'MW 4.0') {
+  if (usesMw44Folder(entry.smwp_ver)) {
     return `${MW_BASE}Mario Worker 4.4 作品/${author}/${fname}`;
   }
   const folder = author === '合作作品' ? '合作作品' : `吧友作品/${author}`;
@@ -486,7 +486,9 @@ function buildMw() {
     out.aliases = toArray(entry.alias);
     out.author = entry.author == null ? [] : toArray(entry.author);
     out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
-    out.smwpVer = entry.smwp_ver || null;
+    const smwpVersions = normalizeSmwpVersions(entry.smwp_ver);
+    out.smwpVer = smwpVersions[0] || null;
+    out.smwpVersions = smwpVersions;
     // 关卡文件类型（mfl / smwl / mfs / smws / smwp），来自 YAML 的 Type 字段。
     out.levelTypes = entry.Type == null ? [] : toArray(entry.Type);
     out.date = normDate(entry.date);
@@ -541,13 +543,20 @@ function buildMw() {
     };
 
     // SMWP 与数据包链接
-    if (entry.smwp_ver && !entry.has_bundled_smwp) {
-      const { smwp_url, smwp_data_url } = getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog);
-      out.smwp = { zh: smwp_url || null };
-      out.smwpData = { zh: smwp_data_url || null };
+    if (smwpVersions.length && !entry.has_bundled_smwp) {
+      const links = getSmwpDownloadLinks(smwpVersions, smwpCatalog);
+      out.smwp = { zh: links.smwp_url || null };
+      out.smwpData = { zh: links.smwp_data_url || null };
+      out.smwpDownloads = links.smwpRuntimes.map(runtime => ({
+        version: runtime.version,
+        downloadVersion: runtime.downloadVersion || null,
+        url: runtime.url,
+        dataUrl: runtime.dataUrl || null
+      }));
     } else {
       out.smwp = null;
       out.smwpData = null;
+      out.smwpDownloads = [];
     }
 
     out.images = resolveImages(imageIndex, 'mw-levels', entry);

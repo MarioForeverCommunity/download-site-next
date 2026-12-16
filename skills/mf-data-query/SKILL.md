@@ -150,7 +150,8 @@ Each entry represents one Mario Worker level:
   "name": "关卡名称",
   "aliases": ["别名"],
   "author": ["作者1", "作者2"],             // array; multiple = collab
-  "smwpVer": "v1.7.12",                     // required SMWP version; "MW 4.4" for legacy
+  "smwpVer": "v1.7.12",                     // first version; retained for compatibility
+  "smwpVersions": ["v1.7.12"],              // every required or compatible SMWP version
   "date": "2026-01-01",
   "hasBgm": true,
   "hasBundledSmwp": false,
@@ -164,7 +165,10 @@ Each entry represents one Mario Worker level:
   ],
   "dataResource": [],                       // ARRAY; data pack (e.g. music) files
   "smwp": { "zh": null },                   // pre-computed SMWP download link
-  "smwpData": { "zh": null },               // pre-computed SMWP data pack link
+  "smwpData": { "zh": null },               // pre-computed data pack for the first resolvable version
+  "smwpDownloads": [                        // one entry per resolvable version
+    { "version": "v1.7.12", "downloadVersion": "v1.7.12", "url": "https://...", "dataUrl": "https://..." }
+  ],
   "images": { "dir": "...", "all": [], "title": null, "logo": null, "showcase": [] },
   "description": { "default": null, "zh": null, "en": null, "files": [] }
 }
@@ -174,6 +178,7 @@ Each entry represents one Mario Worker level:
 - `resource` and `dataResource` are **arrays**; each item generates a separate resource site link. Array file names with volume patterns (`.7z.001`, `.rar.002`, …) are split-volume archives.
 - Collab works (`author` array) already resolve to the 合作作品 directory in the pre-computed links.
 - `smwp.zh` is null when the SMWP version is bundled (`hasBundledSmwp: true`) or the version is unmapped (e.g., beta versions) — in that case no SMWP download link is available.
+- For multi-version works, `smwpVer`, `smwp` and `smwpData` retain first-entry compatibility behavior. Read `smwpVersions` and `smwpDownloads` for the complete version and link sets.
 
 ### original-mf.json (Original MF Versions)
 
@@ -417,7 +422,8 @@ When responding, always include the game/level name as context so the user knows
 | 下载链接 | `versions[].download` (mf) / `download` (mw, assets) | `url` / `urlAlt` + `code` / `codeAlt` + `invalid` flags |
 | 资源站链接 | `resource` (mf: object; mw: array; assets: array) | Pre-computed `zh` / `en` links with `fileName` |
 | 数据包 | `dataDownload` + `dataResource` | Data pack download / resource site links |
-| SMWP 下载 | `smwp.zh` / `smwpData.zh` | Pre-computed SMWP installer / data pack links (mw.json only) |
+| SMWP 版本 | `smwpVer` / `smwpVersions` | First compatible version / complete version array (mw.json only) |
+| SMWP 下载 | `smwp.zh` / `smwpDownloads` | First available installer / per-version installer and data pack links (mw.json only) |
 | Wiki 词条 | `wiki.zh` / `wiki.en` (mf) / `wiki` (mw) | Direct wiki page URLs |
 | 主页/仓库 | `homepage.zh/en/repo` (mf) / `homepage` (mw) / `repo` (assets) | Homepage and source repository |
 | 视频 | — | Not in the API (mf.json has no video fields) |
@@ -438,6 +444,7 @@ When responding, always include the game/level name as context so the user knows
 - **Invalid links**: `invalid` / `invalidAlt` flags — mark dead links as "已失效"
 - **Array authors**: join with "、" for display
 - **Array resources**: `resource` / `dataResource` (mw, assets) and `portable` / `selfextract` (softendo) are arrays — one link per item
+- **Multiple SMWP versions**: `smwpVer` contains only the first compatible version. Read `smwpVersions` and `smwpDownloads` for all versions and download links
 - **Alias ambiguity**: an abbreviation may match multiple entries — present all matches
 - **SMWP links**: when `smwp.zh` is null, no SMWP download link is available (bundled or unmapped version)
 

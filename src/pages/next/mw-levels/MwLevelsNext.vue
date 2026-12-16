@@ -60,6 +60,9 @@ const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: fa
 const MW_1_1_LABEL = "MW 1.1";
 
 function smwpFacetValue(record) {
+  if (Array.isArray(record.smwpDisplayVersions) && record.smwpDisplayVersions.length) {
+    return record.smwpDisplayVersions;
+  }
   return record.smwpDisplayVersion || null;
 }
 

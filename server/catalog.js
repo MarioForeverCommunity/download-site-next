@@ -33,7 +33,7 @@ export function prepare(record, category, index) {
     engine: category === "mf" ? list(builds.length ? builds.flatMap(build => build.engine) : record.engine) : [],
     platform: category === "mf" ? list(builds.map(build => detectPlatform(build.version, build.resource?.fileName))) : [],
     language: list(record.language), genre: list(record.genre),
-    version: list(record.version, record.mwrVer, record.smwpVer, builds.flatMap(build => [build.version, build.versionAlt])),
+    version: list(record.version, record.mwrVer, record.smwpVer, record.smwpVersions, builds.flatMap(build => [build.version, build.versionAlt])),
   };
   const image = record.images?.cover || record.image || null;
   const flags = {
@@ -54,6 +54,7 @@ export function project(row, summary, fields) {
     version: record.mwrVer ?? record.smwpVer ?? record.currentVersion ?? record.version ?? null,
     resource: record.resource ?? null,
     ...(category === "mf" && { engine: record.engine }),
+    ...(category === "mw" && Array.isArray(record.smwpVersions) && { smwpVersions: record.smwpVersions }),
   } : { ...record, category, id, name };
   return fields.length ? Object.fromEntries(fields.filter(field => Object.hasOwn(result, field)).map(field => [field, result[field]])) : result;
 }

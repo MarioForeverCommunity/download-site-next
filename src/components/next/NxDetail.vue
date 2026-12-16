@@ -13,7 +13,7 @@ import NxNewBadge from "./NxNewBadge.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
 import { withRelativeDate } from "../../util/DateUtil.js";
-import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
+import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwEditorVersionDisplay, mwVersionDisplayText } from "../../util/next/records.js";
 import { formatMfEngines } from "../../util/MfEngineLabels.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
@@ -23,6 +23,7 @@ import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getShowFileSize } from "../../util/Language.js";
 import { getLabMergedLevels } from "../../util/Lab.js";
+import { groupSmwpDataDownloads, smwpRuntimesOf } from "../../util/SmwpCatalog.js";
 import { downloadOptions, showDetailDownload } from "../../util/next/downloadOptions.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
@@ -1782,6 +1783,11 @@ const releaseSources = computed(() => {
   return names;
 });
 
+const smwpDisplayVersion = computed(() => {
+  const record = props.record;
+  return record && record.kind !== "mwr" ? mwVersionDisplayText(record) : "";
+});
+
 const facts = computed(() => {
   const record = props.record;
   if (!record) return [];
@@ -1842,10 +1848,10 @@ const facts = computed(() => {
       : record.region === "international" ? t.international : "—";
     rows.push({ label: t.region, value: region });
   }
-  if (isMwFamily(record) && record.versionLabel) {
+  if (isMwFamily(record) && smwpDisplayVersion.value) {
     // Spell the MW prefix out in full in the info section; filter pills and the
     // Runtime section keep their compact source labels.
-    rows.push({ label: t.mw, value: mwVersionDisplay(mwVersionLabel(record.versionLabel)) });
+    rows.push({ label: t.mw, value: smwpDisplayVersion.value });
   }
   if (isMwFamily(record) && record.levelTypes && record.levelTypes.length) {
     // The list shows the raw extensions; here each one is spelled out in full.
@@ -2022,17 +2028,6 @@ const versionLineLabel = computed(() => {
   return v.label || "";
 });
 
-// The runtime line names the editor: versions like "v1.7.12" get the "SMWP"
-// prefix, while display labels already starting with "MW" are left as written.
-function mwVersionLabel(raw) {
-  const text = String(raw || "").trim();
-  if (!text) return "";
-  return /^mw/i.test(text) ? text : `SMWP ${text}`;
-}
-
-const smwpDisplayVersion = computed(() => mwVersionDisplay(mwVersionLabel(props.record
-  && (props.record.smwpDisplayVersion || props.record.smwpVersion))));
-
 // MWR versions use a few named builds next to the numeric ones. The runtime
 // sentence spells them out in full; the download button keeps the short label
 // (and drops the MWR prefix for those named builds).
@@ -2074,8 +2069,38 @@ const hasLinks = computed(() => {
 // Data-package downloads of the selected version. They keep their own box in the
 // drawer because a data package is a different thing from the level/game file.
 const dataDownloads = computed(() => visibleDownloads(version.value?.dataDownloads));
-const showRuntimeDownload = computed(() => showDetailDownload(props.record?.smwpUrl));
-const showRuntimeDataDownload = computed(() => showDetailDownload(props.record?.smwpDataUrl));
+const smwpRuntimeDownloads = computed(() => {
+  const record = props.record;
+  if (!record) return [];
+  if (record.kind === "mwr") {
+    return showDetailDownload(record.smwpUrl)
+      ? [{ key: record.smwpUrl, url: record.smwpUrl, label: mwrDownloadLabel(record.smwpVersion) }]
+      : [];
+  }
+  if (!isMwFamily(record) || record.bundled) return [];
+  return smwpRuntimesOf(record)
+    .filter(runtime => runtime.url && showDetailDownload(runtime.url))
+    .map(runtime => ({
+      key: `${runtime.version || ""}|${runtime.url}`,
+      url: runtime.url,
+      label: mwEditorVersionDisplay(runtime.downloadVersion || runtime.displayVersion || runtime.version),
+    }));
+});
+const smwpRuntimeDataDownloads = computed(() => {
+  if (!isMwFamily(props.record) || props.record.bundled) return [];
+  const groups = groupSmwpDataDownloads(smwpRuntimesOf(props.record), mwEditorVersionDisplay)
+    .filter(group => showDetailDownload(group.url));
+  return groups.map(group => {
+    const versions = group.versions.join(" / ");
+    return {
+      key: group.url,
+      url: group.url,
+      label: groups.length > 1 && versions
+        ? `${text.value.musicPack} (${versions})`
+        : text.value.musicPack,
+    };
+  });
+});
 
 // ── download buttons ───────────────────────────────────────
 // Softendo builds are colour-coded exactly as the legacy modal documents them
@@ -2820,7 +2845,7 @@ onBeforeUnmount(() => {
 
           <!-- MW runtime note -->
           <div
-            v-if="(isMwFamily(record) || record.kind === 'mwr') && record.smwpVersion"
+            v-if="(isMwFamily(record) && smwpDisplayVersion) || (record.kind === 'mwr' && record.smwpVersion)"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.runtime }}</div>
@@ -2829,13 +2854,14 @@ onBeforeUnmount(() => {
               {{ record.kind === 'mwr' ? mwrRuntimeName(record.smwpVersion) : smwpDisplayVersion }}
             </p>
             <div
-              v-if="showRuntimeDownload || showRuntimeDataDownload"
+              v-if="smwpRuntimeDownloads.length || smwpRuntimeDataDownloads.length"
               class="nx-dl-row"
             >
               <a
-                v-if="showRuntimeDownload"
+                v-for="runtime in smwpRuntimeDownloads"
+                :key="runtime.key"
                 class="nx-dl"
-                :href="record.smwpUrl"
+                :href="runtime.url"
                 target="_blank"
                 rel="noopener"
                 :title="text.downloadIt"
@@ -2844,12 +2870,13 @@ onBeforeUnmount(() => {
                   name="download"
                   :size="12"
                 />
-                {{ record.kind === 'mwr' ? mwrDownloadLabel(record.smwpVersion) : (record.smwpDownloadVersion ? mwVersionLabel(record.smwpDownloadVersion) : smwpDisplayVersion) }}
+                {{ runtime.label }}
               </a>
               <a
-                v-if="showRuntimeDataDownload"
+                v-for="runtime in smwpRuntimeDataDownloads"
+                :key="runtime.key"
                 class="nx-dl"
-                :href="record.smwpDataUrl"
+                :href="runtime.url"
                 target="_blank"
                 rel="noopener"
               >
@@ -2857,7 +2884,7 @@ onBeforeUnmount(() => {
                   name="download"
                   :size="12"
                 />
-                {{ text.musicPack }}
+                {{ runtime.label }}
               </a>
             </div>
             <!-- The BGM warning is about the level itself, so it follows the

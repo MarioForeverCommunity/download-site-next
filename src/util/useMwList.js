@@ -1,7 +1,7 @@
 import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { processFileNamesWithVolumes, getMwLevelFileUrl } from "./GameUtil.js"
 import { loadSmwpCatalog } from "./SmwpEntry.js"
-import { getSmwpDownloadLinks } from "./SmwpCatalog.js"
+import { getSmwpDownloadLinks, normalizeSmwpVersions } from "./SmwpCatalog.js"
 import { getGameImageSync, getShowcaseImagesSync } from "./ImageUtil.js"
 
 let mwListPromise = null
@@ -37,8 +37,11 @@ const normalizeMwEntry = (raw, smwpCatalog) => {
     }
   }
 
-  if (entry.smwp_ver && !entry.has_bundled_smwp) {
-    Object.assign(entry, getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog))
+  entry.smwpVersions = normalizeSmwpVersions(entry.smwp_ver)
+  if (entry.smwpVersions.length && !entry.has_bundled_smwp) {
+    Object.assign(entry, getSmwpDownloadLinks(entry.smwpVersions, smwpCatalog))
+  } else {
+    entry.smwpRuntimes = []
   }
 
   if (!entry.data_file_url) {

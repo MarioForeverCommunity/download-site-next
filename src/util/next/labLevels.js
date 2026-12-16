@@ -38,19 +38,28 @@ export function labVersionFacetValue(record, locale) {
     return version ? `mwr:${version}` : null;
   }
 
-  const raw = String(record.smwpVersion || "").trim();
-  if (!raw) return null;
-  const mwMatch = /^MW\s+([\d.]+)$/i.exec(raw);
-  if (mwMatch) {
-    const version = mwMatch[1];
-    // Mirror the established display rule: MW 4.0 and MW 4.4 are separate in
-    // Simplified Chinese and collapse to MW 1.1 elsewhere.
-    if (locale !== "zh-Hans" && (version === "4.0" || version === "4.4")) {
-      return "mw:1.1";
+  const versions = Array.isArray(record.smwpVersions) && record.smwpVersions.length
+    ? record.smwpVersions
+    : (record.smwpVersion ? [record.smwpVersion] : []);
+  const values = [];
+  for (const rawValue of versions) {
+    const raw = String(rawValue || "").trim();
+    if (!raw) continue;
+    let value;
+    const mwMatch = /^MW\s+([\d.]+)$/i.exec(raw);
+    if (mwMatch) {
+      const version = mwMatch[1];
+      // Mirror the established display rule: MW 4.0 and MW 4.4 are separate in
+      // Simplified Chinese and collapse to MW 1.1 elsewhere.
+      value = locale !== "zh-Hans" && (version === "4.0" || version === "4.4")
+        ? "mw:1.1"
+        : `mw:${version}`;
+    } else {
+      value = `smwp:${smwpMinorVersion(raw)}`;
     }
-    return `mw:${version}`;
+    if (!values.includes(value)) values.push(value);
   }
-  return `smwp:${smwpMinorVersion(raw)}`;
+  return values.length ? values : null;
 }
 
 function labVersionFamily(key) {

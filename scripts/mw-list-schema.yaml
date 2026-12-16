@@ -28,6 +28,9 @@ definitions:
         anyOf:
           - type: 'null'
           - type: string
+          - type: array
+            items:
+              type: string
       Type:
         anyOf:
           - type: 'null'

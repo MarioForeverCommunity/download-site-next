@@ -3,6 +3,7 @@ import { parseVer } from "../util/Misc.js";
 import Icon from "./icons/Icon.vue";
 import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getVersion, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
 import { getSourceIcon } from "../util/SourceUtil.js";
+import { formatSmwpVersion, normalizeSmwpVersions } from "../util/SmwpCatalog.js";
 import Tooltip from "./ToolTip.vue";
 import SearchHighlight from "./SearchHighlight.vue";
 
@@ -53,6 +54,9 @@ const getGameImage = () => {
 // Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
 // keep the generic link icon.
 const sourceIconName = () => getSourceIcon(getSourceLink(props.game, props.lan)) || 'link';
+const smwpVersionText = () => normalizeSmwpVersions(props.game.smwp_ver)
+  .map(formatSmwpVersion)
+  .join(" / ");
 
 const handleSourceClick = (event) => {
   const sourceUrl = getSourceLink(props.game, props.lan);
@@ -158,20 +162,20 @@ const getHomepageUrl = () => {
         </div>
       </div>
       <div class="game-version" v-if="game.category == 'mw' && getVersion(game, lan)">
-        <template v-if="game.smwp_ver">
+        <template v-if="smwpVersionText()">
           <Tooltip v-if="game.smwp_url && !game.has_bundled_smwp">
             <a
               class="smwp-link"
               @click.prevent="emit('selectSmwp', game)"
             >
-              {{ game.smwp_ver.startsWith('MW ') ? game.smwp_ver : `SMWP ${game.smwp_ver}` }}
+              {{ smwpVersionText() }}
             </a>
             <template #popper>
-              下载 {{ game.smwp_ver.startsWith('MW ') ? game.smwp_ver : `SMWP ${game.smwp_ver}` }}
+              下载 {{ smwpVersionText() }}
             </template>
           </Tooltip>
           <template v-else>
-            {{ game.smwp_ver.startsWith('MW ') ? game.smwp_ver : `SMWP ${game.smwp_ver}` }}
+            {{ smwpVersionText() }}
           </template>
         </template>
       </div>

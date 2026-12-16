@@ -19,7 +19,7 @@ import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
 import { loadSmwpCatalog } from "../../util/SmwpEntry.js"
-import { getSmwpDownloadLinks, smwpDownloadTitle } from "../../util/SmwpCatalog.js"
+import { formatSmwpVersion, getSmwpDownloadLinks, groupSmwpDataDownloads, normalizeSmwpVersions, smwpDownloadTitle, smwpRuntimesOf } from "../../util/SmwpCatalog.js"
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
 import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
@@ -85,8 +85,11 @@ Promise.all([readList("list-mw.yaml"), loadSmwpCatalog(), imageResolver.init()])
       }
     }
 
-    if (entry.smwp_ver && !entry.has_bundled_smwp) {
-      Object.assign(entry, getSmwpDownloadLinks(entry.smwp_ver, smwpCatalog));
+    entry.smwpVersions = normalizeSmwpVersions(entry.smwp_ver);
+    if (entry.smwpVersions.length && !entry.has_bundled_smwp) {
+      Object.assign(entry, getSmwpDownloadLinks(entry.smwpVersions, smwpCatalog));
+    } else {
+      entry.smwpRuntimes = [];
     }
 
     // Generate data file URLs if data_file_name is provided.
@@ -187,6 +190,15 @@ const checkUrlGameParam = () => {
 
 const selectedDownload = ref(null); // For download modal.
 const selectedSmwp = ref(null); // For SMWP download modal.
+const selectedSmwpDownloads = computed(() => {
+  return smwpRuntimesOf(selectedSmwp.value).filter(runtime => runtime.url);
+});
+const selectedSmwpDataDownloads = computed(() => {
+  return groupSmwpDataDownloads(selectedSmwpDownloads.value);
+});
+const selectedSmwpFileUrls = computed(() => [...new Set(
+  smwpRuntimesOf(selectedSmwp.value).flatMap(runtime => [runtime.url, runtime.dataUrl]).filter(Boolean)
+)]);
 const fileSizeMap = ref({}); // File sizes for download modal.
 const fileSizeLoading = ref(false); // Loading state for file sizes.
 let fileSizeRequest = 0;
@@ -257,7 +269,7 @@ watch(selectedDownload, (newDownload) => {
 
 watch(selectedSmwp, async (newSmwp) => {
   if (newSmwp) {
-    await fetchSmwpFileSize(newSmwp);
+    await fetchSmwpFileSize();
   } else {
     fileSizeRequest++;
     fileSizeMap.value = {};
@@ -275,20 +287,17 @@ watch(showFileSize, (enabled) => {
   if (selectedDownload.value) {
     fetchFileSizes(selectedDownload.value);
   } else if (selectedSmwp.value) {
-    fetchSmwpFileSize(selectedSmwp.value);
+    fetchSmwpFileSize();
   }
 });
 
-async function fetchSmwpFileSize(smwp) {
-  if (!smwp || !smwp.smwp_url) return;
-
+async function fetchSmwpFileSize() {
   const request = ++fileSizeRequest;
   fileSizeMap.value = {};
   fileSizeLoading.value = false;
-  if (!showFileSize.value) return;
+  const urls = selectedSmwpFileUrls.value;
+  if (!urls.length || !showFileSize.value) return;
   fileSizeLoading.value = true;
-
-  const urls = [smwp.smwp_url, smwp.smwp_data_url].filter(Boolean);
 
   try {
     await batchFetchFileSizes(urls, (url, size) => {
@@ -300,16 +309,8 @@ async function fetchSmwpFileSize(smwp) {
   }
 }
 
-function getSmwpFileSize() {
-  if (!selectedSmwp.value) return null;
-  return fileSizeMap.value[selectedSmwp.value.smwp_url]
-    || null;
-}
-
-function getSmwpDataFileSize() {
-  if (!selectedSmwp.value) return null;
-  return fileSizeMap.value[selectedSmwp.value.smwp_data_url]
-    || null;
+function smwpFileSize(url) {
+  return url ? (fileSizeMap.value[url] || null) : null;
 }
 
 async function fetchFileSizes(download) {
@@ -469,7 +470,7 @@ const showOnlyBundledSmwp = ref(false);
 
 const smwpVersionOptions = computed(() => {
   // 收集所有 SMWP 版本（如 v1.7.12、v1.8.0-beta.1），去掉 v 前缀
-  const allVers = [...new Set(games.value.map(entry => entry.smwp_ver))]
+  const allVers = [...new Set(games.value.flatMap(entry => normalizeSmwpVersions(entry.smwp_ver)))]
     .filter(v => /^v\d+\.\d+\.\d+/.test(v))
     .map(v => v.slice(1));
   // 语义版本排序函数（去掉 -beta.X 后缀后比较主版本号，相同时比较预发布后缀）
@@ -530,28 +531,31 @@ const filteredGames = computed(() => {
   const query = filter_option.value.name.trim();
   const matchesSmwpVersion = (a) => {
     if (!selectedSmwpVer.value) return true;
+    const versions = normalizeSmwpVersions(a.smwp_ver);
     if (selectedSmwpVer.value === "unspecified") {
       // 选中"未指定"时，筛出没有指定SMWP版本的作品
-      return !a.smwp_ver;
+      return versions.length === 0;
     }
     if (selectedSmwpVer.value === "MW 4.0" || selectedSmwpVer.value === "MW 4.4") {
       // MW 4.0 / MW 4.4 特殊处理
-      return a.smwp_ver === selectedSmwpVer.value;
+      return versions.includes(selectedSmwpVer.value);
     }
-    if (!a.smwp_ver) return false;
-    const ver = a.smwp_ver.replace(/^v/, "");
-    // 精确匹配主版本或完整版本，若选中如1.7.11，则1.7.11和1.7.11b都包含
-    if (/^\d+\.\d+$/.test(selectedSmwpVer.value)) {
-      // 选中主版本如1.7，匹配1.7.x
-      return ver.startsWith(selectedSmwpVer.value + ".");
-    } else if (/^\d+\.\d+\.\d+(\.\d+)?$/.test(selectedSmwpVer.value)) {
-      // 选中如1.7.11或1.7.12.1，匹配精确版本及带字母后缀的版本
-      return ver === selectedSmwpVer.value || ver.startsWith(selectedSmwpVer.value) && /[a-zA-Z]$/.test(ver);
-    } else if (/^\d+\.\d+\.\d+-beta\.\d+$/.test(selectedSmwpVer.value)) {
-      // 选中如1.8.0-beta.1，精确匹配
-      return ver === selectedSmwpVer.value;
-    }
-    return false;
+    if (!versions.length) return false;
+    return versions.some(raw => {
+      const ver = raw.replace(/^v/, "");
+      // 精确匹配主版本或完整版本，若选中如1.7.11，则1.7.11和1.7.11b都包含
+      if (/^\d+\.\d+$/.test(selectedSmwpVer.value)) {
+        // 选中主版本如1.7，匹配1.7.x
+        return ver.startsWith(selectedSmwpVer.value + ".");
+      } else if (/^\d+\.\d+\.\d+(\.\d+)?$/.test(selectedSmwpVer.value)) {
+        // 选中如1.7.11或1.7.12.1，匹配精确版本及带字母后缀的版本
+        return ver === selectedSmwpVer.value || ver.startsWith(selectedSmwpVer.value) && /[a-zA-Z]$/.test(ver);
+      } else if (/^\d+\.\d+\.\d+-beta\.\d+$/.test(selectedSmwpVer.value)) {
+        // 选中如1.8.0-beta.1，精确匹配
+        return ver === selectedSmwpVer.value;
+      }
+      return false;
+    });
   };
   return searchWithFuzzyFallback(games.value, (a, fuzzy) => {
     const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
@@ -973,25 +977,41 @@ const { floatingStyles } = useFloating(reference, floating,
     <div v-if="selectedSmwp != null" class="modal-bg" @click="selectedSmwp = null;">
       <div class="modal-content" @click.stop="">
         <div>
-          下载 {{ smwpDownloadTitle(selectedSmwp) }}
+          {{ selectedSmwpDownloads.length > 1 ? "下载所需的 MW 版本" : `下载 ${smwpDownloadTitle(selectedSmwp)}` }}
         </div>
-        <div v-if="fileSizeLoading || getSmwpFileSize()" class="file-size-info">
-          <span v-if="getSmwpFileSize()" class="file-size-text">文件大小: {{ getSmwpFileSize() }}</span>
-          <span v-else-if="fileSizeLoading" class="file-size-loading">获取文件大小中...</span>
+        <div
+          v-for="runtime in selectedSmwpDownloads"
+          :key="`${runtime.version}|${runtime.url}`"
+        >
+          <div v-if="selectedSmwpDownloads.length > 1" class="button-line" style="margin-top: 8px;">
+            <span>{{ formatSmwpVersion(runtime.downloadVersion || runtime.version) }}</span>
+          </div>
+          <div v-if="fileSizeLoading || smwpFileSize(runtime.url)" class="file-size-info">
+            <span v-if="smwpFileSize(runtime.url)" class="file-size-text">文件大小: {{ smwpFileSize(runtime.url) }}</span>
+            <span v-else-if="fileSizeLoading" class="file-size-loading">获取文件大小中...</span>
+          </div>
+          <div class="button-line">
+            <a class="download" :href="resourceUrl(runtime.url)" target="_blank">社区资源站</a>
+          </div>
         </div>
-        <div class="button-line">
-          <a class="download" :href="resourceUrl(selectedSmwp.smwp_url)" target="_blank">社区资源站</a>
-        </div>
-        <template v-if="selectedSmwp.smwp_data_url">
+        <template v-if="selectedSmwpDataDownloads.length">
           <div class="button-line" style="margin-top: 8px;">
             <span>下载数据包</span>
           </div>
-          <div v-if="fileSizeLoading || getSmwpDataFileSize()" class="file-size-info">
-            <span v-if="getSmwpDataFileSize()" class="file-size-text">数据包大小: {{ getSmwpDataFileSize() }}</span>
-            <span v-else-if="fileSizeLoading" class="file-size-loading">获取数据包大小中...</span>
-          </div>
-          <div class="button-line">
-            <a class="download" :href="resourceUrl(selectedSmwp.smwp_data_url)" target="_blank">社区资源站</a>
+          <div
+            v-for="runtime in selectedSmwpDataDownloads"
+            :key="runtime.url"
+          >
+            <div v-if="selectedSmwpDataDownloads.length > 1" class="button-line">
+              <span>{{ runtime.versions.join(" / ") }}</span>
+            </div>
+            <div v-if="fileSizeLoading || smwpFileSize(runtime.url)" class="file-size-info">
+              <span v-if="smwpFileSize(runtime.url)" class="file-size-text">数据包大小: {{ smwpFileSize(runtime.url) }}</span>
+              <span v-else-if="fileSizeLoading" class="file-size-loading">获取数据包大小中...</span>
+            </div>
+            <div class="button-line">
+              <a class="download" :href="resourceUrl(runtime.url)" target="_blank">社区资源站</a>
+            </div>
           </div>
         </template>
       </div>

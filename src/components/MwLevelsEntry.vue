@@ -1,7 +1,7 @@
 <script setup>
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
-import { smwpDownloadTitle } from "../util/SmwpCatalog.js";
-import { ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
+import { formatSmwpVersion, groupSmwpDataDownloads, smwpDownloadTitle, smwpRuntimesOf } from "../util/SmwpCatalog.js";
+import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
@@ -50,6 +50,15 @@ const missing = ref([])
 const isLoading = ref(true)
 const selectedDownload = ref(null)
 const selectedSmwp = ref(null)
+const selectedSmwpDownloads = computed(() => {
+  return smwpRuntimesOf(selectedSmwp.value).filter(runtime => runtime.url)
+})
+const selectedSmwpDataDownloads = computed(() => {
+  return groupSmwpDataDownloads(selectedSmwpDownloads.value)
+})
+const selectedSmwpFileUrls = computed(() => [...new Set(
+  smwpRuntimesOf(selectedSmwp.value).flatMap(runtime => [runtime.url, runtime.dataUrl]).filter(Boolean)
+)])
 const fileSizeMap = ref({})
 const fileSizeLoading = ref(false)
 let fileSizeRequest = 0
@@ -111,7 +120,7 @@ watch(selectedDownload, (newDownload) => {
 
 watch(selectedSmwp, async (newSmwp) => {
   if (newSmwp) {
-    await fetchSmwpFileSize(newSmwp)
+    await fetchSmwpFileSize()
   } else {
     fileSizeRequest++
     fileSizeMap.value = {}
@@ -129,20 +138,17 @@ watch(showFileSize, (enabled) => {
   if (selectedDownload.value) {
     fetchFileSizes(selectedDownload.value)
   } else if (selectedSmwp.value) {
-    fetchSmwpFileSize(selectedSmwp.value)
+    fetchSmwpFileSize()
   }
 })
 
-async function fetchSmwpFileSize(smwp) {
-  if (!smwp || !smwp.smwp_url) return
-
+async function fetchSmwpFileSize() {
   const request = ++fileSizeRequest
   fileSizeMap.value = {}
   fileSizeLoading.value = false
-  if (!showFileSize.value) return
+  const urls = selectedSmwpFileUrls.value
+  if (!urls.length || !showFileSize.value) return
   fileSizeLoading.value = true
-
-  const urls = [smwp.smwp_url, smwp.smwp_data_url].filter(Boolean)
 
   try {
     await batchFetchFileSizes(urls, (url, size) => {
@@ -154,16 +160,8 @@ async function fetchSmwpFileSize(smwp) {
   }
 }
 
-function getSmwpFileSize() {
-  if (!selectedSmwp.value) return null
-  return fileSizeMap.value[selectedSmwp.value.smwp_url]
-    || null
-}
-
-function getSmwpDataFileSize() {
-  if (!selectedSmwp.value) return null
-  return fileSizeMap.value[selectedSmwp.value.smwp_data_url]
-    || null
+function smwpFileSize(url) {
+  return url ? (fileSizeMap.value[url] || null) : null
 }
 
 async function fetchFileSizes(download) {
@@ -428,25 +426,43 @@ const getGameImage = (game) => {
       <div v-if="selectedSmwp != null" class="modal-bg" @click="selectedSmwp = null;">
         <div class="modal-content" @click.stop="">
           <div>
-            {{ lan == 'en' ? 'Download' : '下载' }} {{ smwpDownloadTitle(selectedSmwp) }}
+            {{ selectedSmwpDownloads.length > 1
+              ? (lan == 'en' ? 'Download required MW versions' : '下载所需的 MW 版本')
+              : `${lan == 'en' ? 'Download' : '下载'} ${smwpDownloadTitle(selectedSmwp)}` }}
           </div>
-          <div v-if="fileSizeLoading || getSmwpFileSize()" class="file-size-info">
-            <span v-if="getSmwpFileSize()" class="file-size-text">{{ lan == 'en' ? 'File size:' : '文件大小:' }} {{ getSmwpFileSize() }}</span>
-            <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
+          <div
+            v-for="runtime in selectedSmwpDownloads"
+            :key="`${runtime.version}|${runtime.url}`"
+          >
+            <div v-if="selectedSmwpDownloads.length > 1" class="button-line" style="margin-top: 8px;">
+              <span>{{ formatSmwpVersion(runtime.downloadVersion || runtime.version) }}</span>
+            </div>
+            <div v-if="fileSizeLoading || smwpFileSize(runtime.url)" class="file-size-info">
+              <span v-if="smwpFileSize(runtime.url)" class="file-size-text">{{ lan == 'en' ? 'File size:' : '文件大小:' }} {{ smwpFileSize(runtime.url) }}</span>
+              <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching file size...' : '获取文件大小中...' }}</span>
+            </div>
+            <div class="button-line">
+              <a class="download" :href="resourceUrl(runtime.url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>
+            </div>
           </div>
-          <div class="button-line">
-            <a class="download" :href="resourceUrl(selectedSmwp.smwp_url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>
-          </div>
-          <template v-if="selectedSmwp.smwp_data_url">
+          <template v-if="selectedSmwpDataDownloads.length">
             <div class="button-line" style="margin-top: 8px;">
               <span>{{ lan == 'en' ? 'Download Data' : '下载数据包' }}</span>
             </div>
-            <div v-if="fileSizeLoading || getSmwpDataFileSize()" class="file-size-info">
-              <span v-if="getSmwpDataFileSize()" class="file-size-text">{{ lan == 'en' ? 'Data size:' : '数据包大小:' }} {{ getSmwpDataFileSize() }}</span>
-              <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data size...' : '获取数据包大小中...' }}</span>
-            </div>
-            <div class="button-line">
-              <a class="download" :href="resourceUrl(selectedSmwp.smwp_data_url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>
+            <div
+              v-for="runtime in selectedSmwpDataDownloads"
+              :key="runtime.url"
+            >
+              <div v-if="selectedSmwpDataDownloads.length > 1" class="button-line">
+                <span>{{ runtime.versions.join(" / ") }}</span>
+              </div>
+              <div v-if="fileSizeLoading || smwpFileSize(runtime.url)" class="file-size-info">
+                <span v-if="smwpFileSize(runtime.url)" class="file-size-text">{{ lan == 'en' ? 'Data size:' : '数据包大小:' }} {{ smwpFileSize(runtime.url) }}</span>
+                <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data size...' : '获取数据包大小中...' }}</span>
+              </div>
+              <div class="button-line">
+                <a class="download" :href="resourceUrl(runtime.url)" target="_blank">{{ lan == 'en' ? 'Community File Hub' : '社区资源站' }}</a>
+              </div>
             </div>
           </template>
         </div>

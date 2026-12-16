@@ -3,6 +3,7 @@ import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
+import { usesMw44Folder } from '../src/util/SmwpCatalog.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -120,7 +121,7 @@ const MW_LEVEL_BASE_PATH = 'https://file.marioforever.net/Mario Worker/';
 
 const getMwLevelFileUrl = (entry, fileName) => {
   const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
-  if (entry.smwp_ver === 'MW 4.4' || entry.smwp_ver === 'MW 4.0') {
+  if (usesMw44Folder(entry.smwp_ver)) {
     return `${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fileName}`;
   }
   const folder = author === '合作作品' ? '合作作品' : `吧友作品/${author}`;

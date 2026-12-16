@@ -299,7 +299,8 @@ SMWP works only have Chinese data (no bilingual fields like `nameAlt`/`type`), b
 | `name` | String | The work's name |
 | `aliases` | String array | Aliases |
 | `author` | String array | Authors (multiple authors mean a collaboration) |
-| `smwpVer` | String \| null | The SMWP version used by the work, e.g. `v1.7.12`, `MW 4.4` |
+| `smwpVer` | String \| null | Compatibility field containing the first `smwpVersions` entry, e.g. `v1.7.12`, `MW 4.4` |
+| `smwpVersions` | String array | All SMWP versions used by the work, in source order and de-duplicated |
 | `date` | String \| null | Release date |
 | `hasBgm` | Boolean | Whether it contains custom BGM |
 | `hasBundledSmwp` | Boolean | Whether SMWP itself is bundled |
@@ -310,8 +311,9 @@ SMWP works only have Chinese data (no bilingual fields like `nameAlt`/`type`), b
 | `resource` | Array | **List** of link objects for the work's files (may be split archives, hence an array) |
 | `dataResource` | Array | List of link objects for data package files (when hosted on the Community File Hub) |
 | `dataDownload` | Object | Data package **external link** (e.g. a netdisk) `{ url, code, invalid }`; independent of `dataResource`, both may be present |
-| `smwp` | Object \| null | SMWP download required to run the work `{ zh }` |
-| `smwpData` | Object \| null | SMWP music/data package download `{ zh }` |
+| `smwp` | Object \| null | SMWP editor download for the first resolvable version `{ zh }` |
+| `smwpData` | Object \| null | SMWP music/data pack for the first version that provides one `{ zh }` |
+| `smwpDownloads` | Array | One `{ version, downloadVersion, url, dataUrl }` entry per resolvable version |
 | `images` / `description` | Object | Same as the general conventions |
 
 `resource` is an array rather than a single object, because a work may have multiple files (a level file plus a practice mode, split archives, etc.):
@@ -322,7 +324,7 @@ for (const file of level.resource) {
 }
 ```
 
-When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, no separate download needed).
+When `hasBundledSmwp` is `true`, `smwp` and `smwpData` are `null` and `smwpDownloads` is empty (the work bundles the engine, so no separate download is needed). For multi-version works, `smwpVer`, `smwp` and `smwpData` retain the first-entry compatibility behavior. Read the array fields for the complete set.
 
 <details>
 <summary>Example entry</summary>
@@ -334,6 +336,7 @@ When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, 
   "aliases": ["ADO"],
   "author": ["玛丽的死对头"],
   "smwpVer": "v1.7.8",
+  "smwpVersions": ["v1.7.8"],
   "date": "2026-07-29",
   "hasBgm": false,
   "hasBundledSmwp": false,
@@ -355,7 +358,15 @@ When `hasBundledSmwp` is `true`, `smwp` is `null` (the work bundles the engine, 
   },
   "smwpData": {
     "zh": "https://file.marioforever.net/smwp/Data.7z"
-  }
+  },
+  "smwpDownloads": [
+    {
+      "version": "v1.7.8",
+      "downloadVersion": "v1.7.8",
+      "url": "https://file.marioforever.net/smwp/smwp-1.7.8.7z",
+      "dataUrl": "https://file.marioforever.net/smwp/Data.7z"
+    }
+  ]
 }
 ```
 
@@ -693,6 +704,8 @@ Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,r
 Replace `search` with `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `engines`, `genres` or `languages` for all `{value,count}` buckets after filtering, ordered by count. `total` counts matching records. A record counts once per distinct value. Pagination and projection apply to lists, not buckets.
 
 For MF records, `engine`, `engine_all`, and `engine_not` match the effective template identifiers across all versions of a work. `engine=other` matches a work with a version whose effective value is `other`. MF summaries include the game-level `engine`.
+
+For MW records, `version`, `version_all`, and `version_not` match across every entry in `smwpVersions`. An MW summary keeps the first version in `version` for compatibility and also includes the full `smwpVersions` array.
 
 For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 

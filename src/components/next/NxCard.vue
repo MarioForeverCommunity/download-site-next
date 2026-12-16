@@ -2,7 +2,7 @@
 // Card density: the same record with its screenshot as the primary signal.
 // This is the browsing mode; the list is the scanning mode.
 import { computed } from "vue";
-import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
+import { formatIsoDate, mwVersionDisplayText } from "../../util/next/records.js";
 import { getMwCupTagColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
@@ -125,18 +125,7 @@ const versionText = computed(() => {
     if (r.versionLabel && r.versionLabel !== r.variantLabel) parts.push(r.versionLabel);
     return parts.join(" \u00b7 ");
   }
-  if (r.kind === "mw") {
-    const raw = r.smwpDisplayVersion || r.smwpVersion || r.versionLabel || "";
-    if (!raw) return "";
-    // Values already naming the editor are left as written (then the MW prefix
-    // is spelled out); numeric SMWP values get the "SMWP " prefix.
-    return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
-  }
-  if (r.kind === "mwcup") {
-    const raw = r.smwpDisplayVersion || r.smwpVersion || r.versionLabel || "";
-    if (!raw) return "";
-    return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
-  }
+  if (r.kind === "mw" || r.kind === "mwcup") return mwVersionDisplayText(r);
   if (r.kind === "mwr") {
     const raw = r.versionLabel || "";
     if (!raw) return "";

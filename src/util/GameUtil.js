@@ -1,7 +1,7 @@
 import { sourceName, downloadName, videoName } from "../config.js"
 import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
-import { SMWP_MW44_URL } from "./SmwpCatalog.js"
+import { SMWP_MW44_URL, normalizeSmwpVersions, usesMw44Folder } from "./SmwpCatalog.js"
 import { localizedField } from "../i18n/index.js"
 
 export function getSourceLink(item, lan) {
@@ -260,7 +260,7 @@ export function getVersion(item, lan) {
     return lan == "en" && item.currentVerStrAlt ? item.currentVerStrAlt : item.currentVerStr
   }
   if (item.category == "mw") {
-    return item.smwp_ver;
+    return normalizeSmwpVersions(item.smwp_ver).join(" / ") || null;
   }
   return null;
 }
@@ -348,7 +348,7 @@ export function getAuthorFolderURL(item, author, lan) {
       return `${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(flat)}/`;
     }
     // MW 4.4 / MW 4.0 作品使用单独的目录
-    if (item.smwp_ver === 'MW 4.4' || item.smwp_ver === 'MW 4.0') {
+    if (usesMw44Folder(item.smwp_ver)) {
       return `${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${encodeURIComponent(folder)}/`;
     }
     if (folder === '合作作品' || Array.isArray(folder)) {
@@ -485,7 +485,7 @@ export function getMwLevelFileUrlEn(entry, fname) {
  */
 export function getMwLevelFileUrl(entry, fname) {
   const author = Array.isArray(entry.author) ? "合作作品" : entry.author
-  if (entry.smwp_ver === "MW 4.4" || entry.smwp_ver === "MW 4.0") {
+  if (usesMw44Folder(entry.smwp_ver)) {
     return encodeResourceUrl(`${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fname}`)
   }
   const folder = author === "合作作品" ? "合作作品" : `吧友作品/${author}`

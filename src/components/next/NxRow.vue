@@ -7,7 +7,7 @@ import NxIcon from "./NxIcon.vue";
 import NxHighlight from "./NxHighlight.vue";
 import NxNewBadge from "./NxNewBadge.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
-import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
+import { formatIsoDate, mwEditorVersionDisplay } from "../../util/next/records.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getTheme } from "../../util/Theme.js";
@@ -180,22 +180,26 @@ const showNameAlt = computed(() => contentLang.value !== "zh"
 // The list drops its metadata columns on a phone, so the same values are
 // reprinted as one small line under the title. MW records name the editor the
 // level requires ("SMWP 1.7.12"), matching the card view.
-const versionText = computed(() => {
-  const r = props.record;
-  if (r.kind === "softendo") return r.yearLabel || "";
-  const raw = r.versionLabel || "";
-  if (!raw) return raw;
-  if (r.kind === "mw" || r.kind === "mwcup") return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
+function formatVersionLabel(raw) {
+  const kind = props.record.kind;
+  const text = raw == null ? "" : String(raw);
+  if (!text) return "";
+  if (kind === "mw" || kind === "mwcup") return mwEditorVersionDisplay(text);
   // MWR shows the editor and the version: "MW Remake v3.0". The named builds
   // read "MW Android" and the full "Mario Constructor Master" product name.
-  if (r.kind === "mwr") {
-    const text = String(raw);
+  if (kind === "mwr") {
     if (text === "Android") return "MW Android";
     if (text === "MCM") return "Mario Constructor Master";
     if (/^[\d.]+$/.test(text)) return `MW Remake v${text}`;
     return text;
   }
-  return raw;
+  return text;
+}
+
+const versionText = computed(() => {
+  const r = props.record;
+  if (r.kind === "softendo") return r.yearLabel || "";
+  return formatVersionLabel(r.versionLabel);
 });
 const wrapVersion = computed(() => ["mw", "mwcup", "mwr"].includes(props.record.kind));
 
@@ -207,7 +211,9 @@ const VERSION_LINES_MAX = 3;
 
 const currentVersions = computed(() => {
   const labels = props.record.versionLabels;
-  return Array.isArray(labels) && labels.length > 1 ? labels : null;
+  return Array.isArray(labels) && labels.length > 1
+    ? labels.map(formatVersionLabel).filter(Boolean)
+    : null;
 });
 
 const versionLines = computed(() => (currentVersions.value
@@ -352,7 +358,7 @@ function openLinks(event) {
         <span
           v-if="hiddenVersions"
           class="nx-cell-line nx-cell-more"
-          :title="record.versionLabels.join(' / ')"
+          :title="currentVersions.join(' / ')"
         >{{ t("unit.moreVersions", { n: hiddenVersions }) }}</span>
       </template>
       <template v-else>{{ versionText || "—" }}</template>

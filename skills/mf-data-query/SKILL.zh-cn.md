@@ -152,7 +152,8 @@ https://download.marioforever.net/api/{endpoint}.json
   "name": "关卡名称",
   "aliases": ["别名"],
   "author": ["作者1", "作者2"],             // 数组；多人为合作作品
-  "smwpVer": "v1.7.12",                     // 所需 SMWP 版本；旧作为 "MW 4.4"
+  "smwpVer": "v1.7.12",                     // 首个兼容版本；保留旧字段兼容性
+  "smwpVersions": ["v1.7.12"],              // 所需或兼容的全部 SMWP 版本
   "date": "2026-01-01",
   "hasBgm": true,
   "hasBundledSmwp": false,
@@ -166,7 +167,10 @@ https://download.marioforever.net/api/{endpoint}.json
   ],
   "dataResource": [],                       // 数组；数据包（如音乐）文件
   "smwp": { "zh": null },                   // 预计算的 SMWP 下载链接
-  "smwpData": { "zh": null },               // 预计算的 SMWP 数据包链接
+  "smwpData": { "zh": null },               // 首个可用版本的预计算数据包链接
+  "smwpDownloads": [                        // 每个可映射一个版本
+    { "version": "v1.7.12", "downloadVersion": "v1.7.12", "url": "https://...", "dataUrl": "https://..." }
+  ],
   "images": { "dir": "...", "all": [], "title": null, "logo": null, "showcase": [] },
   "description": { "default": null, "zh": null, "en": null, "files": [] }
 }
@@ -176,6 +180,7 @@ https://download.marioforever.net/api/{endpoint}.json
 - `resource` 与 `dataResource` 是**数组**；每项生成一个资源站链接。含分卷模式（`.7z.001`、`.rar.002` 等）的文件名为分卷压缩包。
 - 合作作品（`author` 为数组）的链接已解析到「合作作品」目录。
 - SMWP 版本已捆绑（`hasBundledSmwp: true`）或版本未收录映射（如 beta 版）时，`smwp.zh` 为 null——此时没有可用的 SMWP 下载链接。
+- 多版本作品的 `smwpVer`、`smwp` 和 `smwpData` 保留第一项兼容行为；完整版本和链接分别读取 `smwpVersions` 与 `smwpDownloads`。
 
 ### original-mf.json（原版 MF 版本）
 
@@ -419,7 +424,8 @@ https://download.marioforever.net/api/{endpoint}.json
 | 下载链接 | `versions[].download`（mf）/ `download`（mw、assets） | `url` / `urlAlt` + `code` / `codeAlt` + `invalid` 标记 |
 | 资源站链接 | `resource`（mf 为对象；mw、assets 为数组） | 预计算的 `zh` / `en` 链接，含 `fileName` |
 | 数据包 | `dataDownload` + `dataResource` | 数据包下载 / 资源站链接 |
-| SMWP 下载 | `smwp.zh` / `smwpData.zh` | 预计算的 SMWP 安装包 / 数据包链接（仅 mw.json） |
+| SMWP 版本 | `smwpVer` / `smwpVersions` | 首个兼容版本 / 完整版本数组（仅 mw.json） |
+| SMWP 下载 | `smwp.zh` / `smwpDownloads` | 首个可用安装包链接 / 逐版本安装包与数据包链接（仅 mw.json） |
 | Wiki 词条 | `wiki.zh` / `wiki.en`（mf）/ `wiki`（mw） | Wiki 页面直链 |
 | 主页/仓库 | `homepage.zh/en/repo`（mf）/ `homepage`（mw）/ `repo`（assets） | 主页与源码仓库 |
 | 视频 | — | API 中无视频字段 |
@@ -440,6 +446,7 @@ https://download.marioforever.net/api/{endpoint}.json
 - **失效链接**：`invalid` / `invalidAlt` 标记——失效链接标注「已失效」
 - **数组作者**：展示时用「、」连接
 - **数组资源**：`resource` / `dataResource`（mw、assets）与 `portable` / `selfextract`（softendo）均为数组——每项一个链接
+- **多版本 SMWP**：`smwpVer` 仅为首个兼容版本，完整版本列表和下载入口分别读取 `smwpVersions` 与 `smwpDownloads`
 - **别名歧义**：一个缩写可能命中多个条目——全部呈现
 - **SMWP 链接**：`smwp.zh` 为 null 表示没有可用的 SMWP 下载链接（已捆绑或版本未收录）
 

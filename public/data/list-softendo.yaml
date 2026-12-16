@@ -112,6 +112,8 @@
       installer: Mario Online.exe
       portable: Mario Online.zip
 - game: Mario Worker 1.0
+  alias:
+  - MW 1.0
   type: mario
   genre:
   - Level Editor
@@ -124,6 +126,9 @@
   portable: Mario Worker 1.0.zip
 - game: Mario Worker 1.1
   game_zh: Mario Worker 4.4
+  alias:
+  - MW 1.1
+  - MW 4.4
   type: mario
   genre:
   - Level Editor

@@ -299,7 +299,8 @@ SMWP 作品只有中文数据、无 `nameAlt`/`type` 等双语字段，但 `reso
 | `name` | 字符串 | 作品名称 |
 | `aliases` | 字符串数组 | 别名 |
 | `author` | 字符串数组 | 作者（多作者即合作作品） |
-| `smwpVer` | 字符串 \| null | 作品使用的 SMWP 版本，如 `v1.7.12`、`MW 4.4` |
+| `smwpVer` | 字符串 \| null | 兼容字段，取 `smwpVersions` 的第一项，如 `v1.7.12`、`MW 4.4` |
+| `smwpVersions` | 字符串数组 | 作品使用的全部 SMWP 版本，保留原始顺序并去重 |
 | `date` | 字符串 \| null | 发布日期 |
 | `hasBgm` | 布尔 | 是否含自定义 BGM |
 | `hasBundledSmwp` | 布尔 | 是否已附带 SMWP 本体 |
@@ -310,8 +311,9 @@ SMWP 作品只有中文数据、无 `nameAlt`/`type` 等双语字段，但 `reso
 | `resource` | 数组 | 作品文件的链接对象**列表**（可能分卷，故为数组） |
 | `dataResource` | 数组 | 数据包文件的链接对象列表（托管在资源站时） |
 | `dataDownload` | 对象 | 数据包**外链**（如网盘）`{ url, code, invalid }`；与 `dataResource` 相互独立，可同时存在 |
-| `smwp` | 对象 \| null | 运行所需的 SMWP 本体下载 `{ zh }` |
-| `smwpData` | 对象 \| null | SMWP 音乐/数据包下载 `{ zh }` |
+| `smwp` | 对象 \| null | 第一个可用版本的 SMWP 本体下载 `{ zh }` |
+| `smwpData` | 对象 \| null | 第一个可用版本的 SMWP 音乐/数据包下载 `{ zh }` |
+| `smwpDownloads` | 数组 | 每个可映射版本对应的 `{ version, downloadVersion, url, dataUrl }` |
 | `images` / `description` | 对象 | 同通用约定 |
 
 `resource` 是数组而非单个对象，因为一个作品可能有多个文件（关卡文件 + 练习模式、分卷压缩包等）：
@@ -322,7 +324,7 @@ for (const file of level.resource) {
 }
 ```
 
-`hasBundledSmwp` 为 `true` 时 `smwp` 为 `null`（作品自带引擎，无需另行下载）。
+`hasBundledSmwp` 为 `true` 时 `smwp` 和 `smwpData` 为 `null`，`smwpDownloads` 为空数组（作品自带引擎，无需另行下载）。多版本作品的 `smwp`、`smwpData` 和 `smwpVer` 保留第一项兼容行为，完整信息请读取数组字段。
 
 <details>
 <summary>示例条目</summary>
@@ -334,6 +336,7 @@ for (const file of level.resource) {
   "aliases": ["ADO"],
   "author": ["玛丽的死对头"],
   "smwpVer": "v1.7.8",
+  "smwpVersions": ["v1.7.8"],
   "date": "2026-07-29",
   "hasBgm": false,
   "hasBundledSmwp": false,
@@ -355,7 +358,15 @@ for (const file of level.resource) {
   },
   "smwpData": {
     "zh": "https://file.marioforever.net/smwp/Data.7z"
-  }
+  },
+  "smwpDownloads": [
+    {
+      "version": "v1.7.8",
+      "downloadVersion": "v1.7.8",
+      "url": "https://file.marioforever.net/smwp/smwp-1.7.8.7z",
+      "dataUrl": "https://file.marioforever.net/smwp/Data.7z"
+    }
+  ]
 }
 ```
 
@@ -685,6 +696,8 @@ MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled`
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 
 MF 的 `engine`、`engine_all` 和 `engine_not` 按作品所有版本的有效引擎标识匹配。只要某个版本的有效引擎值为 `other`，`engine=other` 就会命中该作品。MF 精简记录返回作品级 `engine`。
+
+MW 的 `version`、`version_all` 和 `version_not` 按 `smwpVersions` 中的全部版本匹配。MW 精简记录的 `version` 仍为首个版本，同时返回完整的 `smwpVersions` 数组。
 
 MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本的有效制作软件匹配。任一作品级或版本级 `software` 数组中的值都会参与匹配和统计。
 

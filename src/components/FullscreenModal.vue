@@ -6,6 +6,7 @@ import { getAssetImagesSync, getShowcaseImagesSync, getModalImageSync, getTitleI
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
 import { batchFetchFileSizes } from '../util/OpenListApi.js';
 import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRange, isKliktopiaRepackage, getLanguageLabel } from '../util/SoftendoUtil.js';
+import { formatSmwpVersion, normalizeSmwpVersions, smwpRuntimesOf } from '../util/SmwpCatalog.js';
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
@@ -95,15 +96,17 @@ const gameName = computed(() => {
   return getName(props.game, props.lan);
 });
 
-const smwpVersion = computed(() => {
-  if (!props.game || !props.game.smwp_ver) return null;
-  return props.game.smwp_ver;
-});
-
-const smwpUrl = computed(() => {
-  if (!props.game || !props.game.smwp_ver || !props.game.smwp_url) return null;
-  const url = props.game.smwp_url;
-  return useDirectLink.value ? toResourceDirectUrl(url) : url;
+// One row per required version: its own runtime download link (direct-link
+// setting applied) and the label naming the build the link actually fetches.
+const smwpVersionLinks = computed(() => {
+  const runtimes = smwpRuntimesOf(props.game);
+  return normalizeSmwpVersions(props.game?.smwp_ver).map(version => {
+    const runtime = runtimes.find(item => item.version === version);
+    const url = runtime?.url
+      ? (useDirectLink.value ? toResourceDirectUrl(runtime.url) : runtime.url)
+      : null;
+    return { version, url, label: formatSmwpVersion(runtime?.downloadVersion || version) };
+  });
 });
 
 const assetImages = computed(() => isAssets.value ? props.images || getAssetImagesSync(props.game?.image) : []);
@@ -994,12 +997,24 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <div v-if="isMwLevel && smwpVersion" class="smwp-version">
+          <div v-if="isMwLevel && smwpVersionLinks.length" class="smwp-version">
             <span class="smwp-label">{{ lan === 'zh' ? 'MW 版本:' : 'MW Version:' }}</span>
-            <span v-if="smwpUrl" class="smwp-value">
-              <a :href="smwpUrl" target="_blank">{{ smwpVersion.startsWith('MW ') ? smwpVersion : `SMWP ${game.smwp_download_version || smwpVersion}` }}</a>
+            <span class="smwp-value">
+              <template
+                v-for="(item, index) in smwpVersionLinks"
+                :key="item.version"
+              >
+                <template v-if="index > 0"> / </template>
+                <a
+                  v-if="item.url"
+                  :href="item.url"
+                  target="_blank"
+                >{{ item.label }}</a>
+                <template v-else>
+                  {{ item.label }}{{ game.has_bundled_smwp ? (lan === 'zh' ? ' (作品自带)' : ' (bundled)') : '' }}
+                </template>
+              </template>
             </span>
-            <span v-else class="smwp-value">{{ smwpVersion.startsWith('MW ') ? smwpVersion : `SMWP ${smwpVersion}${lan === 'zh' ? ' (作品自带)' : ' (bundled)'}` }}</span>
           </div>
 
           <div v-if="!isMwLevel" class="title-image-container">

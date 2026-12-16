@@ -1,6 +1,7 @@
 import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform, matchSourceEntry } from "../GameUtil.js";
 import { getMfEngine, getMfSoftware } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
+import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
 import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
@@ -485,6 +486,22 @@ export function mwVersionDisplay(raw) {
   const text = String(raw || "").trim();
   const match = /^MW\s+(\d+(?:\.\d+)*)$/.exec(text);
   return match ? `Mario Worker ${match[1]}` : text;
+}
+
+export function mwEditorVersionDisplay(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return "";
+  return mwVersionDisplay(/^mw\b/i.test(text) ? text : `SMWP ${text}`);
+}
+
+// List / card / detail all print the same joined editor label, preferring the
+// display array and falling back to the single-version fields.
+export function mwVersionDisplayText(record) {
+  if (!record) return "";
+  const versions = Array.isArray(record.smwpDisplayVersions) && record.smwpDisplayVersions.length
+    ? record.smwpDisplayVersions
+    : [record.smwpDisplayVersion || record.smwpVersion || record.versionLabel || ""];
+  return versions.filter(Boolean).map(mwEditorVersionDisplay).join(" / ");
 }
 
 function mfVersions(entry, lan) {
@@ -1004,17 +1021,50 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       entry.currentVer && entry.currentVer.source_url,
       entry.currentVer && entry.currentVer.source_url_alt,
     ]);
-    const smwpVersion = entry.smwp_ver || null;
-    const sourceVersionLabel = cleanVersionLabel(smwpVersion) || "";
-    const convertedVersionLabel = localizeText(sourceVersionLabel, lan);
-    const smwpDisplayVersion = lan !== "zh-Hans"
-      && (sourceVersionLabel === "MW 4.0" || sourceVersionLabel === "MW 4.4")
-      ? "MW 1.1"
-      : convertedVersionLabel;
-    const smwpUrl = prefersAltLinks(lan)
-      && (smwpVersion === "MW 4.0" || smwpVersion === "MW 4.4")
-      ? direct("https://file.marioforever.net/mario-worker/original-mw")
-      : (entry.smwp_url ? direct(entry.smwp_url) : null);
+    const smwpVersions = normalizeSmwpVersions(entry.smwp_ver);
+    const displaySmwpVersion = (rawVersion) => {
+      const sourceVersionLabel = cleanVersionLabel(rawVersion) || "";
+      if (lan !== "zh-Hans"
+        && (sourceVersionLabel === "MW 4.0" || sourceVersionLabel === "MW 4.4")) {
+        return "MW 1.1";
+      }
+      return localizeText(sourceVersionLabel, lan);
+    };
+    const smwpDisplayVersions = Array.from(new Set(
+      smwpVersions.map(displaySmwpVersion).filter(Boolean),
+    ));
+    const smwpVersion = smwpVersions[0] || null;
+    const smwpDisplayVersion = smwpDisplayVersions[0] || "";
+
+    const sourceRuntimes = Array.isArray(entry.smwpRuntimes)
+      ? entry.smwpRuntimes
+      : (entry.has_bundled_smwp ? [] : smwpRuntimesOf(entry));
+    const seenRuntimeLinks = new Set();
+    const smwpRuntimes = sourceRuntimes.flatMap((runtime) => {
+      if (!runtime || (!runtime.url && !runtime.dataUrl)) return [];
+      const rawVersion = cleanVersionLabel(runtime.version) || smwpVersion;
+      const useAltLink = prefersAltLinks(lan)
+        && (rawVersion === "MW 4.0" || rawVersion === "MW 4.4");
+      const url = useAltLink
+        ? direct("https://file.marioforever.net/mario-worker/original-mw/Mario Worker 4.4 (2011).zip")
+        : (runtime.url ? direct(runtime.url) : null);
+      const dataUrl = runtime.dataUrl ? direct(runtime.dataUrl) : null;
+      const linkKey = `${url || ""}|${dataUrl || ""}`;
+      if (seenRuntimeLinks.has(linkKey)) return [];
+      seenRuntimeLinks.add(linkKey);
+      return [{
+        version: rawVersion,
+        displayVersion: displaySmwpVersion(rawVersion) || smwpDisplayVersion,
+        downloadVersion: runtime.downloadVersion || null,
+        url,
+        dataUrl,
+      }];
+    });
+    const primaryRuntime = smwpRuntimes[0] || null;
+    const dataRuntime = smwpRuntimes.find(runtime => runtime.dataUrl);
+    const smwpUrl = primaryRuntime?.url || null;
+    const smwpDownloadVersion = primaryRuntime?.downloadVersion || null;
+    const smwpDataUrl = dataRuntime?.dataUrl || null;
 
     return {
       id: `${isMwCup ? "mwcup" : "mw"}::${isMwCup ? (entry.path || entry.file_name) : entry.game}::${identityNames.join("|")}`,
@@ -1031,6 +1081,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       date: toDate(entry.date),
       releaseDate: isMwCup ? null : toDate(entry.date),
       versionLabel: smwpDisplayVersion,
+      versionLabels: smwpDisplayVersions,
       versionCount: 1,
       region: null,
       platform: null,
@@ -1083,9 +1134,12 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       },
       smwpVersion,
       smwpDisplayVersion,
-      smwpDownloadVersion: entry.smwp_download_version,
+      smwpVersions,
+      smwpDisplayVersions,
+      smwpRuntimes,
+      smwpDownloadVersion,
       smwpUrl,
-      smwpDataUrl: entry.smwp_data_url ? direct(entry.smwp_data_url) : null,
+      smwpDataUrl,
       bundled: !!entry.has_bundled_smwp,
       hasBgm: !!entry.has_bgm,
       // Level file types (mfl / smwl / mfs / smws / smwp) from the YAML `Type`
