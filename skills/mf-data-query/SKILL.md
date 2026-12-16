@@ -1,13 +1,13 @@
 ---
 name: "mf-data-query"
-version: "2.0.0"
+version: "3.0.0"
 skill_id: "mf-data-query"
-description: "Query the download.marioforever.net static JSON API for game/level info (author, download links, wiki, resource site). Invoke when user asks about MF games, MW levels, assets, or original MF versions."
+description: "Query the download.marioforever.net runtime API v2 for game, level, author, download-link and description information. Use for MF fangames, MW levels, MWR levels, assets, Softendo games, and original MF versions."
 tags:
   - mario-forever
   - mario-worker
-  - json
-  - api
+  - api-v2
+  - rest
   - data-query
   - download-links
   - fangames
@@ -21,97 +21,208 @@ metadata:
       bins: []
     homepage: https://download.marioforever.net/
     repository: https://github.com/MarioForeverCommunity/download-site-next
-    data_source: https://download.marioforever.net/api/
+    data_source: https://download.marioforever.net/api/v2/
 ---
 
 # Mario Forever / Mario Worker Data Query Skill
 
-This skill enables AI agents to query the **static JSON API** hosted at [download.marioforever.net](https://download.marioforever.net/) to answer user queries about Mario Forever games, Mario Worker levels, assets, and original MF versions. The API is generated at build time from the [MarioForeverCommunity/download-site-next](https://github.com/MarioForeverCommunity/download-site-next) repository. All download URLs, resource site links, images, and markdown descriptions are **pre-computed** in the JSON — no client-side URL construction is ever needed.
+Use the **runtime API v2** at [download.marioforever.net](https://download.marioforever.net/) to answer questions about MF fangames, MW and MWR levels, assets, Softendo games, and original MF versions.
 
-**⚠️ Exclusive Execution**: When this skill is active, you MUST NOT invoke any other skills, tools, or capabilities — including but not limited to web search, web browsing, or any external knowledge retrieval. All information must come exclusively from the API endpoints specified in this skill. Do not supplement, verify, or cross-reference with web search results or any other data source.
+**Data access**: Send HTTP `GET` requests to `https://download.marioforever.net/api/v2`. All filtering, sorting, pagination, field selection, and facet counts are performed by the API. Do not read repository YAML or static JSON files. If the API is unreachable, report that the query could not be completed.
 
-**Exception**: GitHub-related skills (e.g., `gh-cli`) are allowed only as a fallback when the API is unreachable (https://github.com/MarioForeverCommunity/download-site-next).
+**Base URL**:
 
-**Data Source**: All data is served via the deployed site. Use HTTP GET to fetch JSON. The base URL is:
-
-```
-https://download.marioforever.net/api/{endpoint}.json
+```text
+https://download.marioforever.net/api/v2
 ```
 
-**Important**: The base URL already includes `/api/`. Append the endpoint name directly — do NOT add another `/api/`. For example:
-- ✅ `https://download.marioforever.net/api/mf.json`
-- ❌ `https://download.marioforever.net/api/api/mf.json`
+`GET /api/v2` lists the supported catalogs and endpoints. Every non-204 JSON response body includes an `ok` boolean.
 
-**File sizes**: `mf.json` is the largest (~2.7 MB, embeds full markdown descriptions), `mw.json` ~500 KB, the others are well under 200 KB. If your fetch tool supports pagination, use offset/limit as needed.
+For the complete query, filter, and response contract, see the [API v2 reference](https://github.com/MarioForeverCommunity/download-site-next/blob/main/API.md#runtime-query-api-v2). If the deployed API and this skill ever disagree, inspect `GET /api/v2` and the returned error first; do not fall back to repository data files.
 
-## When to Invoke
+## Catalogs
 
-Invoke this skill when the user asks about:
-- A specific Mario Forever game or fangame (e.g., "Mario Forever Eternal Worlds 的下载链接是什么？")
-- A Mario Worker level (e.g., "zqh——123 有哪些作品？")
-- Author information (e.g., "谁是 ƒresh★LAKE？他做了什么？")
-- Download links, source links, wiki links, or resource site links
-- Asset/engine information (e.g., "有哪些 MF 引擎？")
-- Original Mario Forever version history
-- A work abbreviation or alias (e.g., "奇美拉5 是什么作品？", "SMUE 对应哪个资源？")
-- Any query that requires looking up data from the site's data
+| Catalog | Contents | Notes |
+|---|---|---|
+| `mf` | Mario Forever fangames | Chinese and international works |
+| `mw` | Mario Worker level works | Does **not** include MW Cup |
+| `mwr` | Mario Worker Remake levels | MWDB mirror and other sources |
+| `assets` | MF engines, add-ons, effects, sprites, tools | Variant-based records |
+| `softendo` | Softendo / Buziol / Banesoft games | No real author field |
+| `original` | Original Mario Forever versions | Use `original` in URLs |
+| `all` | All six catalogs | Omit `catalog` or pass `catalog=all` |
 
-## API Endpoints
+Use `/api/v2/{catalog}/...` for one catalog, or `/api/v2/search?catalog=mf,mwr` for several. Passing a path catalog that conflicts with `catalog`/`category` returns 400.
 
-| Endpoint (append to base URL) | Content | Page |
-|-------------------------------|---------|------|
-| `/api/index.json` | API manifest: endpoint list + entry counts | - |
-| `/api/mf.json` | Mario Forever fangames (Chinese & international) | MF 作品目录 |
-| `/api/mw.json` | Mario Worker level works | MW 作品目录 |
-| `/api/original-mf.json` | Original Mario Forever versions | MF 资源导航 |
-| `/api/assets.json` | Mario Forever creation assets & engines | 创作资源目录 |
-| `/api/softendo.json` | Softendo / Buziol Games | Softendo 游戏目录 |
+## Endpoints
 
-If unsure which endpoint to use, check `/api/index.json` first or search multiple endpoints.
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v2` | List catalogs and endpoints |
+| `GET /api/v2/health` | Service health check |
+| `GET /api/v2/{catalog}/search` | Search and filter records |
+| `GET /api/v2/{catalog}/record?id=...` | Fetch exactly one record |
+| `GET /api/v2/{catalog}/random` | Random records, no cache |
+| `GET /api/v2/{catalog}/tags` | Count tag values |
+| `GET /api/v2/{catalog}/types` | Count type values |
+| `GET /api/v2/{catalog}/versions` | Count version values |
+| `GET /api/v2/{catalog}/platforms` | Count platform values |
+| `GET /api/v2/{catalog}/software` | Count software values |
+| `GET /api/v2/{catalog}/engines` | Count engine values |
+| `GET /api/v2/{catalog}/years` | Count years |
+| `GET /api/v2/{catalog}/authors` | Count authors |
+| `GET /api/v2/{catalog}/languages` | Count languages |
+| `GET /api/v2/{catalog}/genres` | Count genres |
+| `GET /api/v2/filesize?path=/...` | Look up one File Hub file size |
 
-### Pre-computed links
+Catalog query endpoints use plural names. Filter parameters use singular names.
 
-All resource site links (`file.marioforever.net`) are pre-computed in the JSON. Each link object may provide:
+## Query Parameters
 
-- `zh` — Chinese path (e.g., `https://file.marioforever.net/Mario Forever/国内作品/2026/xxx.zip`)
-- `en` — English path (e.g., `https://file.marioforever.net/mario-forever/games/chinese-fangames/2026/xxx.zip`)
+### Search and identity
 
-**Language selection**: pick `zh` or `en` according to the user's language; fall back to the other if the preferred one is null.
+- `catalog` / `category`: catalog name; repeat or use commas, e.g. `catalog=mf,mwr`. Defaults to all catalogs.
+- `q`: broad substring search across titles, aliases, authors, tags, types, software, engines, platforms, versions, years, languages, and genres. Repeat for OR; `q` is not split on commas.
+- `title`: normalized substring search over titles and aliases. Repeat or separate values with commas.
+- `author` / `creator`: normalized substring search over authors and alternate author names. Repeat or separate with commas.
+- `id` / `ids`: exact record IDs. Repeat or separate with commas. `record` requires exactly one ID.
+- `fuzzy=1`: enable typo tolerance only when the strict match returns no records.
 
-**MW paths**: MW level links use a flattened English tree — `en` points to `…/mario-worker/levels/<author>/<file>` (no `吧友作品` / `Mario Worker 4.4 作品` tiers), while `zh` keeps the Chinese tree.
+Prefer `title` for names and aliases, `author` for authors, and `q` when the field is unknown. Normalized substring matching ignores case, spacing, and punctuation.
 
-**URL encoding**: file names inside links are **NOT URL-encoded** (they may contain Chinese characters or spaces, e.g., `…/吧友作品/有名氏/dive.smwl`). Pass links through as-is; URL-encode at the client boundary only when required.
+### Exact filters
 
-## JSON Data Structures
+`tag`, `type`, `version`, `platform`, `software`, `engine`, `year`, `language`, and `genre` match complete values case-insensitively.
 
-### mf.json (MF Fangames)
+- Multiple values in one parameter are OR-ed: `tag=Castle,Forest`.
+- Append `_all` to require every value: `tag_all=Castle,Dark`.
+- Append `_not` to exclude records matching any value: `tag_not=Snow`.
+- Different parameters are AND-ed.
 
-Each entry represents one fangame. Versions are normalized into an array; per-version download/resource links are pre-computed:
+`author` is a text search. Use `/authors` for exact author counts.
+
+### Dates and booleans
+
+- `date_from` / `date_to`: inclusive ISO date bounds (`YYYY-MM-DD`).
+- `date_in` / `date_not`: repeatable `FROM:TO` ranges; either side may be blank, e.g. `date_in=2020-01-01:`.
+- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: use `1`/`0` or `true`/`false`.
+- Positive date ranges form a union; any date matching an exclusion range removes the whole record. Year-only records count as overlapping the whole year. Undated records never match positive ranges, while exclusions do not remove them.
+- Date sorting uses the earliest date for ascending order and the latest date for descending order, with undated records last.
+- `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` are MW flags; `featured` is MWR-specific.
+
+### Sorting, paging, and projection
+
+- `sort`: `name` (default), `author`, `date`, `id`, or `random`.
+- `order`: `asc` (default) or `desc`.
+- `offset`: default `0`.
+- `limit`: default `10`, maximum `100`.
+- `summary=1`: return compact records for discovery.
+- `fields=id,name,author`: return only the selected top-level fields. This can be combined with `summary=1`.
+- `filesize=0` or `false`: skip File Hub size lookups and omit `size`. Sizes are enabled by default.
+- `random=1` or `sort=random`: random order; responses use `Cache-Control: no-store`.
+- `count`: random result count, default `10`, maximum `100`; valid only with random results. Sampling is without replacement. Use `count`, not `limit`, to size random results; the response `limit` echoes `count`.
+
+To retrieve all matches, page with `offset` in steps of at most 100 until reaching `total`.
+
+## Responses
+
+Search and random:
+
+```json
+{
+  "ok": true,
+  "catalog": "mw",
+  "total": 123,
+  "offset": 0,
+  "limit": 10,
+  "results": []
+}
+```
+
+Record:
+
+```json
+{ "ok": true, "catalog": "mwr", "result": {} }
+```
+
+Facet counts:
+
+```json
+{
+  "ok": true,
+  "catalog": "mw",
+  "total": 439,
+  "results": [{ "value": "MW 4.4", "count": 88 }]
+}
+```
+
+Facet responses cover every record matching the filters, are sorted by count descending, and are not paginated. `total` is the number of matching records, not the sum of counts.
+
+Errors:
+
+- 400: invalid query parameter, conflicting catalog, malformed date/range, or invalid `record` request.
+- 404: unknown route or record not found.
+- 405: method other than `GET`, `HEAD`, or `OPTIONS`.
+- 503: catalog temporarily unavailable.
+
+Error bodies are `{ "ok": false, "error": "..." }`. Successful queries allow CORS and are cacheable for 60 seconds; random, error, and unavailable-size `filesize` responses are not cached.
+
+### Summary and full records
+
+`summary=1` returns:
+
+```text
+category, id, name, image, author, date, type, tags, version, resource,
+engine (mf), smwpVersions (mw)
+```
+
+Full records come from `record` or from `search` without `summary=1`. They retain the catalog-specific fields below and add `category`, `id`, and `name`. Use full records for download URLs, version lists, descriptions, and full image sets.
+
+`fields` selects top-level fields only. For example, `fields=id,name,download` returns the complete `download` object. If a field is missing from a summary, request the full record instead.
+
+### IDs and file sizes
+
+- Always use an `id` returned by the API. Do not build IDs or reuse webpage deep-link parameters.
+- Summary IDs are strings. Full records preserve their original type.
+- MWDB IDs are numeric in full records. Other IDs can include catalog positions and may change after a rebuild.
+- `filesize` adds `size` in bytes to recognized `file.marioforever.net` link objects; unavailable sizes are `null`. `filesize=0` skips the lookup and removes the field.
+- `GET /api/v2/filesize?path=/...` looks up one path and returns `{ ok, path, size }`.
+
+## Full Record Structures
+
+Every full record carries the normalized top-level keys `category`, `id`, and `name`, plus the catalog-specific fields documented below.
+
+### mf (MF Fangames)
+
+Each entry represents one fangame.
 
 ```jsonc
 {
   "category": "mf",
-  "name": "游戏名称",                       // from YAML `game` (required)
+  "id": "mf:example:1",
+  "name": "游戏名称",
   "nameAlt": "English Name",                // null if absent
   "aliases": ["别名1", "BW"],               // alternative names / abbreviations
   "author": ["作者1", "作者2"],             // array; multiple = collab
   "authorAlt": ["English Author"],          // array or null
   "type": "chinese | international",
   "software": "mmf",                        // defaults to "mmf" when unspecified; string or array, e.g. ["mmf", "godot"]
+  "engine": "cloud-engine",                 // computed effective engine identifier(s); string or array
   "tags": ["Horror", "Single Level"],       // work tags
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
   "inlineDescription": { "zh": null, "en": null },  // short description
   "firstAuthor": "作者1",                   // used for resource paths
-  "currentVersion": ["v1.0"],               // names of current version(s); array supports multiple
+  "currentVersion": ["v1.0"],               // names of current version(s); may be empty for unnamed versions
   "currentVersionAlt": null,
   "versions": [
     {
       "version": "v1.0",
       "versionAlt": "Version 1.0",
       "date": "2026-01-01",
-      "current": true,                      // pre-computed current/latest flag
+      "current": true,                      // computed current/latest flag
       "software": "mmf",                    // string or array; a version-level value overrides the game-level value
+      "engine": "cloud-engine",             // computed effective engine(s) for this version; string or array
       "source": {
         "url": "https://...", "urlAlt": null,
         "invalid": false, "invalidAlt": false
@@ -129,29 +240,32 @@ Each entry represents one fangame. Versions are normalized into an array; per-ve
       "repacker": null                     // repackage author
     }
   ],
-  "images": { "dir": "DirName", "all": [], "title": null, "logo": null, "showcase": [] },
+  "images": { "dir": "DirName", "all": [], "title": null, "cover": null, "versionTitle": null, "logo": null, "showcase": [] },
   "description": { "default": "markdown content | null", "zh": null, "en": null, "files": [] }
 }
 ```
 
-**Key rules for mf.json:**
-- `current: true` marks the current version. The current version set is pre-computed (explicit `current` markers win; otherwise the latest-dated version). When the user does not specify a version, present only versions with `current: true`.
+**Key rules for `mf`:**
+- `current: true` marks the current version. The current version set is computed by the API (explicit `current` markers win; otherwise the latest-dated version). When the user does not specify a version, use versions with `current: true`; if none is marked or the current entries have an empty `version`, fall back to `versions[0]`. `version: ""` denotes an unnamed single-version entry, and `currentVersion` can be `[]` when a current version has no name.
 - International non-current versions already have `old-versions/` baked into their resource links — just use `resource.zh` / `resource.en` as-is.
 - Repackaged versions (`repacker` set) already point to the repackage directory.
 - `resource` / `dataResource` are single objects (not arrays).
 
-### mw.json (MW Levels)
+### mw (MW Levels)
 
-Each entry represents one Mario Worker level:
+Each full record represents one Mario Worker level. MW Cup records are not available through API v2.
 
 ```jsonc
 {
   "category": "mw",
+  "id": "mw:关卡名称:1",
   "name": "关卡名称",
   "aliases": ["别名"],
   "author": ["作者1", "作者2"],             // array; multiple = collab
+  "authorAlt": ["English Author"],          // array or null
   "smwpVer": "v1.7.12",                     // first version; retained for compatibility
   "smwpVersions": ["v1.7.12"],              // every required or compatible SMWP version
+  "levelTypes": ["smwl", "mfs"],            // level file types; always an array
   "date": "2026-01-01",
   "hasBgm": true,
   "hasBundledSmwp": false,
@@ -161,31 +275,72 @@ Each entry represents one Mario Worker level:
   "source": { "url": null, "invalid": false },
   "download": { "url": null, "code": null, "invalid": false },
   "resource": [                             // ARRAY; one item per file
-    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario Worker/吧友作品/...", "en": "https://file.marioforever.net/mario-worker/levels/..." }
+    { "fileName": "level.smwl", "zh": "https://file.marioforever.net/Mario%20Worker/...", "en": "https://file.marioforever.net/mario-worker/levels/..." }
   ],
   "dataResource": [],                       // ARRAY; data pack (e.g. music) files
+  "dataDownload": { "url": null, "code": null, "invalid": false },
   "smwp": { "zh": null },                   // pre-computed SMWP download link
-  "smwpData": { "zh": null },               // pre-computed data pack for the first resolvable version
-  "smwpDownloads": [                        // one entry per resolvable version
+  "smwpData": { "zh": null },               // data pack for the first version that provides one
+  "smwpDownloads": [                        // one entry per resolved download link
     { "version": "v1.7.12", "downloadVersion": "v1.7.12", "url": "https://...", "dataUrl": "https://..." }
   ],
-  "images": { "dir": "...", "all": [], "title": null, "logo": null, "showcase": [] },
+  "images": { "dir": "...", "all": [], "title": null, "cover": null, "versionTitle": null, "logo": null, "showcase": [] },
   "description": { "default": null, "zh": null, "en": null, "files": [] }
 }
 ```
 
-**Key rules for mw.json:**
+**Key rules for `mw`:**
 - `resource` and `dataResource` are **arrays**; each item generates a separate resource site link. Array file names with volume patterns (`.7z.001`, `.rar.002`, …) are split-volume archives.
+- `levelTypes` is always an array (empty if no type is recorded) and is also included in `type` filters and summary `type`.
 - Collab works (`author` array) already resolve to the 合作作品 directory in the pre-computed links.
-- `smwp.zh` is null when the SMWP version is bundled (`hasBundledSmwp: true`) or the version is unmapped (e.g., beta versions) — in that case no SMWP download link is available.
-- For multi-version works, `smwpVer`, `smwp` and `smwpData` retain first-entry compatibility behavior. Read `smwpVersions` and `smwpDownloads` for the complete version and link sets.
+- When `hasBundledSmwp` is `true` (or no SMWP version is listed), `smwp` and `smwpData` are `null` and `smwpDownloads` is empty. Otherwise they are `{ zh }` objects; `zh` is `null` when no link resolves (for example MW 4.0 or an unmapped version).
+- For multi-version works, `smwpVer`, `smwp`, and `smwpData` retain compatibility summaries (first required version, first available installer, first available data pack). Read `smwpVersions` and `smwpDownloads` for the complete version and link sets.
 
-### original-mf.json (Original MF Versions)
+### mwr (Mario Worker Remake Levels)
+
+Each full record represents one remade level, scenario, or map:
+
+```jsonc
+{
+  "category": "mwr",
+  "id": 1985,                           // numeric for MWDB records; computed string for other sources
+  "name": "Ten Levels Part VII",
+  "author": "zekotron",                 // string, or string array for collaborations
+  "authorAlt": null,                    // string array or null
+  "date": "2026-08-04",
+  "tags": ["Castle", "Dark", "Forest", "Maze", "Underwater"],
+  "type": ["mfel", "mfsc"],             // mfel / mfes / mlws / cml / mfsc / mfs / mwws / mfem
+  "mwrVer": "3.0",                      // 3.0 / 2.5 / 2.1 / 2.0 / Android / MCM
+  "featured": false,
+  "source": { "url": "https://marioworkerdatabase.altervista.org/file.php?id=1985", "invalid": false },
+  "download": {
+    "url": "https://...", "fileName": "Ten Levels Part VII.zip",
+    "fileNames": ["Ten Levels Part VII.zip"], "code": null, "invalid": false
+  },
+  "resource": [
+    { "fileName": "Ten Levels Part VII.zip", "url": "https://file.marioforever.net/mario-worker/levels/zekotron/Ten%20Levels%20Part%20VII.zip" }
+  ],
+  "images": { "dir": "...", "all": ["https://download.marioforever.net/..."], "title": null, "cover": "https://...", "versionTitle": null, "logo": null, "showcase": [] },
+  "description": { "default": "plain text | null", "zh": null, "en": null, "files": [] }
+}
+```
+
+**Key rules for `mwr`:**
+- `mwrVer` is the engine version; `type` is a file-format code string or array.
+- `resource[].url` points to the Community File Hub copy. `download.url` is the original MWDB or netdisk link.
+- `description` contains plain text from `.txt` files, not Markdown.
+- Summary records expose `version`, which is `mwrVer`; full records keep `mwrVer`.
+- Use `tag_all` / `tag_not`, `type`, `version`, and `featured=1` for filtering.
+
+### original (Original MF Versions)
 
 A flat list; every version is an entry:
 
 ```jsonc
 {
+  "category": "original",
+  "id": "original:v44:10",
+  "name": "v4.4",
   "version": "v4.4",
   "date": "2009-07-08",
   "rating": "★★★★★",          // star string
@@ -203,24 +358,25 @@ A flat list; every version is an entry:
 }
 ```
 
-**Key rules for original-mf.json:**
+**Key rules for `original`:**
 - `installer` / `portable` are single objects; `zh` / `en` are null when that file does not exist for the version.
 - When `installer.toolbar` is `true`, mention the bundled toolbar (含广告插件 / with toolbar) when presenting the installer link.
 
-### assets.json (Assets & Engines)
+### assets (Assets & Engines)
 
 Each entry represents one asset or engine. Versions/variants are normalized into `variants`:
 
 ```jsonc
 {
   "category": "assets",
+  "id": "assets:example:1",
   "name": "资源名称",
   "nameAlt": "English Name",
   "aliases": ["别名"],
   "author": ["作者"],
   "authorAlt": ["English Author"],
-  "type": "engine | addon | effect | sprite | tool | mwtool",
-  "path": "Folder/Name",            // engine subfolder (already baked into links)
+  "type": "engine | editor | addon | effect | sprite | tool | mwtool",
+  "path": "Folder/Name",            // category subfolder (already baked into links)
   "pathAlt": null,
   "inlineDescription": "描述",
   "inlineDescriptionAlt": "English description",
@@ -239,23 +395,30 @@ Each entry represents one asset or engine. Versions/variants are normalized into
       ]
     }
   ],
-  "currentVersion": "1.0",
-  "image": "/data/assets/xxx.webp"
+  "currentVersion": "1.0",           // first variant's version; null if that variant has no version
+  "image": "https://download.marioforever.net/data/assets/xxx.webp"
 }
 ```
 
-### softendo.json (Softendo / Buziol Games)
+**Key rules for `assets`:**
+- `path` / `pathAlt` apply to engine and editor entries and are already baked into resource links.
+- `variants` preserve source order. `currentVariant` is the first named variant, and `currentVersion` is the first variant's version (possibly `null`). When `currentVersion` is null, use `variants[0].version`.
+- A record normally has one `image` URL. If multiple images share a prefix, it may also contain an `images` array.
+
+### softendo (Softendo / Buziol Games)
 
 Each entry represents a game by Buziol Games (Softendo):
 
 ```jsonc
 {
   "category": "softendo",
+  "id": "softendo:example:1",
   "name": "Mario Forever Block Party",
   "aliases": ["MFBP"],
   "type": "mario | mff | flash | non-mario | banesoft",
   "software": "gamemaker",          // string or array, e.g. ["flash", "mmf"]
   "genre": ["Puzzle"],
+  "language": ["en"],               // string or array
   "initialYear": 2008,              // first release year (auto-derived if unspecified)
   "isNsmf": false,
   "versions": [
@@ -271,41 +434,45 @@ Each entry represents a game by Buziol Games (Softendo):
       "selfextract": []             // same shape as portable
     }
   ],
-  "currentVersion": "2018",         // first (latest) version name; null when single unnamed version
+  "currentVersion": "2018",         // first version name for multi-version entries; null for single-version shorthand
   "years": [2008, 2018],
-  "image": "/data/softendo/xxx.webp"
+  "image": "https://download.marioforever.net/data/softendo/xxx.webp"
 }
 ```
 
-**Key rules for softendo.json:**
+**Key rules for `softendo`:**
 - `portable[].kind` indicates the file form: `portable` / `exe` / `swf` / `zip` (or another object key). Use it to label links (e.g., "EXE 版" / "SWF 版").
 - Kliktopia repackage versions already point to the kliktopia-repackage directory.
-- `versions` are ordered latest-first; `currentVersion` is the first version's name.
+- `versions` preserve their source order; do not assume latest-first. Use `currentVersion` when non-null, otherwise use `versions[0]`.
 
-## Images & Descriptions (pre-embedded)
+## Images & Descriptions
 
 ### Images
 
-- MF / MW entries: `images` = `{ dir, all, title, logo, showcase }`. All paths are site-absolute (e.g., `/data/mf-games/DirName/title.webp`); prefix `https://download.marioforever.net` to form full URLs.
-- Assets / Softendo entries: single `image` path, same prefix rule.
+- MF, MW, and MWR full records include `images` (`dir`, `all`, `title`, `cover`, `versionTitle`, `logo`, `showcase`) with ready-to-use full URLs. Use `cover` for the site-selected cover; `title` is the generic title image, and `versionTitle` is the MF version-specific title image.
+- Assets and Softendo records include a full URL in `image`; an asset with multiple images may also include an `images` array.
+- Summary records include a single `image` URL (the cover when available) and omit the full gallery.
 
 ### Descriptions
 
-Markdown descriptions are **embedded in the JSON** — no separate file fetches are needed.
+Descriptions are embedded in full records. Request `description` and `inlineDescription` with `fields=` when those fields are needed.
 
-- MF / MW entries: `description` = `{ default, zh, en, files }` where `default` / `zh` / `en` contain the full markdown content of `description.md` / `description_zh.md` / `description_en.md` (null when the file does not exist), and `files` lists the source paths.
+- MF, MW, and MWR records: `description` = `{ default, zh, en, files }`. MF and MW content is Markdown. MWR content is plain text from `.txt` files.
   - Presentation priority for a Chinese user: `description.default`, then `description.zh`; for an English user: `description.default`, then `description.en`.
 - Short inline descriptions:
   - MF: `inlineDescription.zh` / `inlineDescription.en`
   - MW: `inlineDescription` (single string)
   - Assets: `inlineDescription` + `inlineDescriptionAlt` (English)
+  - MWR: none
   - Softendo: none
 
-**When both markdown and inline descriptions exist**: present the markdown description as the main content, and include the inline description as a supplementary note (e.g., prefixed with "备注：" / "Note:"). The inline description often carries context not in the markdown file.
+**When both long and inline descriptions exist**: present the long description as the main content, and include the inline description as a supplementary note (e.g., prefixed with "备注：" / "Note:").
 
 **When only one exists**: present that one. **When neither exists**: the entry has no description.
 
 ## Link Interpretation Rules
+
+API v2 returns complete, URL-encoded links. Pass them through unchanged; do not rebuild paths or encode them again. For bilingual File Hub link objects, prefer `zh` or `en` according to the user's language and fall back to the other when one is null. MWR `resource[].url` and `smwpDownloads[].url` / `dataUrl` already use the appropriate public path.
 
 ### Download links
 
@@ -313,6 +480,7 @@ When presenting `download.url` / `urlAlt` links, identify the hosting platform. 
 
 | Domain Pattern | Chinese Name | English Name | Shows Code |
 |----------------|-------------|--------------|------------|
+| `mwcup\d{4}.marioforever.net` | MW 杯比赛系统 | MWCup Contest System | No |
 | `file.marioforever.net` | 社区资源站 | Community File Hub | No |
 | `pan.baidu.com` / `yun.baidu.com` | 百度网盘 | Baidu Netdisk | Yes |
 | `lanzou[a-z].com` | 蓝奏云 | Lanzou | Yes |
@@ -325,73 +493,84 @@ When presenting `download.url` / `urlAlt` links, identify the hosting platform. 
 | `cdn.discordapp.com` | - | Discord | No |
 | `rnx.su` | - | Nextcloud (Meteo Dream) | No |
 | `nx.wtf` | - | Cloudreve (Meteo Dream) | No |
-| `drive.google.com` | - | Google Drive | No |
+| `drive.google.com` / `docs.google.com` | - | Google Drive | No |
 | `dropbox.com` | - | Dropbox | No |
+| `(app.)?box.com` | - | Box | No |
 | `sendspace.com` | - | Sendspace | No |
 | `themariovariable.org` | TMV 个人网站 | TMV's website | No |
 | `wsw233.com` | 秘帆文件站 | WSW Zone | Yes |
 | `easypaste.org` | - | EasyPaste | No |
 | `gamejolt.com` | - | Game Jolt | No |
-| `yadi.sk` | - | Yandex | No |
-| `123(pan\|\d{3}).(com\|cn)` | 123 云盘 | 123Pan | Yes |
+| `yadi.sk` / `disk.yandex.(ru\|com)` | - | Yandex | No |
+| `cloud.mail.ru` | - | Mail.ru Cloud | No |
+| `123(pan\|\d{3})\.(com\|cn)` | 123 云盘 | 123Pan | Yes |
 | `1drv.ms` | - | OneDrive | No |
 | `github.com` | - | GitHub | No |
 
 When a link has an extraction code (`code` / `codeAlt`), always display it alongside the link. When `invalid` / `invalidAlt` is `true`, the link is dead — mark it as "已失效" (Invalid).
 
+In MWR records, the site uses **MW Database** as its generic fallback label when a download URL does not match a listed host.
+
 ### Source links
 
-Mirrors `sourceName` in `src/config.js`:
+Common mappings from `sourceName` in `src/config.js`; the UI may use the short label shown in parentheses. `-` means no Chinese label is defined:
 
 | Domain Pattern | Chinese Name | English Name |
 |----------------|-------------|--------------|
 | `tieba.baidu.com` | 百度贴吧 | Baidu Tieba |
 | `archive.marioforever.net` | 贴吧备份 | Tieba Archive |
-| `marioforever.net` | MF 社区 | marioforever.net |
-| `marioforever.space` | 英文 MF 论坛 (新) | Mario Forever Space |
+| `mwcup.marioforever.net` | Mario Worker 杯 | Mario Worker Cup |
+| `marioforever.net` | Mario Forever 社区（简称 MF 社区） | marioforever.net |
+| `marioforever.space` | - | Mario Forever Space |
 | `youtube.com` | - | YouTube |
-| `marioforeverforum.boards.net` | 英文 MF 论坛 (旧) | Mario Forever Forum |
+| `marioforeverforum.boards.net` | - | Mario Forever Forum |
+| `marioworkerdatabase.altervista.org` | - | MW Database |
 | `themariovariable.org` | TMV 个人网站 | TMV's website |
 | `x.com` / `twitter.com` | X / Twitter | X / Twitter |
-| `bilibili.com` | B 站 | Bilibili |
+| `bilibili.com` | 哔哩哔哩（简称 B 站） | Bilibili |
+| `gamejolt.com` | - | GameJolt |
 | `github.com` | - | GitHub |
 
 ## Query Workflow
 
-### Step 1: Identify the relevant endpoint
+### Step 1: Choose the catalog
 
-- MF fangame → `mf.json`
-- MW level → `mw.json`
-- Original MF → `original-mf.json`
-- Asset/engine → `assets.json`
-- Softendo/Buziol game → `softendo.json`
+- MF fangame → `mf`
+- MW level → `mw`
+- MWR level → `mwr`
+- Asset or engine → `assets`
+- Softendo / Buziol game → `softendo`
+- Original MF version → `original`
 
-If unsure, consult `/api/index.json` or search multiple endpoints. Construct the full URL by appending the endpoint to the base URL:
+When the catalog is unknown, use `GET /api/v2/search?...` without a catalog prefix or list several with `catalog=mf,mwr`.
 
+### Step 2: Search with compact results
+
+Start with `summary=1` or explicit top-level fields, and disable file-size lookups unless sizes are needed:
+
+```text
+GET /api/v2/mf/search?title=Mario%20Forever%3A%20Maker%20Party&summary=1&fields=id,name,author&filesize=0
 ```
-https://download.marioforever.net/api/{endpoint}.json
+
+Use `title` for names and aliases, `author` for authors, and `q` when the matching field is unknown. A short name or abbreviation can be queried with `title` or `q`; if several records match, present all matches. If the strict search returns nothing, retry with `fuzzy=1`.
+
+### Step 3: Fetch the full record by ID
+
+Use the `id` returned by the search:
+
+```text
+GET /api/v2/mf/record?id=<returned-id>&filesize=0
 ```
 
-### Step 2: Fetch the JSON
+`record` accepts exactly one ID. Add the catalog prefix to disambiguate, and use `fields=` to avoid returning large fields such as `description` when they are not needed. Keep the default `filesize` behavior when the user asks for file sizes.
 
-Use HTTP GET. Mind the file sizes (see "Data Source") and use pagination if your tool supports it.
+### Step 4: Paginate or aggregate
 
-### Step 3: Search for the entry
+- Page with `offset` and `limit` (maximum 100) until the requested records or `total` are covered.
+- Use `/api/v2/{catalog}/authors`, `tags`, `versions`, `types`, `years`, or other facet endpoints for counts and distributions.
+- Use `/random?count=N` for random picks; `count` is only valid on random requests.
 
-Search by:
-- `name` / `nameAlt` — exact or partial match
-- `aliases` — alternative names, abbreviations, or short names
-- `author` — works by a specific author
-- `type` / `tags` / `genre` — filter by category
-
-**Alias lookup**: when the user provides a short name or abbreviation (e.g., "BW", "奇美拉5", "SMUE"), search the `aliases` arrays across all endpoints. Examples:
-- `aliases: ["BW"]` maps to `name: "For yjs - Boundless World"` (mw.json) — note the same alias may match multiple entries; if so, present all matches
-- `aliases: ["奇美拉5"]` maps to `name: "Mario Worker Chimera V"` (mw.json)
-- `aliases: ["SMUE", "UEL", "UER"]` maps to `name: "Super Mario Ultra Edition"` (assets.json)
-
-If no alias matches, also check `name` / `nameAlt` for partial matches before concluding the entry does not exist.
-
-### Step 4: Construct and present the information
+### Step 5: Present only the requested information
 
 **IMPORTANT: Only present the fields the user asked about.** Do not dump all available information. Match the response scope to the user's query:
 
@@ -414,39 +593,46 @@ When responding, always include the game/level name as context so the user knows
 | 名称 | `name` + `nameAlt` | Chinese name (and English if available) |
 | 别名 | `aliases` | Alternative names / abbreviations |
 | 作者 | `author` + `authorAlt` | Author(s), join arrays with "、" |
-| 类型 | `type` | chinese / international / engine / addon / mwtool / mario / mff / flash / non-mario / banesoft etc. |
-| 标签 | `tags` | Work tags (mf.json only) |
-| 版本 | `versions[].version` + `currentVersion` | Version names; `current` flags mark the latest |
-| 发布日期 | `versions[].date` (mf) / `date` (mw, assets, original-mf) | YYYY-MM-DD format |
-| 发布帖/来源 | `versions[].source` (mf) / `source` (mw, assets) | `url` + `invalid`; identify platform per source link rules |
-| 下载链接 | `versions[].download` (mf) / `download` (mw, assets) | `url` / `urlAlt` + `code` / `codeAlt` + `invalid` flags |
-| 资源站链接 | `resource` (mf: object; mw: array; assets: array) | Pre-computed `zh` / `en` links with `fileName` |
-| 数据包 | `dataDownload` + `dataResource` | Data pack download / resource site links |
-| SMWP 版本 | `smwpVer` / `smwpVersions` | First compatible version / complete version array (mw.json only) |
-| SMWP 下载 | `smwp.zh` / `smwpDownloads` | First available installer / per-version installer and data pack links (mw.json only) |
+| 类型 | `type` | chinese / international / engine / editor / addon / mwtool / mario / mff / flash / non-mario / banesoft etc.; MW uses the `levelTypes` array, MWR uses file-format values |
+| 引擎 (MF) | `engine` | Computed effective engine identifier(s), string or array; falls back to `other` when unresolved |
+| 标签 | `tags` | Work tags (MF and MWR; Softendo uses `genre`) |
+| 版本 | `versions[].version` (mf, softendo) / `variants[].version` (assets) / `smwpVer` or `smwpVersions` (mw) / `mwrVer` (mwr) / `version` (original) | Use `currentVersion` when non-empty, otherwise the first version/variant; `currentVersion` may be null or empty |
+| 发布日期 | `versions[].date` (mf) / `variants[].date` (assets) / `date` (mw, mwr, original) / `versions[].year` or `years` (softendo) | YYYY-MM-DD format; Softendo uses years |
+| 发布帖/来源 | `versions[].source` (mf) / `variants[].source` (assets) / `source` (mw, mwr) | `url` + `invalid`; identify platform per source link rules |
+| 下载链接 | `versions[].download` (mf) / `variants[].download` (assets) / `download` (mw, mwr) | `url` / `urlAlt` + `code` / `codeAlt` + `invalid` flags; Softendo uses `installer` / `portable` / `selfextract` |
+| 资源站链接 | `versions[].resource` (mf: object), `variants[].resource` (assets: array), `resource` (mw, mwr: array) | Ready-to-use URLs with `fileName`; may include `size` |
+| 数据包 | `versions[].dataDownload` + `versions[].dataResource` (mf) / `dataDownload` + `dataResource` (mw) | Data pack download / resource site links |
+| SMWP 版本 | `smwpVer` / `smwpVersions` | First compatible version / complete version array (`mw` only) |
+| SMWP 下载 | `smwp.zh` / `smwpDownloads` | First available installer / per-version installer and data pack links (`mw` only; `smwp` can be `null`) |
+| MWR 版本 | `mwrVer` / `version` | Full record / summary field; also accepts `version=` filtering |
+| MWR 类型 | `type` | File-format value or list such as `mfel`, `mfsc`, `mfem`, `mfs` |
 | Wiki 词条 | `wiki.zh` / `wiki.en` (mf) / `wiki` (mw) | Direct wiki page URLs |
 | 主页/仓库 | `homepage.zh/en/repo` (mf) / `homepage` (mw) / `repo` (assets) | Homepage and source repository |
-| 视频 | — | Not in the API (mf.json has no video fields) |
+| 视频 | — | Not in the API (`mf` records have no video fields) |
 | 制作软件 | `software` | mmf / flash / gamemaker / godot etc., string or array; per-entry (mf, softendo) or per-version (mf) |
-| 详细说明 | `description.default/zh/en` | Embedded markdown content (mf, mw) |
+| 详细说明 | `description.default/zh/en` | Embedded content: Markdown for MF/MW, plain text for MWR |
 | 简短介绍 | `inlineDescription` (＋`Alt` for assets) | Short text note; supplementary alongside the markdown description |
 | 游戏类型 (Softendo) | `genre` | Genre list |
 | 首次发布年份 | `initialYear` | Softendo only |
-| 推荐度 | `rating` / `ratingScore` | Star string / 1–10 score (original-mf only) |
-| 安装版 | `installer` | fileName + toolbar/nsmf flags + zh/en links (original-mf; softendo versions[].installer) |
-| 绿色版 | `portable` | fileName + zh/en links (original-mf; softendo versions[].portable with `kind`) |
+| 推荐度 | `rating` / `ratingScore` | Star string / 1–10 score (`original` only) |
+| 安装版 | `installer` | fileName + toolbar/nsmf flags + zh/en links (`original`; softendo `versions[].installer`) |
+| 绿色版 | `portable` | fileName + zh/en links (`original`; softendo `versions[].portable` with `kind`) |
 | 重打包者 | `repacker` | Repackage author (mf versions) |
-| 图片 | `images.*` / `image` | Site-absolute paths; prefix `https://download.marioforever.net` |
+| 图片 | `images.*` / `image` | Ready-to-use full URLs |
 
-### Step 5: Handle special cases
+### Special cases
 
-- **Multi-version works**: if the user does not specify a version, present only versions with `current: true` (mf) / the first version (softendo, latest-first) / `currentVersion` (assets). If the user specifies a version name (e.g., "v2.0", "重打包版"), present only that version. Mention that other versions exist if the user asks broadly.
+- **Default version**: when the user does not specify a version, use `current: true` versions for MF (falling back to `versions[0]` when none is current or current names are empty), `currentVersion` or `versions[0]` for Softendo, and `currentVersion` or `variants[0].version` for Assets. Softendo preserves source order, not latest-first; `currentVersion` may be null or empty.
+- **Specific version**: if the user specifies a version name (e.g., "v2.0", "重打包版"), present only that version. Mention that other versions exist if the user asks broadly.
 - **Invalid links**: `invalid` / `invalidAlt` flags — mark dead links as "已失效"
 - **Array authors**: join with "、" for display
-- **Array resources**: `resource` / `dataResource` (mw, assets) and `portable` / `selfextract` (softendo) are arrays — one link per item
+- **Array resources**: `resource` (mw, mwr, and `variants[].resource` for assets), `dataResource` (mw), and `portable` / `selfextract` (softendo) are arrays — one link per item
 - **Multiple SMWP versions**: `smwpVer` contains only the first compatible version. Read `smwpVersions` and `smwpDownloads` for all versions and download links
+- **MW version filters**: `version`, `version_all`, and `version_not` inspect every value in `smwpVersions`, so a work matches even when the selected version is not its first one.
 - **Alias ambiguity**: an abbreviation may match multiple entries — present all matches
-- **SMWP links**: when `smwp.zh` is null, no SMWP download link is available (bundled or unmapped version)
+- **SMWP links**: `smwp` / `smwpData` may be `null` when the editor is bundled or no SMWP version is listed, and their `zh` field may be `null` when no link resolves. Read `smwpDownloads` for every available per-version installer and data pack.
+- **MW Cup**: not exposed by API v2. Do not claim to query it there.
+- **MWR descriptions**: plain text, not Markdown.
 
 ## Example Queries and Responses
 
@@ -454,36 +640,63 @@ When responding, always include the game/level name as context so the user knows
 
 **User**: "Mario Forever Eternal Worlds 的下载链接是什么？"
 
-**Agent**: Fetch `/api/mf.json`, find the entry with `name: "Mario Forever: Eternal Worlds"`, take the current version (`currentVersion: ["v2.5"]`), then respond (zh links):
+**Agent**: Search first, then fetch only the full record needed for links:
+
+```text
+GET /api/v2/mf/search?title=Mario%20Forever%20Eternal%20Worlds&summary=1&fields=id,name,author&filesize=0
+GET /api/v2/mf/record?id=mf%3Amarioforevereternalworlds%3A51&fields=id,name,author,currentVersion,versions&filesize=0
+```
+
+The record has `currentVersion: ["v2.5"]`, so use only the matching current version and respond with Chinese links:
 
 > **Mario Forever: Eternal Worlds**
 > - 作者：MutantZR
 > - 版本：v2.5（2026-09-22）
 > - 发布帖：YouTube (https://www.youtube.com/watch?v=ge_LjCft-Hs)
 > - 下载链接：MediaFire (https://www.mediafire.com/file/5yp8smn8iwvwbtc)
-> - 资源站：https://file.marioforever.net/Mario Forever/国外作品/MutantZR/Mario Forever Eternal Worlds v2.5.rar
+> - 资源站：https://file.marioforever.net/Mario%20Forever/%E5%9B%BD%E5%A4%96%E4%BD%9C%E5%93%81/MutantZR/Mario%20Forever%20Eternal%20Worlds%20v2.5.rar
 
 ### Example 2: Query by author
 
 **User**: "zqh——123 有哪些 MW 作品？"
 
-**Agent**: Fetch `/api/mw.json`, filter entries where `author` contains "zqh——123", then list all matching levels with their key info.
+**Agent**: Search by `author` and request compact results:
+
+```text
+GET /api/v2/mw/search?author=zqh%E2%80%94%E2%80%94123&limit=100&summary=1&fields=id,name,date,version,smwpVersions&filesize=0
+```
+
+The response reports `total: 46`, all of which fit in one page. Present all matching levels with their key info; do not fetch their full records unless detail is requested.
 
 ### Example 3: Query original MF version
 
 **User**: "Mario Forever 4.4 在哪里下载？"
 
-**Agent**: Fetch `/api/original-mf.json`, find `version: "v4.4"`, respond with installer/portable links (zh):
+**Agent**: Search for candidates, select the exact version rather than an Advance or 4.41 match, then fetch its record:
+
+```text
+GET /api/v2/original/search?title=4.4&summary=1&fields=id,version&filesize=0
+GET /api/v2/original/record?id=original%3Av44%3A10&fields=id,version,date,rating,installer,portable&filesize=0
+```
+
+Respond with installer/portable links (zh):
 
 > **Mario Forever v4.4**（2009-07-08，推荐度 ★★★★★）
-> - 安装版：https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/Mario Forever 4.4.exe
-> - 绿色版：https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/Mario Forever 4.4.7z
+> - 安装版：https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E5%AE%89%E8%A3%85%E7%89%88/Mario%20Forever%204.4.exe
+> - 绿色版：https://file.marioforever.net/Mario%20Forever/Mario%20Forever%20%E5%85%A8%E7%89%88%E6%9C%AC%E4%B8%8B%E8%BD%BD/%E7%BB%BF%E8%89%B2%E7%89%88/Mario%20Forever%204.4.7z
 
 ### Example 4: Query with extraction code
 
-**User**: "Mario Forever 2022 XTGZ 的百度网盘提取码是什么？"
+**User**: "Mario Forever 2022 XTGZ v3.0 12-4 单关版的百度网盘提取码是什么？"
 
-**Agent**: Fetch `/api/mf.json`, find the entry, respond with only the download URL and code:
+**Agent**: Search for the game, then fetch `versions` and select the exact requested version:
+
+```text
+GET /api/v2/mf/search?title=Mario%20Forever%202022%20XTGZ&summary=1&fields=id,name&filesize=0
+GET /api/v2/mf/record?id=mf%3Amarioforever2022xtgz%3A53&fields=id,name,versions&filesize=0
+```
+
+Respond with only the download URL and code from that version:
 
 > **Mario Forever 2022 XTGZ**
 > - 下载链接：百度网盘 (https://pan.baidu.com/s/1wfHTy-hOune72tDteXXrtg)
@@ -493,7 +706,14 @@ When responding, always include the game/level name as context so the user knows
 
 **User**: "Mario Forever: Maker Party 是谁做的？"
 
-**Agent**: Fetch `/api/mf.json`, find the entry, respond with only the author:
+**Agent**: Resolve the ID, then fetch both the primary and alternate author fields:
+
+```text
+GET /api/v2/mf/search?title=Mario%20Forever%3A%20Maker%20Party&summary=1&fields=id,name&filesize=0
+GET /api/v2/mf/record?id=mf%3Amarioforevermakerparty%3A54&fields=id,name,author,authorAlt&filesize=0
+```
+
+Respond with only the author:
 
 > **Mario Forever: Maker Party** 的作者是 绿色的糖果 (Green Sweet)。
 
@@ -501,23 +721,43 @@ When responding, always include the game/level name as context so the user knows
 
 **User**: "深潜的资源站下载地址是什么？"
 
-**Agent**: Fetch `/api/mw.json`, find the entry, read `resource[0].zh`, respond with only that:
+**Agent**: Search and select the exact-title record, not `深潜（B面）`, then request its resources:
 
-> **深潜** 的资源站下载地址：https://file.marioforever.net/Mario Worker/吧友作品/有名氏/dive.smwl
+```text
+GET /api/v2/mw/search?title=%E6%B7%B1%E6%BD%9C&summary=1&fields=id,name&filesize=0
+GET /api/v2/mw/record?id=mw%3A%E6%B7%B1%E6%BD%9C%3A27&fields=id,name,resource&filesize=0
+```
+
+Read `resource[0].zh` and respond with only that:
+
+> **深潜** 的资源站下载地址：https://file.marioforever.net/Mario%20Worker/%E5%90%A7%E5%8F%8B%E4%BD%9C%E5%93%81/%E6%9C%89%E5%90%8D%E6%B0%8F/dive.smwl
 
 ### Example 7: Alias lookup (abbreviation to full name)
 
 **User**: "奇美拉5 是什么作品？"
 
-**Agent**: Fetch `/api/mw.json`, search `aliases` for "奇美拉5", find the entry, respond with the full name:
+**Agent**: Use `q` for an alias lookup, then confirm the full record when the alias value itself is needed:
+
+```text
+GET /api/v2/mw/search?q=%E5%A5%87%E7%BE%8E%E6%8B%895&summary=1&fields=id,name&filesize=0
+GET /api/v2/mw/record?id=mw%3Amarioworkerchimerav%3A21&fields=id,name,aliases&filesize=0
+```
+
+Respond with the full name:
 
 > **奇美拉5** 是 **Mario Worker Chimera V** 的别名。
 
-### Example 8: Alias lookup across multiple endpoints
+### Example 8: Alias lookup across catalogs
 
 **User**: "SMUE 是什么？"
 
-**Agent**: Fetch `/api/assets.json`, search `aliases` for "SMUE", find the entry, respond:
+**Agent**: The catalog is unknown, so search all catalogs in one request:
+
+```text
+GET /api/v2/search?catalog=all&q=SMUE&summary=1&fields=category,id,name,author,type&filesize=0
+```
+
+Respond:
 
 > **SMUE** 是 **Super Mario Ultra Edition** 的缩写，作者是 dasasdhba，类型为引擎 (engine)。
 
@@ -525,13 +765,27 @@ When responding, always include the game/level name as context so the user knows
 
 **User**: "Mario Forever Community Edition - Old Times 怎么安装？"
 
-**Agent**: Fetch `/api/mf.json`, find the entry (aliases include "MFCE"). The entry's `description.default` contains the full markdown instructions — present that content directly. No extra file fetch is needed.
+**Agent**: Resolve the exact title, then request only description fields:
+
+```text
+GET /api/v2/mf/search?title=Mario%20Forever%3A%20Community%20Edition%20-%20Old%20Times&summary=1&fields=id,name&filesize=0
+GET /api/v2/mf/record?id=mf%3Amarioforevercommunityeditionoldtimes%3A57&fields=id,name,description&filesize=0
+```
+
+`description.default` contains the complete Markdown instructions. Present that content directly; do not fetch `description.files`.
 
 ### Example 10: Inline description as supplementary note
 
 **User**: "介绍一下 Fear the Eye"
 
-**Agent**: Fetch `/api/mf.json`, find the entry. It has an English markdown description (`description.default`) and an inline Chinese description (`inlineDescription.zh`). Present the markdown description as main content, with the inline description as a note:
+**Agent**: Resolve the ID, then fetch both long and inline descriptions:
+
+```text
+GET /api/v2/mf/search?title=Fear%20the%20Eye&summary=1&fields=id,name&filesize=0
+GET /api/v2/mf/record?id=mf%3Afeartheeye%3A71&fields=id,name,description,inlineDescription&filesize=0
+```
+
+The record has an English Markdown description (`description.default`) and a Chinese inline description (`inlineDescription.zh`). Present the Markdown description as main content, with the inline description as a note:
 
 > **Fear the Eye**
 > [markdown description content...]
@@ -540,8 +794,39 @@ When responding, always include the game/level name as context so the user knows
 
 ### Example 11: No description
 
-**User**: "听声辨位 这个关卡有什么说明吗？"
+**User**: "2023第一个MW关 这个关卡有什么说明吗？"
 
-**Agent**: Fetch `/api/mw.json`, find the entry. `description` is all null and `inlineDescription` is null. Respond:
+**Agent**: Resolve the exact title, then request description fields:
 
-> **听声辨位** 暂无详细说明。
+```text
+GET /api/v2/mw/search?title=2023%E7%AC%AC%E4%B8%80%E4%B8%AAMW%E5%85%B3&summary=1&fields=id,name&filesize=0
+GET /api/v2/mw/record?id=mw%3A2023%E7%AC%AC%E4%B8%80%E4%B8%AAmw%E5%85%B3%3A134&fields=id,name,description,inlineDescription&filesize=0
+```
+
+`description` is all null and `inlineDescription` is null. Respond:
+
+> **2023第一个MW关** 暂无详细说明。
+
+### Example 12: Multi-version SMWP work
+
+**User**: "有哪些 MW 作品同时兼容 SMWP v1.5.2 和 v1.6.5？"
+
+**Agent**: Use `version_all` to match every value in `smwpVersions`:
+
+```text
+GET /api/v2/mw/search?version_all=v1.5.2,v1.6.5&summary=1&fields=id,name,version,smwpVersions&filesize=0
+```
+
+The result is **Green Sweet SMWP 关卡精选集**, whose summary keeps `version: "v1.4.1"` for compatibility and exposes `smwpVersions: ["v1.4.1", "v1.5.2", "v1.6.5"]`. Fetch its full record with `filesize=0` when its per-version `smwpDownloads` are needed.
+
+### Example 13: Filter MWR works
+
+**User**: "有哪些同时带 Castle 和 Dark 标签、但不带 Snow 的 MWR 3.0 关卡？按日期列出最新的几项。"
+
+**Agent**: Combine exact MWR filters with summary results:
+
+```text
+GET /api/v2/mwr/search?version=3.0&tag_all=Castle,Dark&tag_not=Snow&sort=date&order=desc&limit=5&summary=1&fields=id,name,author,date,version,tags&filesize=0
+```
+
+Present the returned top items (starting with **Ten Levels Part VII** by zekotron) and state that `total: 135` records match. Fetch a full record by its returned ID if the user asks for links or descriptions.
