@@ -141,6 +141,7 @@ const versionText = computed(() => {
     const raw = r.versionLabel || "";
     if (!raw) return "";
     if (raw === "Android") return "MW Android";
+    if (raw === "MCM") return "Mario Constructor Master";
     if (/^[\d.]+$/.test(raw)) return `MW Remake v${raw}`;
     return raw;
   }
@@ -149,6 +150,7 @@ const versionText = computed(() => {
   if (!r.expandedFrom) return "";
   return r.versionLabel || "";
 });
+const wrapVersion = computed(() => ["mw", "mwcup", "mwr"].includes(props.record.kind));
 
 // Only meaningful when every version is listed separately: a collapsed card
 // shows no version line at all, so a badge would have nothing to qualify. The
@@ -221,6 +223,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
       <div
         v-if="versionText || showLatestBadge || versionTags.length || mwrTypePills.length || mwLevelTypes.length"
         class="nx-card-version"
+        :class="{ 'is-wrap-version': wrapVersion }"
       >
         <span
           v-if="versionText"
@@ -299,6 +302,18 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .nx-card-version.is-wrap-version {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .nx-card-version.is-wrap-version .nx-card-version-text {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   /* The badge must survive a long version string: the text beside it ellipses

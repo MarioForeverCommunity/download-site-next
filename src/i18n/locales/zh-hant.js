@@ -431,6 +431,14 @@ export default {
       sortDateAsc: "日期升冪",
       sortDateDesc: "日期降冪",
     },
+    lab: {
+      tags: "MWR 標籤",
+      typeMfsMw: "mfs (MW 1.1 / SMWP)",
+      typeMfsMwr: "mfs (MW 1.0 / MWR)",
+      settings: "實驗功能",
+      toggle: "合併 Mario Worker 作品目錄",
+      hint: "啟用此功能後，MW 1.1、SMWP 和 MW Remake 的關卡將合併顯示在同一個「MW 作品目錄」中，MW Remake 目錄連結也會自動導向至該目錄。更改此設定後頁面會重新整理；經典設計則不受影響。",
+    },
     doc: {
       title: "目錄使用說明",
       lastUpdated: "最後更新：",

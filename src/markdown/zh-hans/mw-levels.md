@@ -1,8 +1,8 @@
-如遇到链接失效/错误、缺少想要的作品/作品信息（如作品介绍、Wiki 链接、视频链接、简写/别称）等问题，请到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。贴吧链接均为旧贴，请勿挖坟。
+如遇到链接失效/错误、缺少想要的作品/作品信息（如作品介绍、Wiki 链接、视频链接、简写/别称）等问题，欢迎到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。贴吧链接均为旧贴，请勿挖坟。
 
-游玩作品前需要先下载 Mario Worker，建议游玩时下载作品对应的版本。作品列表中 MW 版本号有对应的下载链接（自带 MW 的作品除外）。对于 SMWP v1.4+ 以及有替换音乐的作品，不要忘记下载并正确置放/替换音乐包！<a id="open-data-placement" href="#">点击查看音乐包放置说明。</a>
+游玩作品前需要先下载 Mario Worker，建议游玩时下载作品对应的版本（自带 MW 的作品无需另外下载）。对于 SMWP v1.4+ 以及有替换音乐的作品，不要忘记下载并正确置放/替换音乐包！<a id="open-data-placement" href="#">点击查看音乐包放置说明。</a>
 
-本页面现已收录一部分较为知名的 Mario Worker 4.4 作品，更多本页面暂未收录的 Mario Worker 4.4 作品请到 [社区资源站](https://file.marioforever.net/Mario%20Worker/Mario%20Worker%204.4%20%E4%BD%9C%E5%93%81) 下载。
+本目录收录了一部分较为知名的 Mario Worker 4.4 作品。更多本页面暂未收录的 Mario Worker 4.4 作品请到 [社区资源站](https://file.marioforever.net/Mario%20Worker/Mario%20Worker%204.4%20%E4%BD%9C%E5%93%81) 下载。
 
 你也可以到 [社区资源站](https://file.marioforever.net/Mario%20Worker/) 下载其他 Mario Worker 相关资源，同时本页面提供第三方网盘备用链接以备不时之需。
 

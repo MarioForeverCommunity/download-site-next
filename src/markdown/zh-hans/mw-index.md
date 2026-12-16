@@ -144,7 +144,7 @@
   ]
 </script>
 
-本页面汇集了 Mario Worker 编辑器、实用工具和部分优秀作品的下载链接。如有链接失效，请到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。
+本页面汇集了 Mario Worker 编辑器、实用工具和部分优秀作品的下载链接。如有链接失效，欢迎到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。
 
 本页面所有资源均免费提供，不得倒卖或用于营利，违者必究！
 

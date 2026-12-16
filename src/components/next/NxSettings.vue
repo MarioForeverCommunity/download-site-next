@@ -3,6 +3,7 @@ import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from "vue"
 import { downloadOptions } from "../../util/next/downloadOptions.js";
 import { getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
+import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";
 import NxIcon from "./NxIcon.vue";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
@@ -53,6 +54,9 @@ const text = computed(() => ({
   directHint: t("settings.directHint"),
   fileSizeText: t("settings.fileSizeText"),
   fileSizeHint: t("settings.fileSizeHint"),
+  lab: t("lab.settings"),
+  labToggle: t("lab.toggle"),
+  labHint: t("lab.hint"),
   design: t("settings.design"),
   legacy: t("settings.legacy"),
   close: t("settings.close"),
@@ -71,6 +75,7 @@ const useDirectLink = getUseDirectLink();
 const showFileSize = getShowFileSize();
 const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
+const labMergedLevels = getLabMergedLevels();
 
 // Edited in the drawer, committed on close — same model as the legacy dialog.
 const tempSort = ref("date_desc");
@@ -79,6 +84,7 @@ const tempDirect = ref(false);
 const tempShowFileSize = ref(true);
 const tempPageSize = ref(50);
 const tempGalleryAutoplay = ref(3000);
+const tempLabMergedLevels = ref(false);
 
 // The Android back button closes the drawer instead of leaving the page.
 let releaseBack = null;
@@ -98,14 +104,22 @@ watch(() => props.show, (open) => {
     tempShowFileSize.value = showFileSize.value;
     tempPageSize.value = pageSize.value;
     tempGalleryAutoplay.value = galleryAutoplay.value;
+    tempLabMergedLevels.value = labMergedLevels.value;
   } else {
     // commit on close
+    const labChanged = tempLabMergedLevels.value !== labMergedLevels.value;
     setDefaultSort(tempSort.value);
     Object.assign(downloadOptions, tempDownloads);
     useDirectLink.value = tempDirect.value;
     showFileSize.value = tempShowFileSize.value;
     setPageSize(tempPageSize.value);
     setGalleryAutoplay(tempGalleryAutoplay.value);
+    setLabMergedLevels(tempLabMergedLevels.value);
+    if (labChanged) {
+      // Other settings persist through watchers; let their writes flush before
+      // reloading so the new page sees the complete saved state.
+      setTimeout(() => window.location.reload(), 0);
+    }
   }
 });
 
@@ -290,6 +304,27 @@ onBeforeUnmount(() => {
                 <span>{{ text.fileSizeText }}</span>
               </button>
             </div>
+          </section>
+
+          <section class="nx-section">
+            <div class="nx-section-label">{{ text.lab }}</div>
+            <div class="nx-checks">
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: tempLabMergedLevels }"
+                :aria-pressed="tempLabMergedLevels"
+                @click="tempLabMergedLevels = !tempLabMergedLevels"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="tempLabMergedLevels" name="check" :size="10" />
+                </span>
+                <span>{{ text.labToggle }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.labHint }}
+            </p>
           </section>
 
           <section class="nx-section">

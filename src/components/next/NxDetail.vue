@@ -22,6 +22,7 @@ import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.j
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getShowFileSize } from "../../util/Language.js";
+import { getLabMergedLevels } from "../../util/Lab.js";
 import { downloadOptions, showDetailDownload } from "../../util/next/downloadOptions.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
@@ -57,6 +58,7 @@ const { t, te } = useI18n(() => props.locale);
 // folder paths, the description files and the release-post ordering all follow
 // the written language, not the interface language.
 const contentLang = computed(() => dataLangOf(props.locale));
+const labMergedLevels = getLabMergedLevels();
 
 // MW 杯关卡沿用普通 MW 关卡的详情结构（运行环境、版本信息、来源等），
 // 只有数据来源和下载路径不同。
@@ -288,17 +290,24 @@ const text = computed(() => ({
   mwrVersionLabel: t("facet.smwp"),
   mdwId: t("detail.mdwId"),
   mwrTypeLabel: t("facet.mwrType"),
-  mwrTypeName: (value) => t(`mwrType.${String(value).toLowerCase()}`),
+  mwrTypeName: (value) => {
+    const type = String(value).toLowerCase();
+    return type === "mfs" && labMergedLevels.value
+      ? t("lab.typeMfsMwr")
+      : t(`mwrType.${type}`);
+  },
   levelTypeLabel: t("facet.mwLevelType"),
   levelTypeName: (value) => {
+    const type = String(value);
+    if (type === "mfs" && labMergedLevels.value) return t("lab.typeMfsMw");
     const key = {
       mfl: "mwTypeMfl",
       smwl: "mwTypeSmwl",
       mfs: "mwTypeMfs",
       smws: "mwTypeSmws",
       smwp: "mwTypeSmwp",
-    }[String(value)];
-    return key ? t(`facet.${key}`) : String(value);
+    }[type];
+    return key ? t(`facet.${key}`) : type;
   },
   chinese: t("region.chinese"),
   international: t("region.international"),

@@ -7,6 +7,7 @@
 // language the content is written in, and the language menu only offers the
 // locales that language has.
 import { navTop } from "../../config.js";
+import { getLabMergedLevels } from "../Lab.js";
 import {
   dataLangOf,
   getLocale,
@@ -15,9 +16,16 @@ import {
   normalizeLocale,
 } from "../../i18n/index.js";
 
+export function nextNavEntry(entry) {
+  if (entry?.mergedLevelsLabels && getLabMergedLevels().value) {
+    return { ...entry, ...entry.mergedLevelsLabels };
+  }
+  return entry;
+}
+
 /** The config.js entry that describes a page, or null. */
 export function entryForPage(pageId) {
-  return navTop.find((item) => item.id === pageId) || null;
+  return nextNavEntry(navTop.find((item) => item.id === pageId) || null);
 }
 
 /**

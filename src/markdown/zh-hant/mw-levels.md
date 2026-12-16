@@ -1,8 +1,8 @@
 這裡收錄了 Mario Worker 1.1 及 Super Mario Worker Project 的關卡作品。
 
-遊玩作品前，請先下載 Mario Worker，並建議使用與作品相對應的版本。你可以在作品詳情頁面的「執行環境」欄位找到相應的下載連結（作品本身已包含 MW 的情況除外）。
+遊玩前，建議先下載作品所需版本的 Mario Worker。下載連結可在作品詳情的「執行環境」中找到（作品已包含 MW 的情況除外）。
 
-使用 SMWP v1.4 或更新版本，以及使用替換音樂的作品時，請務必下載對應的音樂包，並依照說明正確放置或替換音樂檔案！<a id="open-data-placement" href="#">查看音樂包放置說明。</a>
+遊玩需要 SMWP v1.4 或更新版本的作品，或使用了替換音樂的作品時，請下載對應的音樂包，並依照說明放置或替換音樂檔案。<a id="open-data-placement" href="#">查看音樂包放置說明。</a>
 
 <div id="smwp-data-placement" style="display:none">
   <h3>SMWP 音樂包放置說明</h3>

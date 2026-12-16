@@ -679,7 +679,7 @@ function selectSingle(facet, value) {
           @click="toggleSection('tags')"
         >
           <!-- the number is how many tags are selected, not how many records match -->
-          <span>{{ text.tags }}<span
+          <span>{{ catalog.tagLabel.value || text.tags }}<span
             v-if="catalog.activeTagCount.value"
             class="nx-pane-count"
           > ({{ catalog.activeTagCount.value }})</span></span>
@@ -702,7 +702,7 @@ function selectSingle(facet, value) {
         class="nx-pane-body"
       >
         <p class="nx-chip-hint">
-          {{ text.tagHint }}
+          {{ catalog.tagHint.value || text.tagHint }}
         </p>
         <div class="nx-chips">
           <button

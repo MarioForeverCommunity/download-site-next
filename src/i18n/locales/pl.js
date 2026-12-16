@@ -421,6 +421,14 @@ export default {
       sortDateAsc: "Data (od najstarszej)",
       sortDateDesc: "Data (od najnowszej)",
     },
+    lab: {
+      tags: "Tagi MWR",
+      typeMfsMw: "Scenariusz (mfs)",
+      typeMfsMwr: "Poziom (mfs)",
+      settings: "Laboratorium",
+      toggle: "Połączony katalog poziomów Mario Worker",
+      hint: "Po włączeniu tej opcji poziomy z MW 1.1, SMWP oraz MW Remake pojawiają się w jednym katalogu w sekcji „MW Levels”, a odnośnik do katalogu MW Remake prowadzi właśnie tam. Zmiana tego ustawienia powoduje przeładowanie strony; starszy wygląd pozostaje bez zmian.",
+    },
     doc: {
       title: "O tym katalogu",
       lastUpdated: "Ostatnia aktualizacja: ",

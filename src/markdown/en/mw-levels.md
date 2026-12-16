@@ -1,8 +1,8 @@
 This catalog collects levels created for Mario Worker 1.1 and Super Mario Worker Project.
 
-Download Mario Worker before playing. It is recommended to use the version corresponding to the level. You can find the relevant download links in the Runtime section of the level details (unless the level already bundles MW).
+Before playing, we recommend downloading the Mario Worker version required by the level. The download link is in the Runtime section of the level details, unless the level already bundles MW.
 
-For SMWP v1.4 and later versions, as well as levels that use replacement music, make sure to download the corresponding music (data) pack and install or replace the music files as instructed! <a id="open-data-placement" href="#">View music pack installation instructions.</a>
+For levels that require SMWP v1.4 or later, or that use replacement music, download the corresponding music pack (data) and follow the instructions to install or replace the music files. <a id="open-data-placement" href="#">View music pack installation instructions.</a>
 
 <div id="smwp-data-placement" style="display:none">
   <h3>SMWP Music Pack Installation Instructions</h3>

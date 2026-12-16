@@ -16,6 +16,7 @@
 // through to the browser.
 import { ref, shallowRef, markRaw, nextTick } from "vue";
 import { syncLocaleFromUrl } from "../../i18n/index.js";
+import { getLabMergedLevels } from "../Lab.js";
 
 // pageId -> { href, load }
 // `href` is the public URL of the entry file; `load` imports the redesigned page
@@ -40,6 +41,12 @@ const currentComponent = shallowRef(null);
 let booting = true;
 let defaultPageId = "index";
 
+function labRedirectPageId(pageId) {
+  return getLabMergedLevels().value && pageId === "mwr-levels"
+    ? "mw-levels"
+    : pageId;
+}
+
 // Normalise a URL path to the entry file it names. "" and "/" are the index.
 function pageIdFromPath(pathname) {
   const file = String(pathname || "").split("/").pop() || "";
@@ -52,7 +59,7 @@ function pageIdFromPath(pathname) {
 }
 
 export function pageIdForCurrentUrl() {
-  return pageIdFromPath(window.location.pathname) || defaultPageId;
+  return labRedirectPageId(pageIdFromPath(window.location.pathname) || defaultPageId);
 }
 
 /**
@@ -68,7 +75,7 @@ export function pageIdForHref(href) {
     return null;
   }
   if (url.origin !== window.location.origin) return null;
-  return pageIdFromPath(url.pathname);
+  return labRedirectPageId(pageIdFromPath(url.pathname));
 }
 
 /**
@@ -78,8 +85,11 @@ export function pageIdForHref(href) {
  * @param {object} [options.query] - query parameters to carry to the target entry
  */
 export async function navigateTo(pageId, options = {}) {
+  const requestedPageId = pageId;
+  pageId = labRedirectPageId(pageId);
   const route = ROUTES[pageId];
   if (!route) return false;
+  const redirected = requestedPageId !== pageId;
 
   // The i18n module resolves its locale once at import time. A link or history
   // entry may carry a different `?lang=`; apply it before the target page's
@@ -111,7 +121,7 @@ export async function navigateTo(pageId, options = {}) {
     // shared `?id=` deep link (and `?design=`) before the page could read it.
     // A real navigation to another entry still starts with a clean URL, and an
     // explicit `query` always wins over the current one.
-    if (!options.query && pageIdFromPath(window.location.pathname) === pageId) {
+    if (!options.query && (pageIdFromPath(window.location.pathname) === pageId || redirected)) {
       target.search = window.location.search;
     }
     window.history.replaceState({ nxPageId: pageId }, "", target.href);
@@ -174,7 +184,7 @@ export function getNavigationLink(event) {
   if (!handleableLink(event, anchor)) return null;
   const url = new URL(anchor.getAttribute("href"), window.location.href);
   if (url.hash && url.pathname === window.location.pathname) return null;
-  return { anchor, pageId: pageIdFromPath(url.pathname) };
+  return { anchor, pageId: labRedirectPageId(pageIdFromPath(url.pathname)) };
 }
 
 async function onClick(event) {
@@ -201,8 +211,14 @@ async function onClick(event) {
 }
 
 function onPopState() {
-  const pageId = pageIdFromPath(window.location.pathname);
-  if (!pageId || pageId === currentPageId.value) return;
+  const requestedPageId = pageIdFromPath(window.location.pathname);
+  const pageId = labRedirectPageId(requestedPageId);
+  if (!pageId) return;
+  if (requestedPageId !== pageId) {
+    navigateTo(requestedPageId, { replace: true, keepScroll: true });
+    return;
+  }
+  if (pageId === currentPageId.value) return;
   navigateTo(pageId, { replace: true, keepScroll: false });
 }
 

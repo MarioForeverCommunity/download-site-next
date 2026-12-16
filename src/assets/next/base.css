@@ -1822,6 +1822,13 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   opacity: 0.85;
 }
 
+.nx-cell-wrap-version {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.25;
+}
+
 /* ── search highlight ─────────────────────────────────────── */
 /* The part of a printed name or author that the active query matched. A strict
    match (substring search, punctuation/space differences aside) is filled with

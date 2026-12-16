@@ -51,6 +51,13 @@ export function useCatalog({
   // Same for the pill prefixes ("Year 2020" / "年份 2020"): a language switch
   // must not leave the old wording on the active-filter pills until a reload.
   const resolveLabels = () => (typeof labels === "function" ? labels() : labels);
+  function recordTagsFor(record, config = resolveTags()) {
+    if (!config) return null;
+    if (typeof config === "object" && typeof config.getRecordTags === "function") {
+      return config.getRecordTags(record);
+    }
+    return record.tags || [];
+  }
 
   const query = ref("");
   const authorQuery = ref("");
@@ -194,7 +201,8 @@ export function useCatalog({
       : "Untagged";
 
     for (const record of records.value) {
-      const recordTags = record.tags || [];
+      const recordTags = recordTagsFor(record, tagConfig);
+      if (recordTags == null) continue;
       if (recordTags.length === 0) {
         counts.set("Untagged", (counts.get("Untagged") || 0) + 1);
         if (!labels.has("Untagged")) labels.set("Untagged", untaggedLabel);
@@ -212,6 +220,14 @@ export function useCatalog({
   });
 
   const activeTagCount = computed(() => Object.keys(tagStates.value).length);
+  const tagLabel = computed(() => {
+    const config = resolveTags();
+    return config && typeof config === "object" && config.label ? config.label : "";
+  });
+  const tagHint = computed(() => {
+    const config = resolveTags();
+    return config && typeof config === "object" && config.hint ? config.hint : "";
+  });
 
   const activeFacets = computed(() => {
     const active = [];
@@ -309,7 +325,8 @@ export function useCatalog({
     const applyDateFilter = !ignoreYears || !hasYearFilter.value;
 
     const hasTextSearch = !!titleNeedle || !!authorNeedle;
-    const hasTagFilter = resolveTags() && Object.keys(states).length > 0;
+    const tagConfig = resolveTags();
+    const hasTagFilter = tagConfig && Object.keys(states).length > 0;
     return searchWithFuzzyFallback(records.value, (record, fuzzy) => {
       const textMatcher = fuzzy ? fuzzyMatch : normalizedIncludes;
       if (titleNeedle
@@ -322,7 +339,10 @@ export function useCatalog({
         if (!values.some((value) => facet.test(record, value))) return false;
       }
       if (!matchesImageFilter(record)) return false;
-      if (hasTagFilter && !matchTagStates(recordTagKeys(record.tags), states)) return false;
+      if (hasTagFilter) {
+        const recordTags = recordTagsFor(record, tagConfig);
+        if (recordTags == null || !matchTagStates(recordTagKeys(recordTags), states)) return false;
+      }
       if (applyDateFilter && !matchesDate(record)) return false;
       return true;
     }, { enabled: hasTextSearch }).items;
@@ -364,7 +384,9 @@ export function useCatalog({
   const filteredTagCounts = computed(() => {
     const counts = new Map();
     for (const record of matchingRecords.value) {
-      for (const tag of new Set(recordTagKeys(record.tags))) {
+      const recordTags = recordTagsFor(record);
+      if (recordTags == null) continue;
+      for (const tag of new Set(recordTagKeys(recordTags))) {
         counts.set(tag, (counts.get(tag) || 0) + 1);
       }
     }
@@ -373,7 +395,10 @@ export function useCatalog({
       const remainingStates = { ...tagStates.value };
       delete remainingStates[tag];
       const excluded = collectMatches(remainingStates)
-        .filter((record) => recordTagKeys(record.tags).includes(tag));
+        .filter((record) => {
+          const recordTags = recordTagsFor(record);
+          return recordTags != null && recordTagKeys(recordTags).includes(tag);
+        });
       counts.set(tag, excluded.length);
     }
     return counts;
@@ -528,6 +553,8 @@ export function useCatalog({
     recordsForFacetCount,
     tagStates,
     tagList,
+    tagLabel,
+    tagHint,
     filteredTagCounts,
     activeTagCount,
     activeFacets,

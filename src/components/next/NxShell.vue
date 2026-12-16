@@ -18,6 +18,7 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { navTop, topBar, siteVersion } from "../../config.js";
 
 import { getTheme, toggleTheme } from "../../util/Theme.js";
+import { getLabMergedLevels } from "../../util/Lab.js";
 import {
   getLocale,
   dataLangOf,
@@ -27,7 +28,7 @@ import {
   normalizeLocale,
   tFor
 } from "../../i18n/index.js";
-import { localeForEntry } from "../../util/next/pageLocale.js";
+import { entryForPage, localeForEntry, nextNavEntry } from "../../util/next/pageLocale.js";
 import { isEntryVisible } from "../../util/next/entryVisibility.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 
@@ -109,7 +110,8 @@ const commitUrl = commitHash
   ? `https://github.com/MarioForeverCommunity/download-site-next/commit/${commitHash}`
   : null;
 
-const pageEntry = computed(() => navTop.find((item) => item.id === props.pageId) || null);
+const pageEntry = computed(() => entryForPage(props.pageId));
+const labMergedLevels = getLabMergedLevels();
 
 // The locale the whole shell renders in. The page resolves it against the
 // documents it actually has and publishes it; only if a page has not published
@@ -155,7 +157,10 @@ const entryVisible = (item, language = contentLang.value) => isEntryVisible(item
   traditionalUi: isTraditionalUi.value,
 });
 
-const navEntries = computed(() => navTop.filter((item) => entryVisible(item, navContentLang.value)));
+const navEntries = computed(() => navTop
+  .filter((item) => !(labMergedLevels.value && item.id === "mwr-levels"))
+  .filter((item) => entryVisible(item, navContentLang.value))
+  .map(nextNavEntry));
 const externalLinks = computed(() => topBar.filter((item) => entryVisible(item)));
 
 // Labels of config.js entries: `option` / `option_alt` (rail) and `name` /

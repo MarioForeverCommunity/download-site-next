@@ -1,4 +1,4 @@
-本页面汇集了 Softendo / Buziol Games / Banesoft 相关游戏资源，包括由 Softendo 制作、重新封装、在游戏制作名单中列名，或以其他方式与其有所关联的作品。如有链接失效，请到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。
+本页面汇集了 Softendo / Buziol Games / Banesoft 相关游戏资源，包括由 Softendo 制作、重新封装、在游戏制作名单中列名，或以其他方式与其有所关联的作品。如有链接失效，欢迎到 [社区反馈专帖](https://www.marioforever.net/thread-1635-1-1.html) 进行反馈。
 
 由于这些游戏使用较旧的引擎及操作系统制作，部分游戏可能无法在你的电脑上正常运行，甚至完全无法启动。因此，这类游戏通常需要使用较旧的电脑，或在运行旧版操作系统的虚拟机中运行，并配合必要的驱动程序及/或设置，才能正常游玩。
 

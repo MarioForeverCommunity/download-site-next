@@ -186,16 +186,18 @@ const versionText = computed(() => {
   const raw = r.versionLabel || "";
   if (!raw) return raw;
   if (r.kind === "mw" || r.kind === "mwcup") return mwVersionDisplay(/^mw\b/i.test(raw) ? raw : "SMWP " + raw);
-  // MWR shows the editor and the version: "MW Remake v3.0". The named Android
-  // build reads "MW Android"; MCM stays as its short source value.
+  // MWR shows the editor and the version: "MW Remake v3.0". The named builds
+  // read "MW Android" and the full "Mario Constructor Master" product name.
   if (r.kind === "mwr") {
     const text = String(raw);
     if (text === "Android") return "MW Android";
+    if (text === "MCM") return "Mario Constructor Master";
     if (/^[\d.]+$/.test(text)) return `MW Remake v${text}`;
     return text;
   }
   return raw;
 });
+const wrapVersion = computed(() => ["mw", "mwcup", "mwr"].includes(props.record.kind));
 
 // A work can keep several builds current at once (parallel release lines), so the
 // Latest column prints each of them on its own line instead of hiding all but one.
@@ -335,7 +337,10 @@ function openLinks(event) {
 
     <div
       class="nx-cell nx-num"
-      :class="{ 'nx-cell-lines': versionLines }"
+      :class="{
+        'nx-cell-lines': versionLines,
+        'nx-cell-wrap-version': wrapVersion,
+      }"
     >
       <template v-if="record.kind === 'softendo'">{{ record.yearLabel || "—" }}</template>
       <template v-else-if="versionLines">

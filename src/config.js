@@ -222,6 +222,14 @@ export const navTop = [
     "title_zh_hant" : "Mario Worker 1.1 及 Super Mario Worker Project 作品目錄",
     "title_alt" : "Mario Worker 1.1 & Super Mario Worker Project Levels Catalog",
     "title_pl" : "Katalog poziomów Mario Worker 1.1 & Super Mario Worker Project",
+    "mergedLevelsLabels": {
+      "option_zh_hant": "Mario Worker 作品目錄",
+      "option_alt": "MW Levels Catalog",
+      "option_pl": "Katalog poziomów MW",
+      "title_zh_hant": "Mario Worker 作品目錄",
+      "title_alt": "Mario Worker Levels Catalog",
+      "title_pl": "Katalog poziomów Mario Worker"
+    },
     "show_en" : true,
     // The redesigned page has multilingual write-ups; legacy remains Chinese-only.
     "show_legacy_en" : false

@@ -437,6 +437,14 @@ export default {
       sortDateAsc: "Date (oldest first)",
       sortDateDesc: "Date (newest first)",
     },
+    lab: {
+      tags: "MWR tags",
+      typeMfsMw: "Scenario (mfs)",
+      typeMfsMwr: "Level (mfs)",
+      settings: "Labs",
+      toggle: "Merged Mario Worker Levels Catalog",
+      hint: "When enabled, MW 1.1, SMWP, and MW Remake levels appear in one catalog under MW Levels, and the MW Remake catalog link redirects there. The page reloads after changing this setting; the legacy design is unaffected.",
+    },
     doc: {
       title: "About this catalog",
       lastUpdated: "Last updated: ",

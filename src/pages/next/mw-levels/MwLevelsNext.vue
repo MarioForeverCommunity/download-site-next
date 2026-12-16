@@ -11,30 +11,38 @@ import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
 import { isConversionReady, prepareConversion } from "../../../i18n/convert.js";
 import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
-import { navTop, setPageTitle } from "../../../config.js";
+import { getLabMergedLevels } from "../../../util/Lab.js";
+import { setPageTitle } from "../../../config.js";
 import { ensureMwList } from "../../../util/useMwList.js";
 import { ensureMwCupList } from "../../../util/useMwCupList.js";
+import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildMwRecords, buildMwrRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildLabLevelFacets } from "../../../util/next/labLevels.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
-import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
+import { discoverDocs, entryForPage, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
 
 // Each locale-specific write-up becomes an available interface language and
 // appears in the shell menu automatically; the legacy page imports zh-hans only.
-const docs = discoverDocs(import.meta.glob("../../../markdown/*/mw-levels.md", {
+const standardDocs = discoverDocs(import.meta.glob("../../../markdown/*/mw-levels.md", {
   eager: true, import: "default",
 }));
-const locales = Object.keys(docs);
+const labDocs = discoverDocs(import.meta.glob("../../../markdown/*/mw-levels-lab.md", {
+  eager: true, import: "default",
+}));
+const labMergedLevels = getLabMergedLevels();
+const labMode = computed(() => labMergedLevels.value);
+const activeDocs = computed(() => (labMode.value ? labDocs : standardDocs));
+const locales = computed(() => Object.keys(activeDocs.value));
 
 const pageId = "mw-levels";
-const pageEntry = navTop.find((item) => item.id === pageId);
 
-const locale = ref(localeForLocales(getLocale(), locales));
+const locale = ref(localeForLocales(getLocale(), locales.value));
 const { t } = useI18n(() => locale.value);
 
-const title = computed(() => pageTitleFor(pageEntry, locale.value));
+const title = computed(() => pageTitleFor(entryForPage(pageId), locale.value));
 
 const rawRecords = ref([]);
 const loading = ref(true);
@@ -57,6 +65,8 @@ function smwpFacetValue(record) {
 
 const facets = computed(() => {
   const list = rawRecords.value;
+  if (labMode.value) return buildLabLevelFacets(list, locale.value, t);
+
   // Newest MW version first: the current editors are what visitors look for.
   // Outside Simplified Chinese, MW 4.0 and MW 4.4 share one MW 1.1 filter chip.
   const smwpValues = distinctValues(list, smwpFacetValue).sort((a, b) => {
@@ -135,6 +145,14 @@ const sorters = [
   { field: "date", compare: (a, b) => (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0) },
 ];
 
+const columns = computed(() => ({
+  name: t("catalog.colName"),
+  author: t("catalog.colAuthor"),
+  version: t("facet.smwp"),
+  date: t("catalog.colDate"),
+  tags: t(labMode.value ? "catalog.colTags" : "catalog.colMarks"),
+}));
+
 const catalog = useCatalog({
   records: rawRecords,
   titleFields: ["titleSearch"],
@@ -143,7 +161,13 @@ const catalog = useCatalog({
   facets: () => facets.value,
   sorters,
   defaultSort: initialSort,
-  tags: false,
+  tags: () => (labMode.value
+    ? {
+      untaggedLabel: t("filter.untagged"),
+      label: t("lab.tags"),
+      getRecordTags: (record) => (record.kind === "mwr" ? record.tags : null),
+    }
+    : false),
   labels: () => ({ year: `${t("filter.byYear")} `, range: `${t("filter.byRange")} ` }),
 });
 
@@ -157,15 +181,18 @@ function randomGame() {
 
 async function load(language = locale.value) {
   try {
-    const [list, cupList] = await Promise.all([
+    const [list, cupList, , mwrList] = await Promise.all([
       ensureMwList(),
       ensureMwCupList(),
-      loadImageIndex().catch(() => null)
+      loadImageIndex().catch(() => null),
+      labMode.value ? ensureMwrList() : Promise.resolve([]),
     ]);
-    rawRecords.value = [
+    const records = [
       ...buildMwRecords(list, language),
       ...buildMwRecords(cupList, language)
     ];
+    if (labMode.value) records.push(...buildMwrRecords(mwrList, language));
+    rawRecords.value = records;
   } catch (error) {
     console.error("Failed to load MW catalog:", error);
     rawRecords.value = [];
@@ -192,9 +219,9 @@ watch(() => isConversionReady(), (ready) => {
 });
 
 // The catalog's own write-up, opened from the topbar; null hides the button.
-const doc = computed(() => pickDoc(locale.value, docs));
+const doc = computed(() => pickDoc(locale.value, activeDocs.value));
 const docUpdated = ref("");
-getCatalogLastUpdated("mwLevels").then((v) => { docUpdated.value = v || ""; });
+getCatalogLastUpdated(labMode.value ? "mwLevelsLab" : "mwLevels").then((v) => { docUpdated.value = v || ""; });
 
 // The app shell is rendered once by the SPA root; this page only publishes
 // the parts that differ (title, write-up, search model) plus its own controls.
@@ -206,7 +233,7 @@ watchEffect(() => {
     pageId: "mw-levels",
     title: title.value,
     locale: locale.value,
-    locales,
+    locales: locales.value,
     doc: doc.value,
     docTitle: title.value,
     docUpdated: docUpdated.value,
@@ -219,8 +246,18 @@ function remapSmwpFacetSelection(fromLocale, toLocale) {
   const toSimplified = toLocale === "zh-Hans";
   if (fromSimplified === toSimplified) return;
 
-  const selected = new Set(catalog.facetValues.value.smwp || []);
-  if (fromSimplified) {
+  const facetKey = labMode.value ? "version" : "smwp";
+  const selected = new Set(catalog.facetValues.value[facetKey] || []);
+  if (labMode.value) {
+    if (fromSimplified) {
+      const hadMw40 = selected.delete("mw:4.0");
+      const hadMw44 = selected.delete("mw:4.4");
+      if (hadMw40 || hadMw44) selected.add("mw:1.1");
+    } else if (selected.delete("mw:1.1")) {
+      selected.add("mw:4.0");
+      selected.add("mw:4.4");
+    }
+  } else if (fromSimplified) {
     const hadMw40 = selected.delete("MW 4.0");
     const hadMw44 = selected.delete("MW 4.4");
     if (hadMw40 || hadMw44) selected.add(MW_1_1_LABEL);
@@ -228,7 +265,7 @@ function remapSmwpFacetSelection(fromLocale, toLocale) {
     selected.add("MW 4.0");
     selected.add("MW 4.4");
   }
-  catalog.facetValues.value = { ...catalog.facetValues.value, smwp: Array.from(selected) };
+  catalog.facetValues.value = { ...catalog.facetValues.value, [facetKey]: Array.from(selected) };
 }
 
 // Preserve the version filter when switching between the two label schemes:
@@ -259,13 +296,7 @@ publishShellHandlers({
     show-random
     :updated="docUpdated"
     row-class="is-mw"
-    :columns="{
-      name: t('catalog.colName'),
-      author: t('catalog.colAuthor'),
-      version: t('facet.smwp'),
-      date: t('catalog.colDate'),
-      tags: t('catalog.colMarks'),
-    }"
+    :columns="columns"
   >
   </NxCatalog>
   <div
