@@ -1,4 +1,5 @@
 <script setup>
+import { pickListLink } from "../../util/next/downloadOptions.js";
 // One catalog record in list density. The row is a button so the whole strip is
 // a hit target; links inside stop propagation so they still open in a new tab.
 import { computed } from "vue";
@@ -122,7 +123,7 @@ const regionLabel = computed(() => {
 
 const primaryDownload = computed(() => {
   const downloads = props.record.downloads || [];
-  return downloads.find((item) => !item.invalid) || null;
+  return pickListLink(downloads);
 });
 
 // One link is one click. When the entry is really several resource-site files
@@ -131,24 +132,26 @@ const primaryDownload = computed(() => {
 // arbitrary "first" file hid the rest of the download.
 const downloadChoice = computed(() => props.record.downloadChoice === true && !!primaryDownload.value);
 
-// The release post follows the reader's language: English prefers the alternate
-// post (usually the English-language thread) and Chinese the primary one. Invalid
-// posts are skipped first, so a dead primary falls back to a live alternate (and
-// vice versa); when neither is usable the button is hidden entirely.
+// Prefer a usable release post, with the reader's language breaking ties.
 const sourceLink = computed(() => {
   const links = props.record.links;
   if (!links) return null;
   // MW 杯关卡不提供发布页按钮；发布来源筛选仍读取记录的 source 数据。
   if (props.record.kind === "mwcup") return null;
-  const primary = links.source && !links.sourceInvalid ? links.source : null;
-  const alt = links.sourceAlt && !links.sourceAltInvalid ? links.sourceAlt : null;
-  if (!primary && !alt) return null;
-  return altLinksFirst.value ? (alt || primary) : (primary || alt);
+  const primary = { url: links.source, invalid: links.sourceInvalid };
+  const alt = { url: links.sourceAlt, invalid: links.sourceAltInvalid };
+  return pickListLink(altLinksFirst.value ? [alt, primary] : [primary, alt]);
 });
 
 // Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
 // keep the generic link icon.
-const sourceIconName = computed(() => getSourceIcon(sourceLink.value) || "link");
+const sourceIconName = computed(() => getSourceIcon(sourceLink.value?.url) || "link");
+const downloadActionLabel = computed(() => actionLabel(t("common.download"), primaryDownload.value));
+const sourceActionLabel = computed(() => actionLabel(t("detail.source"), sourceLink.value));
+
+function actionLabel(label, link) {
+  return link?.invalid ? `${label} (${t("detail.sourceInvalid")})` : label;
+}
 
 // Only meaningful when the catalog is expanded per version; on a collapsed
 // multi-version row every version is "the record" and a badge would be noise.
@@ -422,8 +425,8 @@ function openLinks(event) {
       <button
         v-if="primaryDownload && downloadChoice"
         type="button"
-        :title="t('common.download')"
-        :aria-label="t('common.download')"
+        :title="downloadActionLabel"
+        :aria-label="downloadActionLabel"
         @click.stop="emit('open', record)"
       >
         <NxIcon name="download" :size="14" />
@@ -433,19 +436,19 @@ function openLinks(event) {
         :href="primaryDownload.url"
         target="_blank"
         rel="noopener"
-        :title="t('common.download')"
-        :aria-label="t('common.download')"
+        :title="downloadActionLabel"
+        :aria-label="downloadActionLabel"
         @click="openLinks"
       >
         <NxIcon name="download" :size="14" />
       </a>
       <a
         v-if="sourceLink"
-        :href="sourceLink"
+        :href="sourceLink.url"
         target="_blank"
         rel="noopener"
-        :title="t('detail.source')"
-        :aria-label="t('detail.source')"
+        :title="sourceActionLabel"
+        :aria-label="sourceActionLabel"
         @click="openLinks"
       >
         <NxIcon :name="sourceIconName" :size="14" />

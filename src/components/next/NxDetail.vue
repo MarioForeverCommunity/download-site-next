@@ -21,6 +21,7 @@ import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.j
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getShowFileSize } from "../../util/Language.js";
+import { downloadOptions, showDetailDownload } from "../../util/next/downloadOptions.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
 import { buildPageUrl } from "../../util/next/router.js";
@@ -1819,7 +1820,7 @@ const facts = computed(() => {
   rows.push({
     label: t.author,
     value: record.author,
-    href: authorFolderHref(record, contentLang.value),
+    href: downloadOptions.hideSources ? null : authorFolderHref(record, contentLang.value),
     authorQuery: record.kind === "mf" || isMwFamily(record) || record.kind === "mwr"
       ? (isMwCollab ? text.value.collab : firstAuthor)
       : null,
@@ -1901,11 +1902,16 @@ const facts = computed(() => {
   return rows;
 });
 
-const hasDownloads = computed(() => {
-  const v = version.value;
-  if (!v) return false;
-  return !!((v.downloads && v.downloads.length) || (v.dataDownloads && v.dataDownloads.length));
-});
+const downloads = computed(() => visibleDownloads(version.value?.downloads));
+
+function visibleDownloads(items) {
+  return (items || []).filter((item) => showDetailDownload(item.url, item.invalid));
+}
+
+function showReleasePost(url, invalid) {
+  return !!url && !downloadOptions.hideSources && props.record?.kind !== "mwcup"
+    && (!downloadOptions.hideInvalid || !invalid);
+}
 
 // The release posts are version-scoped, so they sit beside that version's
 // download buttons rather than in the record-level links section. Both the
@@ -1915,9 +1921,6 @@ const hasDownloads = computed(() => {
 const versionSources = computed(() => {
   const v = version.value;
   if (!v) return [];
-  // MW 杯关卡隐藏发布页按钮；详情中的主页按钮保留，发布来源筛选仍使用
-  // 记录自身的 source 数据。
-  if (props.record && props.record.kind === "mwcup") return [];
   const posts = prefersAltLinks(props.locale)
     ? [{ url: v.sourceAlt, invalid: v.sourceAltInvalid }, { url: v.source, invalid: v.sourceInvalid }]
     : [{ url: v.source, invalid: v.sourceInvalid }, { url: v.sourceAlt, invalid: v.sourceAltInvalid }];
@@ -1925,7 +1928,7 @@ const versionSources = computed(() => {
   const links = [];
   for (const post of posts) {
     const url = post.url;
-    if (!url || seen.has(url)) continue;
+    if (!showReleasePost(url, post.invalid) || seen.has(url)) continue;
     seen.add(url);
     // Name the site the post lives on (config.js `sourceName`), as the download
     // buttons already do for their mirrors. The invalid tag joins that same
@@ -1958,9 +1961,11 @@ const versionSources = computed(() => {
 const showVersionsSection = computed(() => {
   const record = props.record;
   if (!record) return false;
-  const versions = record.versions || [];
-  if (versions.length === 0) return false;
-  return versions.some((v) => (v.downloads && v.downloads.length) || (v.dataDownloads && v.dataDownloads.length) || v.source || v.sourceAlt);
+  const versions = isExpandedVersion.value ? [version.value] : (record.versions || []);
+  return versions.some((v) => v && (
+    visibleDownloads(v.downloads).length || visibleDownloads(v.dataDownloads).length
+    || showReleasePost(v.source, v.sourceInvalid) || showReleasePost(v.sourceAlt, v.sourceAltInvalid)
+  ));
 });
 
 // The MW and MWR drawers state the editor version in the runtime block and never
@@ -2051,13 +2056,15 @@ function mwrDownloadLabel(value) {
 
 const hasLinks = computed(() => {
   const links = props.record && props.record.links;
-  if (!links) return false;
+  if (!links || downloadOptions.hideSources) return false;
   return !!(links.home || links.repo || links.wiki);
 });
 
 // Data-package downloads of the selected version. They keep their own box in the
 // drawer because a data package is a different thing from the level/game file.
-const dataDownloads = computed(() => (version.value && version.value.dataDownloads) || []);
+const dataDownloads = computed(() => visibleDownloads(version.value?.dataDownloads));
+const showRuntimeDownload = computed(() => showDetailDownload(props.record?.smwpUrl));
+const showRuntimeDataDownload = computed(() => showDetailDownload(props.record?.smwpDataUrl));
 
 // ── download buttons ───────────────────────────────────────
 // Softendo builds are colour-coded exactly as the legacy modal documents them
@@ -2197,12 +2204,12 @@ function downloadButtonLabel(item) {
   return item.label;
 }
 
-async function fetchDownloadSizes(version) {
+async function fetchDownloadSizes(items) {
   const request = ++downloadSizeRequest;
   downloadSizeMap.value = {};
   downloadSizeLoading.value = false;
   if (!showFileSize.value) return;
-  const urls = ((version && version.downloads) || [])
+  const urls = items
     .map((item) => item.url)
     .filter(canFetchFileSize);
   if (urls.length === 0) return;
@@ -2221,12 +2228,12 @@ async function fetchDownloadSizes(version) {
   }
 }
 
-async function fetchDataSizes(version) {
+async function fetchDataSizes(items) {
   const request = ++dataSizeRequest;
   dataSizeMap.value = {};
   dataSizeLoading.value = false;
   if (!showFileSize.value) return;
-  const urls = ((version && version.dataDownloads) || [])
+  const urls = items
     .map((item) => item.url)
     .filter(canFetchFileSize);
   if (urls.length === 0) return;
@@ -2279,7 +2286,7 @@ function fileSizePairs(downloads, sizeMap, loading) {
 const versionFilePairs = computed(() => {
   if (props.record && props.record.kind === "softendo") return [];
   return fileSizePairs(
-    version.value && version.value.downloads,
+    downloads.value,
     downloadSizeMap.value,
     downloadSizeLoading.value,
   );
@@ -2305,9 +2312,9 @@ const showVersionMeta = computed(() => {
   return !!(hasDate || v.rating || versionFilePairs.value.length);
 });
 
-watch([() => props.record, activeVersion, showFileSize], () => {
-  fetchDownloadSizes(version.value);
-  fetchDataSizes(version.value);
+watch([downloads, dataDownloads, showFileSize], () => {
+  fetchDownloadSizes(downloads.value);
+  fetchDataSizes(dataDownloads.value);
 }, { immediate: true });
 
 // Typing must never be hijacked by a shortcut that acts on the record.
@@ -2657,14 +2664,14 @@ onBeforeUnmount(() => {
                 </div>
 
                 <div
-                  v-if="hasDownloads || versionSources.length"
+                  v-if="downloads.length || versionSources.length"
                   class="nx-dl-row"
                 >
                   <!-- Each download is a link; when the target needs an
                        extraction code the code is copied on click, so no
                        separate copy button is needed. -->
                   <a
-                    v-for="item in version.downloads"
+                    v-for="item in downloads"
                     :key="item.url + item.label"
                     class="nx-dl"
                     :class="[
@@ -2809,11 +2816,11 @@ onBeforeUnmount(() => {
               {{ record.kind === 'mwr' ? mwrRuntimeName(record.smwpVersion) : smwpDisplayVersion }}
             </p>
             <div
-              v-if="record.smwpUrl || record.smwpDataUrl"
+              v-if="showRuntimeDownload || showRuntimeDataDownload"
               class="nx-dl-row"
             >
               <a
-                v-if="record.smwpUrl"
+                v-if="showRuntimeDownload"
                 class="nx-dl"
                 :href="record.smwpUrl"
                 target="_blank"
@@ -2827,7 +2834,7 @@ onBeforeUnmount(() => {
                 {{ record.kind === 'mwr' ? mwrDownloadLabel(record.smwpVersion) : (record.smwpDownloadVersion ? mwVersionLabel(record.smwpDownloadVersion) : smwpDisplayVersion) }}
               </a>
               <a
-                v-if="record.smwpDataUrl"
+                v-if="showRuntimeDataDownload"
                 class="nx-dl"
                 :href="record.smwpDataUrl"
                 target="_blank"
@@ -2899,7 +2906,7 @@ onBeforeUnmount(() => {
 
           <!-- videos -->
           <div
-            v-if="record.links && record.links.video && record.links.video.length"
+            v-if="!downloadOptions.hideSources && record.links?.video?.length"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.videos }}</div>

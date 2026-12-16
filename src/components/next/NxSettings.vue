@@ -1,11 +1,6 @@
 <script setup>
-// Global settings as a side drawer.
-//
-// A drawer (rather than the small popover it used to be) because these are real
-// preferences, not menu commands: default sort, the File Hub direct-link switch,
-// and the hand-off to the legacy design. Mirrors the legacy Global Settings
-// dialog's options, in the new design's idiom.
-import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { downloadOptions } from "../../util/next/downloadOptions.js";
 import { getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import DesignSwitch from "../DesignSwitch.vue";
@@ -49,10 +44,13 @@ const text = computed(() => ({
     value,
     label: value === 0 ? t("settings.galleryAutoplayOff") : t("settings.galleryAutoplaySec", { n: value / 1000 }),
   })),
-  direct: t("settings.direct"),
+  downloads: t("settings.downloads"),
+  downloadToggles: ["hideInvalid", "hideSources", "fileHubOnly"].map((key) => ({
+    key,
+    label: t(`settings.${key}`),
+  })),
   directText: t("settings.directText"),
   directHint: t("settings.directHint"),
-  fileSize: t("settings.fileSize"),
   fileSizeText: t("settings.fileSizeText"),
   fileSizeHint: t("settings.fileSizeHint"),
   design: t("settings.design"),
@@ -76,6 +74,7 @@ const galleryAutoplay = getGalleryAutoplay();
 
 // Edited in the drawer, committed on close — same model as the legacy dialog.
 const tempSort = ref("date_desc");
+const tempDownloads = reactive({ ...downloadOptions });
 const tempDirect = ref(false);
 const tempShowFileSize = ref(true);
 const tempPageSize = ref(50);
@@ -94,6 +93,7 @@ watch(() => props.show, (open) => {
   }
   if (open) {
     tempSort.value = defaultSort.value;
+    Object.assign(tempDownloads, downloadOptions);
     tempDirect.value = useDirectLink.value;
     tempShowFileSize.value = showFileSize.value;
     tempPageSize.value = pageSize.value;
@@ -101,6 +101,7 @@ watch(() => props.show, (open) => {
   } else {
     // commit on close
     setDefaultSort(tempSort.value);
+    Object.assign(downloadOptions, tempDownloads);
     useDirectLink.value = tempDirect.value;
     showFileSize.value = tempShowFileSize.value;
     setPageSize(tempPageSize.value);
@@ -246,49 +247,49 @@ onBeforeUnmount(() => {
           </section>
 
           <section class="nx-section">
-            <div class="nx-section-label">{{ text.direct }}</div>
-            <button
-              type="button"
-              class="nx-check"
-              :class="{ on: tempDirect }"
-              :aria-pressed="tempDirect"
-              @click="tempDirect = !tempDirect"
-            >
-              <span class="nx-check-box">
-                <NxIcon
-                  v-if="tempDirect"
-                  name="check"
-                  :size="10"
-                />
-              </span>
-              <span>{{ text.directText }}</span>
-            </button>
-            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
-              {{ text.directHint }}
-            </p>
-          </section>
-
-          <section class="nx-section">
-            <div class="nx-section-label">{{ text.fileSize }}</div>
-            <button
-              type="button"
-              class="nx-check"
-              :class="{ on: tempShowFileSize }"
-              :aria-pressed="tempShowFileSize"
-              @click="tempShowFileSize = !tempShowFileSize"
-            >
-              <span class="nx-check-box">
-                <NxIcon
-                  v-if="tempShowFileSize"
-                  name="check"
-                  :size="10"
-                />
-              </span>
-              <span>{{ text.fileSizeText }}</span>
-            </button>
-            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
-              {{ text.fileSizeHint }}
-            </p>
+            <div class="nx-section-label">{{ text.downloads }}</div>
+            <div class="nx-checks">
+              <button
+                v-for="option in text.downloadToggles"
+                :key="option.key"
+                type="button"
+                class="nx-check"
+                :class="{ on: tempDownloads[option.key] }"
+                :aria-pressed="tempDownloads[option.key]"
+                @click="tempDownloads[option.key] = !tempDownloads[option.key]"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="tempDownloads[option.key]" name="check" :size="10" />
+                </span>
+                <span>{{ option.label }}</span>
+              </button>
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: tempDirect }"
+                :aria-pressed="tempDirect"
+                :title="text.directHint"
+                @click="tempDirect = !tempDirect"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="tempDirect" name="check" :size="10" />
+                </span>
+                <span>{{ text.directText }}</span>
+              </button>
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: tempShowFileSize }"
+                :aria-pressed="tempShowFileSize"
+                :title="text.fileSizeHint"
+                @click="tempShowFileSize = !tempShowFileSize"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="tempShowFileSize" name="check" :size="10" />
+                </span>
+                <span>{{ text.fileSizeText }}</span>
+              </button>
+            </div>
           </section>
 
           <section class="nx-section">

@@ -1,4 +1,5 @@
 <script setup>
+import { pickListLink } from "../../util/next/downloadOptions.js";
 // Inline record preview used inside the documentation pages.
 //
 // Two things matter here and were missing from the first iteration:
@@ -69,7 +70,7 @@ const subtitle = computed(() => {
 const primary = computed(() => {
   if (!props.record) return null;
   if (props.record.buttonDownloads) {
-    return props.record.buttonDownloads.find((item) => !item.invalid) || null;
+    return pickListLink(props.record.buttonDownloads);
   }
   // Prefer the record's own resolved download list: when the markdown pins a
   // version (`ver="..."`), that list already points at the pinned build, while
@@ -78,7 +79,7 @@ const primary = computed(() => {
     ? props.record.downloads
     : (props.record.versions && props.record.versions[0] ? props.record.versions[0].downloads : null);
   if (!list) return null;
-  return list.find((item) => !item.invalid) || null;
+  return pickListLink(list);
 });
 
 // ── in-place detail drawer ───────────────────────────────────
@@ -137,7 +138,8 @@ const repoUrl = computed(() => {
         <div class="nx-entry-actions">
           <a
             v-if="primary"
-            class="nx-dl is-primary"
+            class="nx-dl"
+            :class="primary.invalid ? 'is-invalid' : 'is-primary'"
             :href="primary.url"
             target="_blank"
             rel="noopener"
@@ -146,7 +148,7 @@ const repoUrl = computed(() => {
               name="download"
               :size="12"
             />
-            {{ text.download }}
+            {{ text.download }}<template v-if="primary.invalid"> ({{ t('detail.sourceInvalid') }})</template>
           </a>
           <a
             v-if="repoUrl"
