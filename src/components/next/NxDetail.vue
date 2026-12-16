@@ -1876,24 +1876,19 @@ const facts = computed(() => {
   if (platforms.length) {
     rows.push({ label: t.platform(platforms.length), value: platforms.join(" · ") });
   }
+  const firstRelease = mfFirstReleaseDate.value;
+  const recordDay = formatIsoDate(record.date);
   if (record.date) {
-    // A fangame's YAML date is the last time its entry/version was updated,
-    // while an MW level's and an MWR work's date is the release date. A row that
-    // lists one build on its own shows that build's release date instead, and so
-    // does a work that only ever had one build — there is no update history to
-    // tell apart from its release.
     const isSingleBuildMf = record.kind === "mf" && (record.versions || []).length <= 1;
+    const allMfBuildsReleasedTogether = firstRelease && recordDay
+      && record.versions.every(({ date }) => formatIsoDate(date) === recordDay);
     const dateLabel = isMwFamily(record) || record.kind === "mwr"
-      || isExpandedVersion.value || isSingleBuildMf
+      || isExpandedVersion.value || isSingleBuildMf || allMfBuildsReleasedTogether
       ? t.released
       : t.updated;
     rows.push({ label: dateLabel, value: dateValue(record.date) });
   }
-  // Trails the update date, and only when it says something new: a work whose
-  // oldest build shares the newest build's date has no separate first release.
-  const firstRelease = mfFirstReleaseDate.value;
-  const recordDate = record.date instanceof Date ? record.date : null;
-  if (firstRelease && (!recordDate || firstRelease.getTime() !== recordDate.getTime())) {
+  if (firstRelease && formatIsoDate(firstRelease) !== recordDay) {
     rows.push({ label: t.firstReleased, value: dateValue(firstRelease) });
   }
   if (releaseSources.value.length) {
