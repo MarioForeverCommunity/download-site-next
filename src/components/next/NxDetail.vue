@@ -12,7 +12,8 @@ import NxIcon from "./NxIcon.vue";
 import NxNewBadge from "./NxNewBadge.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
-import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
+import { withRelativeDate } from "../../util/DateUtil.js";
+import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
 import { formatMfEngines } from "../../util/MfEngineLabels.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
@@ -390,12 +391,18 @@ const version = computed(() => {
   return versions.find((v) => v.verKey === activeVersion.value) || versions[0];
 });
 
-const collapsedVersions = computed(() => (props.record?.versions || []).filter((v, index) => (
+const pickerVersions = computed(() => {
+  const versions = props.record?.versions || [];
+  if (props.record?.kind !== "mf") return versions;
+  return [...versions.filter((version) => version.latest), ...versions.filter((version) => !version.latest)];
+});
+
+const collapsedVersions = computed(() => pickerVersions.value.filter((v, index) => (
   index < versionPreviewLimit || v.latest || v.verKey === activeVersion.value
   || v.verKey === props.versionKey || v.verKey === props.record.detailVersionKey
 )));
-const hiddenVersionCount = computed(() => (props.record?.versions?.length || 0) - collapsedVersions.value.length);
-const visibleVersions = computed(() => versionsExpanded.value ? props.record?.versions || [] : collapsedVersions.value);
+const hiddenVersionCount = computed(() => pickerVersions.value.length - collapsedVersions.value.length);
+const visibleVersions = computed(() => versionsExpanded.value ? pickerVersions.value : collapsedVersions.value);
 
 // ── MF play instructions ───────────────────────────────────
 // The legacy download modal explained what to do with the file it handed out
@@ -1721,10 +1728,7 @@ const mfFirstReleaseDate = computed(() => {
 // described by their release year and keep the plain year range. Chinese prose
 // brackets the note full-width, Latin scripts half-width.
 function dateValue(date) {
-  const iso = formatIsoDate(date);
-  const relative = formatRelativeDate(date, props.locale);
-  if (!relative) return iso;
-  return contentLang.value === "zh" ? `${iso}（${relative}）` : `${iso} (${relative})`;
+  return withRelativeDate(formatIsoDate(date), date, props.locale);
 }
 
 // Site a release post lives on, falling back to the bare hostname: a post that

@@ -163,7 +163,8 @@ src/pages/<entry>/main.js
 
 ### 6.4 目录、详情与文档
 
-- 新版详情的下载版本胶囊超过 10 个时默认显示前 10 个，并保留标记为最新、当前选中和卡片指定的版本，可展开其余版本或重新收起。
+- 经典版 `FullscreenModal` 与新版详情共用 `src/util/DateUtil.js` 格式化相对时间，显示在完整日期旁。Softendo 的发布年份范围仍按年份显示。
+- 新版 MF 详情的下载版本胶囊始终把标记为最新的版本排在前面，组内沿用 YAML 顺序。新版详情的版本胶囊超过 10 个时默认显示排序后的前 10 个，并保留标记为最新、当前选中和卡片指定的版本，可展开其余版本或重新收起。
 - 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/UrlParams.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`。MF 制作软件由 `src/util/Misc.js` 的 `getMfSoftware()` 统一判定，经典版、新版和静态 API 共用。调整平台、`old-versions` 或 variant 拆分等规则时，核对 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 对应行为。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。

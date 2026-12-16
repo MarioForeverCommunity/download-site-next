@@ -14,6 +14,7 @@ import { formatMfEngines } from '../util/MfEngineLabels.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
 import { createDescriptionMarkdown } from '../util/DescriptionMarkdown.js';
+import { withRelativeDate } from '../util/DateUtil.js';
 
 const props = defineProps({
   show: {
@@ -264,6 +265,18 @@ const authors = computed(() => {
   return authorList || [];
 });
 
+function formatDetailDate(date) {
+  if (!date) return null;
+  const year = date.getFullYear();
+  const day = date.getDate();
+  if (props.lan === 'zh') {
+    const month = date.getMonth() + 1;
+    return withRelativeDate(`${year} 年 ${month} 月 ${day} 日`, date, 'zh-Hans');
+  }
+  const month = date.toLocaleString('en-US', { month: 'long' });
+  return withRelativeDate(`${month} ${day}, ${year}`, date, 'en');
+}
+
 const releaseDate = computed(() => {
   if (!props.game) return null;
 
@@ -275,23 +288,7 @@ const releaseDate = computed(() => {
   }
 
   if (isMwLevel.value || isAssets.value) {
-    let date = null;
-    if (props.game.date) {
-      date = props.game.date;
-    } else if (props.game.currentVer && props.game.currentVer.date) {
-      date = props.game.currentVer.date;
-    }
-    if (!date) return null;
-    if (props.lan === 'zh') {
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-      return `${year} 年 ${month} 月 ${day} 日`;
-    }
-    const day = date.getDate();
-    const month = date.toLocaleString('en-US', { month: 'long' });
-    const year = date.getFullYear();
-    return `${month} ${day}, ${year}`;
+    return formatDetailDate(props.game.date || props.game.currentVer?.date);
   }
 
   if (!props.game.ver) return null;
@@ -307,19 +304,7 @@ const releaseDate = computed(() => {
     }
   }
 
-  if (!earliestDate) return null;
-
-  if (props.lan === 'zh') {
-    const year = earliestDate.getFullYear();
-    const month = earliestDate.getMonth() + 1;
-    const day = earliestDate.getDate();
-    return `${year} 年 ${month} 月 ${day} 日`;
-  } else {
-    const day = earliestDate.getDate();
-    const month = earliestDate.toLocaleString('en-US', { month: 'long' });
-    const year = earliestDate.getFullYear();
-    return `${month} ${day}, ${year}`;
-  }
+  return formatDetailDate(earliestDate);
 });
 
 const latestUpdate = computed(() => {
@@ -353,23 +338,8 @@ const latestUpdate = computed(() => {
 
   const processedVer = isAssets.value ? '' : processUpdateVersion(latestVer);
 
-  if (props.lan === 'zh') {
-    const year = latestDate.getFullYear();
-    const month = latestDate.getMonth() + 1;
-    const day = latestDate.getDate();
-    if (processedVer) {
-      return `${year} 年 ${month} 月 ${day} 日 (${processedVer})`;
-    }
-    return `${year} 年 ${month} 月 ${day} 日`;
-  } else {
-    const day = latestDate.getDate();
-    const month = latestDate.toLocaleString('en-US', { month: 'long' });
-    const year = latestDate.getFullYear();
-    if (processedVer) {
-      return `${month} ${day}, ${year} (${processedVer})`;
-    }
-    return `${month} ${day}, ${year}`;
-  }
+  const dateText = formatDetailDate(latestDate);
+  return processedVer ? `${dateText} (${processedVer})` : dateText;
 });
 
 const gameTags = computed(() => {
