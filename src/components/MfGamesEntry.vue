@@ -4,7 +4,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent 
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
 import { getLanguage } from "../util/Language.js"
 import { parseVer } from "../util/Misc.js"
-import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
+import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl, hasJ2meFile } from "../util/GameUtil.js"
 import { getUseDirectLink, getGalleryAutoplay, getShowFileSize } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMfList, findMfByName, resolveVerRaw } from "../util/useMfList.js"
@@ -387,12 +387,6 @@ function getTooltipType(download) {
   return "archive"
 }
 
-// Java 版（.jar）作品不显示下载框提示
-function isJavaDownload(download) {
-  const fileName = download?.currentVer?.file_name?.toLowerCase()
-  return !!fileName && fileName.endsWith(".jar")
-}
-
 function shouldShowResourceLink(download) {
   return !!getResourceURL(download, lan.value)
 }
@@ -482,7 +476,7 @@ function hasDataDownload(download) {
           <div class="download-title">
             {{ lan == 'en' ? "Download" : "下载" }} {{ getName(selectedDownload, lan) }} {{ lan == 'en' && selectedDownload.currentVerStrAlt ? selectedDownload.currentVerStrAlt : selectedDownload.currentVerStr }}
             <Tooltip
-              v-if="lan == 'zh' && !isJavaDownload(selectedDownload)"
+              v-if="lan == 'zh' && !hasJ2meFile(selectedDownload?.currentVer?.file_name)"
               :in-card="false"
               @show-tooltip="(obj)=>tooltipMouseEnter(obj)"
               @hide-tooltip="(obj) => tooltipMouseLeave(obj)"

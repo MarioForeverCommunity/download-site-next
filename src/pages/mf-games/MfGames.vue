@@ -16,7 +16,7 @@ import { mfEngineLabel } from "../../util/MfEngineLabels.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
-import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
+import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform, hasJ2meFile } from "../../util/GameUtil.js"
 import { getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
@@ -988,12 +988,6 @@ function getTooltipType(download) {
   return 'archive';
 }
 
-// Java 版（.jar）作品不显示下载框提示
-function isJavaDownload(download) {
-  const fileName = download?.currentVer?.file_name?.toLowerCase();
-  return !!fileName && fileName.endsWith('.jar');
-}
-
 function getDownloadEntriesForView(game) {
   if (!game) {
     return [];
@@ -1360,7 +1354,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
         <div class="download-title">
           {{ lan == 'en' ? "Download" : "下载" }} {{ getName(selectedDownload, lan) }} {{ lan == 'en' && selectedDownload.currentVerStrAlt ? selectedDownload.currentVerStrAlt : selectedDownload.currentVerStr }}
           <Tooltip
-            v-if="lan == 'zh' && !isJavaDownload(selectedDownload)"
+            v-if="lan == 'zh' && !hasJ2meFile(selectedDownload?.currentVer?.file_name)"
             :in-card="false"
             @show-tooltip="(obj)=>tooltipMouseEnter(obj)"
             @hide-tooltip="(obj) => tooltipMouseLeave(obj)"

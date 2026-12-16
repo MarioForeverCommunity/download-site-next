@@ -455,8 +455,7 @@ const playNotes = computed(() => {
   const v = version.value;
   if (!v || !v.downloads || v.downloads.length === 0) return [];
   const files = (v.files || []).filter(Boolean);
-  // Java builds (.jar) had no tooltip in the legacy design either.
-  if (files.some((name) => String(name).toLowerCase().endsWith(".jar"))) return [];
+  if (v.platform === "J2ME") return [];
   const type = playTypeOf(files, v.verKey);
   // On a phone the generic note ("this is a computer build") is wrong for the
   // two mobile platforms, so Android and iOS keep their own instructions.
@@ -1805,7 +1804,7 @@ const facts = computed(() => {
     if (version.value && version.value.label) rows.push({ label: t.variant, value: version.value.label });
     if (record.date) rows.push({ label: t.date, value: dateValue(record.date) });
     if (releaseSources.value.length) {
-      rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" · ") });
+      rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" / ") });
     }
     return rows;
   }
@@ -1882,7 +1881,7 @@ const facts = computed(() => {
       ? record.platforms
       : (record.platform ? [record.platform] : []));
   if (platforms.length) {
-    rows.push({ label: t.platform(platforms.length), value: platforms.join(" · ") });
+    rows.push({ label: t.platform(platforms.length), value: platforms.join(" / ") });
   }
   const firstRelease = mfFirstReleaseDate.value;
   const recordDay = formatIsoDate(record.date);
@@ -1900,7 +1899,7 @@ const facts = computed(() => {
     rows.push({ label: t.firstReleased, value: dateValue(firstRelease) });
   }
   if (releaseSources.value.length) {
-    rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" · ") });
+    rows.push({ label: t.releaseSource(releaseSources.value.length), value: releaseSources.value.join(" / ") });
   }
   return rows;
 });

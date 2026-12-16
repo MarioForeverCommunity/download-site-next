@@ -265,13 +265,25 @@ export function getVersion(item, lan) {
   return null;
 }
 
+export function hasJ2meFile(fileName) {
+  const fileNames = Array.isArray(fileName) ? fileName : [fileName];
+  return fileNames.some((name) => {
+    const lowerName = String(name || "").toLowerCase();
+    return lowerName.includes("j2me") || lowerName.endsWith(".jar");
+  });
+}
+
 // 平台判定（版本级），全站唯一实现：旧版目录页的平台筛选、新版记录模型
 // （src/util/next/records.js）与卡片 / 列表的平台角标都调用它，避免规则漂移。
 // 版本号或文件名含 linux / macOS / android / ios（含 ipados），或对应的压缩包 /
 // 镜像 / 移动端安装包扩展名。iOS 作品尚未收录，规则先留好，后续放上 .ipa 即可识别。
 export function detectPlatform(verKey, fileName) {
   const verLower = String(verKey || "").toLowerCase();
-  const rawName = Array.isArray(fileName) ? fileName[0] : fileName;
+  const fileNames = Array.isArray(fileName) ? fileName : [fileName];
+  if (hasJ2meFile(fileNames)) {
+    return "J2ME";
+  }
+  const rawName = fileNames[0];
   const fileLower = String(rawName || "").toLowerCase();
   // iOS 标记必须是独立词（"iOS"、"iOS 版"、"(iOS)"）：文件名里的 "Marios"、
   // "studios" 只是恰好含 ios 三个字母，不能算 iOS 作品。
@@ -289,9 +301,6 @@ export function detectPlatform(verKey, fileName) {
   // iOS / iPadOS：版本号或文件名带独立标记，或 App Store 安装包（.ipa）。
   if (iosWord.test(verLower) || iosWord.test(fileLower) || fileLower.endsWith(".ipa")) {
     return "iOS";
-  }
-  if (fileLower.endsWith(".jar")) {
-    return "J2ME";
   }
   return "Windows";
 }
