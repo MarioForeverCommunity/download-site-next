@@ -689,6 +689,12 @@ function byDateDesc(a, b) {
 export function buildMfRecords(entries, lan) {
   return entries.map((entry) => {
     const versions = mfVersions(entry, lan);
+    let releaseDate = null;
+    for (const { date } of versions) {
+      if (date && Number.isFinite(date.getTime()) && (!releaseDate || date < releaseDate)) {
+        releaseDate = date;
+      }
+    }
     const currentVerStr = entry.currentVerStr || (versions[0] && versions[0].verKey) || "";
     // Every build that counts as current, newest first. A work may keep several
     // parallel release lines current at once (a Windows and an Android build, for
@@ -730,6 +736,7 @@ export function buildMfRecords(entries, lan) {
       authors: names,
       authorZh: authorText(entry, "zh"),
       date: current ? current.date : null,
+      releaseDate,
       versionLabel: current ? current.label : "",
       // Every current build's version text, newest first; the row prints one per
       // line. A build written without a version ("-") contributes nothing.
@@ -1074,6 +1081,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       displayAuthor: names.length > 1 ? tr2("detail.collab") : names.join(", "),
       authorZh: authorText(entry, "zh"),
       date: toDate(entry.date),
+      releaseDate: isMwCup ? null : toDate(entry.date),
       versionLabel: smwpDisplayVersion,
       versionCount: 1,
       region: null,
@@ -1273,6 +1281,7 @@ function buildAssetRecord(entry, variant, variantKey, lan) {
     // Raw author strings stay for search / folder URLs (see the MF builder).
     authorZh: authorText(entry, "zh"),
     date: toDate(variant.date || entry.date),
+    releaseDate: variantKey ? toDate(variant.date) : null,
     versionLabel,
     variantLabel,
     versionCount: 1,
@@ -1733,6 +1742,7 @@ export function buildMwrRecords(entries, lan) {
       // The File Hub folder / deep-link key uses the first author verbatim.
       authorZh: primaryAuthor,
       date: toDate(entry.date),
+      releaseDate: toDate(entry.date),
       // `mwr_ver` is the bare version number ("3.0") or a named build
       // (Android / MCM). The row and card read `versionLabel` for their version
       // column; the drawer hides that line and states the editor in its runtime

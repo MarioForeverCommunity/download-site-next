@@ -2180,6 +2180,12 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   overflow: hidden;
 }
 
+.nx-row-name:has(.nx-new-badge),
+.nx-card-name:has(.nx-new-badge) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 .nx-card-author {
   font-size: 11px;
   color: var(--nx-muted);

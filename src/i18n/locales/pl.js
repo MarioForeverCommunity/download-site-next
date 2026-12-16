@@ -295,6 +295,7 @@ export default {
       mlws: "Poziom (mlws)",
     },
     badge: {
+      newRelease: "NOWE",
       latest: "NAJNOWSZA",
       repack: "REPACK",
     },

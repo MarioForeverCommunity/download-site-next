@@ -310,6 +310,7 @@ export default {
       mlws: "Level (mlws)",
     },
     badge: {
+      newRelease: "NEW",
       latest: "LATEST",
       repack: "REPACK",
     },

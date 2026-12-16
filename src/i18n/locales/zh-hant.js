@@ -297,6 +297,7 @@ export default {
       mlws: "mlws",
     },
     badge: {
+      newRelease: "新",
       latest: "最新",
       repack: "重新打包",
     },

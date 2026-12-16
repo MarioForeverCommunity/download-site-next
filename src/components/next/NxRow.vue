@@ -4,6 +4,7 @@
 import { computed } from "vue";
 import NxIcon from "./NxIcon.vue";
 import NxHighlight from "./NxHighlight.vue";
+import NxNewBadge from "./NxNewBadge.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import { formatIsoDate, mwVersionDisplay } from "../../util/next/records.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
@@ -12,6 +13,7 @@ import { getTheme } from "../../util/Theme.js";
 import { dataLangOf, prefersAltLinks, useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
+  hideNewBadge: Boolean,
   record: {
     type: Object,
     required: true
@@ -274,6 +276,7 @@ function openLinks(event) {
             v-if="showVariant"
             class="nx-row-variant"
           > ({{ record.variantLabel }})</span>
+          <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
         </div>
         <div
           v-if="showNameAlt"

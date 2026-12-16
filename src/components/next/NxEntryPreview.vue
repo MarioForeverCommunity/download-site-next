@@ -221,6 +221,7 @@ const repoUrl = computed(() => {
 
     </template>
     <NxDetail
+      hide-new-badge
       :record="detailOpen ? props.record : null"
       :embedded-only="embeddedOnly"
       :version-key="props.record?.detailVersionKey"

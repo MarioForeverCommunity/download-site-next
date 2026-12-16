@@ -306,6 +306,7 @@ watch(() => props.names, load, { deep: true });
       class="nx-cards"
     >
       <NxCard
+        hide-new-badge
         v-for="record in filtered"
         :key="record.id"
         :record="record"
@@ -364,6 +365,7 @@ watch(() => props.names, load, { deep: true });
       </div>
 
       <NxRow
+        hide-new-badge
         v-for="record in filtered"
         :key="record.id"
         class="is-mw"
@@ -384,6 +386,7 @@ watch(() => props.names, load, { deep: true });
     </p>
 
     <NxDetail
+      hide-new-badge
       :record="activeRecord"
       :locale="locale"
       @close="close"

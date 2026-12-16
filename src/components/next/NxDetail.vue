@@ -9,6 +9,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue"
 import axios from "axios";
 import { createDescriptionMarkdown } from "../../util/DescriptionMarkdown.js";
 import NxIcon from "./NxIcon.vue";
+import NxNewBadge from "./NxNewBadge.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
@@ -27,6 +28,7 @@ import { dataLangOf, localeNeedsConversion, localizeText, prefersAltLinks, useI1
 import { prepareConversion } from "../../i18n/convert.js";
 
 const props = defineProps({
+  hideNewBadge: Boolean,
   embeddedOnly: { type: Boolean, default: false },
   record: {
     type: Object,
@@ -2422,7 +2424,10 @@ onBeforeUnmount(() => {
       >
         <div class="nx-drawer-head">
           <div style="min-width: 0; flex: 1;">
-            <h2 class="nx-drawer-title">{{ record.name }}</h2>
+            <h2 class="nx-drawer-title">
+              {{ record.name }}
+              <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
+            </h2>
             <div class="nx-drawer-sub">
               <span v-if="record.kind === 'asset' && record.assetTypeLabel">{{ record.assetTypeLabel }}</span>
               <!-- A multi-author level is labelled 合作作品 here like it is in the

@@ -7,9 +7,11 @@ import { getMwCupTagColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import NxHighlight from "./NxHighlight.vue";
+import NxNewBadge from "./NxNewBadge.vue";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
+  hideNewBadge: Boolean,
   record: {
     type: Object,
     required: true
@@ -182,10 +184,10 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
       />
     </div>
     <div class="nx-card-body">
-      <div class="nx-card-name"><NxHighlight
-        :text="record.name"
-        :query="query"
-      /></div>
+      <div class="nx-card-name">
+        <NxHighlight :text="record.name" :query="query" />
+        <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
+      </div>
       <div class="nx-card-author-row">
         <!-- Softendo's "author" line is its series: shown with the same tinted
              type dot as the list. -->
