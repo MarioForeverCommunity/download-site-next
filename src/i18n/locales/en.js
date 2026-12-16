@@ -181,6 +181,7 @@ export default {
       klik: "Klik & Play",
       other: "Other",
     },
+    mfEditorBased: "Mario Forever Editor based",
     assetType: {
       engine: "Engine",
       editor: "Editor",

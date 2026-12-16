@@ -11,7 +11,8 @@ import GameLineHeader from '../../components/GameLineHeader.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getAuthor, getName, getAuthorList } from "../../util/GameUtil.js";
-import { getMfSoftware, parseVer } from "../../util/Misc.js";
+import { getMfEngine, getMfSoftware, parseVer } from "../../util/Misc.js";
+import { mfEngineLabel } from "../../util/MfEngineLabels.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
@@ -433,8 +434,21 @@ const filter_option = ref({
   type : "",
   platform : "",
   software : "",
+  engine : "",
   tags : {},
   multiImage : false,
+});
+
+const engineOptions = computed(() => {
+  const locale = lan.value === "en" ? "en" : "zh-Hans";
+  const engines = new Set(games.value.flatMap(entry =>
+    entry.ver.flatMap(verRaw => getMfEngine(entry, parseVer(verRaw)))
+  ));
+  engines.delete("other");
+  const options = Array.from(engines, value => ({ value, label: mfEngineLabel(value, locale) }));
+  options.sort((a, b) => a.label.localeCompare(b.label, locale));
+  options.push({ value: "other", label: mfEngineLabel("other", locale) });
+  return options;
 });
 
 const availableTags = computed(() => {
@@ -486,6 +500,7 @@ function clearFilter() {
   filter_option.value.type = "";
   filter_option.value.platform = "";
   filter_option.value.software = "";
+  filter_option.value.engine = "";
   filter_option.value.tags = {};
   filter_option.value.multiImage = false;
 }
@@ -585,9 +600,11 @@ const filteredGames = computed(() => {
   const year = filter_option.value.year;
   const platform = filter_option.value.platform;
   const software = filter_option.value.software;
+  const engine = filter_option.value.engine;
   const hasYearFilter = !isNaN(parseInt(year));
   const hasPlatformFilter = platform !== "";
   const hasSoftwareFilter = software !== "";
+  const matchesEngine = (entry, version) => !engine || [getMfEngine(entry, version)].flat().includes(engine);
 
   const query = filter_option.value.name.trim();
   const matchesEntry = (a, fuzzy) => {
@@ -661,7 +678,7 @@ const filteredGames = computed(() => {
   const buildRows = (entries, fuzzy) => {
     const matchText = fuzzy ? fuzzyMatch : normalizedIncludes;
     if (!expandAllVersions.value) {
-      if (!hasYearFilter && !hasPlatformFilter && !hasSoftwareFilter) {
+      if (!hasYearFilter && !hasPlatformFilter && !hasSoftwareFilter && !engine) {
         return entries;
       }
       return entries
@@ -680,7 +697,7 @@ const filteredGames = computed(() => {
             if (hasSoftwareFilter) {
               match = match && getMfSoftware(entry, verObj) === software;
             }
-            return match;
+            return match && matchesEngine(entry, verObj);
           });
           if (matchingVers.length === 0) return null;
           // 所有版本都匹配时返回原始对象，保留 Object.assign 版本切换的持久性
@@ -757,7 +774,7 @@ const filteredGames = computed(() => {
           const verObj = verRaw[verKey];
           // file_name匹配
           const fileNameMatch = normalizedIncludes(verObj.file_name, query);
-          if (!nameMatch && !fileNameMatch) return null;
+          if ((!nameMatch && !fileNameMatch) || !matchesEngine(entry, verObj)) return null;
           // 年份判断
           const yearMatch = isNaN(parseInt(filter_option.value.year)) || (parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(filter_option.value.year));
           // 类型判断
@@ -1175,6 +1192,13 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
             <option value="godot">Godot Engine</option>
             <option value="gamemaker">GameMaker</option>
             <option value="other">{{ lan == "en" ? "Other" : "其他" }}</option>
+          </select>&nbsp;
+        </div>
+        <div class="inline-block">
+          {{ lan == "en" ? "Engine" : "引擎" }}
+          <select v-model="filter_option.engine" :aria-label="lan == 'en' ? 'Engine' : '引擎'">
+            <option value="">{{ lan == "en" ? "All" : "全部" }}</option>
+            <option v-for="option in engineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
           </select>&nbsp;
         </div>
         <div class="inline-block" v-if="availableTags.length > 0">

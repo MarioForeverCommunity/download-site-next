@@ -14,7 +14,8 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMfList } from "../../../util/useMfList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMfRecords, expandMfRecord, makeFacet, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildMfRecords, distinctValues, expandMfRecord, makeFacet, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { mfEngineLabel } from "../../../util/MfEngineLabels.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -74,6 +75,12 @@ const records = computed(() => {
 
 const facets = computed(() => {
   const list = records.value;
+  const enginesOf = (record) => record.engines;
+  const engineOptions = distinctValues(list, enginesOf)
+    .filter((value) => value !== "other")
+    .map((value) => ({ value, label: mfEngineLabel(value, locale.value) }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale.value));
+  engineOptions.push({ value: "other", label: mfEngineLabel("other", locale.value) });
   return [
     makeFacet({
       key: "region",
@@ -114,6 +121,12 @@ const facets = computed(() => {
           { value: "other", label: t("software.other") },
         ],
       },
+    }),
+    makeFacet({
+      key: "engine",
+      label: t("assetType.engine"),
+      getter: enginesOf,
+      options: { records: list, list: engineOptions },
     }),
     makeFacet({
       key: "source",

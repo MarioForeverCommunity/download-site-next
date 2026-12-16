@@ -6,6 +6,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -34,6 +35,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -199,6 +201,7 @@
   author: MrJalapeno
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -216,6 +219,7 @@
   author: 克洛伊Prime
   author_alt: ChloePrime
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -256,6 +260,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -286,6 +291,7 @@
   author: CO2.5
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -339,6 +345,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -360,6 +367,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -396,6 +404,7 @@
   - Jamie Crist Li
   - CreepTNT
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -415,6 +424,7 @@
   author: CO2.5
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -432,6 +442,7 @@
   author: HTJ1026
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -460,6 +471,7 @@
   - newlife2017
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Community_Edition
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Community_Edition
@@ -557,6 +569,10 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - thunder-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -574,6 +590,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -604,6 +621,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -623,6 +641,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -640,6 +659,7 @@
   author: SupraXOCan
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -659,6 +679,7 @@
   author: MrPrzemistrz
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -691,6 +712,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -801,6 +823,7 @@
   author: 小胖有萌新
   author_alt: XIAOPANG
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -861,6 +884,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -901,6 +925,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -920,6 +945,7 @@
   author: docky
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -939,6 +965,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -964,6 +991,9 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - thunder-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -988,6 +1018,10 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1005,6 +1039,7 @@
   author: 克洛伊Prime
   author_alt: ChloePrime
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1034,6 +1069,7 @@
   - Green Sweet
   - Happy Mario 9
   type: chinese
+  engine: thunder-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1053,6 +1089,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: Full Release
@@ -1072,6 +1109,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1092,6 +1130,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1111,6 +1150,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1128,6 +1168,7 @@
   author: SupraXOCan
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1147,6 +1188,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1164,6 +1206,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1183,6 +1226,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1202,6 +1246,7 @@
   author: Kavex
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1234,6 +1279,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1264,6 +1310,7 @@
   - ElectroDragon777
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1283,6 +1330,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1302,6 +1350,7 @@
   author: WN-MASKER
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1362,6 +1411,7 @@
   author: Sanyario
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1383,6 +1433,7 @@
   author: Sanyario
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1401,6 +1452,7 @@
   author: LuigiTron17
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1421,6 +1473,7 @@
   author: MutantZR
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1442,6 +1495,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: thunder-engine
   software: godot
   homepage_zh: https://happymario9.github.io/Mario-Forever-Happy-Mario-World-Reforged/
   homepage_en: https://happymario9.github.io/Mario-Forever-Happy-Mario-World-Reforged/
@@ -1557,6 +1611,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -1581,6 +1636,7 @@
   author: ƒresh★LAKE
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -1653,6 +1709,7 @@
   author: MutantZR
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1701,6 +1758,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1718,10 +1776,12 @@
   author: 清华哥
   author_alt: MXH
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
   - v2.0 世界1~4 UE重置:
+      engine: ultra-edition
       ver_alt: v2.0 World 1~4 UE ver.
       date: 2026-10-03
       source_url: https://www.marioforever.net/thread-3966-1-1.html
@@ -1795,6 +1855,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1825,6 +1886,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   description_zh: 可能包含恐怖元素。
   description_en: May include scare elements.
   wiki_zh_url:
@@ -1851,6 +1913,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -1885,6 +1948,7 @@
   author: Yoshi50Windows
   author_alt:
   type: international
+  engine: mfeditor-based
   description_en: A.k.a "Mario Forever Remake 2 (BETA)"
   wiki_zh_url:
   wiki_en_url:
@@ -1905,6 +1969,7 @@
   author: LiseraForever
   author_alt:
   type: chinese
+  engine: ultra-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1925,6 +1990,7 @@
   author: Sanyario
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -1980,6 +2046,7 @@
   - nonk123
   author_alt:
   type: international
+  engine: klawiatura-engine
   software: other
   wiki_zh_url:
   wiki_en_url:
@@ -2128,6 +2195,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2147,6 +2215,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2166,6 +2235,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0
@@ -2185,6 +2255,7 @@
   author: 冻结的双重射手
   author_alt: Icy shooter
   type: chinese
+  engine: neverland-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Wonderful_Worlds
   wiki_en_url:
   video_zh:
@@ -2256,6 +2327,7 @@
   author: Firecat Bro
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2336,6 +2408,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2356,6 +2429,7 @@
   author: Alpha Team
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2416,6 +2490,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.3
@@ -2438,6 +2513,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -2463,6 +2539,7 @@
   author: 无视我233
   author_alt: WSW
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -2536,6 +2613,7 @@
   author: Sanyario
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2614,6 +2692,7 @@
   author: SakuraMotchi 2020
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2657,6 +2736,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: thunder-engine
   software: godot
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_The_New_Year_2026
   wiki_en_url:
@@ -2710,6 +2790,7 @@
   author: ƒresh★LAKE
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Lost_Map_X
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Lost_Map_X
   ver:
@@ -2729,6 +2810,7 @@
   author: AppliconReal
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2779,6 +2861,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2949,6 +3032,7 @@
   author: LiseraForever
   author_alt:
   type: chinese
+  engine: ultra-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2968,6 +3052,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -2985,6 +3070,7 @@
   author: Ahiruku Tchi
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3093,6 +3179,7 @@
   author: Yoshi50Windows
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3112,6 +3199,7 @@
   author: CasperTheMarioForeverFan
   author_alt:
   type: international
+  engine: mario-forever-engine-reworked
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3131,6 +3219,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3153,6 +3242,7 @@
   author: Laki
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -3239,6 +3329,7 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -3271,6 +3362,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.2
@@ -3296,6 +3388,7 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3313,6 +3406,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -3410,6 +3504,7 @@
   author: Yoshi50Windows
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3429,6 +3524,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -3530,6 +3626,7 @@
   author: LuigiTron17
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -3554,6 +3651,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   homepage_en: https://alexandrogames.altervista.org/
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Android
@@ -3703,6 +3801,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3720,6 +3819,7 @@
   author: Team Nebula
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3738,6 +3838,7 @@
   author: Xanderstar1456
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3941,6 +4042,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3960,6 +4062,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3979,6 +4082,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -3998,6 +4102,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4017,6 +4122,7 @@
   author: JJ带我飞
   author_alt: Double J
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4037,6 +4143,7 @@
   author: AS-ChenFeng
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   description_zh: 此为作者 PK!MF6 第二轮参赛关改版。
@@ -4071,6 +4178,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: dunami-mario-forever-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4090,6 +4198,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Onegai,My_Fantasy
   wiki_en_url:
   ver:
@@ -4131,6 +4240,7 @@
   author: Rainbow_Star
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   description_zh: 该游戏含有恐怖元素，请谨慎游玩。
@@ -4173,6 +4283,7 @@
   author: JJ带我飞
   author_alt: Double J
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4211,6 +4322,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4243,6 +4355,7 @@
   author: 永恒守护
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4260,6 +4373,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Revival
   ver: v1.0
@@ -4280,6 +4394,7 @@
   - 反世界
   - 分数世界
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4327,6 +4442,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   homepage_en: https://mfce.marioforever.space/
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Community_Edition
@@ -4592,6 +4708,7 @@
   author: MrMikhy
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4622,6 +4739,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Bizarre_Land
   wiki_en_url:
   ver:
@@ -4696,6 +4814,7 @@
       file_name: MARIO FOREVER BIZARRE LAND V2.0.zip
       file_url:
   - v1.0:
+      engine: rainbow-engine
       ver_alt:
       date: 2023-07-13
       source_url: https://www.marioforever.net/thread-2775-1-1.html
@@ -4710,6 +4829,7 @@
   author: SupraXOCan
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4771,6 +4891,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   description_zh: 这是作者的 Mario Forever Contest 2 参赛关卡。
@@ -4790,6 +4911,7 @@
   author: AS-ChenFeng
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver: 旧版 World 1
@@ -4807,6 +4929,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4837,6 +4960,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4856,6 +4980,7 @@
   author: Konnich
   author_alt:
   type: international
+  engine: geography-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4928,6 +5053,7 @@
   author: 找逃脱路径
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4949,6 +5075,7 @@
   author: 大爱Mario_
   author_alt: Meowario
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4966,6 +5093,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: thunder-engine
   software: godot
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_Decasamsara_Worlds_2
   wiki_en_url:
@@ -4995,6 +5123,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5019,6 +5148,12 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - lake-thorn-engine
+  - mario-forever-berry-editor
+  - mario-forever-mole-editor
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5038,6 +5173,7 @@
   author: zqh——123
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5055,6 +5191,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5235,6 +5372,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5293,6 +5431,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5312,6 +5451,7 @@
   - mfbullet738
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0 final
@@ -5329,6 +5469,7 @@
   author: Tomek839839
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5493,6 +5634,7 @@
       file_name: Mario Forever M-Series v2.0 Beta %231.rar
       file_url:
   - v1.5.2:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-05-07
       source_url: https://www.youtube.com/watch?v=vud2A2SBbyE
@@ -5503,6 +5645,7 @@
       file_name: Mario Forever M-Series v1.5.2.rar
       file_url:
   - v1.5.1:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-05-05
       source_url: https://www.youtube.com/watch?v=vud2A2SBbyE
@@ -5513,6 +5656,7 @@
       file_name: Mario Forever M-Series v1.5.1.rar
       file_url:
   - v1.5:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-05-05
       source_url: https://www.youtube.com/watch?v=vud2A2SBbyE
@@ -5523,6 +5667,7 @@
       file_name: Mario Forever M-Series v1.5.rar
       file_url:
   - v1.4:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-04-15
       source_url: https://www.youtube.com/watch?v=P8fUvTHm5nw
@@ -5533,6 +5678,7 @@
       file_name: Mario Forever M-Series v1.4.rar
       file_url:
   - v1.3:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-03-21
       source_url: https://www.youtube.com/watch?v=Oq18KO5zeus
@@ -5543,6 +5689,7 @@
       file_name: Mario Forever M-Series v1.3.rar
       file_url:
   - v1.2:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-03-06
       source_url: https://www.youtube.com/watch?v=0WH31AT0pN8
@@ -5553,6 +5700,7 @@
       file_name: Mario Forever M-Series1.2.rar
       file_url:
   - v1.1.1:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-01-03
       source_url: https://www.youtube.com/watch?v=wLCp4d7cmts
@@ -5563,6 +5711,7 @@
       file_name: Mario Forever M-Series1.1.1.rar
       file_url:
   - v1.1:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2023-01-02
       source_url: https://www.youtube.com/watch?v=wLCp4d7cmts
@@ -5573,6 +5722,7 @@
       file_name: Mario Forever M-Series1.1.rar
       file_url:
   - v1.0.2:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2022-11-20
       source_url: https://www.youtube.com/watch?v=K37lL0bKI5Y
@@ -5583,6 +5733,7 @@
       file_name: Mario Forever M-Series1.0.2.rar
       file_url:
   - v1.0.1:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2022-11-17
       source_url: https://www.youtube.com/watch?v=K37lL0bKI5Y
@@ -5593,6 +5744,7 @@
       file_name: Mario Forever M-Series1.0.1.rar
       file_url:
   - v1.0:
+      engine: rainbow-engine-mod
       ver_alt:
       date: 2022-11-17
       source_url: https://www.youtube.com/watch?v=K37lL0bKI5Y
@@ -5615,6 +5767,11 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - lake-thorn-engine
+  - thunder-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5632,6 +5789,7 @@
   author: SakuraMotchi 2020
   author_alt:
   type: international
+  engine: neverland-engine
   wiki_zh_url:
   wiki_en_url:
   description_zh: 本游戏并不被社区承认。
@@ -5651,6 +5809,7 @@
   author: LuigiTron17
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5709,6 +5868,7 @@
   author: SupraXOCan
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0 Beta
@@ -5728,6 +5888,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -5802,6 +5963,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5819,6 +5981,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5838,6 +6001,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -5906,6 +6070,7 @@
   author: LuigiTron17
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -5951,6 +6116,7 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -5983,6 +6149,7 @@
   author: Xanderstar1456
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6152,6 +6319,7 @@
   author: Heaven Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6180,6 +6348,7 @@
   author: TheMarioGamer
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6258,6 +6427,7 @@
   author: MrMikhy
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6366,6 +6536,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_Winter_Franchise
   wiki_en_url:
@@ -6417,6 +6588,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6436,6 +6608,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6453,6 +6626,7 @@
   author: Tomek839839
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6551,6 +6725,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6568,6 +6743,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6589,6 +6765,7 @@
   author: ƒresh★LAKE
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6608,6 +6785,7 @@
   author: MrMikhy
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6625,6 +6803,7 @@
   author: İlyas El Gourcifi
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6642,6 +6821,7 @@
   author: krzyspasztecik12
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6659,6 +6839,7 @@
   author: DolfyMF
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v3.3
@@ -6678,6 +6859,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6697,6 +6879,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6714,6 +6897,7 @@
   author: Firecat Bro
   author_alt:
   type: international
+  engine: neverland-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6772,6 +6956,7 @@
   author: Firecat Bro
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6835,6 +7020,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6852,6 +7038,7 @@
   author: LuigiTron17
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6877,6 +7064,7 @@
   author: Forever Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -6919,6 +7107,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6938,6 +7127,7 @@
   author: Tomek839839
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6966,6 +7156,7 @@
   author: rAgnarok5
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -6996,6 +7187,7 @@
   author: ƒresh★LAKE
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7013,6 +7205,7 @@
   author: SonicMemesGlitch8
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7039,6 +7232,7 @@
   author_alt:
   author_alias: Phantom Sapphire
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7089,6 +7283,8 @@
   author: 克洛伊Prime
   author_alt: ChloePrime
   type: chinese
+  engine: mario-forever-mole-editor
+  software: godot
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7124,6 +7320,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Season_Collab
   wiki_en_url:
   video_zh:
@@ -7424,6 +7621,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7441,6 +7639,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7561,6 +7760,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Bugfix
@@ -7583,6 +7783,7 @@
   author: Forever Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_All_Stars_2
   ver:
@@ -7633,6 +7834,7 @@
   tag:
   - Kaizo
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7650,6 +7852,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7768,6 +7971,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7816,6 +8020,7 @@
   author: MrJalapeno
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7833,6 +8038,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -7855,6 +8061,7 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -7874,6 +8081,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -7891,6 +8099,7 @@
   author: TheMarioGamer
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7932,6 +8141,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7949,6 +8159,7 @@
   author: MrMikhy
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7966,6 +8177,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -7983,6 +8195,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: decasamsara-editor
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8083,6 +8296,7 @@
   author: Bullex
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8233,6 +8447,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8250,6 +8465,7 @@
   author: Bullex
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8288,6 +8504,7 @@
   author: Marioforever3
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8356,6 +8573,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8373,6 +8591,7 @@
   author: İlyas El Gourcifi
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8452,6 +8671,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8480,6 +8700,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8497,6 +8718,7 @@
   author: Eddy73
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8541,6 +8763,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8581,6 +8804,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver: World 1 预览版
@@ -8598,6 +8822,7 @@
   author: SonicMemesGlitch8
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8615,6 +8840,7 @@
   author: SupraXOCan
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8643,6 +8869,7 @@
   author: BowsertheKoopa
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8662,6 +8889,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8679,6 +8907,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8701,6 +8930,11 @@
   author: 数字1528君
   author_alt: Num1528
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - lake-thorn-engine
+  - factory-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8729,6 +8963,7 @@
   author: Bullex
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8777,6 +9012,7 @@
   author: DolfyMF
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v9.1
@@ -8802,6 +9038,11 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - lake-thorn-engine
+  - factory-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8825,6 +9066,7 @@
   - Green Sweet
   - AS-ChenFeng
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -8846,6 +9088,7 @@
   author: 数字1528君
   author_alt: Num1528
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8863,6 +9106,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8903,6 +9147,7 @@
   author: zqh——123
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8922,6 +9167,7 @@
   author: 大爱Mario_
   author_alt: Meowario
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8939,6 +9185,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8972,6 +9219,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -8997,6 +9245,11 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - factory-engine
+  - cloud-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -9018,6 +9271,7 @@
   author: Playeru
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0 Demo
@@ -9035,6 +9289,7 @@
   author: MR.Thunder
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9083,6 +9338,7 @@
   author: ReflexGURU
   author_alt:
   type: international
+  engine: thunder-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -9103,6 +9359,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9120,6 +9377,7 @@
   author: krzyspasztecik12
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9148,6 +9406,7 @@
   author: 数字1528君
   author_alt: Num1528
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9165,6 +9424,7 @@
   author: Bullex
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -9182,6 +9442,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9202,6 +9463,7 @@
   author: 八雲桐
   author_alt: Kiri Yakumo
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9219,6 +9481,7 @@
   author: Bullex
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Fix
@@ -9236,6 +9499,7 @@
   author: TheMarioGamer
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9274,6 +9538,7 @@
   author: Rainbow_Star
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9307,6 +9572,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   description_en: The practice tool is made by LooPeR231
   wiki_zh_url:
   wiki_en_url:
@@ -9338,6 +9604,7 @@
   author: MrWiktor15
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9358,6 +9625,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9375,6 +9643,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9392,6 +9661,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9409,6 +9679,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: Bugfix
@@ -9426,6 +9697,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.2
@@ -9445,6 +9717,7 @@
   author: Tomek839839
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: Fix2
@@ -9462,6 +9735,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9535,6 +9809,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9573,6 +9848,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9590,6 +9866,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9607,6 +9884,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9628,6 +9906,7 @@
   author: DET Factory
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Mario_In_The_Forest
   wiki_en_url:
   video_zh:
@@ -9897,6 +10176,7 @@
   author: İlyas El Gourcifi
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -9977,6 +10257,7 @@
   author: Niikes studios
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10007,6 +10288,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10026,6 +10308,7 @@
   author: 6463喝喝了
   author_alt: 6463HHL
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10043,6 +10326,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10083,6 +10367,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: storm-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -10214,6 +10499,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10322,6 +10608,7 @@
   author: BrTh451
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10355,6 +10642,7 @@
   author: DET Factory
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -10374,6 +10662,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -10393,6 +10682,7 @@
   author: Drank529601
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: 单关
@@ -10410,6 +10700,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10450,6 +10741,7 @@
   author: Karol_Pik
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10608,6 +10900,7 @@
   author: Joanna
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -10629,6 +10922,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10649,6 +10943,7 @@
   author: Hyper Somario
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10668,6 +10963,7 @@
   author: Kavex
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10706,6 +11002,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10723,6 +11020,7 @@
   author: MJXXX
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10766,6 +11064,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.5
@@ -10785,6 +11084,7 @@
   author: 878yfy
   author_alt:
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -10836,6 +11136,7 @@
   author: Domino Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10853,6 +11154,7 @@
   author: EMK8700
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -10941,6 +11243,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11116,6 +11419,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11144,6 +11448,7 @@
   author: Turkish_bussines
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11210,6 +11515,7 @@
   author_alt:
   author_alias: TheMarioVariable
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -11230,6 +11536,7 @@
   author: 大爱Mario_
   author_alt: Meowario
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_Winter_Warmth
   wiki_en_url:
   video_zh:
@@ -11272,6 +11579,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Flashing_Revolution
   wiki_en_url:
   video_zh:
@@ -11312,6 +11620,7 @@
   author: LooPeR231
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11388,6 +11697,7 @@
   author: LooPeR231
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.1
@@ -11427,6 +11737,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11444,6 +11755,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: storm-engine
   software: godot
   wiki_zh_url:
   wiki_en_url:
@@ -11497,6 +11809,7 @@
   author: Mario Forever 社区
   author_alt: PoMF Authors
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11514,6 +11827,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11546,6 +11860,7 @@
   author: gurcd
   author_alt:
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_A_Fabulous_Space
   wiki_en_url:
   video_zh:
@@ -11674,6 +11989,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11712,6 +12028,7 @@
   author: DmitryDOS
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11810,6 +12127,10 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - ultra-edition
+  - rainbow-engine
+  - geography-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -11829,6 +12150,7 @@
   author: 冥の归
   author_alt: '835743384'
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11846,6 +12168,7 @@
   author: 878yfy
   author_alt:
   type: chinese
+  engine: neverland-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11869,6 +12192,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -11891,6 +12215,9 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine:
+  - cauldron-engine
+  - mario-stg-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_-_Old-blood_Memories
   wiki_en_url:
   ver:
@@ -12089,6 +12416,7 @@
   author: carlkoh
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12106,6 +12434,7 @@
   author: EMK8700
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12294,6 +12623,7 @@
   author: Domino Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -12313,6 +12643,7 @@
   author: FbdFeelingZ
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12466,6 +12797,7 @@
   author: 初音炽
   author_alt: Hatsune Chi
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12483,6 +12815,7 @@
   author: MarioT02
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v2.0
@@ -12506,6 +12839,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -12529,6 +12863,7 @@
   author: Kavex
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12557,6 +12892,7 @@
   author: Daev
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12585,6 +12921,7 @@
   author: Joanna
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.2.0
@@ -12602,6 +12939,7 @@
   author: Domino Team
   author_alt:
   type: chinese
+  engine: geography-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -12623,6 +12961,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: super-mario-vandal-editor
   software: gamemaker
   wiki_zh_url:
   wiki_en_url:
@@ -12654,6 +12993,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -12676,6 +13016,7 @@
   author: 桜沫湲
   author_alt: Sakura Mowan
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12744,6 +13085,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12796,6 +13138,7 @@
   author: 初音炽
   author_alt: Hatsune Chi
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12815,6 +13158,7 @@
   author: Hyper Somario
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Demo
@@ -12834,6 +13178,7 @@
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Onegai,My_Fantasy
   wiki_en_url:
   ver:
@@ -12876,6 +13221,7 @@
   author: EMK8700
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12924,6 +13270,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12992,6 +13339,7 @@
   author: HTJ1026
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13009,6 +13357,7 @@
   author: HTJ1026
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13026,6 +13375,7 @@
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13054,6 +13404,7 @@
   author: HTJ1026
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13075,6 +13426,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: mario-stg-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E6%B0%B8%E5%90%A7%E5%8D%81%E4%BA%94%E5%BC%82%E5%8F%98_~_Snow_Maker%27s_Fortune_Yard
   wiki_en_url:
   ver: v2.5
@@ -13098,6 +13450,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13117,6 +13470,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: geography-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13174,6 +13528,7 @@
   author_alt:
   author_alias: TheMarioVariable
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -13200,6 +13555,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13219,6 +13575,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Not_Epic_Adventure
   wiki_en_url:
   video_zh:
@@ -13272,6 +13629,7 @@
   author: TheMarioGamer
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13292,6 +13650,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Forever_2021
   wiki_en_url:
   video_zh:
@@ -13314,6 +13673,9 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine:
+  - rainbow-engine
+  - ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Odyssey
   wiki_en_url:
   video_zh:
@@ -13367,6 +13729,7 @@
   author: JoséLPK.CF&MF
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13407,6 +13770,7 @@
   author: '1168438795'
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   description_zh: 另有 SMWP 同名作品，最终关需要同时通关 MF 和 SMWP 版本进行游玩。
@@ -13450,6 +13814,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13469,6 +13834,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: feather-engine
   homepage_en: https://www.themariovariable.org/mario-forever/mario-forever-hardcore-dystopia/
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Hardcore_Dystopia
@@ -13493,6 +13859,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13510,6 +13877,7 @@
   author: DolfyMF
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13535,6 +13903,7 @@
   author: Forever Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -13559,6 +13928,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13578,6 +13948,7 @@
   author: HJM___147
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13595,6 +13966,7 @@
   author: Mario Tube
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13614,6 +13986,7 @@
   author: JJ带我飞
   author_alt: Double J
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13674,6 +14047,7 @@
   author: 6463喝喝了
   author_alt: 6463HHL
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -13704,6 +14078,7 @@
   author: DolfyMF
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13723,6 +14098,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: geography-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -13740,6 +14116,7 @@
   author: 6463喝喝了
   author_alt: 6463HHL
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -13761,6 +14138,7 @@
   author: Chahine
   author_alt:
   type: international
+  engine: klawiatura-engine
   software: gamemaker
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_The_Lost_Worlds
@@ -14019,6 +14397,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14036,6 +14415,7 @@
   author: EMK8700
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14053,6 +14433,7 @@
   author: dasasdhba
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -14072,6 +14453,7 @@
   author: İlyas El Gourcifi
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: Update 1
@@ -14093,6 +14475,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14110,6 +14493,7 @@
   author: Adeel Malik
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14178,6 +14562,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14376,6 +14761,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14398,6 +14784,7 @@
   author: 无视我233
   author_alt: WSW
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_An_Unprecedented_Expedition
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_An_Unprecedented_Expedition
   ver:
@@ -14561,6 +14948,7 @@
   author: Ultra Team
   author_alt:
   type: chinese
+  engine: ultra-edition
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Euphoria
   wiki_en_url:
   video_zh:
@@ -14601,6 +14989,7 @@
   author: SerafimGWS
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -14666,6 +15055,7 @@
   author: 无视我233
   author_alt: WSW
   type: chinese
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   description_zh: 愚人节玩笑。曾以"Discord Contest III"参赛关"Cloud World"名义发布（本作并非实际参赛关卡）。
@@ -14691,6 +15081,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Worker:_Letter_Worlds_Series
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Worker:_Letter_Worlds_Series
   homepage_en: https://www.themariovariable.org/mario-forever/mario-worker-letter-worlds-series/
@@ -15064,6 +15455,7 @@
   author_alt:
   author_alias: TheMarioVariable
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15134,6 +15526,7 @@
   author: 6463喝喝了
   author_alt: 6463HHL
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15172,6 +15565,7 @@
   author: a teardrop
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.2
@@ -15189,6 +15583,7 @@
   author: Eddy73
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.00
@@ -15208,6 +15603,7 @@
   author: 色粉堵塞
   author_alt: SFDS
   type: chinese
+  engine: neverland-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Three_Colours_Garden
   wiki_en_url:
   video_zh:
@@ -15238,6 +15634,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15266,6 +15663,7 @@
   author: ƒresh★LAKE
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -15285,6 +15683,7 @@
   author: RafaelVitória
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -15304,6 +15703,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Polish_Letter_Worlds
   ver:
@@ -15334,6 +15734,7 @@
   author: Hollow_LE
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15351,6 +15752,7 @@
   author: kincd
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -15374,6 +15776,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: feather-engine
   homepage_en: https://www.themariovariable.org/mario-forever/mario-forever-remake/
   wiki_zh_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Remake
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Remake
@@ -15565,6 +15968,7 @@
   author: Forever Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -15584,6 +15988,7 @@
   author: gurcd
   author_alt:
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15612,6 +16017,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver: 20-12-2020 - FIX
@@ -15633,6 +16039,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: feather-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15703,6 +16110,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -15724,6 +16132,7 @@
   author: Forever Team
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15762,6 +16171,7 @@
   author: kincd
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v2
@@ -15779,6 +16189,7 @@
   author: Eddy73
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15807,6 +16218,7 @@
   author: master171
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15835,6 +16247,7 @@
   author: TNT与爬行者
   author_alt: CreepTNT
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -15854,6 +16267,7 @@
   author: 数字1528君
   author_alt: Num1528
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Adventure_Island
   wiki_en_url:
   video_zh:
@@ -15942,6 +16356,9 @@
   author: PK!MF 组委会
   author_alt: PK!MF OC
   type: chinese
+  engine:
+  - rainbow-engine
+  - factory-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Fix1
@@ -15964,6 +16381,7 @@
   author: Can't Sleep
   author_alt:
   type: international
+  engine: klawiatura-engine
   software: gamemaker
   wiki_zh_url:
   wiki_en_url:
@@ -16195,6 +16613,7 @@
   author: '1168438795'
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16212,6 +16631,7 @@
   author: AlbertGamesYT
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0
@@ -16231,6 +16651,7 @@
   author: Funtime Alex
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.8
@@ -16248,6 +16669,7 @@
   author: Setho1605
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -16267,6 +16689,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v4.4
@@ -16284,6 +16707,7 @@
   author: Meteo Dream
   author_alt:
   type: international
+  engine: cloud-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16303,6 +16727,7 @@
   author: 烈火战神219
   author_alt: Fire_1220
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16345,6 +16770,7 @@
   author: DET Factory
   author_alt:
   type: chinese
+  engine: factory-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E8%B1%A1%E7%89%99%E5%A1%94
   wiki_en_url:
   video_zh:
@@ -16395,6 +16821,7 @@
   author: 把僵尸炖了
   author_alt: Dun Zombie
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -16419,6 +16846,7 @@
   author: MrPrzemistrz
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Roman_Worlds
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Roman_Worlds
   ver:
@@ -16709,6 +17137,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16726,6 +17155,7 @@
   author: 克洛伊Prime
   author_alt: ChloePrime
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16784,6 +17214,7 @@
   author: Adeel Malik
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16801,6 +17232,7 @@
   author: Adeel Malik
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16821,6 +17253,7 @@
   author_alt:
   author_alias: crist1919
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16838,6 +17271,7 @@
   author: Adeel Malik
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16855,6 +17289,7 @@
   author: 2333ty
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.1
@@ -16872,6 +17307,7 @@
   author: DmitryDOS
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16893,6 +17329,7 @@
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_THE
   wiki_en_url:
   ver:
@@ -16912,6 +17349,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -16932,6 +17370,7 @@
   author: JJ带我飞
   author_alt: Double J
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16952,6 +17391,7 @@
   author: 2333ty
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -16982,6 +17422,7 @@
   author: 色粉堵塞
   author_alt: SFDS
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -17026,6 +17467,7 @@
   author: dasasdhba
   author_alt:
   type: chinese
+  engine: ultra-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Milky_Way_Wishes
   wiki_en_url:
   video_zh:
@@ -17137,6 +17579,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: decasamsara-editor
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Decasamsara_Worlds
   wiki_en_url:
   video_zh:
@@ -17520,6 +17963,7 @@
   author: Rainbow Sweet Factory
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Rainbow_Land
   wiki_en_url:
   video_zh:
@@ -17632,6 +18076,7 @@
   author: Craft_w-MC
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -17649,6 +18094,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: Trial 0.1.8
@@ -17672,6 +18118,7 @@
   author: JoséLPK.CF&MF
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -17691,6 +18138,7 @@
   author: w1194600239
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -17710,6 +18158,7 @@
   author: 2333ty
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Uncharted_Territory
   wiki_en_url:
   ver: v1.0
@@ -17729,6 +18178,7 @@
   - Karol_Pik
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Fixed
@@ -17750,6 +18200,7 @@
   author: gurcd
   author_alt:
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -17794,6 +18245,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.01
@@ -17814,6 +18266,7 @@
   author: zqh——123
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Save_Zqh
   wiki_en_url:
   video_zh:
@@ -17833,6 +18286,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -17856,6 +18310,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Minus_Worlds
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Minus_Worlds
   ver:
@@ -18012,6 +18467,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18051,6 +18507,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18070,6 +18527,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   homepage_en: https://www.themariovariable.org/mario-forever/mario-forever-speedrun/
@@ -18088,6 +18546,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18105,6 +18564,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18124,6 +18584,7 @@
   author: JJ带我飞
   author_alt: Double J
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18162,6 +18623,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18182,6 +18644,7 @@
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
+  engine: rainbow-engine
   description_zh: 发布帖为补档
   wiki_zh_url:
   wiki_en_url:
@@ -18200,6 +18663,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18219,6 +18683,7 @@
   author: 初音炽
   author_alt: Hatsune Chi
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Project_Zeta
   wiki_en_url:
   ver:
@@ -18279,6 +18744,7 @@
   author: Games Devastator
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18298,6 +18764,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Happy_Mario_World
   wiki_en_url:
   ver:
@@ -18336,6 +18803,7 @@
   author: Adeel Malik
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18353,6 +18821,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18372,6 +18841,7 @@
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.1
@@ -18389,6 +18859,7 @@
   author: LooPeR231
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18431,6 +18902,7 @@
   author: 绿色的糖果
   author_alt: Green Sweet
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Story:The_Normal_Grand_Adventure
   wiki_en_url:
   ver:
@@ -18483,6 +18955,7 @@
   author: INNOVATION LEAP
   author_alt:
   type: chinese
+  engine: rainbow-engine
   homepage_zh: https://inleap.marioforever.net/cn/legend-world-remake/
   homepage_en: https://inleap.marioforever.net/en/legend-world-remake/
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Legend_World_Remake
@@ -18697,6 +19170,7 @@
   author: master171
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0b
@@ -18716,6 +19190,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -18738,6 +19213,7 @@
   author: '1168438795'
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -18768,6 +19244,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18816,6 +19293,7 @@
   author: 数字1528君
   author_alt: Num1528
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Beta0.1
@@ -18836,6 +19314,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18856,6 +19335,7 @@
   author_alt: Mercury Koopa
   description_zh: 作者以“暗影狐狸184”名义发布
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -18873,6 +19353,7 @@
   author: CS124
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18903,6 +19384,7 @@
   author: Dicxon228RUS
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0
@@ -18920,6 +19402,7 @@
   author: JoséLPK.CF&MF
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -18952,6 +19435,7 @@
   author: 色粉堵塞
   author_alt: SFDS
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19000,6 +19484,7 @@
   author: mfparadise
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19019,6 +19504,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19038,6 +19524,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19059,6 +19546,7 @@
   author: DET Factory
   author_alt:
   type: chinese
+  engine: factory-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Irrational_Travel
   wiki_en_url:
   video_zh:
@@ -19090,6 +19578,7 @@
   author: JUE13
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v2.1
@@ -19107,6 +19596,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19126,6 +19616,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19145,6 +19636,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19162,6 +19654,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19181,6 +19674,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19200,6 +19694,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19219,6 +19714,7 @@
   author: End冰凌
   author_alt: End ice
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -19238,6 +19734,7 @@
   author: 色粉堵塞
   author_alt: SFDS
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19268,6 +19765,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19287,6 +19785,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19307,6 +19806,7 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Magic_Land
   wiki_en_url:
   video_zh:
@@ -19389,6 +19889,7 @@
   author: HVMetal
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19408,6 +19909,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19429,6 +19931,7 @@
   author: s小s飞s侠s
   author_alt: xfx
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_xfx_World
   wiki_en_url:
   video_zh:
@@ -19509,6 +20012,7 @@
   author: mfparadise
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19528,6 +20032,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19547,6 +20052,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -19566,6 +20072,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19585,6 +20092,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19602,6 +20110,7 @@
   author: '12345678904441'
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19619,6 +20128,7 @@
   author: LooPeR231
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19636,6 +20146,7 @@
   author: rapbattle5472
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19655,6 +20166,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver: v4.0
@@ -19672,6 +20184,7 @@
   author: TheSharkMaster
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19691,6 +20204,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19708,6 +20222,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   homepage_en: https://alexandrogames.altervista.org/
   wiki_zh_url:
   wiki_en_url:
@@ -19737,6 +20252,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19754,6 +20270,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19773,6 +20290,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19790,6 +20308,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19809,6 +20328,7 @@
   author: mohamed skandrani
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19850,6 +20370,7 @@
   author: 30vam
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19913,6 +20434,7 @@
   author: 色粉堵塞
   author_alt: SFDS
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19932,6 +20454,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19951,6 +20474,7 @@
   author: End冰凌
   author_alt: End ice
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -19972,6 +20496,7 @@
   author: 大爱Mario_
   author_alt: Meowario
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -19989,6 +20514,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20008,6 +20534,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20027,6 +20554,7 @@
   author: dasasdhba
   author_alt:
   type: chinese
+  engine: neverland-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20044,6 +20572,7 @@
   author: LooPeR231
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20063,6 +20592,7 @@
   author: 冻结的双重射手
   author_alt: Icy shooter
   type: chinese
+  engine: neverland-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Beta2
@@ -20084,6 +20614,7 @@
   author: 巃嵸巋巚
   author_alt: LongZongKuiYan
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Forever_2014
   wiki_en_url:
   video_zh:
@@ -20124,6 +20655,7 @@
   author: JoséLPK.CF&MF
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20143,6 +20675,7 @@
   author: master171
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20230,6 +20763,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0.1
@@ -20249,6 +20783,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0.1
@@ -20268,6 +20803,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20287,6 +20823,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v2.5.6.14
@@ -20306,6 +20843,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.2.6.15
@@ -20325,6 +20863,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.5.2.44
@@ -20342,6 +20881,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20370,6 +20910,7 @@
   author: master171
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20390,6 +20931,7 @@
   author: 史努比游览
   author_alt: Snoopy Tour
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Peanuts_1_-_The_Confused_Season
   wiki_en_url:
   ver: Chapter1 公测版
@@ -20410,6 +20952,7 @@
   author: zqh——123
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Dream_Escape
   wiki_en_url:
   video_zh:
@@ -20431,6 +20974,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20451,6 +20995,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20468,6 +21013,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20487,6 +21033,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20506,6 +21053,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20525,6 +21073,7 @@
   author: Alex Zaki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20544,6 +21093,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20597,6 +21147,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Revolution
   ver: v0.0.0.1
@@ -20616,6 +21167,7 @@
   author: 疯狂滑稽工作室
   author_alt: Crazy Funny Studio
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E6%B0%B8%E5%90%A7%E5%8D%81%E5%91%A8%E5%B9%B4
   wiki_en_url:
   ver:
@@ -20664,6 +21216,7 @@
   author: jakubkrysa13
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -20685,6 +21238,7 @@
   author: newlife2017
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20702,6 +21256,7 @@
   author: Smario8282
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20757,6 +21312,7 @@
   author: Alexandro Games
   author_alt:
   type: international
+  engine: world-10-engine
   homepage_en: https://alexandrogames.altervista.org/
   wiki_zh_url:
   wiki_en_url:
@@ -20821,6 +21377,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20838,6 +21395,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20866,6 +21424,7 @@
   author: Badr Mahiri
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20883,6 +21442,7 @@
   author: The Lemon Tree
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20925,6 +21485,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20942,6 +21503,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -20970,6 +21532,7 @@
   author: '12345678904441'
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v2.0
@@ -20987,6 +21550,7 @@
   author: radel1996
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21010,6 +21574,7 @@
   - Phantom Sapphire
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21033,6 +21598,7 @@
   author: Mario Forever Remake Team
   author_alt: MF Remake Team (China)
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Remake
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Remake
   ver:
@@ -21096,6 +21662,7 @@
   author: Mario Forever Remake Team
   author_alt: MF Remake Team (China)
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Advance_Remake
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_Advance_Remake
   ver:
@@ -21127,6 +21694,7 @@
   author: w1194600239
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mysterious_Island_2_-_Great_Journey
   wiki_en_url:
   video_zh:
@@ -21161,6 +21729,7 @@
   author: 878yfy
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -21238,6 +21807,7 @@
   - Festive
   - Collab
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Christmas_Special
   wiki_en_url:
   ver: Bugfix
@@ -21255,6 +21825,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21272,6 +21843,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21289,6 +21861,7 @@
   author: Shadow_78
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21306,6 +21879,7 @@
   author: Kismat
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21336,6 +21910,7 @@
   author: 字luo
   author_alt: Jira_Suyoru
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21353,6 +21928,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21403,6 +21979,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_2014
   ver:
@@ -21431,6 +22008,7 @@
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21461,6 +22039,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21480,6 +22059,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1
@@ -21497,6 +22077,7 @@
   author: rk533
   author_alt: SiuSum1996
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21514,6 +22095,7 @@
   author: Mario 2205
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21533,6 +22115,7 @@
   author: 刘明浩666666
   author_alt: LMH666666
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21583,6 +22166,7 @@
   author: 初音炽
   author_alt: Hatsune Chi
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21626,6 +22210,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Fancy_Series_Worlds
   wiki_en_url:
   ver: v1.0.5.1 Beta Full
@@ -21643,6 +22228,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21662,6 +22248,7 @@
   author: '12345678904441'
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21692,6 +22279,7 @@
   author: 大爷
   author_alt: Daye
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21709,6 +22297,7 @@
   author: TheMachincups
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21739,6 +22328,7 @@
   author: 冥の归
   author_alt: '835743384'
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21756,6 +22346,7 @@
   author: Xykijun
   author_alt:
   type: international
+  engine: vanilla-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21775,6 +22366,7 @@
   author: End冰凌
   author_alt: End ice
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Forever_Classic
   wiki_en_url:
   video_zh:
@@ -21825,6 +22417,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine-mod
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21844,6 +22437,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21863,6 +22457,7 @@
   author: MrPrzemistrz
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21880,6 +22475,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Bowser%27s_Revenge_(game)
   ver: v0.5 Bugfix
@@ -21900,6 +22496,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever:_Great_Bowser_Castle
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_Great_Bowser%27s_Castle
   ver:
@@ -21928,6 +22525,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21950,6 +22548,7 @@
   author: 天碧苑
   author_alt: Tian-BY
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -21974,6 +22573,7 @@
   author_alt:
   author_alias: Forever Team
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever:_All-Stars
   ver:
@@ -21991,6 +22591,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: World 12
@@ -22008,6 +22609,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22025,6 +22627,7 @@
   author: Hugo Faria
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -22044,6 +22647,7 @@
   author: 超级玛丽迷01
   author_alt: SuperMarioFan01
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22063,6 +22667,7 @@
   author: SDQDGD
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22080,6 +22685,7 @@
   author: Phantom Sapphire
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22097,6 +22703,7 @@
   author: mario2233
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: Bugfix
@@ -22118,6 +22725,7 @@
   author: w1194600239
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mysterious_Island
   wiki_en_url:
   ver:
@@ -22148,6 +22756,7 @@
   author: '12345678904441'
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22167,6 +22776,7 @@
   author: 呵呵崔嵬
   author_alt: HHCW
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22192,6 +22802,7 @@
   author: 虹原翼
   author_alt: Lyh
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22209,6 +22820,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22239,6 +22851,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/MFE%E5%90%A7%E4%B8%A4%E5%91%A8%E5%B9%B4
   wiki_en_url:
   ver: v1.01
@@ -22258,6 +22871,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22275,6 +22889,7 @@
   author: 呵呵崔嵬
   author_alt: HHCW
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22294,6 +22909,7 @@
   author: suteaury
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Dream_Chronicles
   wiki_en_url:
   ver: World 2
@@ -22316,6 +22932,7 @@
   author: 神话是我smile
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22333,6 +22950,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22350,6 +22968,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22367,6 +22986,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E9%9A%8F%E6%9C%BA%E7%9A%84%E7%A9%BA%E9%97%B42
   wiki_en_url:
   ver:
@@ -22397,6 +23017,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E9%9A%8F%E6%9C%BA%E7%9A%84%E7%A9%BA%E9%97%B4
   wiki_en_url:
   ver:
@@ -22437,6 +23058,7 @@
   author: 神话是我smile
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22454,6 +23076,7 @@
   author: mohamed skandrani
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22471,6 +23094,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22491,6 +23115,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22508,6 +23133,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22525,6 +23151,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22544,6 +23171,7 @@
   author: crist1919
   author_alt:
   type: international
+  engine: mfeditor-based
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22564,6 +23192,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Long_March
   wiki_en_url:
   ver:
@@ -22652,6 +23281,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1
@@ -22669,6 +23299,7 @@
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22688,6 +23319,7 @@
   author: Mario Worker
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22707,6 +23339,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22724,6 +23357,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.2.2
@@ -22743,6 +23377,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   video_zh:
@@ -22762,6 +23397,7 @@
   author: dasasdhba
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22779,6 +23415,7 @@
   author: 超级马里奥神
   author_alt: Super Mario God
   type: chinese
+  engine: cauldron-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.1.1
@@ -22799,6 +23436,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E7%96%AF%E7%8B%82%E7%9A%84%E6%96%9C%E7%9C%BC
   wiki_en_url:
   ver:
@@ -22831,6 +23469,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22850,6 +23489,7 @@
   author: 巃嵸巋巚
   author_alt: LongZongKuiYan
   type: chinese
+  engine: rainbow-engine-pro
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Super_Mario_Forever_2014
   wiki_en_url:
   video_zh:
@@ -22900,6 +23540,7 @@
   author: R-Jizzle
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0
@@ -22920,6 +23561,7 @@
   author: '12345678904441'
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22939,6 +23581,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22959,6 +23602,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/%E7%96%AF%E7%8B%82%E7%9A%84%E6%96%9C%E7%9C%BC%E7%95%AA%E5%A4%96%E7%AF%87
   wiki_en_url:
   ver:
@@ -22976,6 +23620,7 @@
   author: '826944805'
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -22993,6 +23638,7 @@
   author: Mikl Yozhik
   author_alt:
   type: international
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5.0
@@ -23010,6 +23656,7 @@
   author: Youras
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23130,6 +23777,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23147,6 +23795,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23166,6 +23815,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23185,6 +23835,7 @@
   author: 天蓝色的耀西
   author_alt: BlueYoshi
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_World_Classical
   wiki_en_url:
   ver:
@@ -23206,6 +23857,7 @@
   author: 虹原翼
   author_alt: Lyh
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23236,6 +23888,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23255,6 +23908,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23274,6 +23928,7 @@
   author: gaere54
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Secret_Core
   wiki_en_url:
   ver:
@@ -23304,6 +23959,7 @@
   author: 烈火战神219
   author_alt: Fire_1220
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23344,6 +24000,7 @@
   author: rk533
   author_alt: SiuSum1996
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23394,6 +24051,7 @@
   author: 虹原翼
   author_alt: Lyh
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23413,6 +24071,7 @@
   author: 水银龟
   author_alt: Mercury Koopa
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23432,6 +24091,7 @@
   author: 刘明浩666666
   author_alt: LMH666666
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Fantasy_Rain_Night
   wiki_en_url:
   ver:
@@ -23451,6 +24111,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23468,6 +24129,7 @@
   author: 烈火战神219
   author_alt: Fire_1220
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23487,6 +24149,7 @@
   author: 地狱中的妖魔
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23504,6 +24167,7 @@
   author: 虫蛊蠡
   author_alt: CGL
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.5
@@ -23523,6 +24187,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23542,6 +24207,7 @@
   author: 快乐mario9
   author_alt: Happy Mario 9
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23562,6 +24228,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23602,6 +24269,7 @@
   author: 超级马里奥神
   author_alt: Super Mario God
   type: chinese
+  engine: rainbow-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23632,6 +24300,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23651,6 +24320,7 @@
   author: b20020702d
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23672,6 +24342,7 @@
   author: nmnmoooh
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_Underground_World
   wiki_en_url:
   ver:
@@ -23730,6 +24401,7 @@
   author: Youras
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver: World 1-4
@@ -23747,6 +24419,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23766,6 +24439,7 @@
   author: similarFANA
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23785,6 +24459,7 @@
   author: HappyLee
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23804,6 +24479,7 @@
   author: TheMarioVariable
   author_alt:
   type: international
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23823,6 +24499,7 @@
   author: 李泽LXVI
   author_alt: Classic Yoshi 666
   type: chinese
+  engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23840,6 +24517,7 @@
   author: Youras
   author_alt:
   type: chinese
+  engine: dunami-mario-forever-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1
@@ -23859,6 +24537,7 @@
   author: 无视我233
   author_alt: WSW
   type: chinese
+  engine: dunami-mario-forever-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Mario_Forever_WSW_World
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Mario_Forever_WSW_World
   ver: v1.0.0.5
@@ -23876,6 +24555,7 @@
   author: dodoufatch
   author_alt:
   type: chinese
+  engine: dunami-mario-forever-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23896,6 +24576,7 @@
   author: 虫蛊蠡
   author_alt: CGL
   type: chinese
+  engine: dunami-mario-forever-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.001
@@ -23915,6 +24596,7 @@
   author: Youras
   author_alt:
   type: chinese
+  engine: dunami-mario-forever-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -23956,6 +24638,7 @@
   author: syzxchulun
   author_alt:
   type: chinese
+  engine: world-10-engine
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Syzxchulun%27s_Worlds
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Syzxchulun%27s_World_10
   ver:
@@ -23976,6 +24659,7 @@
   author: syzxchulun
   author_alt:
   type: chinese
+  engine: mfeditor-based
   wiki_zh_url: https://zh.wiki.marioforever.net/wiki/Syzxchulun%27s_Worlds
   wiki_en_url: https://en.wiki.marioforever.net/wiki/Syzxchulun%27s_World_9
   ver:

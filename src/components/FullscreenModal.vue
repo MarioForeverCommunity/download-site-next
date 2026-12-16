@@ -9,7 +9,8 @@ import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRan
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
 import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
-import { getMfSoftware } from '../util/Misc.js';
+import { getMfEngine, getMfSoftware } from '../util/Misc.js';
+import { formatMfEngines } from '../util/MfEngineLabels.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
 import { createDescriptionMarkdown } from '../util/DescriptionMarkdown.js';
@@ -749,6 +750,11 @@ const softwareLabel = computed(() => {
   return labels[software] ? labels[software][props.lan] : software;
 });
 
+const engineLabel = computed(() => formatMfEngines(
+  getMfEngine(props.game, props.game?.currentVer),
+  props.lan === 'en' ? 'en' : 'zh-Hans',
+));
+
 const shortDesc = computed(() => {
   if (!props.game) return null;
 
@@ -991,6 +997,8 @@ onBeforeUnmount(() => {
           <div v-if="!isMwLevel && !isAssets && !isSoftendo" class="software-info">
             <span class="software-label">{{ lan === 'zh' ? '制作软件' : 'Made with' }}: </span>
             <span class="software-value">{{ softwareLabel }}</span>
+            <span class="software-label"> &middot; {{ lan === 'zh' ? '引擎' : 'Engine' }}: </span>
+            <span class="software-value">{{ engineLabel }}</span>
           </div>
 
           <div v-if="isSoftendo" class="software-info">

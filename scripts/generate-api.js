@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
-import { getMfSoftware } from '../src/util/Misc.js';
+import { getMfEngine, getMfSoftware } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
 import { buildSmwpCatalog, getSmwpDownloadLinks } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
@@ -264,6 +264,7 @@ function buildMf() {
     out.authorAlt = entry.author_alt == null ? null : toArray(entry.author_alt);
     out.type = entry.type || '';
     out.software = getMfSoftware(entry);
+    out.engine = getMfEngine(entry);
     out.tags = toArray(entry.tag);
     out.wiki = { zh: entry.wiki_zh_url || null, en: entry.wiki_en_url || null };
     out.homepage = {
@@ -401,6 +402,7 @@ function buildMf() {
         // current 已在解析阶段确定（currentKeys）
         current: currentKeys.has(verKey),
         software: getMfSoftware(entry, ver),
+        engine: getMfEngine(entry, ver),
         source: {
           url: srcUrl || null,
           urlAlt: srcUrlAlt || null,

@@ -1,5 +1,5 @@
 import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform, matchSourceEntry } from "../GameUtil.js";
-import { getMfSoftware } from "../Misc.js";
+import { getMfEngine, getMfSoftware } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
@@ -616,6 +616,7 @@ function mfVersions(entry, lan) {
       date: toDate(ver.date),
       platform,
       software,
+      engine: getMfEngine(entry, ver),
       // The release post belongs to the build, not the entry: each version may
       // point at its own thread. Both the primary and the alternate post are
       // kept, so the drawer can list them in the reader's language order.
@@ -742,6 +743,7 @@ export function buildMfRecords(entries, lan) {
       // platform filter must still find it.
       platforms: Array.from(new Set(versions.map((v) => v.platform).filter(Boolean))),
       softwares: Array.from(new Set(versions.map((v) => v.software).filter(Boolean))),
+      engines: Array.from(new Set(versions.flatMap((v) => v.engine))),
       // Release-source filter values also span every version, matching the
       // platform/software facets above.
       sources: Array.from(new Set(versions.flatMap((v) => v.sources || []))),
@@ -833,6 +835,7 @@ export function expandMfRecord(record) {
       // listed separately.
       platforms: version.platform ? [version.platform] : [],
       softwares: version.software ? [version.software] : [],
+      engines: [version.engine].flat(),
       sources: version.sources || [],
       downloads: version.downloads,
       dataDownloads: version.dataDownloads,

@@ -15,6 +15,7 @@ public/api/*
 monthly-report-*
 __pycache__
 scripts/capture-game-screenshot.py
+scripts/.capture-engine-icons.json
 scripts/fetch-mw-levels.py
 scripts/fetch-youtube-cover.py
 scripts/generate-mwcup-list.js

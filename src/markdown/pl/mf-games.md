@@ -24,6 +24,7 @@ Gry fanowskie można filtrować według następujących kategorii:
 - Region (pozwala filtrować gry stworzone w Chinach lub na arenie międzynarodowej)
 - Platforma (systemy operacyjne, na których można uruchomić grę)
 - Oprogramowanie (silnik lub silniki, na których oparto grę)
+- Silnik (szablon, na którym oparto grę fanowską)
 - Tagi (np. Współpraca, Prima aprilis, Hardcore, Boże Narodzenie itp.; dostępne jest również wybieranie wielu tagów jednocześnie).
 - Źródło publikacji (miejsca, w których fangame został po raz pierwszy opublikowany lub zaktualizowany)
 

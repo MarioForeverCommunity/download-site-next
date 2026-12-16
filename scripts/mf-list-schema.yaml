@@ -4,6 +4,13 @@ type: array
 items:
   "$ref": "#/definitions/GameElement"
 definitions:
+  Engine:
+    oneOf:
+    - type: 'null'
+    - type: string
+    - type: array
+      items:
+        type: string
   GameElement:
     allOf:
     - type: object
@@ -77,6 +84,8 @@ definitions:
             - gamemaker
             - flash
             - other
+        engine:
+          "$ref": "#/definitions/Engine"
       required:
       - game
       - author
@@ -184,6 +193,8 @@ definitions:
           - gamemaker
           - flash
           - other
+      engine:
+        "$ref": "#/definitions/Engine"
     required:
     - date
     title: varObj

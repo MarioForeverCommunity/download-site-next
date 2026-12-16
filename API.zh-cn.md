@@ -188,6 +188,7 @@ function getDescription(item, lan = 'zh') {
 | `firstAuthor` | 字符串 \| null | 用于构建资源站路径的主作者名 |
 | `type` | 字符串 | `chinese`（国内作品）/ `international`（国外作品） |
 | `software` | 字符串 | 制作软件，游戏级别：`mmf`/`godot`/`gamemaker`/`flash`/`other`；未指定时默认 `"mmf"` |
+| `engine` | 字符串 \| 字符串数组 | 作品所用的制作模板标识，例如 `"rainbow-engine"` 或 `["cauldron-engine", "mario-stg-engine"]`。未指定时为 `"other"`。 |
 | `tags` | 字符串数组 | 标签，如 `Single Level`、`Speedrun`、`Horror` |
 | `wiki` | 对象 | `{ zh, en }` Wiki 链接 |
 | `homepage` | 对象 | `{ zh, en, repo }` 主页 / 源码仓库链接 |
@@ -207,6 +208,7 @@ function getDescription(item, lan = 'zh') {
 | `date` | 字符串 \| null | 发布日期 |
 | `current` | 布尔 | 该版本是否为当前版本 |
 | `software` | 字符串 | 该版本的制作软件：显式指定则用之，否则回退到游戏级 `software`（最终未指定时为 `"mmf"`） |
+| `engine` | 字符串 \| 字符串数组 | 该版本所用的制作模板标识。版本级取值覆盖作品级取值，两处都未指定时为 `"other"`。 |
 | `source` | 对象 | 发布链接，见「失效链接标记」 |
 | `download` | 对象 | 官方下载链接与提取码（含备用提取码 `codeAlt`） |
 | `dataDownload` | 对象 | 数据包（如音乐）的外部下载链接与提取码，见下 |
@@ -656,17 +658,17 @@ for g in games:
 
 所有查询可省略路径中的目录，默认查询全部，也可用 `catalog=mf,mwr` 或重复传参指定多个目录。不包含 MW 杯。搜索和随机返回 `{ok,catalog,total,offset,limit,results}`，随机不重复抽取，`count` 优先于 `limit`。`record` 必须传一个 ID，返回 `{ok,catalog,result}`，未找到返回 404。请使用查询结果中的 ID 而非网页深链；MWDB 编号为数字（摘要中为字符串），其他 ID 包含目录和位置，重新构建后可能变化。
 
-将 `search` 换为 `tags`、`authors`、`types`、`years`、`versions`、`platforms`、`software`、`genres` 或 `languages` 可统计筛选结果。`total` 为命中作品数，`results` 返回按数量降序的全部 `{value,count}`，同一作品每个值只计一次，不分页、不裁剪。
+将 `search` 换为 `tags`、`authors`、`types`、`years`、`versions`、`platforms`、`software`、`engines`、`genres` 或 `languages` 可统计筛选结果。`total` 为命中作品数，`results` 返回按数量降序的全部 `{value,count}`，同一作品每个值只计一次，不分页、不裁剪。
 
 查询参数包括：
 
 - `catalog`：`mf`、`mw`、`mwr`、`assets`、`softendo`、`original`，也可使用 `all`
-- `q`：搜索标题、别名、作者、标签、类型、软件和版本
+- `q`：搜索标题、别名、作者、标签、类型、软件、引擎和版本
 - `fuzzy=1`：在严格搜索结果较少时启用错字容错
 - `id`：精确查询记录 ID；可重复或使用逗号分隔多个 ID
 - `title`、`author`、`creator`：标题或作者搜索，可重复或逗号分隔
-- `tag`、`type`、`version`、`platform`、`software`、`year`、`language`、`genre`：任一匹配
-- 上述八项均可加 `_all` 要求全部匹配、加 `_not` 排除任一命中。可重复或用逗号分隔，不区分大小写，按完整值匹配。不同条件须同时满足。
+- `tag`、`type`、`version`、`platform`、`software`、`engine`、`year`、`language`、`genre`：任一匹配
+- 上述筛选项均可加 `_all` 要求全部匹配、加 `_not` 排除任一命中。可重复或用逗号分隔，不区分大小写，按完整值匹配。不同条件须同时满足。
 - `date_from`、`date_to`：一个包含首尾的 ISO 日期区间
 - `date_in`、`date_not`：可重复的 `起始:结束` 区间，任一端可留空
 - `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`、`featured`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
@@ -682,11 +684,15 @@ MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled`
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 
+MF 的 `engine`、`engine_all` 和 `engine_not` 按作品所有版本的有效引擎标识匹配。只要某个版本的有效引擎值为 `other`，`engine=other` 就会命中该作品。MF 精简记录返回作品级 `engine`。
+
 示例：
 
 ```text
 /api/v2/search?catalog=all&q=castle&limit=10&summary=1
 /api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
+/api/v2/mf/search?engine=rainbow-engine&summary=1&fields=id,name,engine
+/api/v2/mf/engines
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
 /api/v2/softendo/years

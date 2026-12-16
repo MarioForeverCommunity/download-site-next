@@ -188,6 +188,7 @@ Top-level fields:
 | `firstAuthor` | String \| null | The primary author name used to build Community File Hub paths |
 | `type` | String | `chinese` (games made by Chinese community members) / `international` (international games) |
 | `software` | String | Software used to create the game, game-level: `mmf`/`godot`/`gamemaker`/`flash`/`other`; defaults to `"mmf"` when unspecified |
+| `engine` | String \| string array | Game template identifiers, such as `"rainbow-engine"` or `["cauldron-engine", "mario-stg-engine"]`. Defaults to `"other"` when unspecified. |
 | `tags` | String array | Tags such as `Single Level`, `Speedrun`, `Horror` |
 | `wiki` | Object | `{ zh, en }` Wiki links |
 | `homepage` | Object | `{ zh, en, repo }` homepage / source code repository links |
@@ -207,6 +208,7 @@ Each version in `versions`:
 | `date` | String \| null | Release date |
 | `current` | Boolean | Whether this version is the current version |
 | `software` | String | Software used to create this version: used if explicitly specified, otherwise falls back to the game-level `software` (`"mmf"` if ultimately unspecified) |
+| `engine` | String \| string array | This version's template identifiers. A version-level value overrides the game-level value. If neither is specified, the value is `"other"`. |
 | `source` | Object | Release link, see "Expired Link Flags" |
 | `download` | Object | Official download link and extraction code (including alternative code `codeAlt`) |
 | `dataDownload` | Object | External download link and extraction code for the data package (e.g. music), see below |
@@ -669,10 +671,10 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 `softendo`, and `original`; use `all` for every catalog.
 
 - `catalog`: optional when the path omits the catalog; defaults to `all`. Repeat or combine with commas, e.g. `catalog=mf,mwr`. MW Cup is excluded.
-- `q`: title, alias, author, tag, type, software, and version search; add `fuzzy=1` for typo tolerance
+- `q`: title, alias, author, tag, type, software, engine, and version search; add `fuzzy=1` for typo tolerance
 - `title`, `author` (alias `creator`): normalized substring search including aliases and alternate names; repeat or separate with commas
 - `id`, `ids`: exact record IDs; repeatable or comma-separated
-- `tag`, `type`, `version`, `platform`, `software`, `year`, `language`, `genre`: OR filters
+- `tag`, `type`, `version`, `platform`, `software`, `engine`, `year`, `language`, `genre`: OR filters
 - Each OR filter above accepts `_all` (require every value) and `_not` (exclude any match). Repeat or comma-separate exact, case-insensitive values. Different filters combine with AND.
 - `date_from`, `date_to`: one inclusive ISO date range
 - `date_in`, `date_not`: repeatable `FROM:TO` ranges; either side may be empty
@@ -688,7 +690,9 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 
 Use `/api/v2/[catalog/]search` or `random` for `{ok,catalog,total,offset,limit,results}`. Random samples without replacement; `count` overrides `limit`. Use `record?id=…` for `{ok,catalog,result}` (404 if absent). Copy `id` from results, not the page URL. MWDB IDs are numeric (strings in summaries); other IDs include the catalog and position and can change after a rebuild. Unknown parameters and malformed ranges return 400 with `{ok:false,error}`.
 
-Replace `search` with `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `genres` or `languages` for all `{value,count}` buckets after filtering, ordered by count. `total` counts matching records. A record counts once per distinct value. Pagination and projection apply to lists, not buckets.
+Replace `search` with `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `engines`, `genres` or `languages` for all `{value,count}` buckets after filtering, ordered by count. `total` counts matching records. A record counts once per distinct value. Pagination and projection apply to lists, not buckets.
+
+For MF records, `engine`, `engine_all`, and `engine_not` match the effective template identifiers across all versions of a work. `engine=other` matches a work with a version whose effective value is `other`. MF summaries include the game-level `engine`.
 
 MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` are MW flags. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 
@@ -702,6 +706,8 @@ Examples:
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
 /api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
+/api/v2/mf/search?engine=rainbow-engine&summary=1&fields=id,name,engine
+/api/v2/mf/engines
 /api/v2/softendo/search?year=2018&fields=name,versions
 /api/v2/mwr/record?id=1985
 ```

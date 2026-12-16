@@ -12,6 +12,7 @@ import NxIcon from "./NxIcon.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
 import { formatIsoDate, formatRelativeDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwVersionDisplay } from "../../util/next/records.js";
+import { formatMfEngines } from "../../util/MfEngineLabels.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
@@ -265,6 +266,7 @@ const text = computed(() => ({
   authorFolder: t("detail.authorFolder"),
   region: t("detail.region"),
   madeWith: t("detail.madeWith"),
+  engine: t("assetType.engine"),
   platform: (n) => t("detail.platform", { n }),
   released: t("detail.released"),
   updated: t("detail.updated"),
@@ -1856,6 +1858,9 @@ const facts = computed(() => {
   }
   if (record.software) {
     rows.push({ label: t.madeWith, value: softwareLabel(record.software, props.locale) });
+  }
+  if (record.kind === "mf") {
+    rows.push({ label: t.engine, value: formatMfEngines(version.value?.engine ?? "other", props.locale) });
   }
   // Every version's platform, not just the selected one: a fangame may ship a
   // Windows build for its current version and a Linux build for an older one.

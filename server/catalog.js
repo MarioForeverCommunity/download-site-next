@@ -1,7 +1,8 @@
 import { detectPlatform } from "../src/util/GameUtil.js";
+import { getMfEngine } from "../src/util/Misc.js";
 import { normalizedIncludes, fuzzyMatch, searchWithFuzzyFallback } from "../src/util/SearchUtil.js";
 
-export const facets = { tags: "tag", types: "type", versions: "version", platforms: "platform", software: "software", years: "year", authors: "author", languages: "language", genres: "genre" };
+export const facets = { tags: "tag", types: "type", versions: "version", platforms: "platform", software: "software", engines: "engine", years: "year", authors: "author", languages: "language", genres: "genre" };
 const list = (...values) => [...new Set(values.flat().filter(value => value != null && value !== "").map(String))];
 
 function downloadable(entry) {
@@ -11,6 +12,13 @@ function downloadable(entry) {
 }
 
 export function prepare(record, category, index) {
+  if (category === "mf") {
+    record = {
+      ...record,
+      engine: getMfEngine(record),
+      versions: (record.versions || []).map(build => ({ ...build, engine: getMfEngine(record, build) })),
+    };
+  }
   const builds = record.versions || record.variants || [];
   const name = record.name || record.version || "";
   const slug = name.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
@@ -22,6 +30,7 @@ export function prepare(record, category, index) {
     author: list(record.author), tag: list(record.tags), type: list(record.type, record.levelTypes),
     year: list(dates.map(date => date.slice(0, 4))),
     software: list(record.software, builds.map(build => build.software)),
+    engine: category === "mf" ? list(builds.length ? builds.flatMap(build => build.engine) : record.engine) : [],
     platform: category === "mf" ? list(builds.map(build => detectPlatform(build.version, build.resource?.fileName))) : [],
     language: list(record.language), genre: list(record.genre),
     version: list(record.version, record.mwrVer, record.smwpVer, builds.flatMap(build => [build.version, build.versionAlt])),
@@ -44,6 +53,7 @@ export function project(row, summary, fields) {
     type: record.type ?? record.levelTypes ?? null, tags: row.values.tag,
     version: record.mwrVer ?? record.smwpVer ?? record.currentVersion ?? record.version ?? null,
     resource: record.resource ?? null,
+    ...(category === "mf" && { engine: record.engine }),
   } : { ...record, category, id, name };
   return fields.length ? Object.fromEntries(fields.filter(field => Object.hasOwn(result, field)).map(field => [field, result[field]])) : result;
 }
