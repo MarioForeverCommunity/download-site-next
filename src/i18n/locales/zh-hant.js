@@ -416,7 +416,7 @@ export default {
       directHint: "開啟直連後，點選社群資源網站的下載連結會直接下載檔案，略過預覽頁",
       downloads: "下載選項",
       hideInvalid: "在列表和詳情中停用無效連結",
-      hideSources: "在詳情中停用來源連結",
+      hideSources: "在詳情中停用發布頁面連結",
       fileHubOnly: "在詳情中僅保留社群資源網站下載連結",
       fileSize: "檔案大小",
       fileSizeText: "顯示檔案大小與取得提示",

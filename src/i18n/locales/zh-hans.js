@@ -407,7 +407,7 @@ export default {
       directHint: "开启直链后，点击社区资源站的下载链接会直接下载文件，跳过预览页",
       downloads: "下载选项",
       hideInvalid: "在列表和详情中禁用无效链接",
-      hideSources: "在详情中禁用来源链接",
+      hideSources: "在详情中禁用发布页链接",
       fileHubOnly: "在详情中仅保留社区资源站下载链接",
       fileSize: "文件大小",
       fileSizeText: "显示文件大小和获取提示",
