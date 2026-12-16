@@ -15,6 +15,22 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: Xmas Pack v1.2
+  author: Mario1215
+  date: 2026-12-16
+  mwr_ver: '3.0'
+  type: mfel
+  source_url: https://www.youtube.com/watch?v=jSP5osp9rCc
+  download_url: https://www.mediafire.com/file/7cgqf8tu1gy7fdc/Xmas_Pack_v1.2.zip/file
+  file_name: Xmas Pack v1.2.zip
+- game: XXX Summer V1.4
+  author: PB Games
+  date: 2026-12-15
+  mwr_ver: '3.0'
+  type: mfel
+  source_url:
+  download_url: https://www.mediafire.com/file/ihto5f6rqzefpgf/XXX_Summer_V1.4.rar/file
+  file_name: XXX Summer V1.4.rar
 - game: XXX Underground V2.6
   author: PB Games
   date: 2026-12-14
