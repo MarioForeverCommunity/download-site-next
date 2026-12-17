@@ -1834,7 +1834,7 @@
   wiki_en_url:
   repo: https://github.com/TeamMFPKD/mario-forever-party--king-designer
   ver:
-  - Windows:
+  - 20261115 Windows:
       ver_alt:
       date: 2026-11-15
       current: true
@@ -1845,7 +1845,7 @@
       download_url_alt: https://www.mediafire.com/folder/hgtsobi2ofnn2/mfmp
       file_name: mfmp_20261115.rar
       file_url:
-  - Android:
+  - 20261115 Android:
       ver_alt:
       date: 2026-11-15
       current: true
@@ -1855,6 +1855,186 @@
       code: mfmp
       download_url_alt: https://www.mediafire.com/folder/hgtsobi2ofnn2/mfmp
       file_name: mfmp_20261115.apk
+      file_url:
+  - 20260709 Windows:
+      ver_alt:
+      date: 2026-07-09
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260709.rar
+      file_url:
+  - 20260709 Android:
+      ver_alt:
+      date: 2026-07-09
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260709.apk
+      file_url:
+  - 20260604 Windows:
+      ver_alt:
+      date: 2026-06-04
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260604.rar
+      file_url:
+  - 20260604 Android:
+      ver_alt:
+      date: 2026-06-04
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260604.apk
+      file_url:
+  - 20260531 Windows:
+      ver_alt:
+      date: 2026-05-31
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260531.rar
+      file_url:
+  - 20260531 Android:
+      ver_alt:
+      date: 2026-05-31
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260531.apk
+      file_url:
+  - 20260501_1 Windows:
+      ver_alt:
+      date: 2026-05-01
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260501_1.rar
+      file_url:
+  - 20260501_1 Android:
+      ver_alt:
+      date: 2026-05-01
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260501_1.apk
+      file_url:
+  - 20260501 Windows:
+      ver_alt:
+      date: 2026-05-01
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260501.rar
+      file_url:
+  - 20260501 Android:
+      ver_alt:
+      date: 2026-05-01
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260501.apk
+      file_url:
+  - 20260426 Windows:
+      ver_alt:
+      date: 2026-04-26
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260426_2.rar
+      file_url:
+  - 20260426 Android:
+      ver_alt:
+      date: 2026-04-26
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260426_2.apk
+      file_url:
+  - 20260413 Windows:
+      ver_alt:
+      date: 2026-04-13
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260413.rar
+      file_url:
+  - 20260413 Android:
+      ver_alt:
+      date: 2026-04-13
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260413.apk
+      file_url:
+  - 20260408 Windows:
+      ver_alt:
+      date: 2026-04-08
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260408_1.rar
+      file_url:
+  - 20260408 Android:
+      ver_alt:
+      date: 2026-04-08
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260408_1.apk
+      file_url:
+  - 20260403 Windows:
+      ver_alt:
+      date: 2026-04-03
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260403.rar
+      file_url:
+  - 20260403 Android:
+      ver_alt:
+      date: 2026-04-03
+      source_url: https://www.marioforever.net/thread-3825-1-1.html
+      source_url_alt:
+      download_url:
+      code:
+      download_url_alt:
+      file_name: mfmp_20260403.apk
       file_url:
 - game: Mario's Letter
   game_alt:
