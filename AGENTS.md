@@ -179,7 +179,7 @@ src/pages/<entry>/main.js
   - 下载按钮有两组：由「作者 + 文件名」推导的资源站链接（`getMwrLevelFileUrl`，`/mario-worker/levels/<作者>/<文件>`，作为 primary）与 YAML 里的原始 MWDB/网盘链接。资源站规则同样必须在 `generate-api.js` 的 `buildMwr()` 里镜像一份。
   - 详情抽屉的「浏览作者资源站目录」指向 `/mario-worker/levels/<作者>/`（`getMwrAuthorFolderUrl`），与下载链接同一棵目录树；作者名原样编码，即使源站数据是 mojibake 也不做修正。
   - 运行环境区的编辑器链接按版本映射（`MWR_EDITOR_URLS`）：3.0 指向 File Hub 的 MWR 3.03；2.5 指向 MF Remake (PAL) v3.7，2.1 与 2.0 均指向 MF Remake (PAL) v3.1；Android 与 MCM 指向各自的官方地址。
-  - 运行要求使用 `has_bundled_mwr` / `has_bgm` → `bundled` / `hasBgm`（API 字段 `hasBundledMwr`；MW 目录仍用 `has_bundled_smwp` / `hasBundledSmwp`）。运行标记存放在独立的 `runtimeTags`，不混入内容 `tags`，因此不影响 MWR 三态标签筛选和「未标签」统计；自带 MW 时详情不再给出编辑器下载按钮。独立 MWR 页与实验室合并目录都使用 `runtimeFacetValue()` 生成运行要求筛选。
+  - 运行要求使用 `has_bundled_mwr` / `has_bgm` → `bundled` / `hasBgm`（API 字段 `hasBundledMwr`；MW 目录仍用 `has_bundled_smwp` / `hasBundledSmwp`）。运行标记存放在独立的 `runtimeTags`，不混入内容 `tags`，因此不影响 MWR 三态标签筛选和「未标签」统计；列表与卡片中运行标记排在扩展名标签之前，自带 MW 时详情不再给出编辑器下载按钮。独立 MWR 页与实验室合并目录都使用 `runtimeFacetValue()` 生成运行要求筛选。
   - `mwr_ver` 除数字版本外还有 `Android` / `MCM` 两个命名版本，任何「加 v 前缀」或「加 MWR 前缀」的地方都要先判断是否为数字。
 
 ### 6.5 状态与共享层

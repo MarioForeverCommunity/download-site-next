@@ -220,20 +220,20 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           v-if="showLatestBadge"
           class="nx-dot nx-dot-cur nx-card-latest"
         >{{ t("badge.latest") }}</span>
-        <!-- MWR puts its level-format classification right after the version
-             string; the MW catalog keeps its raw extensions *after* the runtime
-             badges, matching the list row. -->
-        <span
-          v-for="type in mwrTypePills"
-          :key="`type-${type}`"
-          class="nx-tag nx-tag-type"
-        >{{ type }}</span>
+        <!-- Runtime badges lead the extension pills in every level catalog,
+             matching the list row. -->
         <span
           v-for="tag in runtimeTags"
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"
         >{{ tag.label }}</span>
+        <!-- MWR level-format extensions follow the runtime badges. -->
+        <span
+          v-for="type in mwrTypePills"
+          :key="`type-${type}`"
+          class="nx-tag nx-tag-type"
+        >{{ type }}</span>
         <span
           v-for="levelType in mwLevelTypes"
           :key="`lvl-${levelType}`"

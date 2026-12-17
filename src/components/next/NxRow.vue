@@ -405,19 +405,19 @@ function openLinks(event) {
         class="nx-dot"
         :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
       >{{ regionLabel }}</span>
-      <!-- MWR level-format classification sits *before* the tags. -->
-      <span
-        v-for="type in mwrTypePills"
-        :key="`type-${type}`"
-        class="nx-tag nx-tag-type"
-      >{{ type }}</span>
-      <!-- MW and MWR runtime flags sit before their content tags. -->
+      <!-- MW and MWR runtime flags lead the extension and content tags. -->
       <span
         v-for="tag in runtimeTags"
         :key="tag.key"
         class="nx-tag"
         :style="tag.style"
       >{{ tag.label }}</span>
+      <!-- MWR level-format classification follows the runtime flags. -->
+      <span
+        v-for="type in mwrTypePills"
+        :key="`type-${type}`"
+        class="nx-tag nx-tag-type"
+      >{{ type }}</span>
       <span
         v-for="tag in tagPills"
         :key="tag.key"
