@@ -131,13 +131,13 @@ const current = computed(() => {
 function open(record) {
   deepLinkVersion.value = null;
   props.catalog.setActive(record.id);
-  updateUrl(record);
+  scheduleUrlWrite(() => updateUrl(record));
 }
 
 function close() {
   deepLinkVersion.value = null;
   props.catalog.setActive(null);
-  updateUrl(null);
+  scheduleUrlWrite(() => updateUrl(null));
 }
 
 // "See all works" for a domestic MF author: no File Hub folder exists, so the
@@ -149,6 +149,36 @@ function searchAuthor(name) {
   close();
 }
 
+// No history write may run inside the `popstate` dispatch.
+//
+// The back guard closes the drawer from its own `popstate` listener, and that
+// close reached `updateUrl()` synchronously, so `replaceState` ran while the
+// browser was still delivering the event. Well-behaved browsers have already
+// landed on the entry by then and accept it, but some Android browsers treat a
+// URL change during the dispatch as a fresh navigation: they drop the traversal
+// in flight and continue backwards, so one back press both closed the drawer and
+// left for the previous page. Only this catalog hit it — the documentation
+// entry cards never write to history while their drawer is open or closing.
+//
+// Deferring to a task lets the traversal settle first. It also puts the `?id=`
+// written at open time onto the *sentinel* entry rather than the page entry
+// underneath it (the guard pushes its sentinel from a Vue watcher, i.e. a
+// microtask, so it always wins the race), which means a back press lands on a
+// page entry that is already clean and needs no write at all.
+//
+// Calls coalesce: the last intent wins, and a write that would not change the
+// URL is dropped so history is never touched for nothing.
+let urlWriteTimer = null;
+
+function scheduleUrlWrite(write) {
+  if (typeof window === "undefined") return;
+  if (urlWriteTimer !== null) clearTimeout(urlWriteTimer);
+  urlWriteTimer = setTimeout(() => {
+    urlWriteTimer = null;
+    write();
+  }, 0);
+}
+
 function updateUrl(record) {
   if (typeof window === "undefined") return;
   const url = new URL(window.location.href);
@@ -156,7 +186,10 @@ function updateUrl(record) {
   url.searchParams.delete("asset");
   if (record) url.searchParams.set("id", record.id);
   else url.searchParams.delete("id");
-  window.history.replaceState({}, "", url.toString());
+  if (url.toString() === window.location.href) return;
+  // `history.state` carries the router's page id and the back-guard sentinel;
+  // replacing it with `{}` would break both.
+  window.history.replaceState(window.history.state, "", url.toString());
 }
 
 // The URL must stop naming the record as soon as its drawer is gone, whichever
@@ -164,15 +197,17 @@ function updateUrl(record) {
 //
 // Clearing it in `close()` alone was not enough: the drawer's back guard undoes
 // its sentinel with `history.back()` when it closes, and that restores the entry
-// that was current when the record was opened — an entry that still carries the
-// `?id=` written at open time (or the one a shared link brought in). The back
-// then landed on a URL naming a record whose drawer had just closed, so the
-// parameter has to be cleared again on the entry the pop returns to.
+// that was current when the record was opened — an entry that may still carry a
+// `?id=` brought in by a shared link. The back then landed on a URL naming a
+// record whose drawer had just closed, so the parameter has to be cleared again
+// on the entry the pop returns to.
 function clearDeepLink() {
   if (typeof window === "undefined") return;
-  const url = new URL(window.location.href);
-  if (!url.searchParams.has("id") && !url.searchParams.has("game") && !url.searchParams.has("asset")) return;
-  updateUrl(null);
+  scheduleUrlWrite(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("id") && !url.searchParams.has("game") && !url.searchParams.has("asset")) return;
+    updateUrl(null);
+  });
 }
 
 function onPopState() {
@@ -193,10 +228,15 @@ watch(() => props.catalog.activeId.value, (id) => {
 watch(() => props.catalog.authorQuery.value, (value) => {
   if (typeof window === "undefined") return;
   if (String(value).trim()) return;
-  const url = new URL(window.location.href);
-  if (!url.searchParams.has("author")) return;
-  url.searchParams.delete("author");
-  window.history.replaceState({}, "", url.toString());
+  scheduleUrlWrite(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("author")) return;
+    url.searchParams.delete("author");
+    if (url.toString() === window.location.href) return;
+    // Keep `history.state`: the router's page id and the back-guard sentinel
+    // live there, and replacing it with `{}` would break both.
+    window.history.replaceState(window.history.state, "", url.toString());
+  });
 });
 
 // A deep link can name one build (`<record id>::<verKey>`), which is the id of a
@@ -289,6 +329,12 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (stopDensityWatch) stopDensityWatch();
   window.removeEventListener("popstate", onPopState);
+  // A navigation swaps this catalog out; a write still queued for it would
+  // land on the entry of the page that replaced it.
+  if (urlWriteTimer !== null) {
+    clearTimeout(urlWriteTimer);
+    urlWriteTimer = null;
+  }
 });
 
 function sortArrow(field) {
