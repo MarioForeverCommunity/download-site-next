@@ -397,29 +397,59 @@ Softendo 游戏目录使用 yaml 编写，位于 `public/data/list-softendo.yaml
 | `portable` | 否 | 字符串或对象 | 绿色版。可以是简单的字符串文件名，或包含 `exe`/`swf`/`zip` 键的对象。支持数组格式以指定多个文件。 |
 | `image` | 否 | 字符串 | 该特定版本的图片文件名。 |
 
-## 静态 JSON API
+## API
 
-本站提供一套**静态 JSON API**，包含全部作品的各项参数、资源站下载链接、作品图片路径以及作品描述内容，可用于二次开发、数据分析或搭建自己的镜像站。
+日常按条件检索目录数据，推荐使用**运行时查询 API v2**。它会在服务端完成搜索、筛选与分页，无需先下载完整目录。静态 JSON API v1 仍可用于获取完整数据快照，或由客户端自行筛选。
 
-API 基址为 `https://download.marioforever.net/api/`，包含以下端点：
+### 运行时查询 API v2（推荐）
 
-| 端点 | 内容 |
+基址：`https://download.marioforever.net/api/v2`。所有接口均使用 `GET`；公开 API 无需鉴权，并支持跨域请求。访问 `GET /api/v2/` 可发现可用目录和接口。
+
+目录包括 `mf`（Mario Forever 同人作品）、`mw`（Super Mario Worker Project 作品）、`mwr`（Mario Worker Remake 作品）、`assets`（创作资源）、`softendo`、`original`（原版 Mario Forever）和 `all`。API 不包含 MW 杯；`original` 对应静态接口 `/api/original-mf.json`。
+
+| 接口 | 用途 |
 |---|---|
-| `/api/index.json` | 清单，列出所有端点及生成时间 |
+| `/api/v2/{catalog}/search` | 搜索、筛选、排序并分页查询一个目录 |
+| `/api/v2/search?catalog=mf,mwr` | 搜索指定的多个目录；省略 `catalog` 时查询全部目录 |
+| `/api/v2/{catalog}/record?id=...` | 按 API 返回的 ID 获取完整记录 |
+| `/api/v2/{catalog}/random?count=5` | 不重复随机抽取记录 |
+| `/api/v2/{catalog}/{facet}` | 统计 `tags`、`authors`、`types`、`years`、`versions`、`platforms`、`software`、`engines`、`genres`、`languages` 等值 |
+| `/api/v2/filesize?path=...` | 查询一个社区资源站文件的大小 |
+
+搜索可组合文本查询与精确筛选。筛选项加 `_all` 可要求全部值匹配，加 `_not` 可排除命中值。结果默认每页 10 条（`limit`，最大 100），响应格式为 `{ ok, catalog, total, offset, limit, results }`：
+
+```javascript
+const response = await fetch(
+  'https://download.marioforever.net/api/v2/mwr/search?version=3.0&tag_all=Castle,Dark&limit=10&summary=1&filesize=0'
+)
+const data = await response.json()
+console.log(data.total, data.results)
+```
+
+使用结果中的 `id` 调用 `/record?id=...` 获取完整详情。可用 `fields=name,author,date` 选择返回字段；需要完整记录时不传 `summary=1`。File Hub 链接默认查询文件大小；传 `filesize=0` 可跳过。所有筛选项、响应格式与更多示例见 [API v2 参考](API.zh-cn.md#运行时查询-api-v2)。
+
+本地开发可运行 `bun run api`，服务默认监听 `http://127.0.0.1:8787`。
+
+### 静态 JSON API v1（完整数据快照）
+
+静态接口仍可供需要完整快照、离线归档或客户端筛选的场景使用。它们在站点构建时从 YAML 数据生成，无需鉴权，也没有速率限制。
+
+| 接口 | 内容 |
+|---|---|
+| `/api/index.json` | 清单：端点路径、条目数与生成时间 |
 | `/api/mf.json` | Mario Forever 同人作品 |
 | `/api/mw.json` | Super Mario Worker Project 作品 |
+| `/api/mwr.json` | Mario Worker Remake 作品 |
 | `/api/assets.json` | 创作资源 |
 | `/api/softendo.json` | Softendo / Buziol Games 游戏 |
 | `/api/original-mf.json` | 原版 Mario Forever 全版本 |
-
-由于是静态文件，直接 GET 即可，无需鉴权，也没有速率限制：
 
 ```javascript
 const games = await fetch('https://download.marioforever.net/api/mf.json').then(r => r.json())
 console.log(games.length)
 ```
 
-完整的字段说明与调用示例请查阅 [API 文档](API.zh-cn.md)。
+完整的静态字段说明与 v2 查询契约，请查阅 [API 文档](API.zh-cn.md)。
 
 ## 帮助维护、二次开发
 

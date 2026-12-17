@@ -398,29 +398,59 @@ Version fields:
 | `portable` | No | String or Object | Portable version. Can be a plain file name, or an object with `exe`/`swf`/`zip` keys. Arrays are supported for multiple files. |
 | `image` | No | String | Image file name for this specific version. |
 
-## Static JSON API
+## API
 
-This site also provides a **static JSON API** containing every work's parameters, Community File Hub download links, image paths, and description content. It is suitable for third-party development, data analysis, or hosting your own mirror.
+Use the **Runtime Query API v2** for searching and filtering catalog data. It returns paginated results without requiring clients to download an entire catalog. The static JSON API v1 remains available for clients that need full data snapshots or prefer to filter locally.
 
-The API base URL is `https://download.marioforever.net/api/`, with the following endpoints:
+### Runtime Query API v2 (recommended)
+
+Base URL: `https://download.marioforever.net/api/v2`. All endpoints use `GET`; the public API does not require authentication and supports cross-origin requests. Request `GET /api/v2/` to discover available catalogs and endpoints.
+
+Catalogs are `mf` (Mario Forever fangames), `mw` (Super Mario Worker Project levels), `mwr` (Mario Worker Remake levels), `assets`, `softendo`, `original` (original Mario Forever versions), and `all`. MW Cup is not included. The `original` catalog corresponds to the static `/api/original-mf.json` endpoint.
+
+| Endpoint | Purpose |
+| --- | --- |
+| `/api/v2/{catalog}/search` | Search, filter, sort, and paginate a catalog |
+| `/api/v2/search?catalog=mf,mwr` | Search across selected catalogs; omit `catalog` to search all |
+| `/api/v2/{catalog}/record?id=...` | Get a full record by an ID returned by the API |
+| `/api/v2/{catalog}/random?count=5` | Get random records without replacement |
+| `/api/v2/{catalog}/{facet}` | Count values such as `tags`, `authors`, `types`, `years`, `versions`, `platforms`, `software`, `engines`, `genres`, and `languages` |
+| `/api/v2/filesize?path=...` | Look up one Community File Hub file size |
+
+A typical search combines text search with exact filters. Use `_all` to require every value and `_not` to exclude matching values. Search results default to 10 records per page (`limit`, maximum 100) and have the shape `{ ok, catalog, total, offset, limit, results }`:
+
+```javascript
+const response = await fetch(
+  'https://download.marioforever.net/api/v2/mwr/search?version=3.0&tag_all=Castle,Dark&limit=10&summary=1&filesize=0'
+)
+const data = await response.json()
+console.log(data.total, data.results)
+```
+
+Use a returned record `id` with `/record?id=...` to retrieve full details. Set `fields=name,author,date` to project selected fields, or omit `summary=1` when you need full records. File-size lookup is enabled by default for File Hub links; pass `filesize=0` to skip it. See the [API v2 reference](API.md#runtime-query-api-v2) for all filters, response details, and examples.
+
+For local development, run `bun run api`; by default the service listens on `http://127.0.0.1:8787`.
+
+### Static JSON API v1 (full snapshots)
+
+The existing static endpoints remain available for downloading complete snapshots, building offline archives, or doing client-side filtering. They are generated from the YAML data during the site build and are available without authentication or rate limits.
 
 | Endpoint | Content |
 | --- | --- |
-| `/api/index.json` | Manifest listing all endpoints and the generation time |
+| `/api/index.json` | Manifest with endpoint paths, entry counts, and generation time |
 | `/api/mf.json` | Mario Forever fangames |
 | `/api/mw.json` | Super Mario Worker Project levels |
-| `/api/assets.json` | Mario Forever Assets |
+| `/api/mwr.json` | Mario Worker Remake levels |
+| `/api/assets.json` | Mario Forever assets |
 | `/api/softendo.json` | Softendo / Buziol Games |
 | `/api/original-mf.json` | All original Mario Forever versions |
-
-Since these are static files, a plain GET is all you need - no authentication and no rate limits:
 
 ```javascript
 const games = await fetch('https://download.marioforever.net/api/mf.json').then(r => r.json())
 console.log(games.length)
 ```
 
-See the [API documentation](API.md) for the full field reference and usage examples.
+See the [full API documentation](API.md) for the static field reference and the complete v2 query contract.
 
 ## Help Maintain and Further Develop
 

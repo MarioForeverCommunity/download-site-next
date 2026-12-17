@@ -42,7 +42,7 @@ export function prepare(record, category, index) {
       Boolean(typeof value === "string" ? value.trim() : value?.default || value?.zh || value?.en)),
     has_download: [record, ...builds].some(build => [build.resource, build.download, build.installer, build.portable, build.selfextract].some(downloadable)),
     has_software: Boolean(values.software.length), has_bgm: record.hasBgm,
-    bundled: record.hasBundledSmwp ?? record.hasBundledMwr, featured: record.featured,
+    bundled: record.hasBundledSmwp ?? record.hasBundledMwr,
   };
   return { record, category, id, name, dates, values, flags, image, titles, creators };
 }
@@ -106,7 +106,7 @@ export function query(params, ids) {
       });
     }
   }
-  for (const key of ["has_date", "has_image", "has_description", "has_download", "has_software", "has_bgm", "bundled", "featured"]) {
+  for (const key of ["has_date", "has_image", "has_description", "has_download", "has_software", "has_bgm", "bundled"]) {
     allowed.add(key);
     const expected = boolean(params, key);
     if (expected !== null) tests.push(row => row.flags[key] === expected);

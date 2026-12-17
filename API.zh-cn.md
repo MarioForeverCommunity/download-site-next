@@ -682,7 +682,7 @@ for g in games:
 - 上述筛选项均可加 `_all` 要求全部匹配、加 `_not` 排除任一命中。可重复或用逗号分隔，不区分大小写，按完整值匹配。不同条件须同时满足。
 - `date_from`、`date_to`：一个包含首尾的 ISO 日期区间
 - `date_in`、`date_not`：可重复的 `起始:结束` 区间，任一端可留空
-- `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`、`featured`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
+- `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
 - `sort`：`name`、`author`、`date`、`id` 或 `random`；`order`：`asc` 或 `desc`
 - `limit`：默认 10，最大 100；`offset`：分页偏移量
 - `fields`：仅返回指定顶层字段，例如 `fields=id,name,author`
@@ -691,7 +691,7 @@ for g in games:
 - `count`：随机结果数，默认 10，最多 100
 - `filesize`：默认开启，返回结果中的资源站链接对象附带 `size`；传 `filesize=0`（或 `false`）跳过文件大小查询，结果不含 `size` 字段
 
-MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
+MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 

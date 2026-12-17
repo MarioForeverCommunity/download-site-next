@@ -1839,7 +1839,6 @@ export function buildMwrRecords(entries, lan) {
       // tick all 25, which would make a row taller than its thumbnail); the
       // filter and the drawer still see every tag.
       tagDisplayLimit: 5,
-      featured: !!entry.featured,
       titleSearch: [entry.game, entry.game_alt].filter(Boolean),
       fileSearch: entry.file_name ? [entry.file_name] : [],
       // Every author is indexed in both spellings, so a work is findable by the

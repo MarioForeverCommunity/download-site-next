@@ -689,7 +689,7 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 - Each OR filter above accepts `_all` (require every value) and `_not` (exclude any match). Repeat or comma-separate exact, case-insensitive values. Different filters combine with AND.
 - `date_from`, `date_to`: one inclusive ISO date range
 - `date_in`, `date_not`: repeatable `FROM:TO` ranges; either side may be empty
-- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: boolean filters
+- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`: boolean filters
 - `sort`: `name`, `author`, `date`, `id`, or `random`; `order`: `asc` or `desc`
 - `offset`: default `0`
 - `limit`: default `10`, maximum `100`
@@ -709,7 +709,7 @@ For MW records, `version`, `version_all`, and `version_not` match across every e
 
 For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 
-MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
+MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 
 Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 

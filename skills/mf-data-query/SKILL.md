@@ -105,10 +105,10 @@ Prefer `title` for names and aliases, `author` for authors, and `q` when the fie
 
 - `date_from` / `date_to`: inclusive ISO date bounds (`YYYY-MM-DD`).
 - `date_in` / `date_not`: repeatable `FROM:TO` ranges; either side may be blank, e.g. `date_in=2020-01-01:`.
-- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: use `1`/`0` or `true`/`false`.
+- `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`: use `1`/`0` or `true`/`false`.
 - Positive date ranges form a union; any date matching an exclusion range removes the whole record. Year-only records count as overlapping the whole year. Undated records never match positive ranges, while exclusions do not remove them.
 - Date sorting uses the earliest date for ascending order and the latest date for descending order, with undated records last.
-- `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` apply to both MW and MWR (custom BGM and a bundled editor); `featured` is MWR-specific.
+- `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` apply to both MW and MWR (custom BGM and a bundled editor).
 
 ### Sorting, paging, and projection
 
@@ -313,7 +313,6 @@ Each full record represents one remade level, scenario, or map:
   "mwrVer": "3.0",                      // 3.0 / 2.5 / 2.1 / 2.0 / Android / MCM
   "hasBgm": false,                      // whether it includes custom BGM
   "hasBundledMwr": false,               // whether MW is bundled with the work
-  "featured": false,
   "source": { "url": "https://marioworkerdatabase.altervista.org/file.php?id=1985", "invalid": false },
   "download": {
     "url": "https://...", "fileName": "Ten Levels Part VII.zip",
@@ -332,7 +331,7 @@ Each full record represents one remade level, scenario, or map:
 - `resource[].url` points to the Community File Hub copy. `download.url` is the original MWDB or netdisk link.
 - `description` contains plain text from `.txt` files, not Markdown.
 - Summary records expose `version`, which is `mwrVer`; full records keep `mwrVer`.
-- Use `tag_all` / `tag_not`, `type`, `version`, `has_bgm`, `bundled`, and `featured=1` for filtering. `hasBundledMwr` backs the `bundled` filter for MWR; the MW catalog keeps `hasBundledSmwp`.
+- Use `tag_all` / `tag_not`, `type`, `version`, `has_bgm`, and `bundled` for filtering. `hasBundledMwr` backs the `bundled` filter for MWR; the MW catalog keeps `hasBundledSmwp`.
 
 ### original (Original MF Versions)
 

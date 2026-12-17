@@ -589,7 +589,6 @@ function buildMwr() {
     out.mwrVer = entry.mwr_ver || null;
     out.hasBgm = !!entry.has_bgm;
     out.hasBundledMwr = !!entry.has_bundled_mwr;
-    out.featured = !!entry.featured;
     out.source = { url: entry.source_url || null, invalid: false };
 
     // 下载地址可能是源站 download.php（保留了对方的下载计数），也可能是
