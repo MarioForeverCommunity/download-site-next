@@ -691,7 +691,7 @@ for g in games:
 - `count`：随机结果数，默认 10，最多 100
 - `filesize`：默认开启，返回结果中的资源站链接对象附带 `size`；传 `filesize=0`（或 `false`）跳过文件大小查询，结果不含 `size` 字段
 
-MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示自带音乐和编辑器；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
+MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`featured` 用于 MWR，`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 
@@ -710,6 +710,7 @@ MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本�
 /api/v2/mf/engines
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
+/api/v2/mwr/search?bundled=1&sort=date&order=desc
 /api/v2/softendo/years
 /api/v2/mwr/record?id=1985
 ```

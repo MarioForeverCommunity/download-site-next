@@ -69,19 +69,15 @@ const decoratedTags = computed(() => {
   });
 });
 
-// MW entries carry only runtime flags (bundled MW / custom BGM). They describe
-// the level's runtime rather than its content, so they sit on the version line
-// beside the SMWP build instead of on the date line with the content tags.
-const RUNTIME_TAG_KEYS = ["mw", "bgm"];
-const isRuntimeTag = (tag) => RUNTIME_TAG_KEYS.includes(tag.key);
+// MW and MWR entries carry runtime flags separately from their content tags.
+// They describe the level's runtime rather than its content, so they sit on the
+// version line beside the editor instead of on the date line with content tags.
+const runtimeTags = computed(() => (props.record.runtimeTags || []).map((tag) => {
+  const colors = getTagPillColor(tag, theme.value === "dark");
+  return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
+}));
 
-const versionTags = computed(() => (props.record.kind === "mw"
-  ? decoratedTags.value.filter(isRuntimeTag)
-  : []));
-
-const tagPills = computed(() => (props.record.kind === "mw"
-  ? decoratedTags.value.filter((tag) => !isRuntimeTag(tag))
-  : decoratedTags.value));
+const tagPills = computed(() => decoratedTags.value);
 
 // MWR works show their level-file extensions ahead of the content tags,
 // matching the list row. The raw extension names are shown here; the detail
@@ -210,7 +206,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
         >{{ regionLabel }}</span>
       </div>
       <div
-        v-if="versionText || showLatestBadge || versionTags.length || mwrTypePills.length || mwLevelTypes.length"
+        v-if="versionText || showLatestBadge || runtimeTags.length || mwrTypePills.length || mwLevelTypes.length"
         class="nx-card-version"
         :class="{ 'is-wrap-version': wrapVersion }"
       >
@@ -233,7 +229,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           class="nx-tag nx-tag-type"
         >{{ type }}</span>
         <span
-          v-for="tag in versionTags"
+          v-for="tag in runtimeTags"
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"

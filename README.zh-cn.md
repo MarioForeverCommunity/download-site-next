@@ -215,7 +215,7 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
 | `public/data/list-mwr-db.yaml` | Mario Worker Database（MWDB）镜像的作品 | **必需**，即 MWDB 的上传编号 |
 | `public/data/list-mwr-other.yaml` | 其他来源的 MWR 作品 | 不需要 |
 
-两者字段完全相同（仅 `id` 的必需性不同），顺序也可自由混排；作品名相同时由文件顺序决定 `_2`、`_3` 后缀。作品按名称、作者、版本号、作品类型和标签筛选。
+两者字段完全相同（仅 `id` 的必需性不同），顺序也可自由混排；作品名相同时由文件顺序决定 `_2`、`_3` 后缀。作品按名称、作者、版本号、作品类型、运行要求和标签筛选。
 
 ```yaml
 - id: 1985 # MWDB 编号；list-mwr-other.yaml 中不需要此字段
@@ -226,6 +226,8 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
   mwr_ver: "3.0"
   type: [Level, Scenario] # 支持 Level / Scenario / Map 的单值或多值
   tags: [Castle, Dark, Forest]
+  has_bundled_mwr: false # 可选；作品包内是否自带 MW
+  has_bgm: false # 可选；作品是否含自定义 BGM
   file_name: Ten Levels Part VII.zip
   download_url: https://example.com/Ten_Levels_Part_VII.zip
   code: # 网盘提取码，可选；详情抽屉会显示并支持一键复制
@@ -237,6 +239,7 @@ Mario Worker Remake 目录由**两个 YAML 分开维护**，页面会把两者�
 - `code` 填网盘下载页需要的提取码 / 密码。详情抽屉会在下载按钮旁显示提取码，点击按钮即可复制；源站直链与资源站链接不需要填写。
 - `type` 填 `Level`（单关）、`Scenario`（多关）和/或 `Map`（地图）。作品包里包含多种格式时使用列表，例如 `[Level, Scenario, Map]`；无法确认时留空。
 - `tags` 只用于主题、难度和风格等标签；版本与作品类型请分别填入 `mwr_ver` 和 `type`。
+- `has_bundled_mwr` 为 `true` 时表示作品包内已附带所需的 MW（MWR 版本或对应的命名编辑器）；独立目录与合并目录都会将其归入「自带 MW」，详情不再提供编辑器下载按钮。`has_bgm` 为 `true` 时表示作品含自定义 BGM，独立目录与合并目录的运行要求筛选显示「包含 BGM」，详情显示「本作品含自定义 BGM」。
 - `file_name` 填下载后实际得到的文件名；分卷或多文件作品写字符串列表（如 `[part1.rar, part2.rar]`）。`download_url` 填玩家实际可访问的下载链接。链接已确认失效时，在 URL 前加 `~`，例如 `~https://example.com/file.zip`。
 - 截图放在 `public/data/mwr-levels/<作品名>/showcase_1.webp`；作品简介放在同一目录的 `description.txt`，不写入 YAML。目录名按现有 MF / MW 素材目录的命名规则生成；同名作品需要用 `_2`、`_3` 等区分，并同步检查图片索引。
 - 目录记录应直接指向可访问的下载地址。提交 YAML 与媒体文件后，运行 `bun run generate-images && bun run generate-api` 更新图片索引和静态 API。

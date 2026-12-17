@@ -709,7 +709,7 @@ For MW records, `version`, `version_all`, and `version_not` match across every e
 
 For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 
-MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` are MW flags. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
+MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `featured` is MWR-specific, `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 
 Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 
@@ -720,6 +720,7 @@ Examples:
 /api/v2/mwr/search?author=zekotron&version=3.0&limit=20
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
+/api/v2/mwr/search?bundled=1&sort=date&order=desc
 /api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
 /api/v2/mf/search?engine=rainbow-engine&summary=1&fields=id,name,engine
 /api/v2/mf/engines

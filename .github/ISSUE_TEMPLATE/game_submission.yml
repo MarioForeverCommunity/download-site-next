@@ -84,7 +84,7 @@ body:
     id: extra_notes
     attributes:
       label: "（可选）其他补充说明 / (Optional) Additional notes"
-      description: "任何有助于收录与验证的信息；若目标列表为 SMWP，请在下方专项补充勾选是否自带 BGM/SMWP；若目标列表为 MWR，请勾选关卡类型并在下文中补充来源（MWDB 编号、或网盘链接）/ Any helpful info for listing and verification; if Target list is SMWP, use the checkboxes below to indicate whether it bundles BGM/SMWP; if Target list is MWR, tick the entry types below and mention the source (MWDB ID or file host link) here."
+      description: "任何有助于收录与验证的信息；若目标列表为 SMWP 或 MWR，请在下方专项补充勾选是否自带编辑器或 BGM；若目标列表为 MWR，还请勾选关卡类型并在下文中补充来源（MWDB 编号、或网盘链接）/ Any helpful info for listing and verification; for SMWP or MWR, use the checkboxes below to indicate whether it bundles the editor or BGM; for MWR, also tick the entry types below and mention the source (MWDB ID or file host link) here."
     validations:
       required: false
   - type: checkboxes
@@ -112,3 +112,11 @@ body:
         - label: "关卡 / Level (mfel/mfes)"
         - label: "场景 / Scenario (mfsc)"
         - label: "地图 / Map (mfem)"
+  - type: checkboxes
+    id: mwr_runtime
+    attributes:
+      label: "（若为 MWR）运行要求 / (If MWR) Runtime"
+      description: "仅当目标列表选择 MWR 时使用，可多选 / Only relevant when Target list is MWR; multiple choices allowed."
+      options:
+        - label: "自带 MW / Bundles MW"
+        - label: "含自定义 BGM / Includes custom BGM"

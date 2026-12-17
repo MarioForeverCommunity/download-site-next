@@ -156,6 +156,7 @@ export default {
       runtimeBundled: "MW w zestawie",
       runtimeDownload: "Wymaga pobrania MW",
       runtimeBgm: "Własna muzyka",
+      runtimeBgmIncluded: "Własna muzyka",
     },
     software: {
       mmf: "Clickteam Fusion",
@@ -360,6 +361,7 @@ export default {
       playNote: "Instrukcja uruchomienia",
       downloadIt: "Pobierz tę wersję",
       bgmNote: "Przed uruchomieniem poziomu zastąp muzykę lub dodaj własną ścieżkę dźwiękową",
+      mwrBgmNote: "Ta praca zawiera własną muzykę",
       musicPack: "Pakiet muzyczny",
       source: "Źródło",
       sourceInvalid: "Niedostępne",

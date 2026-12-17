@@ -110,7 +110,7 @@ https://download.marioforever.net/api/v2
 - `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`、`featured`：使用 `1`/`0` 或 `true`/`false`。
 - 正向日期区间取并集；任一日期落入排除区间就会排除整条记录。只有年份的记录按全年参与区间判断。无日期记录不命中正向区间，也不会被排除区间移除。
 - 按日期排序时，升序取最早日期，降序取最晚日期，无日期记录排在最后。
-- `has_download` 只检查是否收录未标失效的作品链接或资源站链接，不实时探测可用性。`has_bgm`、`bundled` 是 MW 专用标记，`featured` 仅用于 MWR。
+- `has_download` 只检查是否收录未标失效的作品链接或资源站链接，不实时探测可用性。`has_bgm`、`bundled` 对 MW 和 MWR 均适用，分别表示含自定义 BGM、自带编辑器；`featured` 仅用于 MWR。
 
 ### 排序、分页与字段投影
 
@@ -314,6 +314,8 @@ engine (仅 mf), smwpVersions (仅 mw)
   "tags": ["Castle", "Dark", "Forest", "Maze", "Underwater"],
   "type": ["mfel", "mfsc"],             // mfel / mfes / mlws / cml / mfsc / mfs / mwws / mfem
   "mwrVer": "3.0",                      // 3.0 / 2.5 / 2.1 / 2.0 / Android / MCM
+  "hasBgm": false,                      // 是否含自定义 BGM
+  "hasBundledMwr": false,               // 是否自带 MW
   "featured": false,
   "source": { "url": "https://marioworkerdatabase.altervista.org/file.php?id=1985", "invalid": false },
   "download": {
@@ -333,7 +335,7 @@ engine (仅 mf), smwpVersions (仅 mw)
 - `resource[].url` 指向社区 File Hub 副本，`download.url` 是原始 MWDB 或网盘链接。
 - `description` 来自 `.txt` 文件，是纯文本而非 Markdown。
 - 精简记录用 `version` 表示 `mwrVer`，完整记录保留 `mwrVer`。
-- 可使用 `tag_all` / `tag_not`、`type`、`version` 和 `featured=1` 筛选。
+- 可使用 `tag_all` / `tag_not`、`type`、`version`、`has_bgm`、`bundled` 和 `featured=1` 筛选；`hasBundledMwr` 对应 `bundled` 筛选，MW 目录的对应字段仍是 `hasBundledSmwp`。
 
 ### original（原版 MF 版本）
 

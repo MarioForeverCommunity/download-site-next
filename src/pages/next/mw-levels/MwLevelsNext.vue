@@ -18,7 +18,7 @@ import { ensureMwCupList } from "../../../util/useMwCupList.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwRecords, buildMwrRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildMwRecords, buildMwrRecords, makeFacet, distinctValues, runtimeFacetValue, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { buildLabLevelFacets } from "../../../util/next/labLevels.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
@@ -116,11 +116,7 @@ const facets = computed(() => {
       label: t("facet.runtime"),
       // The MW requirement and the BGM note are independent: a level can ship
       // its own MW and still need a custom BGM, so it must surface under both.
-      getter: (record) => {
-        const values = [record.bundled ? "bundled" : "download"];
-        if (record.hasBgm) values.push("bgm");
-        return values;
-      },
+      getter: runtimeFacetValue,
       options: {
         records: list,
         list: [

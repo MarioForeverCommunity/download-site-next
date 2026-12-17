@@ -49,6 +49,16 @@ definitions:
         anyOf:
           - type: 'null'
           - type: string
+      # 是否自带 MW（MWR 版本或对应的命名编辑器）。
+      has_bundled_mwr:
+        anyOf:
+          - type: 'null'
+          - type: boolean
+      # 是否含自定义 BGM。
+      has_bgm:
+        anyOf:
+          - type: 'null'
+          - type: boolean
       # 单个文件写字符串；分卷 / 多文件（如 part1.rar + part2.rar）写列表，
       # 与 list-mw.yaml 的 file_name 用法一致。
       file_name:

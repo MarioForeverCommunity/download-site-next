@@ -41,7 +41,8 @@ export function prepare(record, category, index) {
     has_description: [record.description, record.inlineDescription, record.inlineDescriptionAlt].some(value =>
       Boolean(typeof value === "string" ? value.trim() : value?.default || value?.zh || value?.en)),
     has_download: [record, ...builds].some(build => [build.resource, build.download, build.installer, build.portable, build.selfextract].some(downloadable)),
-    has_software: Boolean(values.software.length), has_bgm: record.hasBgm, bundled: record.hasBundledSmwp, featured: record.featured,
+    has_software: Boolean(values.software.length), has_bgm: record.hasBgm,
+    bundled: record.hasBundledSmwp ?? record.hasBundledMwr, featured: record.featured,
   };
   return { record, category, id, name, dates, values, flags, image, titles, creators };
 }

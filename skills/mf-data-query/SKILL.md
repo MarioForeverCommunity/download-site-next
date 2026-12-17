@@ -108,7 +108,7 @@ Prefer `title` for names and aliases, `author` for authors, and `q` when the fie
 - `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`, `featured`: use `1`/`0` or `true`/`false`.
 - Positive date ranges form a union; any date matching an exclusion range removes the whole record. Year-only records count as overlapping the whole year. Undated records never match positive ranges, while exclusions do not remove them.
 - Date sorting uses the earliest date for ascending order and the latest date for descending order, with undated records last.
-- `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` are MW flags; `featured` is MWR-specific.
+- `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` apply to both MW and MWR (custom BGM and a bundled editor); `featured` is MWR-specific.
 
 ### Sorting, paging, and projection
 
@@ -311,6 +311,8 @@ Each full record represents one remade level, scenario, or map:
   "tags": ["Castle", "Dark", "Forest", "Maze", "Underwater"],
   "type": ["mfel", "mfsc"],             // mfel / mfes / mlws / cml / mfsc / mfs / mwws / mfem
   "mwrVer": "3.0",                      // 3.0 / 2.5 / 2.1 / 2.0 / Android / MCM
+  "hasBgm": false,                      // whether it includes custom BGM
+  "hasBundledMwr": false,               // whether MW is bundled with the work
   "featured": false,
   "source": { "url": "https://marioworkerdatabase.altervista.org/file.php?id=1985", "invalid": false },
   "download": {
@@ -330,7 +332,7 @@ Each full record represents one remade level, scenario, or map:
 - `resource[].url` points to the Community File Hub copy. `download.url` is the original MWDB or netdisk link.
 - `description` contains plain text from `.txt` files, not Markdown.
 - Summary records expose `version`, which is `mwrVer`; full records keep `mwrVer`.
-- Use `tag_all` / `tag_not`, `type`, `version`, and `featured=1` for filtering.
+- Use `tag_all` / `tag_not`, `type`, `version`, `has_bgm`, `bundled`, and `featured=1` for filtering. `hasBundledMwr` backs the `bundled` filter for MWR; the MW catalog keeps `hasBundledSmwp`.
 
 ### original (Original MF Versions)
 

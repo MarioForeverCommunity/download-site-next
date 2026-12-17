@@ -150,6 +150,7 @@ export default {
       runtimeBundled: "自带 MW",
       runtimeDownload: "需下载 MW",
       runtimeBgm: "需替换 BGM",
+      runtimeBgmIncluded: "自定义 BGM",
     },
     software: {
       mmf: "Clickteam Fusion",
@@ -349,6 +350,7 @@ export default {
       playNote: "游玩说明",
       downloadIt: "下载该版本",
       bgmNote: "游玩本作品前，需替换或使用自定义 BGM。",
+      mwrBgmNote: "本作品含自定义 BGM",
       musicPack: "SMWP 音乐包",
       source: "发布页",
       sourceInvalid: "已失效",

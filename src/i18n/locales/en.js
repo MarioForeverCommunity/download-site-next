@@ -170,6 +170,7 @@ export default {
       runtimeBundled: "Bundled MW",
       runtimeDownload: "MW required",
       runtimeBgm: "Custom music",
+      runtimeBgmIncluded: "Custom music",
     },
     software: {
       mmf: "Clickteam Fusion",
@@ -376,6 +377,7 @@ export default {
       playNote: "How to play",
       downloadIt: "download it",
       bgmNote: "Replace or use custom music before playing this level.",
+      mwrBgmNote: "Includes custom music",
       musicPack: "Music pack",
       source: "Source",
       sourceInvalid: "Invalid",

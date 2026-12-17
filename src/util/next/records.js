@@ -850,6 +850,27 @@ export function expandMfRecord(record) {
 
 // ── Mario Worker levels ──────────────────────────────────────
 
+// Runtime flags (bundled editor / replacement BGM) are deliberately separate
+// from content tags: they drive the runtime facet and badges, while MWR's
+// tri-state tag filter and "Untagged" bucket must only see content tags.
+export function buildRuntimeTags(flags, locale) {
+  const tags = [];
+  if (flags && flags.bundled) {
+    tags.push({ key: "mw", label: tr(locale, "tag.bundled_mw"), tone: "mw" });
+  }
+  if (flags && flags.hasBgm) {
+    tags.push({ key: "bgm", label: "BGM", tone: "bgm" });
+  }
+  return tags;
+}
+
+export function runtimeFacetValue(record) {
+  if (!record) return null;
+  const values = [record.bundled ? "bundled" : "download"];
+  if (record.hasBgm) values.push("bgm");
+  return values;
+}
+
 /**
  * Mario Worker level records.
  *
@@ -1005,11 +1026,11 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     // 关卡仍在 mw-levels/，两者索引分开。
     const { image, images, logoImage } = collectImages(entry, isMwCup ? "mwcup-levels" : "mw-levels");
 
+    const runtimeTags = buildRuntimeTags({
+      bundled: entry.has_bundled_smwp,
+      hasBgm: entry.has_bgm,
+    }, lan);
     const tags = [];
-    // Runtime flags use the legacy design's own badge colours so the same
-    // record reads identically in both interfaces.
-    if (entry.has_bundled_smwp) tags.push({ key: "mw", label: tr2("tag.bundled_mw"), tone: "mw" });
-    if (entry.has_bgm) tags.push({ key: "bgm", label: "BGM", tone: "bgm" });
     if (isMwCup) {
       for (const tag of entry.tag || []) {
         if (tag) tags.push({ key: `mwcup:${tag}`, label: mwCupTagLabel(tag, lan), tone: "mw" });
@@ -1088,6 +1109,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
       software: null,
       sources,
       tags,
+      runtimeTags,
       image,
       images,
       // Banner shown under the description heading (never in the gallery).
@@ -1655,6 +1677,10 @@ export function buildMwrRecords(entries, lan) {
     // card components instead — see `ROW_TAG_LIMIT` usage below.
     const tags = prioritizeMwrTags(allTags)
       .map((tag) => ({ key: tag, label: tagLabel(tag, lan) }));
+    const runtimeTags = buildRuntimeTags({
+      bundled: entry.has_bundled_mwr,
+      hasBgm: entry.has_bgm,
+    }, lan);
 
     // Screenshots and the write-up follow the same folder convention as the MW
     // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and
@@ -1756,6 +1782,7 @@ export function buildMwrRecords(entries, lan) {
       software: null,
       sources: sourceSites([entry.source_url]),
       tags,
+      runtimeTags,
       image,
       images,
       // Banner shown under the description heading (never in the gallery).
@@ -1798,10 +1825,10 @@ export function buildMwrRecords(entries, lan) {
       // Feed the shared runtime section: it reads smwpVersion/smwpUrl and
       // already renders "requires MWR x.y" with the editor download button.
       smwpVersion: entry.mwr_ver || null,
-      smwpUrl: mwrEditorUrl(entry.mwr_ver),
+      smwpUrl: entry.has_bundled_mwr ? null : mwrEditorUrl(entry.mwr_ver),
       smwpDataUrl: null,
-      bundled: false,
-      hasBgm: false,
+      bundled: !!entry.has_bundled_mwr,
+      hasBgm: !!entry.has_bgm,
       mwrId: entry.id,
       // Single formats stay a one-element array; multi-format uploads keep all
       // values so the facet and the drawer can show them together.

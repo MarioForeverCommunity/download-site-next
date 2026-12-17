@@ -20,7 +20,7 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwrRecords, makeFacet, distinctValues, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildMwrRecords, makeFacet, distinctValues, runtimeFacetValue, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -55,10 +55,9 @@ const SORT_MAP = {
 
 const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: false };
 
-// Facets: the engine version and the content kind, both single-valued and
-// therefore plain facets. The 25 theme/difficulty/style tags go through the
-// shared tri-state tag filter instead (see `tags:` below), which supports
-// or/and/not and matches how the MF and Softendo catalogs behave.
+// Facets: the engine version, content kind and runtime requirements. The 25
+// theme/difficulty/style tags go through the shared tri-state tag filter instead
+// (see `tags:` below), which supports or/and/not like MF and Softendo.
 //
 // Versions sort newest-first: the current editor is what visitors look for.
 // Values are bare version numbers — the YAML stores `mwr_ver: 3.0`.
@@ -117,6 +116,19 @@ const facets = computed(() => {
           ...(list.some((r) => !(r.mwrType && r.mwrType.length))
             ? [{ value: TYPE_UNKNOWN, label: t("facet.mwrTypeUnknown") }]
             : []),
+        ],
+      },
+    }),
+    makeFacet({
+      key: "runtime",
+      label: t("facet.runtime"),
+      getter: runtimeFacetValue,
+      options: {
+        records: list,
+        list: [
+          { value: "bundled", label: t("facet.runtimeBundled") },
+          { value: "download", label: t("facet.runtimeDownload") },
+          { value: "bgm", label: t("facet.runtimeBgmIncluded") },
         ],
       },
     }),

@@ -325,6 +325,7 @@ const text = computed(() => ({
   playNote: t("detail.playNote"),
   downloadIt: t("detail.downloadIt"),
   bgmNote: t("detail.bgmNote"),
+  mwrBgmNote: t("detail.mwrBgmNote"),
   musicPack: t("detail.musicPack"),
   source: t("detail.source"),
   sourceInvalid: t("detail.sourceInvalid"),
@@ -1788,6 +1789,21 @@ const smwpDisplayVersion = computed(() => {
   return record && record.kind !== "mwr" ? mwVersionDisplayText(record) : "";
 });
 
+const runtimeVersionLabel = computed(() => {
+  const record = props.record;
+  if (!record) return "";
+  if (record.kind === "mwr") {
+    return record.smwpVersion ? mwrRuntimeName(record.smwpVersion) : "";
+  }
+  return isMwFamily(record) ? smwpDisplayVersion.value : "";
+});
+
+const showRuntimeSection = computed(() => {
+  const record = props.record;
+  if (!record || (!isMwFamily(record) && record.kind !== "mwr")) return false;
+  return !!runtimeVersionLabel.value || !!record.bundled || !!record.hasBgm;
+});
+
 const facts = computed(() => {
   const record = props.record;
   if (!record) return [];
@@ -2073,6 +2089,7 @@ const smwpRuntimeDownloads = computed(() => {
   const record = props.record;
   if (!record) return [];
   if (record.kind === "mwr") {
+    if (record.bundled) return [];
     return showDetailDownload(record.smwpUrl)
       ? [{ key: record.smwpUrl, url: record.smwpUrl, label: mwrDownloadLabel(record.smwpVersion) }]
       : [];
@@ -2583,10 +2600,10 @@ onBeforeUnmount(() => {
             </dl>
           </div>
 
-          <!-- tags: MW levels' badges (bundled MW / BGM) live in the runtime
-               block instead, so the section is hidden for them -->
+          <!-- Content tags only: MW / MWR runtime badges live in the runtime
+               block instead of duplicating themselves here. -->
           <div
-            v-if="tagColors.length && record.kind !== 'mw'"
+            v-if="tagColors.length"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.tags }}</div>
@@ -2843,15 +2860,18 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- MW runtime note -->
+          <!-- MW / MWR runtime note -->
           <div
-            v-if="(isMwFamily(record) && smwpDisplayVersion) || (record.kind === 'mwr' && record.smwpVersion)"
+            v-if="showRuntimeSection"
             class="nx-section"
           >
             <div class="nx-section-label">{{ text.runtime }}</div>
-            <p style="font-size:12.5px;line-height:1.6;color:var(--nx-ink-2);">
+            <p
+              v-if="runtimeVersionLabel || record.bundled"
+              style="font-size:12.5px;line-height:1.6;color:var(--nx-ink-2);"
+            >
               {{ record.bundled ? text.bundled : text.requires }}
-              {{ record.kind === 'mwr' ? mwrRuntimeName(record.smwpVersion) : smwpDisplayVersion }}
+              {{ runtimeVersionLabel || "MW" }}
             </p>
             <div
               v-if="smwpRuntimeDownloads.length || smwpRuntimeDataDownloads.length"
@@ -2892,7 +2912,7 @@ onBeforeUnmount(() => {
             <p
               v-if="record.hasBgm"
               style="font-size:12px;line-height:1.6;color:var(--nx-muted);margin-top:6px;"
-            >{{ text.bgmNote }}</p>
+            >{{ record.kind === "mwr" ? text.mwrBgmNote : text.bgmNote }}</p>
           </div>
 
           <!-- links -->

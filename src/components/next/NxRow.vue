@@ -98,6 +98,11 @@ const tagPills = computed(() => showTags.value.map((tag, index) => {
   return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
 }));
 
+const runtimeTags = computed(() => (props.record.runtimeTags || []).map((tag) => {
+  const colors = getTagPillColor(tag, theme.value === "dark");
+  return { ...tag, style: { color: colors.text, borderColor: colors.border, background: colors.bg } };
+}));
+
 // Softendo games list their languages as separate pills in the type column
 // (never a combined "both languages" pill).
 // MWR works carry their level-file extensions (mfel / mfsc / mfem …). The row's
@@ -406,13 +411,20 @@ function openLinks(event) {
         :key="`type-${type}`"
         class="nx-tag nx-tag-type"
       >{{ type }}</span>
+      <!-- MW and MWR runtime flags sit before their content tags. -->
+      <span
+        v-for="tag in runtimeTags"
+        :key="tag.key"
+        class="nx-tag"
+        :style="tag.style"
+      >{{ tag.label }}</span>
       <span
         v-for="tag in tagPills"
         :key="tag.key"
         class="nx-tag"
         :style="tag.style"
       >{{ tag.label }}</span>
-      <!-- MW level-file extensions come after the BGM / bundled-MW badges. -->
+      <!-- MW level-file extensions come after the runtime badges. -->
       <span
         v-for="levelType in record.levelTypes || []"
         :key="levelType"

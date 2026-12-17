@@ -587,6 +587,8 @@ function buildMwr() {
     out.tags = toArray(entry.tags);
     out.type = entry.type || null;
     out.mwrVer = entry.mwr_ver || null;
+    out.hasBgm = !!entry.has_bgm;
+    out.hasBundledMwr = !!entry.has_bundled_mwr;
     out.featured = !!entry.featured;
     out.source = { url: entry.source_url || null, invalid: false };
 

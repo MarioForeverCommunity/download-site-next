@@ -10,16 +10,40 @@
 #   mwr_ver      MWR 版本号或版本名（3.0 / 2.5 / Android / MCM …）
 #   type         Level / Scenario / Map，可写单值或列表
 #   tags         主题、难度、风格标签
+#   has_bundled_mwr 是否自带 MW（可选）
+#   has_bgm      是否含自定义 BGM（可选）
 #   file_name    实际下载得到的文件名
 #   download_url 下载地址；已失效的链接前加 ~
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Street City V1.53
+  author: PB Games
+  date: 2026-12-16
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/j58z7zgnnmvi578/XXX_Street_City_V1.53.rar/file
+  file_name: XXX Street City V1.53.rar
+- game: Mario Forever 2020 v6.0
+  author: idirfertat
+  date: 2026-12-16
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url:
+  download_url:
+  file_name: Mario Forever 2020 6.0.zip
 - game: Xmas Pack v1.2
   author: Mario1215
   date: 2026-12-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=jSP5osp9rCc
   download_url: https://www.mediafire.com/file/7cgqf8tu1gy7fdc/Xmas_Pack_v1.2.zip/file
   file_name: Xmas Pack v1.2.zip
@@ -28,6 +52,7 @@
   date: 2026-12-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ihto5f6rqzefpgf/XXX_Summer_V1.4.rar/file
   file_name: XXX Summer V1.4.rar
@@ -38,6 +63,7 @@
   - Underground
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/0w8wfpvph2w7tsp/XXX_Underground_V2.6.rar/file
   file_name: XXX Underground V2.6.rar
@@ -48,6 +74,7 @@
   - Lava
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vmpaggh7nbqdlzv/XXX_Lava_Snow_V2.6.rar/file
   file_name: XXX Lava Snow V2.6.rar
@@ -56,6 +83,7 @@
   date: 2026-12-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/79wofs8dkpbp29q/XXX_Sky.rar/file
   file_name: XXX Sky.rar
@@ -66,6 +94,7 @@
   type:
   - mfel
   - mfsc
+  has_bgm: true
   source_url: https://www.bilibili.com/video/BV1tVywz7Ezc/
   download_url: https://pan.baidu.com/s/1gcw2d_RhFU_SaqUZpOqaeQ?pwd=8scc
   code: 8scc
@@ -75,6 +104,7 @@
   date: 2026-12-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6qhmrtok00bpmh8/XXX_Mushroom_V1.5.rar/file
   file_name: XXX Mushroom V1.5.rar
@@ -83,6 +113,7 @@
   date: 2026-12-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6lzn09rsvozk97w/XXX_Snow.rar/file
   file_name: XXX Snow.rar
@@ -91,6 +122,7 @@
   date: 2026-12-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/kzrf7754h8qgssu/XXX_Sand_V1.4.rar/file
   file_name: XXX Sand V1.4.rar
@@ -99,6 +131,7 @@
   date: 2026-12-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/34b678vmh4qf62a/XXX_Winter_V1.7.rar/file
   file_name: XXX Winter V1.7.rar
@@ -107,6 +140,7 @@
   date: 2026-12-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/hvf2n2zf3e1017t/XXX_Ice.rar/file
   file_name: XXX Ice.rar
@@ -115,6 +149,7 @@
   date: 2026-12-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/4rxbohua68v3qfo/XXX_Rainbow_V1.7.rar/file
   file_name: XXX Rainbow V1.7.rar
@@ -123,6 +158,7 @@
   date: 2026-12-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/cmluddl67zq9ep8/XXX_Beach_V1.7.rar/file
   file_name: XXX Beach V1.7.rar
@@ -131,6 +167,7 @@
   date: 2026-12-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/hqbt8nytu64m7ej/XXX_Ruins.rar/file
   file_name: XXX Ruins.rar
@@ -139,6 +176,7 @@
   date: 2026-12-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/q0s0m6bo38kpi9c/XXX_Star_V1.2.rar/file
   file_name: XXX Star V1.2.rar
@@ -147,6 +185,7 @@
   date: 2026-12-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vz2zgkdkd0fpcbe/XXX_World_Vol.85.rar/file
   file_name: XXX World Vol.85.rar
@@ -164,6 +203,7 @@
   date: 2026-12-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/jg7eutl1zyaux43/XXX_Sakura_V1.5.rar/file
   file_name: XXX Sakura V1.5.rar
@@ -181,6 +221,7 @@
   date: 2026-11-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/shqxto557stnuhw/XXX_Gold_V1.5.rar/file
   file_name: XXX Gold V1.5.rar
@@ -189,6 +230,7 @@
   date: 2026-11-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/16dn2n38nt2v0we/XXX_World_Vol.84_V2.0.rar/file
   file_name: XXX World Vol.84 V2.0.rar
@@ -197,6 +239,7 @@
   date: 2026-11-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/yqhw21dgtqa2xr9/XXX_Forest_V2.5.rar/file
   file_name: XXX Forest V2.5.rar
@@ -205,6 +248,7 @@
   date: 2026-11-27
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/1febevakjmii76i/XXX_World_Vol.83_V2.0.rar/file
   file_name: XXX World Vol.83 V2.0.rar
@@ -213,6 +257,7 @@
   date: 2026-11-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/hoax5gaj95t20f0/XXX_Jungle_V1.5.rar/file
   file_name: XXX Jungle V1.5.rar
@@ -221,6 +266,7 @@
   date: 2026-11-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=zyfBU565FD0
   download_url: https://www.mediafire.com/file/zv4n6eegotdn9w6/Forest_Pack_3.0.zip/file
   file_name: Forest Pack 3.0.zip
@@ -229,6 +275,7 @@
   date: 2026-11-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/esgil0lbwh9j08s/XXX_World_Vol.82_V2.0.zip/file
   file_name: XXX World Vol.82 V2.0.zip
@@ -237,6 +284,7 @@
   date: 2026-11-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/d1liajcd99dfsgt/XXX_Red_V1.2.rar/file
   file_name: XXX Red V1.2.rar
@@ -245,6 +293,7 @@
   date: 2026-11-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/sft5wrn93g301l6/XXX_World_Vol.81_V2.0.rar/file
   file_name: XXX World Vol.81 V2.0.rar
@@ -255,6 +304,7 @@
   - Lava
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wzu05t9808hpfbu/XXX_Lava_V5.6.rar/file
   file_name: XXX Lava V5.6.rar
@@ -265,6 +315,7 @@
   - Nightland
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/meya5kghi0e6xwz/XXX_Night.rar/file
   file_name: XXX Night.rar
@@ -273,6 +324,7 @@
   date: 2026-11-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qtbbpp5122bmibj/XXX_City_V1.4.rar/file
   file_name: XXX City V1.4.rar
@@ -281,6 +333,7 @@
   date: 2026-11-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/sq5x3qyu5gipeg8/XXX_World_Vol.80_V2.0.rar/file
   file_name: XXX World Vol.80 V2.0.rar
@@ -289,6 +342,7 @@
   date: 2026-11-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6gd4nywppbjh84j/XXX_World_Vol.79_V2.0.rar/file
   file_name: XXX World Vol.79 V2.0.rar
@@ -297,6 +351,7 @@
   date: 2026-11-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/xy2yo5wmv0mvmuv/XXX_Cave.rar/file
   file_name: XXX Cave.rar
@@ -305,6 +360,7 @@
   date: 2026-11-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/eq6x2dwp5prr19n/XXX_World_Vol.78_V2.0.rar/file
   file_name: XXX World Vol.78 V2.0.rar
@@ -313,6 +369,7 @@
   date: 2026-11-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/f8fofnepztn7yju/XXX_Mystic_V1.52.rar/file
   file_name: XXX Mystic V1.52.rar
@@ -321,6 +378,7 @@
   date: 2026-11-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/h6p4n6a4mbqsxja/XXX_Mystical_V1.51.rar/file
   file_name: XXX Mystical V1.51.rar
@@ -331,6 +389,7 @@
   - Starland
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6wh4ugsxbezd9fk/XXX_Starland_V4.4.rar/file
   file_name: XXX Starland V4.4.rar
@@ -339,6 +398,7 @@
   date: 2026-11-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wnwwhcbbcmn3u0o/XXX_Sunset_V2.6.rar/file
   file_name: XXX Sunset V2.6.rar
@@ -347,6 +407,7 @@
   date: 2026-11-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/iigymoq7dycec05/XXX_World_Vol.77_V2.0.rar/file
   file_name: XXX World Vol.77 V2.0.rar
@@ -355,6 +416,7 @@
   date: 2026-11-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/clveqm72g4rx06z/XXX_World_Vol.76_V2.0.rar/file
   file_name: XXX World Vol.76 V2.0.rar
@@ -365,6 +427,7 @@
   - Tower
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9ikr6ozq6xktmmr/XXX_Tower_V1.5.rar/file
   file_name: XXX Tower V1.5.rar
@@ -373,6 +436,7 @@
   date: 2026-11-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/2iqli432157c6fq/XXX_World_Vol.75_V2.0.rar/file
   file_name: XXX World Vol.75 V2.0.rar
@@ -381,6 +445,7 @@
   date: 2026-11-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/urmrlkbhpw9i7z9/XXX_World_Vol.74_V2.0.rar/file
   file_name: XXX World Vol.74 V2.0.rar
@@ -389,6 +454,7 @@
   date: 2026-11-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vz6fwzhpv80tmmg/XXX_Mountain_V2.5.rar/file
   file_name: XXX Mountain V2.5.rar
@@ -397,6 +463,7 @@
   date: 2026-11-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/f7vza7k9xyrgcra/XXX_Pipe_V4.8.rar/file
   file_name: XXX Pipe V4.8.rar
@@ -407,6 +474,7 @@
   - Desert
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/h7vf87mf7ev67ad/XXX_Desert_V2.7.rar/file
   file_name: XXX Desert V2.7.rar
@@ -415,6 +483,7 @@
   date: 2026-11-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/t3bpc10n95c4gcr/XXX_World_Vol.73_V2.0.rar/file
   file_name: XXX World Vol.73 V2.0.rar
@@ -423,6 +492,7 @@
   date: 2026-11-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/5da4mgpy4beped3/XXX_World_Vol.72_V2.0.rar/file
   file_name: XXX World Vol.72 V2.0.rar
@@ -431,6 +501,7 @@
   date: 2026-11-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/m1tewz3x9v2nva7/XXX_World_Vol.71_V2.0.rar/file
   file_name: XXX World Vol.71 V2.0.rar
@@ -439,6 +510,7 @@
   date: 2026-11-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/86ybliz2wegvlfo/XXX_World_Vol.70_V2.0.rar/file
   file_name: XXX World Vol.70 V2.0.rar
@@ -447,6 +519,7 @@
   date: 2026-11-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ripd5f3hpz2un8n/XXX_World_Vol.69_V2.0.rar/file
   file_name: XXX World Vol.69 V2.0.rar
@@ -455,6 +528,7 @@
   date: 2026-10-31
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/dq8bx05f1ly648e/XXX_World_Vol.68_V2.0.rar/file
   file_name: XXX World Vol.68 V2.0.rar
@@ -463,6 +537,7 @@
   date: 2026-10-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uyffzpoz6p4jduj/XXX_World_Vol.67_V2.0.rar/file
   file_name: XXX World Vol.67 V2.0.rar
@@ -471,6 +546,7 @@
   date: 2026-10-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6z3jq96z46nrmit/XXX_World_Vol.66_V2.0.rar/file
   file_name: XXX World Vol.66 V2.0.rar
@@ -479,6 +555,7 @@
   date: 2026-10-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ykoy8nvld1pr1cs/XXX_World_Vol.65_V2.0.rar/file
   file_name: XXX World Vol.65 V2.0.rar
@@ -487,6 +564,7 @@
   date: 2026-10-27
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/w2lc2wgd342231z/XXX_World_Vol.64_V2.0.rar/file
   file_name: XXX World Vol.64 V2.0.rar
@@ -495,6 +573,7 @@
   date: 2026-10-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/xnznx2u9ag6ogr3/XXX_World_Vol.63_V2.0.rar/file
   file_name: XXX World Vol.63 V2.0.rar
@@ -503,6 +582,7 @@
   date: 2026-10-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wji6s4h76vginms/XXX_World_Vol.61_V2.0.rar/file
   file_name: XXX World Vol.61 V2.0.rar
@@ -511,6 +591,7 @@
   date: 2026-10-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qawwaz5mlerf253/XXX_World_Vol.62_V2.0.rar/file
   file_name: XXX World Vol.62 V2.0.rar
@@ -519,6 +600,7 @@
   date: 2026-10-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9spni1h4uw092xo/XXX_World_Vol.59_V2.0.rar/file
   file_name: XXX World Vol.59 V2.0.rar
@@ -527,6 +609,7 @@
   date: 2026-10-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/0brcpucpo06shd0/XXX_World_Vol.60_V2.0.rar/file
   file_name: XXX World Vol.60 V2.0.rar
@@ -535,6 +618,7 @@
   date: 2026-10-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/5o856pf3hqv8jni/XXX_World_Vol.58_V2.0.rar/file
   file_name: XXX World Vol.58 V2.0.rar
@@ -543,6 +627,7 @@
   date: 2026-10-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/nrn8n0ny8pe94w8/XXX_World_Vol.57_V2.0.rar/file
   file_name: XXX World Vol.57 V2.0.rar
@@ -551,6 +636,7 @@
   date: 2026-10-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uokm7o4u43lhhvg/XXX_World_Vol.56_V2.0.rar/file
   file_name: XXX World Vol.56 V2.0.rar
@@ -559,6 +645,7 @@
   date: 2026-10-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qcum1mia9h8lvdy/XXX_World_Vol.55_V2.0.rar/file
   file_name: XXX World Vol.55 V2.0.rar
@@ -567,6 +654,7 @@
   date: 2026-10-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/05rnt98ic1c9cw9/XXX_World_Vol.54_V2.0.rar/file
   file_name: XXX World Vol.54 V2.0.rar
@@ -575,6 +663,7 @@
   date: 2026-10-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=wB93ztaQe_s
   download_url: https://www.mediafire.com/file/o681cjyf5tn2ple/Yellow_Pack.zip/file
   file_name: Yellow Pack.zip
@@ -583,6 +672,7 @@
   date: 2026-10-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wftcf7ev4zl3we6/XXX_World_Vol.53_V2.0.rar/file
   file_name: XXX World Vol.53 V2.0.rar
@@ -591,6 +681,7 @@
   date: 2026-10-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/u6t9iuule2uusng/XXX_World_Vol.52_V2.0.rar/file
   file_name: XXX World Vol.52 V2.0.rar
@@ -599,6 +690,7 @@
   date: 2026-10-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/rdqrl57kr9x6xf9/XXX_World_Vol.51_V2.0.rar/file
   file_name: XXX World Vol.51 V2.0.rar
@@ -607,6 +699,7 @@
   date: 2026-10-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/eu7xlmnayjq7liw/XXX_World_Vol.50_V2.0.rar/file
   file_name: XXX World Vol.50 V2.0.rar
@@ -615,6 +708,7 @@
   date: 2026-10-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/atovcoori4bmknq/XXX_World_Vol.49_V2.0.rar/file
   file_name: XXX World Vol.49 V2.0.rar
@@ -623,6 +717,7 @@
   date: 2026-10-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/2zmuu6te4xonce9/XXX_World_Vol.48_V2.0.rar/file
   file_name: XXX World Vol.48 V2.0.rar
@@ -631,6 +726,7 @@
   date: 2026-10-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/eunfbr5a7u1opr2/XXX_World_Vol.47_V2.0.rar/file
   file_name: XXX World Vol.47 V2.0.rar
@@ -639,6 +735,7 @@
   date: 2026-10-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9xaudb3g2aztbbh/XXX_World_Vol.45_V2.0.rar/file
   file_name: XXX World Vol.45 V2.0.rar
@@ -647,6 +744,7 @@
   date: 2026-10-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/814wnb4iw3n6eui/XXX_World_Vol.46_V2.0.rar/file
   file_name: XXX World Vol.46 V2.0.rar
@@ -655,6 +753,7 @@
   date: 2026-10-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/oxel2yoct9pj1kj/XXX_World_Vol.44_V2.0.rar/file
   file_name: XXX World Vol.44 V2.0.rar
@@ -663,6 +762,7 @@
   date: 2026-10-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/y0sgfoiqdd745iy/XXX_World_Vol.43_V2.0.rar/file
   file_name: XXX World Vol.43 V2.0.rar
@@ -671,6 +771,7 @@
   date: 2026-10-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/khjesa5fpx65zgf/XXX_World_Vol.41_V2.0.rar/file
   file_name: XXX World Vol.41 V2.0.rar
@@ -679,6 +780,7 @@
   date: 2026-10-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/yd6fz2vtyqj7lts/XXX_World_Vol.42_V2.0.rar/file
   file_name: XXX World Vol.42 V2.0.rar
@@ -687,6 +789,7 @@
   date: 2026-10-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/gw33t9vb7xuzj56/Mario_Worker_XXX_Special_World.rar/file
   file_name: Mario Worker XXX Special World.rar
@@ -695,6 +798,7 @@
   date: 2026-10-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/0hmqdrden2fvuvm/XXX_World_Vol.40_V2.0.rar/file
   file_name: XXX World Vol.40 V2.0.rar
@@ -703,6 +807,7 @@
   date: 2026-10-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/du7x63yowoog8pl/XXX_Strawberry_Land_V2.0.rar/file
   file_name: XXX Strawberry Land V2.5.rar
@@ -711,6 +816,7 @@
   date: 2026-10-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/u80yfzuzeciqiwc/XXX_World_Vol.38_V2.0.rar/file
   file_name: XXX World Vol.38 V2.0.rar
@@ -719,6 +825,7 @@
   date: 2026-10-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qpgx0ciqxmtwvn8/XXX_World_Vol.39_V2.0.rar/file
   file_name: XXX World Vol.39 V2.0.rar
@@ -727,14 +834,28 @@
   date: 2026-10-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/y693nz2vkl76ecn/XXX_World_Vol.37_V2.0.rar/file
   file_name: XXX World Vol.37 V2.0.rar
+- game: Mario Forever 2020 v5.2
+  author: idirfertat
+  date: 2026-10-02
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url: https://www.youtube.com/watch?v=hephXBzoHNU
+  download_url: https://www.mediafire.com/file/s9lbg2oyfy1wtnj/Mario%20Forever%202020%205.2.zip
+  file_name: Mario Forever 2020 5.2.zip
 - game: XXX World Vol.36 V2.0
   author: PB Games
   date: 2026-10-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/tihd70dcud7lf53/XXX_World_Vol.36_V2.0.rar/file
   file_name: XXX World Vol.36 V2.0.rar
@@ -743,6 +864,7 @@
   date: 2026-09-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/bgg9nx3pmddqzjy/XXX_World_Vol.35_V2.0.rar/file
   file_name: XXX World Vol.35 V2.0.rar
@@ -751,6 +873,7 @@
   date: 2026-09-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/5priqdlijvizvjl/XXX_World_Vol.34_V2.0.rar/file
   file_name: XXX World Vol.34 V2.0.rar
@@ -759,6 +882,7 @@
   date: 2026-09-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uvqgym7pkenj8ut/XXX_World_Vol.31_V2.0.rar/file
   file_name: XXX World Vol.31 V2.0.rar
@@ -767,6 +891,7 @@
   date: 2026-09-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/rsbzme0kpe7dyt5/XXX_World_Vol.32_V2.5.rar/file
   file_name: XXX World Vol.32 V2.5.rar
@@ -775,6 +900,7 @@
   date: 2026-09-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qg568l7n3hncepn/XXX_World_Vol.33_V2.5.rar/file
   file_name: XXX World Vol.33 V2.5.rar
@@ -783,6 +909,7 @@
   date: 2026-09-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ydtij95miizmfsg/XXX_Minecraft_5_V3.0.zip/file
   file_name: XXX Minecraft 5 V3.0.zip
@@ -791,6 +918,7 @@
   date: 2026-09-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/sr51os32a93srfg/XXX_World_Vol.29_V2.0.rar/file
   file_name: XXX World Vol.29 V2.0.rar
@@ -799,6 +927,7 @@
   date: 2026-09-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/kekrt3zf28woqzc/XXX_World_Vol.30_V2.0.rar/file
   file_name: XXX World Vol.30 V2.0.rar
@@ -807,6 +936,7 @@
   date: 2026-09-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/t1aawt3ftmyywth/XXX_World_Vol.28_V2.0.rar/file
   file_name: XXX World Vol.28 V2.0.rar
@@ -815,6 +945,7 @@
   date: 2026-09-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/s4f9levulnj3gwr/XXX_Autumn_V3.5.rar/file
   file_name: XXX Autumn V3.5.rar
@@ -823,6 +954,7 @@
   date: 2026-09-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uuqr6cm4iwtb4s6/XXX_World_Vol.27_V2.0.rar/file
   file_name: XXX World Vol.27 V2.0.rar
@@ -831,6 +963,7 @@
   date: 2026-09-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/h1yw132xbor0atn/XXX_World_Vol.25_V2.0.rar/file
   file_name: XXX World Vol.25 V2.0.rar
@@ -839,6 +972,7 @@
   date: 2026-09-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/70srvupzjrrys4j/XXX_World_Vol.26_V2.0.rar/file
   file_name: XXX World Vol.26 V2.0.rar
@@ -847,6 +981,7 @@
   date: 2026-09-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/d1rneuutocc0hnk/XXX_World_Vol.24_V2.0.rar/file
   file_name: XXX World Vol.24 V2.0.rar
@@ -855,6 +990,7 @@
   date: 2026-09-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/jscx0oeo9eri7h4/XXX_World_Vol.23_V2.0.rar/file
   file_name: XXX World Vol.23 V2.0.rar
@@ -863,6 +999,7 @@
   date: 2026-09-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=1ayMXDE0Ezs
   download_url: https://www.mediafire.com/file/nhpuix0civ34fzp/Turgut's+World+Part+3.rar/file
   file_name: Turgut's World Part 3.rar
@@ -871,6 +1008,7 @@
   date: 2026-09-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vfbtkrn9xexv7iu/XXX_World_Vol.22_V2.0.rar/file
   file_name: XXX World Vol.22 V2.0.rar
@@ -879,6 +1017,7 @@
   date: 2026-09-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/am7opv0wro4byd5/XXX_World_Vol.21_V2.0.rar/file
   file_name: XXX World Vol.21 V2.0.rar
@@ -887,6 +1026,7 @@
   date: 2026-09-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/exyixmizpfclwcp/XXX_World_Vol.20_V2.0.rar/file
   file_name: XXX World Vol.20 V2.0.rar
@@ -895,6 +1035,7 @@
   date: 2026-09-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ti3zdhjaf4lhksz/XXX_World_Vol.19_V2.0.rar/file
   file_name: XXX World Vol.19 V2.0.rar
@@ -903,6 +1044,7 @@
   date: 2026-09-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/xxs0omwhrxudone/XXX_World_Vol.18_V2.0.rar/file
   file_name: XXX World Vol.18 V2.0.rar
@@ -911,6 +1053,7 @@
   date: 2026-09-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/lhq0275gmv2rmnp/XXX_World_Vol.16_V2.0.rar/file
   file_name: XXX World Vol.16 V2.0.rar
@@ -919,6 +1062,7 @@
   date: 2026-09-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/q85zgqw3njktm7u/XXX_World_Vol.10_V2.0.rar/file
   file_name: XXX World Vol.10 V2.0.rar
@@ -927,6 +1071,7 @@
   date: 2026-09-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9ga11a91ij65asy/XXX_World_Vol.14_V2.0.rar/file
   file_name: XXX World Vol.14 V2.0.rar
@@ -935,6 +1080,7 @@
   date: 2026-09-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/xgj65xf09oywblz/XXX_World_Vol.15_V2.0.rar/file
   file_name: XXX World Vol.15 V2.0.rar
@@ -943,6 +1089,7 @@
   date: 2026-09-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/irkk33m98dab96y/XXX_World_Vol.12_V2.0.rar/file
   file_name: XXX World Vol.12 V2.0.rar
@@ -951,6 +1098,7 @@
   date: 2026-09-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/fxkv44n8rs04so9/XXX_World_Vol.13_V2.0.rar/file
   file_name: XXX World Vol.13 V2.0.rar
@@ -959,6 +1107,7 @@
   date: 2026-09-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/rj5zgyi15npsb15/XXX_World_Vol.11_V2.0.rar/file
   file_name: XXX World Vol.11 V2.0.rar
@@ -967,6 +1116,7 @@
   date: 2026-09-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/m6bx75e019cu5xg/XXX_World_Vol.1_V2.0.rar/file
   file_name: XXX World Vol.1 V2.0.rar
@@ -975,6 +1125,7 @@
   date: 2026-09-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wvl55l553wg8hxc/XXX_World_Vol.9_V2.0.rar/file
   file_name: XXX World Vol.9 V2.0.rar
@@ -983,6 +1134,7 @@
   date: 2026-09-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/8wt2554d4oh53dh/XXX_World_Vol.8_v2.0.rar/file
   file_name: XXX World Vol.8 v2.0.rar
@@ -991,6 +1143,7 @@
   date: 2026-08-31
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/7r8bdt2ypkdhwpb/XXX_World_Vol.7_V2.0.rar/file
   file_name: XXX World Vol.7 V2.0.rar
@@ -1001,6 +1154,7 @@
   - Desert
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=gCSWrnu8pXg
   download_url: https://www.mediafire.com/file/hdy62r6xqn6nkqk/Sand_Pack_v1.5.zip/file
   file_name: Sand Pack v1.5.zip
@@ -1009,6 +1163,7 @@
   date: 2026-08-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=k98NHgEyCc0
   download_url: https://www.mediafire.com/file/358aomwwekvbu8b/Turgut%2527s_World_Part_2.rar/file
   file_name: Turgut's World Part 2.rar
@@ -1017,6 +1172,7 @@
   date: 2026-08-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/99ugixbol4hclu2/XXX_World_Vol.4_V2.0.rar/file
   file_name: XXX World Vol.4 V2.0.rar
@@ -1025,13 +1181,24 @@
   date: 2026-08-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: Glitched Land.7z
+- game: XXX World Vol.3 V2.0
+  author: PB Games
+  date: 2026-08-26
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/y4k6ottm1uv1z9h/XXX_World_Vol.3_V2.0.rar/file
+  file_name: XXX World Vol.3 V2.0.rar
 - game: XXX World Vol.2 V2.0
   author: PB Games
   date: 2026-08-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/3d0wt0l4mhuvcp7/XXX_World_Vol.2_V2.0.rar/file
   file_name: XXX World Vol.2 V2.0.rar
@@ -1040,6 +1207,7 @@
   date: 2026-08-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ucrth1rjnj9jicr/XXX_World_Vol.6_V2.0.rar/file
   file_name: XXX World Vol.6 V2.0.rar
@@ -1048,6 +1216,7 @@
   date: 2026-08-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/op5m6naijr78cje/XXX_World_Vol.5_V2.0.rar/file
   file_name: XXX World Vol.5 V2.0.rar
@@ -1056,6 +1225,7 @@
   date: 2026-08-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ac3wwcobfdvfmhx/Mega+Adventure+-+World+15.rar/file
   file_name: Mega Adventure - World 15.rar
@@ -1064,6 +1234,7 @@
   date: 2026-08-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=jz66kBJSIZQ
   download_url: https://www.mediafire.com/file/lcviv4b25h23qe3/Turgut%2527s_World_Part_1.rar/file
   file_name: Turgut's World Part 1.rar
@@ -1072,6 +1243,7 @@
   date: 2026-08-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: Spooky Autumn.rar
 - game: Welcome
@@ -1082,19 +1254,55 @@
   source_url:
   download_url: https://www.mediafire.com/file/5jtrkj0xu7sgx8t/Welcome.rar/file
   file_name: Welcome.rar
+- game: Mario Forever Roman Worlds - World XVIII
+  author: Marek Dzienis
+  date: 2026-07-31
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  source_url:
+  download_url: https://www.mediafire.com/file/yie38v41gczp3y2
+  file_name: MWR3.03 - Mario Forever Roman Worlds - World XVIII.rar
+- game: Mario Forever 2020 v5.0
+  author: idirfertat
+  date: 2026-07-23
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/r8wu6c1t9vo234r/Mario+Forever+2020+5.0+fixed.zip/file
+  file_name: Mario Forever 2020 5.0 fixed.zip
 - game: XXX World Vol.17 V2.0
   author: PB Games
   date: 2026-07-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/t1lr7fn3sdgp0vc/XXX_World_Vol.17_V2.0.rar/file
   file_name: XXX World Vol.17 V2.0.rar
+- game: Mario Forever 2020 v4.5
+  author: idirfertat
+  date: 2026-07-06
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/zp9ve2vyffbbg8o/Mario_Forever_2020_4.5.zip/file
+  file_name: Mario Forever 2020 4.5.zip
 - game: Ancient Journey
   author: vhigus
   date: 2026-07-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=0WQB14ck1vc
   download_url: https://hostuje.net/file.php?id=400535475e1374e364a205cbe9d916f7
   file_name: Ancient Journey(1).7z
@@ -1103,6 +1311,7 @@
   date: 2026-07-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=j7Pkx1Ci3Nw
   download_url: https://www.mediafire.com/file/4d1q724u3qitylh/Anthracite_Desert_-_Pyramid.zip/file
   file_name: Anthracite Desert - Pyramid.zip
@@ -1111,6 +1320,7 @@
   date: 2026-07-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: green hills by vhigus(3).7z
 - game: World Lava Castle
@@ -1125,6 +1335,7 @@
   date: 2026-06-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ll0p87nt24vd0js/Mega+Adventure+-+World+14.rar/file
   file_name: Mega Adventure - World 14.rar
@@ -1133,6 +1344,7 @@
   date: 2026-06-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/bwx303bm1adwg9g/cat+mario+level+9+remake+++extras.zip/file
   file_name: cat mario level 9 remake + extras.zip
@@ -1143,6 +1355,7 @@
   type:
   - mfel
   - mfsc
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/xvdg9ut3iwqcjeb/cat+mario+remake+2.0.zip/file
   file_name: cat mario remake 2.0.zip
@@ -1151,6 +1364,7 @@
   date: 2026-06-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=IWXaFBKjmV0
   download_url: https://www.mediafire.com/file/82reyk52q3ag9re/Muddy_Haldera.zip/file
   file_name: Muddy Haldera.zip
@@ -1159,6 +1373,7 @@
   date: 2026-06-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/dfyer0vv9m6pdza/mwr_mario_forever_w_serires_new_store_world_3_and_7.zip/file
   file_name: mwr mario forever w serires new store world 3 and 7.zip
@@ -1167,6 +1382,7 @@
   date: 2026-06-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uif2me9ng796cel/cat+mario+level+7+remake.zip/file
   file_name: cat mario level 7 remake.zip
@@ -1175,6 +1391,7 @@
   date: 2026-06-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vvbfrluvw3fp2xy/cat_mario_level_6_remake.zip/file
   file_name: cat mario level 6 remake.zip
@@ -1183,6 +1400,7 @@
   date: 2026-05-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=0WQB14ck1vc
   download_url: https://hostuje.net/file.php?id=323d0931ef5f702e28f36d842ae05027
   file_name: World Grassland-1.7z
@@ -1191,6 +1409,7 @@
   date: 2026-05-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/dpwxpmha9cebo47/cat+mario+level+5+remake.zip/file
   file_name: cat mario level 5 remake.zip
@@ -1199,6 +1418,7 @@
   date: 2026-05-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=HwbqMKL57Q4
   download_url: https://www.mediafire.com/file/s0jgoowe9sbnugv/World_Z.zip/file
   file_name: World Z.zip
@@ -1207,6 +1427,7 @@
   date: 2026-05-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/01uzg8jlsd7bx87/super_mario_forever_2026_1.0_worlds_1_and_2.zip/file
   file_name: super mario forever 2026 1.0 DLC U series world 1.zip
@@ -1215,6 +1436,7 @@
   date: 2026-04-27
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: classic trip 4-1.zip
 - game: The Last Journey (re-release)
@@ -1222,6 +1444,7 @@
   date: 2026-04-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: The Last Journey(1).rar
 - game: Abandoned Land (re-release)
@@ -1229,6 +1452,7 @@
   date: 2026-04-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/o0l1mgwwa1c63ae/Abandoned+Land.rar/file
   file_name: Abandoned Land.rar
@@ -1244,6 +1468,7 @@
   date: 2026-04-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=M-EWjP2Xmw0
   download_url: https://www.mediafire.com/file/i0l5iqfqqe2wpmq/World_Y.zip/file
   file_name: World Y.zip
@@ -1259,6 +1484,7 @@
   date: 2026-03-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=jUD-qwbib2Q
   download_url: https://www.mediafire.com/file/ursy0jxyd7fsppe/World_X.zip/file
   file_name: World X.zip
@@ -1269,6 +1495,7 @@
   type:
   - mfel
   - mfsc
+  has_bgm: true
   source_url:
   file_name: The Lost World (2).rar
 - game: Mario Forever W Series New Store World 1~2
@@ -1276,6 +1503,7 @@
   date: 2026-03-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=rPFniJA1f9I
   download_url: https://www.mediafire.com/file/vbp9grzmtwj5555/mwr_mario_forever_w_series_new_store_worlds_1_and_2.zip/file
   file_name: mwr mario forever w series new store worlds 1 and 2.zip
@@ -1284,6 +1512,7 @@
   date: 2026-03-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=jRZdA9pgTTs
   download_url: https://www.mediafire.com/file/ya4vu8nqqyg3zb8/World_W.zip/file
   file_name: World W.zip
@@ -1292,6 +1521,7 @@
   date: 2026-03-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=IOF-erCFees
   download_url: https://www.mediafire.com/file/nhglsxqfvvnpqz4/World_V.zip/file
   file_name: World V.zip
@@ -1307,6 +1537,7 @@
   date: 2026-03-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=Th0Rucx9Twk
   download_url: https://www.mediafire.com/file/vogtmck7m83bbxd/World+U.zip/file
   file_name: World U.zip
@@ -1315,6 +1546,7 @@
   date: 2026-03-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uy4xe5q7ftzcri8/mario_forever_Q_series_worlds_3_and_4.zip/file
   file_name: mario forever Q series worlds 3 and 4.zip
@@ -1330,6 +1562,7 @@
   date: 2026-02-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: The Disaster Land.rar
 - game: Mario Worker Elite Letter Worlds World T
@@ -1337,6 +1570,7 @@
   date: 2026-02-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=XW7iejHydMY
   download_url: https://www.mediafire.com/file/klvmxvqwj5nnm2f/World_T.zip/file
   file_name: World T.zip
@@ -1345,6 +1579,7 @@
   date: 2026-02-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ohhx5jrjr4h035q/mario_forever_Q_series_world_2.zip/file
   file_name: mario forever Q series world 2.zip
@@ -1353,6 +1588,7 @@
   date: 2026-02-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=OFnJx8rtC_I
   download_url: https://www.mediafire.com/file/bzb0m5fj86t00ov/World_S.zip/file
   file_name: World S.zip
@@ -1361,14 +1597,26 @@
   date: 2026-02-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=h80wrgSbvDw
   download_url: https://www.mediafire.com/file/vnqr0k5x23fdhjh/World_R.zip/file
   file_name: World R.zip
+- game: Milky Way Galaxy
+  author: Marek Dzienis
+  date: 2026-02-14
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  source_url:
+  download_url: https://www.mediafire.com/file/hdzgcmbxs28xbkd
+  file_name: MWR3.03 - Milky Way Galaxy.rar
 - game: Mario Worker Elite Letter Worlds World Q
   author: FbdFeelingZ
   date: 2026-02-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=A9PYViPJhZs
   download_url: https://www.mediafire.com/file/0tqm6u3cg3zm8nj/World_Q.zip/file
   file_name: World Q.zip
@@ -1377,6 +1625,7 @@
   date: 2026-02-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=1UQK2XCyW8g
   download_url: https://www.mediafire.com/file/evmqch9qdmdytv1/World_P.zip/file
   file_name: World P.zip
@@ -1385,6 +1634,7 @@
   date: 2026-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=v0h6sDAzd8w
   download_url: https://www.mediafire.com/file/r87k2dxbz4ppy9j/World_O.zip/file
   file_name: World O.zip
@@ -1393,6 +1643,7 @@
   date: 2026-01-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=plTEkz-kawM
   download_url: https://www.mediafire.com/file/pafe6rz9dfqhovj/World_N.zip/file
   file_name: World N.zip
@@ -1403,6 +1654,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=3I58T0469l8
   download_url: https://www.mediafire.com/file/iynp72syd0xtfvp/MWR_v3.03_-_Mario_Forever_Y-Series_v1.1.rar/file
   file_name: MWR v3.03 - Mario Forever Y-Series v1.1.rar
@@ -1411,6 +1663,7 @@
   date: 2026-01-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=FG3R-8EmDCk
   download_url: https://www.mediafire.com/file/dezqz0ytgmyiyre/World_M.zip/file
   file_name: World M.zip
@@ -1419,6 +1672,7 @@
   date: 2026-01-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=zmlzfI28xs4
   download_url: https://www.mediafire.com/file/poolhk65gysr0ne/World_L.zip/file
   file_name: World L.zip
@@ -1427,6 +1681,7 @@
   date: 2025-12-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=wTua63c22hg
   download_url: https://www.mediafire.com/file/le9lbi3tu801pun/World+K.rar/file
   file_name: World K.rar
@@ -1435,6 +1690,7 @@
   date: 2025-12-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ji5yguyemhzyi3h/XXX_Santa_V1.5.rar/file
   file_name: XXX Santa V1.5.rar
@@ -1443,6 +1699,7 @@
   date: 2025-12-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/insaxw68y8918tt/XXX_Christmas_V2.0.rar/file
   file_name: XXX Christmas V2.0.rar
@@ -1451,6 +1708,7 @@
   date: 2025-12-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6sqx8wv0lwaqg5n/XXX_Xmas_V2.0.rar/file
   file_name: XXX Xmas V2.0.rar
@@ -1459,6 +1717,7 @@
   date: 2025-12-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=Pl_q5drPWWA
   download_url: https://www.mediafire.com/file/l55eshvzrf6b02w/World_J.rar/file
   file_name: World J.rar
@@ -1467,6 +1726,7 @@
   date: 2025-12-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=kcf--wcQLzQ
   download_url: https://www.mediafire.com/file/xu3rft4f8gw9vv0/World_I.zip/file
   file_name: World I.zip
@@ -1475,6 +1735,7 @@
   date: 2025-12-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=I1SsP6mN5CU
   download_url: https://www.mediafire.com/file/g5lsi9ibrtjpgs6/World_H.zip/file
   file_name: World H.zip
@@ -1483,6 +1744,7 @@
   date: 2025-12-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=NmTRsnS4Ztw
   download_url: https://www.mediafire.com/file/hbkxr7jnd78fecl/World_G.zip/file
   file_name: World G.zip
@@ -1491,6 +1753,7 @@
   date: 2025-12-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ht62d2uckfdgeqd/XXX_Minecraft_8.rar/file
   file_name: XXX Minecraft 8.rar
@@ -1499,14 +1762,28 @@
   date: 2025-11-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=NmWgBOfT-QQ
   download_url: https://www.mediafire.com/file/y88g7eh8cfx7cgq/World_F.zip/file
   file_name: World F.zip
+- game: Mario Forever 2020 v4.0
+  author: idirfertat
+  date: 2025-11-24
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfem
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url:
+  download_url: ~https://www.mediafire.com/file/uu1x9fow2vf75c0/Mario_Forever_2020_4.0.zip/file
+  file_name: Mario Forever 2020 4.0.zip
 - game: Mario Worker Elite Letter Worlds World E
   author: FbdFeelingZ
   date: 2025-11-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=omj-TJsJOwA
   download_url: https://www.mediafire.com/file/q57tuwxmqesnv6t/World+E.zip/file
   file_name: World E.zip
@@ -1515,6 +1792,7 @@
   date: 2025-11-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/bm91w488mye5w25/XXX_Mineshaft.rar/file
   file_name: XXX Mineshaft.rar
@@ -1523,6 +1801,7 @@
   date: 2025-11-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=6XBkEKOFZnI
   download_url: https://www.mediafire.com/file/17zyyg7q3r9fnai/World_D.rar/file
   file_name: World D.rar
@@ -1531,6 +1810,7 @@
   date: 2025-11-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ai1f2qnsshdmrol/XXX_Minecraft_7_V3.0.rar/file
   file_name: XXX Minecraft 7 V3.0.rar
@@ -1541,6 +1821,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=Ele0hBoaXG0
   download_url: https://www.mediafire.com/file/odtpdherpducdjg/World_C.zip/file
   file_name: World C.zip
@@ -1549,6 +1830,7 @@
   date: 2025-11-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/h2rhcetu7j75ymk/XXX_Minecraft_6_V3.0.rar/file
   file_name: XXX Minecraft 6 V3.0.rar
@@ -1559,6 +1841,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=UaEEhQdUoHM
   download_url: https://www.mediafire.com/file/gn8wjio1t2usmx9/World_B.zip/file
   file_name: World B.zip
@@ -1577,6 +1860,7 @@
   date: 2025-10-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/wipq9komgh7f219/XXX_Drollercaster_World_V3.5.rar/file
   file_name: XXX Drollercaster World V3.5.rar
@@ -1585,6 +1869,7 @@
   date: 2025-10-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/tfjtvjl4id82why/XXX_Minecraft_4_V3.0.rar/file
   file_name: XXX Minecraft 4 V3.0.rar
@@ -1596,6 +1881,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/umyy4b0a1pdo9gl/World_5.rar/file
   file_name: World 5.rar
@@ -1604,6 +1890,7 @@
   date: 2025-10-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/jrruu8yyjkc4l1c/XXX_Boss_Battle_2024.rar/file
   file_name: XXX Boss Battle 2024.rar
@@ -1612,6 +1899,7 @@
   date: 2025-10-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/a102upt89q1kvwg/XXX_Minecraft_3_V3.0.rar/file
   file_name: XXX Minecraft 3 V3.0.rar
@@ -1620,6 +1908,7 @@
   date: 2025-10-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/fcyalac845bquus/mario_forever_w_series_1.0_world_2.zip/file
   file_name: mario forever w series 1.0 world 2.zip
@@ -1628,6 +1917,7 @@
   date: 2025-10-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/uc41jturvkwuoah/XXX_Minecraft_2_V3.0.rar/file
   file_name: XXX Minecraft 2 V3.0.rar
@@ -1636,6 +1926,7 @@
   date: 2025-10-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/8fd7xh0uueny567/XXX_Minecraft_V3.0.rar/file
   file_name: XXX Minecraft V3.0.rar
@@ -1644,6 +1935,7 @@
   date: 2025-10-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/7heeibzxqho5b14/mario_forever_w_series_1.0_world_1%25282%2529.zip/file
   file_name: mario forever w series 1.0 world 1(2).zip
@@ -1652,6 +1944,7 @@
   date: 2025-10-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/e78fwjj064v39x9/XXX+Minecraft+7.rar/file
   file_name: XXX Minecraft 7.rar
@@ -1660,6 +1953,7 @@
   date: 2025-09-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/y7iip3z9szudyl7/Deluxe's+Older+MWR+Levels.rar/file
   file_name: Deluxe's Older MWR Levels.rar
@@ -1668,6 +1962,7 @@
   date: 2025-09-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/7cgavh07o7bhp5k/super_mario_forever_2026_1.0_worlds_3_and_4.zip/file
   file_name: super mario forever 2026 1.0 worlds 3 and 4.zip
@@ -1679,6 +1974,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/twve4mxy8qmhvn1/World_4.rar/file
   file_name: World 4.rar
@@ -1701,6 +1997,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/4hicurdtx39ak8r/alt_worlds(world_2_demo_%2B_fix).rar/file
   file_name: alt worlds(world 2 demo + fix).rar
@@ -1709,6 +2006,7 @@
   date: 2025-08-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/01uzg8jlsd7bx87/super_mario_forever_2026_1.0_worlds_1_and_2.zip/file
   file_name: super mario forever 2026 1.0 worlds 1 and 2.zip
@@ -1717,6 +2015,7 @@
   date: 2025-07-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/c0wekeqy9rdphdt/Mega+Adventure+-+World+13.rar/file
   file_name: Mega Adventure - World 13(1).rar
@@ -1725,6 +2024,7 @@
   date: 2025-07-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: cat mario level 4 remake.zip
 - game: cat mario level 3 remake
@@ -1732,7 +2032,9 @@
   date: 2025-06-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
+  download_url: https://www.mediafire.com/file/dwlv6qvvlpp2zcc/cat+mario+level+3.zip/file
   file_name: cat mario level 3.zip
 - game: cat mario level 1~2 remake
   author: idirfertat
@@ -1741,13 +2043,16 @@
   type:
   - mfel
   - mfsc
+  has_bgm: true
   source_url:
+  download_url: https://www.mediafire.com/file/vovmjla0g1d6joa/levels.zip/file
   file_name: cat mario level 1~2 remake.zip
 - game: Mega Adventure - World 12
   author: DeluxeGamer705
   date: 2025-05-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://mega.nz/file/b48hwICB#qaHvc0KQMN4kscke5KVGyzkkGlnVMBFt0fnI4_xrkcI
   file_name: Mega Adventure - World 12(1).rar
@@ -1765,6 +2070,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=bzQYXE7VHfw
   download_url: ~https://www.mediafire.com/file/4pwuumc35dy5j74/MWR_v3.03_-_Mario_Forever_Y-Series_v1.0.rar/file
   file_name: MWR v3.03 - Mario Forever Y-Series v1.0.rar
@@ -1773,6 +2079,7 @@
   date: 2025-04-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=1uuKs-dObEM
   download_url: https://www.mediafire.com/file/nvihjgk29l8grw7/mario_forever_Q_series.zip/file
   file_name: mario forever Q series.zip
@@ -1781,6 +2088,7 @@
   date: 2025-04-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/7qzvym804d1nrk7/Mega+Adventure+-+World+11.rar/file
   file_name: Mega Adventure - World 11(1).rar
@@ -1791,6 +2099,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=cVOekhFffOg
   file_name: MWR v3.03 - Mario Forever Y-Series v0.5.rar
 - game: Mario Forever Y-Series v0.1
@@ -1801,6 +2110,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=IAkl97hQJh4
   file_name: MWR v3.03 - Mario Forever Y-Series v0.1.rar
 - game: Super Mario Forever 2025 1.0 Minus Worlds 6~7
@@ -1808,6 +2118,7 @@
   date: 2025-02-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9erydotzzp7fllq/Super_Mario_Forever_2025_1.0_Minus_worlds_6_and_7.zip/file
   file_name: Super Mario Forever 2025 1.0 Minus worlds 6 and 7.zip
@@ -1816,6 +2127,7 @@
   date: 2025-02-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: "-F- Extra Level 14 - Castle Madness.rar"
 - game: Ultra Adesya Worlds
@@ -1823,6 +2135,7 @@
   date: 2025-02-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=s71RbyGk0Co
   download_url: https://www.mediafire.com/file/srhoa7d3blbsqgt/Mario_Worker_Remake_Ultra_Adesya_Worlds.rar/file
   file_name: Mario Worker Remake Ultra Adesya Worlds.rar
@@ -1831,6 +2144,7 @@
   date: 2025-02-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=1EgLPATSJIU
   download_url: https://www.mediafire.com/file/23w9aoumm436jgy/Super_mario_bros_6_forever_worlds_1-3.zip/file
   file_name: Super mario bros 6 forever worlds 1-3.zip
@@ -1839,6 +2153,7 @@
   date: 2025-01-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/97ez0xjtarbxorq/MWR_3.03_episode_A_new_problem_world_7.zip/file
   file_name: MWR 3.03 episode A new problem world 7.zip
@@ -1847,6 +2162,7 @@
   date: 2025-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/68s5nt2at35cy19/MWR_3.03_episode_A_new_problem_worlds_4_and_6.zip/file
   file_name: MWR 3.03 episode A new problem worlds 4 and 6.zip
@@ -1855,6 +2171,7 @@
   date: 2025-01-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/n5ltmr1n4r05a4v/MWR_3.03_episode_A_new_problem_world_3.rar/file
   file_name: MWR 3.03 episode A new problem world 3.rar
@@ -1863,6 +2180,7 @@
   date: 2025-01-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/8bwny4ehcpld0un/MWR_3.03_episode_A_new_problem_worlds_1-2.rar/file
   file_name: MWR 3.03 episode A new problem worlds 1-2.rar
@@ -1871,6 +2189,7 @@
   date: 2025-01-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=W3Lt9ZLOlmQ
   download_url: https://www.mediafire.com/file/virek5u4od3vjju/Super_Mario_Forever_2025_1.0_minus_worlds_2-4.zip/file
   file_name: Super Mario Forever 2025 1.0 minus worlds 2-4.zip
@@ -1879,14 +2198,25 @@
   date: 2025-01-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=X2gXewrF_lc
   download_url: https://www.mediafire.com/file/5incowv2rchctqr/Super_Mario_Forever_2025_1.0_Minus_world_1%25282%2529.rar/file
   file_name: Super Mario Forever 2025 1.0 Minus world 1(2).rar
+- game: world 1
+  author: idirfertat
+  date: 2024-12-23
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/folder/7t83t9dswwjcg/world_1_by_idirfertat
+  file_name: world 1 by idirfertat.zip
 - game: Mega Adventure - World 10
   author: DeluxeGamer705
   date: 2024-12-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/a63v84fyb8fx763/Mega+Adventure+-+World+10.rar/file
   file_name: Mega Adventure - World 10(1).rar
@@ -1895,6 +2225,7 @@
   date: 2024-12-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=DoJHeXR5HbY
   download_url: https://www.mediafire.com/file/p4i78hjyptkxc7c/Super_Mario_Forever_202_1.0_addition.rar/file
   file_name: Super Mario Forever 2025 1.0 addition.rar
@@ -1903,6 +2234,7 @@
   date: 2024-12-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=W1XLIv0xpK4
   download_url: https://www.mediafire.com/file/b099kbruh0jho6o/Super_Mario_Forever_2025_1.0_Release_levels_for_Mario_forever.zip/file
   file_name: Super Mario Forever 2025 1.0 Release levels for Mario forever.zip
@@ -1911,6 +2243,7 @@
   date: 2024-12-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=W1XLIv0xpK4
   file_name: the real super mario forever 2025 1.0 world 4-8 file.zip
 - game: Super Mario Forever 2025 World 2~3
@@ -1918,6 +2251,7 @@
   date: 2024-12-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=cmQmvdRg75w
   download_url: https://www.mediafire.com/file/heab9fppepg08n0/Super_Mario_Forever_2025_world2_and_3.zip/file
   file_name: Super Mario Forever 2025 world2 and 3.zip
@@ -1926,6 +2260,7 @@
   date: 2024-12-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
   download_url: https://www.mediafire.com/file/42k2hr3oroj7t5h/Super_mario_bros_5_forever_world4.zip/file
   file_name: Super mario bros 5 forever world4.zip
@@ -1936,6 +2271,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/6ltjb7ct4fpjcbe/World_2.rar/file
   file_name: World 2.rar
@@ -1955,6 +2291,7 @@
   date: 2024-11-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/wv2pg6zditis0o8/XXX_Boss_Battle.rar/file
   file_name: XXX Boss Battle.rar
@@ -1963,6 +2300,7 @@
   date: 2024-11-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=ql9VOkZYPjw
   download_url: https://www.mediafire.com/file/znklj6bg7od56te/Super_Mario_Forever_2025_1.0worold_1.zip/file
   file_name: Super Mario Forever 2025 1.0worold 1.zip
@@ -1971,6 +2309,7 @@
   date: 2024-11-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   file_name: Dull.rar
 - game: XXX Halloween Vol.2
@@ -1978,6 +2317,7 @@
   date: 2024-10-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/w6w6oejwtvlho3r/XXX_Halloween_Vol.2.rar/file
   file_name: XXX Halloween Vol.2.rar
@@ -1986,6 +2326,7 @@
   date: 2024-10-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/rnezoblsq9mf3iw/Mega+Adventure+-+World+9.rar/file
   file_name: Mega Adventure - World 9(1).rar
@@ -1994,6 +2335,7 @@
   date: 2024-09-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/qt2pcgd2mi3mh3h/Mega+Adventure+-+World+8.rar/file
   file_name: Mega Adventure - World 8(1).rar
@@ -2002,6 +2344,7 @@
   date: 2024-08-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/12etgco3mqnf0m4/Mario_Forever_Unlimited_Letter_Worlds_Series_0.5.7z/file
   file_name: Mario Forever Unlimited Letter Worlds Series 0.5.7z
@@ -2010,6 +2353,7 @@
   date: 2024-07-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://drive.google.com/drive/folders/1TOQXGTRgCVs0f4HZFpauJSRy_mSyVm2I?usp=drive_link
   file_name: Nostalgia 2020.zip
@@ -2018,6 +2362,7 @@
   date: 2024-06-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/yplsh54h1qqffzy/Mega+Adventure+-+World+7.rar/file
   file_name: Mega Adventure - World 7(2).rar
@@ -2026,6 +2371,7 @@
   date: 2024-06-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9thp7ys6a82qijt/Mega+Adventure+-+World+6.rar/file
   file_name: Mega Adventure - World 6(1).rar
@@ -2034,6 +2380,7 @@
   date: 2024-04-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/l62iliaucbwserp/Mega+Adventure+-+World+5.rar/file
   file_name: Mega Adventure - World 5(2).rar
@@ -2042,6 +2389,7 @@
   date: 2024-03-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/8ipsb2zz4gwwtes/Mega+Adventure+-+World+4.rar/file
   file_name: Mega Adventure - World 4(2).rar
@@ -2052,6 +2400,7 @@
   type:
   - mfel
   - mfsc
+  has_bgm: true
   source_url:
   download_url: ~https://app.box.com/s/2riu7pvc65oe3swp2aq9i5xvsbw62dt9
   file_name:
@@ -2062,6 +2411,7 @@
   date: 2024-01-27
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/ba58dzoc460lobi/PB+Games+XXX+QuasarYT09+v1.5.rar/file
   file_name: PB Games XXX QuasarYT09 v1.5.rar
@@ -2070,6 +2420,7 @@
   date: 2024-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/1gnr0l3k17ip29z/Mega+Adventure+-+World+3.rar/file
   file_name: Mega Adventure - World 3(2).rar
@@ -2078,6 +2429,7 @@
   date: 2024-01-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/d25n39zd8u4k141/Mega+Adventure+-+World+2.rar/file
   file_name: Mega Adventure - World 2(2).rar
@@ -2086,6 +2438,7 @@
   date: 2023-12-31
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/jqc65dj3ssza1w6/XXX_Final_Year_2023.rar/file
   file_name: XXX Final Year 2023.rar
@@ -2094,6 +2447,7 @@
   date: 2023-12-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ik072i5fah0c5vu/Mega+Adventure+-+World+1.rar/file
   file_name: Mega Adventure - World 1(2).rar
@@ -2102,6 +2456,7 @@
   date: 2023-12-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/wvkfarrvdrzo7ik/XXX_Star.rar/file
   file_name: XXX Star.rar
@@ -2127,6 +2482,7 @@
   date: 2023-11-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/1whne0xil2b310r/World+SZ+by+DeluxeGamer705.rar/file
   file_name: World SZ by DeluxeGamer705.rar
@@ -2135,6 +2491,7 @@
   date: 2023-11-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6qhmrtok00bpmh8/XXX_Mushroom.rar/file
   file_name: XXX Mushroom.rar
@@ -2143,6 +2500,7 @@
   date: 2023-10-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/qes2kdkm3n8ylpt/XXX_Spoky.rar/file
   file_name: XXX Spoky.rar
@@ -2151,6 +2509,7 @@
   date: 2023-10-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/2jv9wb5r3wafxy3/XXX_Tower.rar/file
   file_name: XXX Tower.rar
@@ -2159,6 +2518,7 @@
   date: 2023-10-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/ttxdq7p7s2tewfn/XXX+QuasarYT09+REMAKE.7z/file
   file_name: XXX QuasarYT09 REMAKE.7z
@@ -2167,6 +2527,7 @@
   date: 2023-08-18
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/4b2q17mn3bw53hv/World+CZ+by+DeluxeGamer705.rar/file
   file_name: World CZ by DeluxeGamer705.rar
@@ -2175,6 +2536,7 @@
   date: 2023-07-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
   download_url: https://www.mediafire.com/file/1z7obxruosuywrh/world_3_forever.rar/file
   file_name: world 3 forever.rar
@@ -2183,6 +2545,7 @@
   date: 2023-07-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
   download_url: https://www.mediafire.com/file/of1uon044k73ceh/Super_mario_bros_5_forever_world2.rar/file
   file_name: Super mario bros 5 forever world2.rar
@@ -2191,6 +2554,7 @@
   date: 2023-05-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/15s04jeln61lavo/XXX_Dark.rar/file
   file_name: XXX Dark.rar
@@ -2199,14 +2563,26 @@
   date: 2023-04-13
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.youtube.com/watch?v=LZUGTriJOhg
   download_url: https://www.mediafire.com/file/uvg86xcrbc103gj/super_mario_forever_bros_5_world_1.rar/file
   file_name: super mario forever bros 5 world 1.rar
+- game: Mario Forever 3 - A New Adventure v2.5
+  author: Troll Face
+  date: 2023-04-10
+  mwr_ver: '3.0'
+  type: mfel
+  has_bundled_mwr: true
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/bs9czabvgh6ycmp/Mario+Forever+3+-+A+New+Adventure+(version+2.5,+final).rar/file
+  file_name: Mario Forever 3 - A New Adventure (version 2.5, final).rar
 - game: XXX Winter
   author: PB Games
   date: 2023-03-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/xu4uxhle5m2eivy/XXX_Winter.rar/file
   file_name: XXX Winter.rar
@@ -2215,6 +2591,7 @@
   date: 2023-03-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5ghqowz21q6ewff/XXX_Minecraft_5.zip/file
   file_name: XXX Minecraft 5.zip
@@ -2223,6 +2600,7 @@
   date: 2023-02-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/eagiea1uatq4ios/XXX_World_Vol.39.rar/file
   file_name: XXX World Vol.39.rar
@@ -2231,6 +2609,7 @@
   date: 2023-02-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/hoax5gaj95t20f0/XXX_Jungle.rar/file
   file_name: XXX Jungle.rar
@@ -2239,6 +2618,7 @@
   date: 2023-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/cwmbgv8w72ozqoj/XXX_World_Vol.38.rar/file
   file_name: XXX World Vol.38.rar
@@ -2247,6 +2627,7 @@
   date: 2023-01-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/eahlayj0ohvdpkh/XXX_World_Vol.37.rar/file
   file_name: XXX World Vol.37.rar
@@ -2255,6 +2636,7 @@
   date: 2023-01-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/03kwltdwmka39ps/XXX_World_Vol.36_New_Year_2023.rar/file
   file_name: XXX World Vol.36 New Year 2023.rar
@@ -2263,6 +2645,7 @@
   date: 2023-01-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/bk7pv2qpt98towl/XXX_World_Vol.35_Final_Year_2022.rar/file
   file_name: XXX World Vol.35 Final Year 2022.rar
@@ -2273,6 +2656,7 @@
   - Iceland
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/fy2ksmv1fxluuow/XXX_Snow_Space.rar/file
   file_name: XXX Snow Space.rar
@@ -2281,6 +2665,7 @@
   date: 2022-12-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5kzljsee00po0gf/XXX_Christmas.rar/file
   file_name: XXX Christmas.rar
@@ -2289,9 +2674,28 @@
   date: 2022-12-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/4rxbohua68v3qfo/XXX_Rainbow.rar/file
   file_name: XXX Rainbow.rar
+- game: World -H
+  author: Серёжа Ковалёв
+  date: 2022-12-20
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://drive.google.com/drive/folders/1pNwZPzmyx3vRVTDT22QKjT7MMwiJmrO6?usp=sharing
+  file_name: MWR MLWS - World -H.zip
+- game: World -T
+  author: Серёжа Ковалёв
+  date: 2022-12-18
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://drive.google.com/drive/folders/19ZUDVrs5avL4fvMIfYH9fWOEDhN7J50_
+  file_name: MWR MLWS - World -T.zip
 - game: XXX Snow Ruins
   author: PB Games
   date: 2022-12-14
@@ -2299,6 +2703,7 @@
   - Iceland
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/hqbt8nytu64m7ej/XXX_Snow_Ruins.rar/file
   file_name: XXX Snow Ruins.rar
@@ -2307,6 +2712,7 @@
   date: 2022-12-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/f7rfw43ethwmwsj/XXX_Santa.rar/file
   file_name: XXX Santa.rar
@@ -2315,6 +2721,7 @@
   date: 2022-12-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5ud6oskk0cyb0vg/XXX_World_Vol.34.rar/file
   file_name: XXX World Vol.34.rar
@@ -2323,6 +2730,7 @@
   date: 2022-11-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/xg5grzhqz17ekj1/XXX_Minecraft_4.rar/file
   file_name: XXX Minecraft 4.rar
@@ -2331,6 +2739,7 @@
   date: 2022-11-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/n2hdrk5z7dht42o/XXX_World_Vol.33.rar/file
   file_name: XXX World Vol.33.rar
@@ -2339,6 +2748,7 @@
   date: 2022-11-12
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/cmluddl67zq9ep8/XXX_Beach.rar/file
   file_name: XXX Beach.rar
@@ -2347,6 +2757,7 @@
   date: 2022-11-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/myuexw7nz3ttkv8/XXX_World_Vol.32_V2.1.rar/file
   file_name: XXX World Vol.32 V2.1.rar
@@ -2355,6 +2766,7 @@
   date: 2022-11-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/tjxqoyzu02fs4d9/XXX_World_Vol.32.rar/file
   file_name: XXX World Vol.32.rar
@@ -2363,6 +2775,7 @@
   date: 2022-10-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/774ffxfaum4xvvr/XXX_Halloween.rar/file
   file_name: XXX Halloween.rar
@@ -2371,6 +2784,7 @@
   date: 2022-10-22
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/j9jq8j7045gzd1v/XXX_World_Vol.31.rar/file
   file_name: XXX World Vol.31.rar
@@ -2379,6 +2793,7 @@
   date: 2022-10-14
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5ymwig5h4ypv9ca/XXX_Autumn.rar/file
   file_name: XXX Autumn.rar
@@ -2387,6 +2802,7 @@
   date: 2022-10-08
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/kzrf7754h8qgssu/XXX_Sand.rar/file
   file_name: XXX Sand.rar
@@ -2395,6 +2811,7 @@
   date: 2022-10-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ng90ewmecbo5gcu/XXX_World_Vol.30_V1.2.rar/file
   file_name: XXX World Vol.30 V1.2.rar
@@ -2403,6 +2820,7 @@
   date: 2022-10-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/4ypmtsp4mkwc4yc/XXX_World_Vol.30.rar/file
   file_name: XXX World Vol.30.rar
@@ -2411,6 +2829,7 @@
   date: 2022-10-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/cfqg3eyp90lbqi3/XXX_Minecraft_3.rar/file
   file_name: XXX Minecraft 3.rar
@@ -2419,6 +2838,7 @@
   date: 2022-09-26
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/xx2p9hezzqo0y7q/XXX_World_Vol.29.rar/file
   file_name: XXX World Vol.29.rar
@@ -2427,6 +2847,7 @@
   date: 2022-09-24
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/s5e9sxsiuxg0u3x/XXX_Minecraft_2.rar/file
   file_name: XXX Minecraft 2.rar
@@ -2437,6 +2858,7 @@
   - Iceland
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6lzn09rsvozk97w/XXX_Snow_Tundra.rar/file
   file_name: XXX Snow Tundra.rar
@@ -2445,6 +2867,7 @@
   date: 2022-09-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/t27p8f3mnbjurud/XXX_Pipe.rar/file
   file_name: XXX Pipe.rar
@@ -2453,6 +2876,7 @@
   date: 2022-09-07
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/otqudoomla6fqny/XXX_World_Vol.28.rar/file
   file_name: XXX World Vol.28.rar
@@ -2461,6 +2885,7 @@
   date: 2022-08-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/0w8wfpvph2w7tsp/XXX_Underground.rar/file
   file_name: XXX Underground.rar
@@ -2469,6 +2894,7 @@
   date: 2022-08-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/676yp7jktgxqslc/XXX_World_Vol.27.rar/file
   file_name: XXX World Vol.27.rar
@@ -2477,6 +2903,7 @@
   date: 2022-08-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/m374lbr1uwg9zkp/XXX_World_Vol.26.rar/file
   file_name: XXX World Vol.26.rar
@@ -2485,6 +2912,7 @@
   date: 2022-08-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/4tsillsv93oqxfn/XXX_Zone.rar/file
   file_name: XXX Zone.rar
@@ -2493,6 +2921,7 @@
   date: 2022-08-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/ihto5f6rqzefpgf/XXX_Summer.rar/file
   file_name: XXX Summer.rar
@@ -2501,6 +2930,7 @@
   date: 2022-08-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/zo0z0alb14pdoyl/XXX_World_Vol.25.rar/file
   file_name: XXX World Vol.25.rar
@@ -2509,6 +2939,7 @@
   date: 2022-08-09
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5onvuhjd4ystde2/XXX_World_Vol.24.rar/file
   file_name: XXX World Vol.24.rar
@@ -2517,6 +2948,7 @@
   date: 2022-08-03
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/59fa8h55r5g37j5/XXX_World_Vol.23.rar/file
   file_name: XXX World Vol.23.rar
@@ -2525,6 +2957,7 @@
   date: 2022-07-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/kpf0rfg0uy7l7eq/XXX_World_Vol.22.rar/file
   file_name: XXX World Vol.22.rar
@@ -2533,6 +2966,7 @@
   date: 2022-07-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/lbji0coc0m1s5it/XXX_World_Vol.21.rar/file
   file_name: XXX World Vol.21.rar
@@ -2541,6 +2975,7 @@
   date: 2022-06-30
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/irzo0lfaynqqvig/XXX_World_Vol.20.rar/file
   file_name: XXX World Vol.20.rar
@@ -2550,6 +2985,7 @@
   date: 2022-06-29
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url: https://www.marioforever.net/thread-2130-1-1.html
   download_url: https://pan.baidu.com/s/1_bhNejIb_SNVVgg_DtG0Nw
   code: 08hv
@@ -2559,6 +2995,7 @@
   date: 2022-06-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/813vehvzplwxcwy/XXX_World_Vol.19_V1.1.rar/file
   file_name: XXX World Vol.19 V1.1.rar
@@ -2567,6 +3004,7 @@
   date: 2022-06-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/6cx0lyeg7okccv0/XXX_Drollercaster_World_V3.1.rar/file
   file_name: XXX Drollercaster World V3.1.rar
@@ -2575,6 +3013,7 @@
   date: 2022-06-19
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/hvf2n2zf3e1017t/XXX_World_Vol.18.rar/file
   file_name: XXX World Vol.18.rar
@@ -2583,6 +3022,7 @@
   date: 2022-06-15
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/b9c18s16zo3iiu4/XXX_Drollercaster_World.rar/file
   file_name: XXX Drollercaster World.rar
@@ -2591,14 +3031,25 @@
   date: 2022-06-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/9nd7nvyhnr561ec/XXX_World_Vol.17.rar/file
   file_name: XXX World Vol.17.rar
+- game: Mario Forever 3 - A New Adventure v2
+  author: Troll Face
+  date: 2022-06-05
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/tgq3ftw4chh77v4/Mario+Forever+3+-+A+New+Adventure+(version+2).rar/file
+  file_name: Mario Forever 3 - A New Adventure (version 2).rar
 - game: XXX World Vol.16
   author: PB Games
   date: 2022-06-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/c29w7at2bmgibo7/XXX_World_Vol.16.rar/file
   file_name: XXX World Vol.16.rar
@@ -2607,6 +3058,7 @@
   date: 2022-06-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/hyr6dh2fzprpdw1/XXX_World_Vol.15.rar/file
   file_name: XXX World Vol.15.rar
@@ -2617,6 +3069,7 @@
   - Lava
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/vmpaggh7nbqdlzv/XXX_Lava_Snow.rar/file
   file_name: XXX Lava Snow.rar
@@ -2625,6 +3078,7 @@
   date: 2022-05-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/7fm9fmmqpe5l92n/XXX_Minecraft_V2.7.rar/file
   file_name: XXX Minecraft V2.7.rar
@@ -2633,6 +3087,7 @@
   date: 2022-05-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/j58z7zgnnmvi578/XXX_Street_City.rar/file
   file_name: XXX Street City.rar
@@ -2641,14 +3096,25 @@
   date: 2022-05-01
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/lk1jyavo0992xpa/XXX_World_Vol.14.rar/file
   file_name: XXX World Vol.14.rar
+- game: World maze
+  author: Golden mushroom 979
+  date: 2022-04-29
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: ~https://www.mediafire.com/file/62g8ngnshxjd5gu/World+maze.zip/file
+  file_name: World maze.zip
 - game: 28Th Birthdays Agnieszka Mroczkowska
   author: PB Games
   date: 2022-04-27
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/grtxm5t1daoqpmn/28Th_Birthdays_Agnieszka_Mroczkowska.rar/file
   file_name: 28Th Birthdays Agnieszka Mroczkowska.rar
@@ -2657,6 +3123,7 @@
   date: 2022-04-16
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/79wofs8dkpbp29q/XXX_Sky_Clouds.rar/file
   file_name: XXX Sky Clouds.rar
@@ -2668,6 +3135,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/z45d7t4ha2rnrfs/April_Carols_V1.3.rar/file
   file_name: April Carols V1.3.rar
@@ -2679,6 +3147,7 @@
   - mfel
   - mfsc
   - mfem
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/s4qahl7inem7g3d/XXX_4_And_Seasons_2022.rar/file
   file_name: XXX 4 And Seasons 2022.rar
@@ -2687,6 +3156,7 @@
   date: 2022-03-28
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/2wo26brc3dudad0/XXX_World_Vol.13.rar/file
   file_name: XXX World Vol.13.rar
@@ -2697,6 +3167,7 @@
   - Lava
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/27rhp5741m3y6r1/XXX_Lava_Worlds.rar/file
   file_name: XXX Lava Worlds.rar
@@ -2707,6 +3178,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url: https://www.marioforever.net/thread-1984-1-1.html
   download_url: https://pan.baidu.com/s/1WbFJedf3WOF9fMypbmauKQ
   code: "7788"
@@ -2716,6 +3188,7 @@
   date: 2022-03-11
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/qi39mc5p7cdddu6/XXX_World_Vol.12.rar/file
   file_name: XXX World Vol.12.rar
@@ -2724,6 +3197,7 @@
   date: 2022-03-10
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/4mek8qwqgkvsai0/XXX_World_Vol.11.rar/file
   file_name: XXX World Vol.11.rar
@@ -2732,6 +3206,7 @@
   date: 2022-03-04
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/5a5c6bfp3uul8cv/XXX_World_Vol.10.rar/file
   file_name: XXX World Vol.10.rar
@@ -2740,6 +3215,7 @@
   date: 2022-02-23
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/hwcfzu3bb6pagyv/XXX_Worlds_Vol.9.rar/file
   file_name: XXX Worlds Vol.9.rar
@@ -2748,6 +3224,7 @@
   date: 2022-02-20
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/xy2yo5wmv0mvmuv/XXX_Cave_Worlds.rar/file
   file_name: XXX Cave Worlds.rar
@@ -2756,6 +3233,7 @@
   date: 2022-02-17
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/buhth7v6szdtlnu/XXX_Worlds_Vol.8.rar/file
   file_name: XXX Worlds Vol.8.rar
@@ -2766,14 +3244,25 @@
   - Desert
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/11kkf6qz2521gs6/XXX_Desert_Worlds.rar/file
   file_name: XXX Desert Worlds.rar
+- game: Cherry blossom plains
+  author: Golden mushroom 979
+  date: 2022-02-09
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: ~https://www.mediafire.com/file/zxnvy68r3ucho3o/Cherry+blossom+plains.zip/file
+  file_name: Cherry blossom plains (Extract password GM979).zip
 - game: XXX Worlds Vol.7
   author: PB Games
   date: 2022-02-05
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/pawrwxcp4bd3t77/XXX_Worlds_Vol.7.rar/file
   file_name: XXX Worlds Vol.7.rar
@@ -2782,6 +3271,7 @@
   date: 2022-02-02
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/wqs7xpjm9twl0lw/XXX_Worlds_Vol.6.rar/file
   file_name: XXX Worlds Vol.6.rar
@@ -2790,6 +3280,7 @@
   date: 2022-01-31
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/pwp9ggb1dfgvqo3/XXX_Worlds_Vol.5.rar/file
   file_name: XXX Worlds Vol.5.rar
@@ -2798,6 +3289,7 @@
   date: 2022-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/pyxgx89lzptj1je/XXX_Hallowen_Worlds.rar/file
   file_name: XXX Hallowen Worlds.rar
@@ -2806,6 +3298,7 @@
   date: 2022-01-21
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/qux5gw554565toy/XXX_Worlds_Vol.4.rar/file
   file_name: XXX Worlds Vol.4.rar
@@ -2816,6 +3309,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/ihkh0pyzs26jjjk/Winter_Worlds_V2.0.rar/file
   file_name: Winter Worlds V2.0.rar
@@ -2824,6 +3318,7 @@
   date: 2022-01-06
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/k053mgljaff6nlr/XXX_Worlds_Vol.3.rar/file
   file_name: XXX Worlds Vol.3.rar
@@ -2832,6 +3327,7 @@
   date: 2021-10-15
   mwr_ver: '2.1'
   type: mfs
+  has_bgm: true
   source_url: https://www.bilibili.com/video/BV1zh411J7ZH/
   download_url: https://pan.baidu.com/s/1qClnOQ1eocVdJP0x6PQRxQ
   code: Lost
@@ -2841,6 +3337,7 @@
   date: 2021-12-31
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: ~https://www.mediafire.com/file/hxwtb29xv0qat2v/XXX_Worlds_Vol_2.rar/file
   file_name: XXX Worlds Vol 2.rar
@@ -2851,6 +3348,7 @@
   type:
   - mfel
   - mfem
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/5zmp0hwgxeigaq1/Mario_Worker_Special_World_Series_V1.8.rar/file
   file_name: Mario Worker Special World Series V1.8.rar
@@ -2859,6 +3357,18 @@
   date: 2021-01-25
   mwr_ver: '3.0'
   type: mfel
+  has_bgm: true
   source_url:
   download_url: https://www.mediafire.com/file/neqo0a0faq4wlee/XXX_Strawberry_Land.rar/file
   file_name: XXX Strawberry Land.rar
+- game: New Adventure
+  author: Alex Danison888
+  date: 2019-10-12
+  mwr_ver: '3.0'
+  type:
+  - mfel
+  - mfsc
+  - mfem
+  source_url:
+  download_url: https://www.mediafire.com/file/lflg84gtz9a6yh7/New_Adventure.zip/file
+  file_name: New Adventure.zip

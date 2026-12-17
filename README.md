@@ -217,7 +217,7 @@ The Mario Worker Remake catalog is split into **two YAML files**, which the page
 | `public/data/list-mwr-db.yaml` | Works mirrored from the Mario Worker Database (MWDB) | **Required** — the MWDB upload number |
 | `public/data/list-mwr-other.yaml` | MWR works from any other source | Not used |
 
-Both files share the same fields (only `id` differs in whether it is required) and can be ordered freely; duplicate titles get `_2` / `_3` suffixes in file order. Players can browse by title, author, version, work type, and tags.
+Both files share the same fields (only `id` differs in whether it is required) and can be ordered freely; duplicate titles get `_2` / `_3` suffixes in file order. Players can browse by title, author, version, work type, runtime requirements, and tags.
 
 ```yaml
 - id: 1985 # MWDB upload number; omit this field in list-mwr-other.yaml
@@ -228,6 +228,8 @@ Both files share the same fields (only `id` differs in whether it is required) a
   mwr_ver: "3.0"
   type: [Level, Scenario] # One or more of Level / Scenario / Map
   tags: [Castle, Dark, Forest]
+  has_bundled_mwr: false # Optional; whether the archive bundles MW
+  has_bgm: false # Optional; whether the work includes custom BGM
   file_name: Ten Levels Part VII.zip
   download_url: https://example.com/Ten_Levels_Part_VII.zip
   code: # Optional netdisk extraction code; the drawer shows and copies it
@@ -239,6 +241,7 @@ Both files share the same fields (only `id` differs in whether it is required) a
 - `code` holds the extraction code / password a netdisk page asks for. The detail drawer prints it next to the download button and copies it on click; direct source links and File Hub copies need none.
 - `type` accepts `Level` (a single level), `Scenario` (multiple levels), and/or `Map`. Use a list when a package contains multiple formats, e.g. `[Level, Scenario, Map]`; leave it empty if unknown.
 - Use `tags` for themes, difficulty, and style. Keep version and work type in `mwr_ver` and `type`, respectively.
+- Set `has_bundled_mwr: true` when the archive already bundles the required MW (an MWR release or one of the named editors). Both the standalone and merged catalogs then classify it as Bundled MW and omit the editor download button in details. Set `has_bgm: true` when the work includes custom BGM; the standalone and merged MWR catalogs label the runtime filter Includes BGM and state that the work includes custom BGM in details.
 - `file_name` should be the actual downloaded file name; use a list for split or multi-file works (e.g. `[part1.rar, part2.rar]`). `download_url` should be a link players can access. Prefix confirmed dead links with `~`, e.g. `~https://example.com/file.zip`.
 - Put the screenshot at `public/data/mwr-levels/<title>/showcase_1.webp` and the write-up in `description.txt` in the same folder; do not put long descriptions in YAML. Folder names follow the existing MF/MW media naming convention. Disambiguate duplicate titles with suffixes such as `_2` or `_3` and verify the image index.
 - Do not commit large game archives to Git; catalog entries should link to an accessible download. After editing the YAML or media, run `bun run generate-images && bun run generate-api` to refresh the image index and static API.

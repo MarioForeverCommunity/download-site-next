@@ -179,6 +179,7 @@ src/pages/<entry>/main.js
   - 下载按钮有两组：由「作者 + 文件名」推导的资源站链接（`getMwrLevelFileUrl`，`/mario-worker/levels/<作者>/<文件>`，作为 primary）与 YAML 里的原始 MWDB/网盘链接。资源站规则同样必须在 `generate-api.js` 的 `buildMwr()` 里镜像一份。
   - 详情抽屉的「浏览作者资源站目录」指向 `/mario-worker/levels/<作者>/`（`getMwrAuthorFolderUrl`），与下载链接同一棵目录树；作者名原样编码，即使源站数据是 mojibake 也不做修正。
   - 运行环境区的编辑器链接按版本映射（`MWR_EDITOR_URLS`）：3.0 指向 File Hub 的 MWR 3.03；2.5 指向 MF Remake (PAL) v3.7，2.1 与 2.0 均指向 MF Remake (PAL) v3.1；Android 与 MCM 指向各自的官方地址。
+  - 运行要求使用 `has_bundled_mwr` / `has_bgm` → `bundled` / `hasBgm`（API 字段 `hasBundledMwr`；MW 目录仍用 `has_bundled_smwp` / `hasBundledSmwp`）。运行标记存放在独立的 `runtimeTags`，不混入内容 `tags`，因此不影响 MWR 三态标签筛选和「未标签」统计；自带 MW 时详情不再给出编辑器下载按钮。独立 MWR 页与实验室合并目录都使用 `runtimeFacetValue()` 生成运行要求筛选。
   - `mwr_ver` 除数字版本外还有 `Android` / `MCM` 两个命名版本，任何「加 v 前缀」或「加 MWR 前缀」的地方都要先判断是否为数字。
 
 ### 6.5 状态与共享层
@@ -213,7 +214,7 @@ src/pages/<entry>/main.js
 ### 6.8 验证要点
 
 - 每处 UI 改动都要在 `?design=next` 与 `?design=legacy` 下各走一遍中英文；新版额外验证 `?lang=zh-Hant`（界面与导航标题为繁体、作品数据仍为简体、进入旧版落到简体）与 `?lang=pl`（界面为波兰语、数据与链接规则同英文、进入旧版落到英文），以及：软路由切换不刷新文档、前进/后退同步、抽屉与 Android 返回键、分享与直达链接、分页与「随机游戏」跳页、回到顶部按钮。
-- MWR 目录额外验证：两个 YAML 合并后的条目数；列表 / 卡片显示 `MW Remake v3.0` / `MW Android` / `MCM`，详情「MW 版本」显示完整产品名 `Mario Worker Remake v3.0` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊仍是 `3.0` / `Android` / `MCM`；资源站与网盘按钮并存，以及 2.5 / 2.0 的「MFR vX.Y 附带」提示。
+- MWR 目录额外验证：两个 YAML 合并后的条目数；列表 / 卡片显示 `MW Remake v3.0` / `MW Android` / `MCM`，详情「MW 版本」显示完整产品名 `Mario Worker Remake v3.0` / `Mario Worker Android` / `Mario Constructor Master`，筛选胶囊仍是 `3.0` / `Android` / `MCM`；资源站与网盘按钮并存，以及 2.5 / 2.0 的「MFR vX.Y 附带」提示；`has_bundled_mwr` / `has_bgm` 的四种组合在独立目录与合并目录的「运行要求」筛选中表现一致，自带 MW 时隐藏编辑器下载按钮，BGM 不混入内容标签筛选；MWR 与合并目录显示「包含 BGM」及「本作品含自定义 BGM」，MW 独立目录与详情仍显示「需替换 BGM」及原说明。
 - MW 目录额外验证：列表版本列 / 卡片 / 详情「信息 → MW 版本」把 MW 前缀写成全称——简体的 `MW 4.0` / `MW 4.4` 显示为 `Mario Worker 4.0` / `Mario Worker 4.4`（仍两个独立版本、不合并），非简体的 `MW 1.1` 显示为 `Mario Worker 1.1`，详情「运行环境」同样使用全称；筛选胶囊仍用简短源标签。Type 筛选是列表式（非胶囊）的五项：Level (mfl) / Level (smwl) / Scenario (mfs) / Scenario (smws) / Protected Scenario (smwp)；列表「类型」列（原标记列）在 BGM / 自带 MW 标记之后显示原始扩展名，详情「信息 → 类型」显示全称（多类型用 ` / ` 连接）；全部 433 条记录均需有合法 Type。
 - 完整清单见 [DESIGN.md](DESIGN.md) 第 8 节。
 
@@ -276,6 +277,8 @@ src/pages/<entry>/main.js
 | `mwr_ver` | `mwrVer` | 版本：数字（`3.0` / `2.5` / `2.0`）或命名版本（`Android` / `MCM`） |
 | `type` | `type` | `Level` / `Scenario` / `Map`，可写数组（一个包内含多种格式） |
 | `tags` | `tags` | 源站 tag（主题 / 难度 / 风格），不含版本与类型 |
+| `has_bundled_mwr` | `hasBundledMwr` | 是否自带 MW；独立目录与合并目录均进入「自带 MW」，详情隐藏编辑器下载按钮 |
+| `has_bgm` | `hasBgm` | 是否含自定义 BGM；MWR 独立目录与合并目录进入「包含 BGM」，MW 独立目录仍进入「需替换 BGM」 |
 | `file_name` | `download.fileName` / `download.fileNames` | 实际下载文件名，**可为数组**（分卷 / 多文件） |
 | `download_url` | `download.url` / `download.invalid` | 源站 `download.php` 或网盘原链；失效加 `~` 前缀 |
 | `code` | `download.code` | 网盘提取码 / 密码；详情抽屉在下载按钮旁显示并支持点击复制，资源站按钮不带 |

@@ -14,6 +14,7 @@ body:
       options:
         - "Mario Forever (public/data/list-mf.yaml)"
         - "Mario Worker (public/data/list-mw.yaml)"
+        - "Mario Worker Remake (public/data/list-mwr-other.yaml)"
     validations:
       required: true
   - type: checkboxes

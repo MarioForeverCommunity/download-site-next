@@ -1,6 +1,7 @@
 import {
   distinctValues,
   makeFacet,
+  runtimeFacetValue,
   sourceFacetOptions,
   sourceFacetValue,
 } from "./records.js";
@@ -200,14 +201,6 @@ function labTypeOptions(t) {
   ];
 }
 
-function labRuntimeFacetValue(record) {
-  if (!record) return null;
-  if (record.kind === "mwr") return "download";
-  const values = [record.bundled ? "bundled" : "download"];
-  if (record.hasBgm) values.push("bgm");
-  return values;
-}
-
 export function buildLabLevelFacets(records, locale, t) {
   const versionValues = distinctValues(
     records,
@@ -245,13 +238,13 @@ export function buildLabLevelFacets(records, locale, t) {
     makeFacet({
       key: "runtime",
       label: t("facet.runtime"),
-      getter: labRuntimeFacetValue,
+      getter: runtimeFacetValue,
       options: {
         records,
         list: [
           { value: "bundled", label: t("facet.runtimeBundled") },
           { value: "download", label: t("facet.runtimeDownload") },
-          { value: "bgm", label: t("facet.runtimeBgm") },
+          { value: "bgm", label: t("facet.runtimeBgmIncluded") },
         ],
       },
     }),
