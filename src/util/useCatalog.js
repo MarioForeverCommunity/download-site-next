@@ -72,12 +72,16 @@ export function useCatalog({
   // The settings drawer can change the global default sort while a catalog is
   // open. Apply it at once instead of on the next page load, skipping fields this
   // catalog does not offer.
-  watch(getDefaultSort(), (value) => {
+  function configuredDefaultSort(value = getDefaultSort().value) {
     const match = /^(name|author|date)_(asc|desc)$/.exec(String(value || ""));
-    if (!match) return;
+    if (!match) return null;
     const field = match[1];
-    if (!sorters.some((sorter) => sorter.field === field)) return;
-    sort.value = { field, asc: match[2] === "asc" };
+    if (!sorters.some((sorter) => sorter.field === field)) return null;
+    return { field, asc: match[2] === "asc" };
+  }
+  watch(getDefaultSort(), (value) => {
+    const next = configuredDefaultSort(value);
+    if (next) sort.value = next;
   });
   const activeId = ref(null);
   // Stable id so form labels in the filter pane can point at their inputs.
@@ -473,9 +477,8 @@ export function useCatalog({
     // *is* the default (the default setting can be a descending sort such as
     // date_desc), that would be a no-op, so the click falls back to the first
     // direction instead of appearing dead.
-    const fallback = defaultSort
-      ? { field: defaultSort.field, asc: defaultSort.asc }
-      : { field: null, asc: true };
+    const fallback = configuredDefaultSort()
+      || (defaultSort ? { field: defaultSort.field, asc: defaultSort.asc } : { field: null, asc: true });
     sort.value = getNextCatalogSort(sort.value, fallback, field, firstAsc);
   }
 

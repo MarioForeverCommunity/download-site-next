@@ -38,7 +38,7 @@ import NxSettings from "./NxSettings.vue";
 import NxIcon from "./NxIcon.vue";
 import { lockScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard, abandonBackGuard } from "../../util/backGuard.js";
-import { pageIdForHref } from "../../util/next/router.js";
+import { currentPageId, navigateTo, pageIdForHref, pageRevision } from "../../util/next/router.js";
 
 const props = defineProps({
   pageId: {
@@ -233,6 +233,21 @@ const railLinksMenuStyle = ref({});
 const railOpen = ref(false);
 const railModeChanging = ref(false);
 let railModeChangeFrame = null;
+
+// The lab switch takes effect immediately. Re-mount the current catalog in the
+// SPA instead of reloading the document; an MWR page redirects into the merged
+// MW catalog, replacing its history entry just like the old startup redirect.
+watch(labMergedLevels, (enabled) => {
+  if (currentPageId.value === "mwr-levels" && enabled) {
+    if (settingsOpen.value) {
+      abandonBackGuard();
+      settingsOpen.value = false;
+    }
+    navigateTo("mwr-levels", { replace: true });
+    return;
+  }
+  if (currentPageId.value === "mw-levels") pageRevision.value += 1;
+});
 
 // ── desktop rail collapse ────────────────────────────────────
 // On desktop the rail can switch to a compact icon-only navigation strip. The

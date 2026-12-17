@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { downloadOptions } from "../../util/next/downloadOptions.js";
 import { getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
@@ -77,15 +77,6 @@ const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 const labMergedLevels = getLabMergedLevels();
 
-// Edited in the drawer, committed on close — same model as the legacy dialog.
-const tempSort = ref("date_desc");
-const tempDownloads = reactive({ ...downloadOptions });
-const tempDirect = ref(false);
-const tempShowFileSize = ref(true);
-const tempPageSize = ref(50);
-const tempGalleryAutoplay = ref(3000);
-const tempLabMergedLevels = ref(false);
-
 // The Android back button closes the drawer instead of leaving the page.
 let releaseBack = null;
 
@@ -96,30 +87,6 @@ watch(() => props.show, (open) => {
   } else if (releaseBack) {
     releaseBack();
     releaseBack = null;
-  }
-  if (open) {
-    tempSort.value = defaultSort.value;
-    Object.assign(tempDownloads, downloadOptions);
-    tempDirect.value = useDirectLink.value;
-    tempShowFileSize.value = showFileSize.value;
-    tempPageSize.value = pageSize.value;
-    tempGalleryAutoplay.value = galleryAutoplay.value;
-    tempLabMergedLevels.value = labMergedLevels.value;
-  } else {
-    // commit on close
-    const labChanged = tempLabMergedLevels.value !== labMergedLevels.value;
-    setDefaultSort(tempSort.value);
-    Object.assign(downloadOptions, tempDownloads);
-    useDirectLink.value = tempDirect.value;
-    showFileSize.value = tempShowFileSize.value;
-    setPageSize(tempPageSize.value);
-    setGalleryAutoplay(tempGalleryAutoplay.value);
-    setLabMergedLevels(tempLabMergedLevels.value);
-    if (labChanged) {
-      // Other settings persist through watchers; let their writes flush before
-      // reloading so the new page sees the complete saved state.
-      setTimeout(() => window.location.reload(), 0);
-    }
   }
 });
 
@@ -188,14 +155,14 @@ onBeforeUnmount(() => {
                 :key="option.value"
                 type="button"
                 class="nx-check"
-                :class="{ on: tempSort === option.value }"
+                :class="{ on: defaultSort === option.value }"
                 role="radio"
-                :aria-checked="tempSort === option.value"
-                @click="tempSort = option.value"
+                :aria-checked="defaultSort === option.value"
+                @click="setDefaultSort(option.value)"
               >
                 <span
                   class="nx-radio"
-                  :class="{ on: tempSort === option.value }"
+                  :class="{ on: defaultSort === option.value }"
                 />
                 <span>{{ option.label }}</span>
               </button>
@@ -214,14 +181,14 @@ onBeforeUnmount(() => {
                 :key="option.value"
                 type="button"
                 class="nx-check"
-                :class="{ on: tempPageSize === option.value }"
+                :class="{ on: pageSize === option.value }"
                 role="radio"
-                :aria-checked="tempPageSize === option.value"
-                @click="tempPageSize = option.value"
+                :aria-checked="pageSize === option.value"
+                @click="setPageSize(option.value)"
               >
                 <span
                   class="nx-radio"
-                  :class="{ on: tempPageSize === option.value }"
+                  :class="{ on: pageSize === option.value }"
                 />
                 <span>{{ option.label }}</span>
               </button>
@@ -243,14 +210,14 @@ onBeforeUnmount(() => {
                 :key="option.value"
                 type="button"
                 class="nx-check"
-                :class="{ on: tempGalleryAutoplay === option.value }"
+                :class="{ on: galleryAutoplay === option.value }"
                 role="radio"
-                :aria-checked="tempGalleryAutoplay === option.value"
-                @click="tempGalleryAutoplay = option.value"
+                :aria-checked="galleryAutoplay === option.value"
+                @click="setGalleryAutoplay(option.value)"
               >
                 <span
                   class="nx-radio"
-                  :class="{ on: tempGalleryAutoplay === option.value }"
+                  :class="{ on: galleryAutoplay === option.value }"
                 />
                 <span>{{ option.label }}</span>
               </button>
@@ -268,38 +235,38 @@ onBeforeUnmount(() => {
                 :key="option.key"
                 type="button"
                 class="nx-check"
-                :class="{ on: tempDownloads[option.key] }"
-                :aria-pressed="tempDownloads[option.key]"
-                @click="tempDownloads[option.key] = !tempDownloads[option.key]"
+                :class="{ on: downloadOptions[option.key] }"
+                :aria-pressed="downloadOptions[option.key]"
+                @click="downloadOptions[option.key] = !downloadOptions[option.key]"
               >
                 <span class="nx-check-box">
-                  <NxIcon v-if="tempDownloads[option.key]" name="check" :size="10" />
+                  <NxIcon v-if="downloadOptions[option.key]" name="check" :size="10" />
                 </span>
                 <span>{{ option.label }}</span>
               </button>
               <button
                 type="button"
                 class="nx-check"
-                :class="{ on: tempDirect }"
-                :aria-pressed="tempDirect"
+                :class="{ on: useDirectLink }"
+                :aria-pressed="useDirectLink"
                 :title="text.directHint"
-                @click="tempDirect = !tempDirect"
+                @click="useDirectLink = !useDirectLink"
               >
                 <span class="nx-check-box">
-                  <NxIcon v-if="tempDirect" name="check" :size="10" />
+                  <NxIcon v-if="useDirectLink" name="check" :size="10" />
                 </span>
                 <span>{{ text.directText }}</span>
               </button>
               <button
                 type="button"
                 class="nx-check"
-                :class="{ on: tempShowFileSize }"
-                :aria-pressed="tempShowFileSize"
+                :class="{ on: showFileSize }"
+                :aria-pressed="showFileSize"
                 :title="text.fileSizeHint"
-                @click="tempShowFileSize = !tempShowFileSize"
+                @click="showFileSize = !showFileSize"
               >
                 <span class="nx-check-box">
-                  <NxIcon v-if="tempShowFileSize" name="check" :size="10" />
+                  <NxIcon v-if="showFileSize" name="check" :size="10" />
                 </span>
                 <span>{{ text.fileSizeText }}</span>
               </button>
@@ -312,12 +279,12 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 class="nx-check"
-                :class="{ on: tempLabMergedLevels }"
-                :aria-pressed="tempLabMergedLevels"
-                @click="tempLabMergedLevels = !tempLabMergedLevels"
+                :class="{ on: labMergedLevels }"
+                :aria-pressed="labMergedLevels"
+                @click="setLabMergedLevels(!labMergedLevels)"
               >
                 <span class="nx-check-box">
-                  <NxIcon v-if="tempLabMergedLevels" name="check" :size="10" />
+                  <NxIcon v-if="labMergedLevels" name="check" :size="10" />
                 </span>
                 <span>{{ text.labToggle }}</span>
               </button>
