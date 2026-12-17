@@ -429,8 +429,8 @@ export default {
       typeMfsMw: "mfs (MW 4.4 / SMWP)",
       typeMfsMwr: "mfs (MW 1.0 / MWR)",
       settings: "实验室功能",
-      toggle: "合并 Mario Worker 关卡目录",
-      hint: "开启后，现有的两个 Mario Worker 关卡目录将合并。更改后页面会刷新；经典设计不受影响。",
+      toggle: "合并 Mario Worker 作品目录",
+      hint: "开启后，现有的两个 Mario Worker 作品目录将合并。更改后页面会刷新；经典设计不受影响。",
     },
     doc: {
       title: "目录说明",

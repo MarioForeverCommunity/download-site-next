@@ -5,6 +5,66 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.9",
+    date: "2026-12-17",
+    features: [
+      "新版 MF、MW、MWR 和创作资源目录会在列表、卡片和详情标题旁标出发布不到 30 天的条目。MF 按最早收录版本的发布日期计算，创作资源按各变体的发布日期计算",
+      "创作资源新增「编辑器」分类。资源卡片和详情支持多图浏览，新版目录也可以筛选单图或多图项目",
+      "Mario Worker 资源页用编辑器卡片集中展示截图和下载。SMWP 卡片默认下载最新正式版，详情可按发布日期浏览全部已收录版本，新版会标出长期支持版本",
+      "新版首页的原版 Mario Forever 下载区可直接打开与 Softendo 目录共用的详情面板。点击版本行或卡片会预选对应版本，切换版本时也会更新推荐度",
+      "MF 作品目录可按引擎筛选，详情会显示所选版本使用的制作模板，支持多个引擎，未指定时显示「其他」。静态 API 提供作品和版本的引擎字段，API v2 支持按引擎查询和统计",
+      "新版全局设置新增「合并 Mario Worker 关卡目录」实验功能。开启后可在同一个目录搜索和筛选 MW 1.1、SMWP 与 MWR 作品，原 MWR 目录链接会跳转至合并目录",
+      "API v2 的结果会附带资源站文件大小：搜索结果、单条记录和随机抽取中的每个资源站下载链接都带 size（字节，取不到时为 null），也可用 /api/v2/filesize 按路径单独查询，传 filesize=0 可跳过。搜索与随机结果默认返回 10 条"
+    ],
+    features_en: [
+      "The redesigned MF, MW, MWR and Assets catalogs show a New badge next to titles in lists, cards and details for releases less than 30 days old. MF uses the earliest recorded release date, and Assets uses each variant’s release date",
+      "Assets Catalog adds an Editors category. Asset cards and details support galleries, and the redesigned catalog can filter entries with one image or multiple images",
+      "The Mario Worker page brings screenshots and downloads together in editor cards. The SMWP card downloads the latest stable release by default, and its details list all recorded releases by date. The redesigned details mark long-term support releases",
+      "The original Mario Forever downloads on the redesigned homepage open the same detail panel as the Softendo catalog. Selecting a row or card preselects that release, and its recommendation rating updates when you switch versions",
+      "MF catalog can filter by engine. Details show the game templates used by the selected version, including multiple engines where listed, or Other when unspecified. The static API provides engine values for games and versions, and API v2 supports engine filters and counts",
+      "Global settings in the redesigned interface adds an optional Merged Mario Worker Levels Catalog under Labs. It brings MW 1.1, SMWP and MWR levels into one searchable, filterable catalog and redirects existing MWR catalog links there",
+      "API v2 results include File Hub file sizes: every File Hub download link in search results, single records and random picks carries size (bytes, null when unavailable), and /api/v2/filesize looks up one path directly. Pass filesize=0 to skip sizes. Search and random results now return 10 items by default"
+    ],
+    improvements: [
+      "两套界面的 Softendo 目录统一原版 Mario Forever 的版本下载，并在简体中文界面显示已有的中文游戏名",
+      "创作资源可按界面语言优先打开对应的发布页，只有一个可用发布链接时各语言均可使用。",
+      "新版详情的下载区会折叠第 10 个之后的版本，并始终保留最新版、当前选中版本和卡片指定的版本。其余版本可一键展开，MF 作品的最新版始终排在最前面",
+      "经典版全屏详情在发布和更新日期旁显示相对时间，例如「10 天前」。新版 MF 作品的所有版本同日发布时，信息区只显示「发布日期」",
+      "新版选中筛选条件后，单选框和复选框会同时显示当前结果中的匹配数和该选项的总数，方便查看还剩多少作品",
+      "download.marioforever.net 的文件大小改由站点同源后端向本机资源站查询，不再由浏览器跨域请求资源站，后端不可用时回退到资源站直连；关于页的 API 说明补充了文件大小字段与查询接口",
+      "详情弹窗中的多个文件大小改为各自获取完成后立即显示，不再等待所有链接全部返回",
+      "新版全局设置新增「下载选项」，可隐藏列表和详情中的无效链接、隐藏详情中的来源链接，或将详情的下载链接限制为资源站链接。资源站直链和文件大小开关也集中在此，悬停开关可查看说明。关闭文件大小后会停止请求大小并隐藏「获取中……」提示",
+      "新版全局设置的选项现在即时生效，无需关闭设置抽屉；开启或关闭「合并 Mario Worker 关卡目录」时也不再重载整个页面，MW 目录会在原页面内切换，MWR 链接会直接进入合并目录并保留查询参数"
+    ],
+    improvements_en: [
+      "Both Softendo designs use the same original Mario Forever downloads, and display Chinese game titles where available in the Simplified Chinese interface",
+      "Assets prefers release pages that match the interface language. When only one release link is available, every language can use it.",
+      "Redesigned download panels collapse versions after the first ten while keeping the latest, selected and card-specified versions visible. The remaining versions can be expanded with one click, and MF details always list current versions first",
+      "Classic full-screen details show relative time next to release and update dates, such as “10 days ago”. Redesigned MF details show a single Released date when all versions share the same date",
+      "When filters are active in the redesigned catalogs, radio buttons and checkboxes show how many current results match each option and how many match across the whole catalog",
+      "On download.marioforever.net, file sizes are now looked up by the site's same-origin backend instead of cross-origin requests from the browser to the File Hub, falling back to direct File Hub requests when the backend is unavailable. The About page API reference now covers the file size field and lookup endpoint",
+      "File sizes in detail panels now appear as each file resolves instead of waiting for every link to finish",
+      "Global settings in the redesigned interface adds Download options. You can hide invalid links in lists and details, hide source links in details, or limit downloads in details to File Hub links. The File Hub direct-link and file size switches are in the same section, with explanations on hover. Turning off file sizes stops size requests and hides loading hints",
+      "Preferences in the redesigned global settings now take effect immediately without closing the drawer. Enabling or disabling the Merged Mario Worker Levels Catalog also no longer reloads the document: the MW catalog updates in place, and MWR links open the merged catalog while preserving the query string"
+    ],
+    fixes: [
+      "MW 作品的 SMWP 下载会选用指定版本的最新修复包。作品明确要求某个测试版时，下载会保留该版本",
+      "从新版目录说明点击站内页面链接后，说明抽屉会自动收起",
+      "修复经典版卡片和独立图集加载后偏移半张图的问题，当前图片从首屏起就居中显示",
+      "新版设计的版本与数据包文件列表在大小尚未返回时也会显示「获取中……」，与 Softendo 下载按钮保持一致",
+      "修复个别 Android 浏览器上新版作品目录的详情面板按返回键会连同上级页面一起退回的问题：目录不再在返回键事件处理期间改写地址栏，返回键只收起抽屉"
+    ],
+    fixes_en: [
+      "SMWP downloads for Mario Worker levels now use the latest fix for the specified release. Levels that explicitly require a particular beta still link to that exact build",
+      "The redesigned catalog notes drawer closes automatically when you follow an internal page link",
+      "Fixed a half-slide offset when legacy card and standalone galleries load. The active image is centered from the first render",
+      "File lists in the redesigned details now show a fetching hint while sizes load, matching the Softendo download buttons",
+      "Fixed the redesigned catalog's detail drawer leaving for the previous page along with closing on the back button in some Android browsers: the catalog no longer rewrites the address bar while the back press is being handled, so the back button only dismisses the drawer"
+    ],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.8",
     date: "2026-12-14",
     features: [
