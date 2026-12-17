@@ -2727,7 +2727,7 @@
       date: 2022-05-03
       source_url:
       source_url_alt:
-      download_url:
+      download_url: https://www.mediafire.com/file/rfyj186i61z75jo/Mario_Forever_Sunset_Worlds_V1.11.rar/file
       code:
       download_url_alt:
       file_name: Mario Forever Sunset Worlds V1.11.rar
@@ -9345,6 +9345,24 @@
       download_url_alt:
       file_name: Mario Forever Bosses Attack X V1.0 .rar
       file_url:
+- game: Mario Forever 27th Birthdays
+  game_alt:
+  author: PB Games
+  author_alt:
+  type: international
+  engine: rainbow-engine-mod
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2023-07-02
+  source_url:
+  source_url_alt:
+  download_url: https://www.mediafire.com/file/1ko56hwvfyl5zrd/Mario_Forever_27th_Birthdays_PB_Games.rar/file
+  code:
+  download_url_alt:
+  file_name: Mario Forever 27th Birthdays PB Games.rar
+  file_url:
 - game: Mario Forever Very Dark Dungeon
   game_alt:
   author: ReflexGURU
@@ -10372,6 +10390,24 @@
       download_url_alt:
       file_name: Mario Forever F-Series 1.2b.zip
       file_url:
+- game: Mario Forever Extended Latin Worlds Demo
+  game_alt:
+  author: Серёжа Ковалёв
+  author_alt:
+  type: international
+  engine: rainbow-engine-mod
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2023-02-15
+  source_url:
+  source_url_alt:
+  download_url: ~https://www.mediafire.com/file/9bt6gipnjslbgrx/MARIO_FOREVER_-_EXTENDED_LATIN_WORLDS_-_DEMO.exe/file
+  code:
+  download_url_alt:
+  file_name: MARIO FOREVER - EXTENDED LATIN WORLDS - DEMO.exe
+  file_url:
 - game: Mario Forever The Multiverse 2
   game_alt:
   tag:
@@ -13019,6 +13055,24 @@
   code:
   download_url_alt:
   file_name: MF - TITANUS.RAR
+  file_url:
+- game: Mario Forever Odd Night
+  game_alt:
+  author: HTJ1026
+  author_alt:
+  type: chinese
+  engine: ultra-edition
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2022-03-21
+  source_url:
+  source_url_alt:
+  download_url: https://1811663443.share.123pan.cn/123pan/9YCRVv-kDovd
+  code:
+  download_url_alt: https://www.mediafire.com/file/434dp22butb7k6d/Mario_Forever_Odd_Night.rar/file
+  file_name: Mario Forever Odd Night.rar
   file_url:
 - game: 'Mario Forever: The 4th Quadrant Worlds'
   game_alt:
@@ -20956,7 +21010,7 @@
   source_url_alt: https://marioforeverforum.boards.net/thread/813/confused-seasons-chapter1-opentest
   download_url: https://pan.baidu.com/s/1dCbHXc
   code: 2is6
-  download_url_alt: http://www.mediafire.com/file/5kw1wdw279kuki7/MFP1-TCS%28C
+  download_url_alt: https://www.mediafire.com/file/5kw1wdw279kuki7/MFP1-TCS%2528Chapter1%2529_OpenTest.RAR/file
   file_name: MFP1-TCS(Chapter1)_OpenTest.RAR
   file_url:
 - game: Mario Forever Dream Escape
