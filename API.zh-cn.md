@@ -308,8 +308,8 @@ SMWP 作品只有中文数据、无 `nameAlt`/`type` 等双语字段，但 `reso
 | `wiki` | 字符串 \| null | Wiki 链接 |
 | `homepage` | 字符串 \| null | 主页链接 |
 | `source` / `download` | 对象 | 发布链接 / 下载链接 |
-| `resource` | 数组 | 作品文件的链接对象**列表**（可能分卷，故为数组） |
-| `dataResource` | 数组 | 数据包文件的链接对象列表（托管在资源站时） |
+| `resource` | 数组 | 作品文件的链接对象**列表**（可能分卷，故为数组）；对站点自动生成的中文路径，由 `smwpVersions` 首项决定目录，首项为 `MW 4.4` / `MW 4.0` 时位于 `Mario Worker 4.4 作品/`，否则位于普通 SMWP 目录 |
+| `dataResource` | 数组 | 数据包文件的链接对象列表（托管在资源站时）；站点自动生成的中文路径同样适用首项规则 |
 | `dataDownload` | 对象 | 数据包**外链**（如网盘）`{ url, code, invalid }`；与 `dataResource` 相互独立，可同时存在 |
 | `smwp` | 对象 \| null | 第一个可用版本的 SMWP 本体下载 `{ zh }` |
 | `smwpData` | 对象 \| null | 第一个可用版本的 SMWP 音乐/数据包下载 `{ zh }` |
@@ -317,6 +317,8 @@ SMWP 作品只有中文数据、无 `nameAlt`/`type` 等双语字段，但 `reso
 | `images` / `description` | 对象 | 同通用约定 |
 
 `resource` 是数组而非单个对象，因为一个作品可能有多个文件（关卡文件 + 练习模式、分卷压缩包等）：
+
+上述中文目录选择规则同时适用于站点自动生成的 `resource` 与 `dataResource` 链接；数据源中显式填写的 `file_url` / `data_file_url` 会原样输出。
 
 ```javascript
 for (const file of level.resource) {

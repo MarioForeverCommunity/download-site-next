@@ -308,8 +308,8 @@ SMWP works only have Chinese data (no bilingual fields like `nameAlt`/`type`), b
 | `wiki` | String \| null | Wiki link |
 | `homepage` | String \| null | Homepage link |
 | `source` / `download` | Object | Release link / download link |
-| `resource` | Array | **List** of link objects for the work's files (may be split archives, hence an array) |
-| `dataResource` | Array | List of link objects for data package files (when hosted on the Community File Hub) |
+| `resource` | Array | **List** of link objects for the work's files (may be split archives, hence an array); for site-generated Chinese paths, the first `smwpVersions` entry selects the folder (`Mario Worker 4.4 作品/` for `MW 4.4` / `MW 4.0`, otherwise the regular SMWP folder) |
+| `dataResource` | Array | List of link objects for data package files (when hosted on the Community File Hub); the same first-entry rule applies to its site-generated Chinese path |
 | `dataDownload` | Object | Data package **external link** (e.g. a netdisk) `{ url, code, invalid }`; independent of `dataResource`, both may be present |
 | `smwp` | Object \| null | SMWP editor download for the first resolvable version `{ zh }` |
 | `smwpData` | Object \| null | SMWP music/data pack for the first version that provides one `{ zh }` |
@@ -317,6 +317,8 @@ SMWP works only have Chinese data (no bilingual fields like `nameAlt`/`type`), b
 | `images` / `description` | Object | Same as the general conventions |
 
 `resource` is an array rather than a single object, because a work may have multiple files (a level file plus a practice mode, split archives, etc.):
+
+The first-entry folder rule applies to site-generated `resource` and `dataResource` links; explicit `file_url` / `data_file_url` values are emitted unchanged.
 
 ```javascript
 for (const file of level.resource) {

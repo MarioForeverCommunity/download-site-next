@@ -293,6 +293,7 @@ engine (仅 mf), smwpVersions (仅 mw)
 
 **`mw` 关键规则：**
 - `resource` 与 `dataResource` 是数组，每项生成一个资源站链接。带 `.7z.001`、`.rar.002` 等分卷编号的文件名表示分卷压缩包。
+- 自动生成的中文资源站路径由 `smwpVersions` 首项决定：首项为 `MW 4.4` / `MW 4.0` 时使用 `Mario Worker 4.4 作品/`，否则使用普通 SMWP 目录；该规则同时适用于 `resource` 与 `dataResource`，显式直链则原样保留。
 - `levelTypes` 始终是数组（未记录类型时为空数组），也会进入 `type` 筛选和精简记录的 `type`。
 - 合作作品（`author` 为数组）的预计算链接已解析到「合作作品」目录。
 - SMWP 已捆绑（`hasBundledSmwp: true`）或未列出 SMWP 版本时，`smwp` 与 `smwpData` 为 `null`，`smwpDownloads` 为空数组。否则它们为 `{ zh }` 对象；无法解析出链接时（例如 MW 4.0 或未收录映射的版本），`zh` 为 `null`。

@@ -291,6 +291,7 @@ Each full record represents one Mario Worker level. MW Cup records are not avail
 
 **Key rules for `mw`:**
 - `resource` and `dataResource` are **arrays**; each item generates a separate resource site link. Array file names with volume patterns (`.7z.001`, `.rar.002`, …) are split-volume archives.
+- The first `smwpVersions` entry selects the automatically generated Chinese File Hub folder for both `resource` and `dataResource`: `MW 4.4` / `MW 4.0` uses `Mario Worker 4.4 作品/`, while any other first entry uses the regular SMWP folder. Explicit direct links are preserved unchanged.
 - `levelTypes` is always an array (empty if no type is recorded) and is also included in `type` filters and summary `type`.
 - Collab works (`author` array) already resolve to the 合作作品 directory in the pre-computed links.
 - When `hasBundledSmwp` is `true` (or no SMWP version is listed), `smwp` and `smwpData` are `null` and `smwpDownloads` is empty. Otherwise they are `{ zh }` objects; `zh` is `null` when no link resolves (for example MW 4.0 or an unmapped version).

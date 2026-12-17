@@ -14,8 +14,8 @@ export function normalizeSmwpVersions(value) {
 }
 
 export function usesMw44Folder(value) {
-  return normalizeSmwpVersions(value)
-    .some(version => version === "MW 4.4" || version === "MW 4.0");
+  const first = normalizeSmwpVersions(value)[0];
+  return first === "MW 4.4" || first === "MW 4.0";
 }
 
 export function formatSmwpVersion(value) {

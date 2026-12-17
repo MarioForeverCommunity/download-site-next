@@ -1790,7 +1790,15 @@
 - game: ARKana Album Vol. III -DETERMINATION-
   author: '1168438795'
   author_alt:
-  smwp_ver: v1.7.10
+  smwp_ver:
+  - v1.6.5
+  - v1.7.5
+  - v1.7.6
+  - v1.7.7
+  - v1.7.8
+  - v1.7.9
+  - v1.7.10
+  - MW 4.4
   Type:
   - mfl
   - smwl
