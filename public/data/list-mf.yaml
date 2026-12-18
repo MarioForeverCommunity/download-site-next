@@ -2240,7 +2240,7 @@
   wiki_en_url:
   description_zh: 每日构建版本仅在 GitHub 上提供，资源站暂不提供每日构建版本下载。
   description_en: Nightly builds are only available on GitHub. File Hub does not provide mirror downloads for nightly builds.
-  homepage: https://mario.games.nonk.dev/
+  homepage_en: https://mario.games.nonk.dev/
   repo: https://github.com/toggins/Klawiatura
   ver:
   - dev (Win64):
