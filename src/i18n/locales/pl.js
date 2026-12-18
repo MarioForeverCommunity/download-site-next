@@ -521,7 +521,7 @@ export default {
       footer: "Portal pobierania gry Mario Forever · Prowadzony przez chińską społeczność Mario Forever",
       endpointIndex: "Indeks: wszystkie punkty końcowe, liczba pozycji i czas wygenerowania.",
       endpointMf: "Gry fanowskie Mario Forever.",
-      endpointMw: "Poziomy Super Mario Worker Project.",
+      endpointMw: "Poziomy Mario Worker 1.1 / Super Mario Worker Project.",
       endpointAssets: "Zasoby dla twórców: silniki, grafiki, efekty i narzędzia.",
       endpointSoftendo: "Gry Softendo / Buziol Games.",
       endpointOriginalMf: "Wszystkie wydania oryginalnej gry Mario Forever.",

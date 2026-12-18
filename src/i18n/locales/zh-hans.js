@@ -522,7 +522,7 @@ export default {
       footer: "Mario Forever 社区下载门户 · 由 Mario Forever 社区维护",
       endpointIndex: "清单，列出全部端点、记录数与生成时间。",
       endpointMf: "Mario Forever 同人作品。",
-      endpointMw: "Super Mario Worker Project 作品。",
+      endpointMw: "Mario Worker 4.4 / Super Mario Worker Project 作品。",
       endpointAssets: "创作资源（引擎、素材、特效、工具等）。",
       endpointSoftendo: "Softendo / Buziol Games 游戏。",
       endpointOriginalMf: "原版 Mario Forever 全版本。",

@@ -537,7 +537,7 @@ export default {
       footer: "Mario Forever Download Portal · Maintained by the Chinese Mario Forever community",
       endpointIndex: "Manifest: every endpoint, its record count and the generation time.",
       endpointMf: "Mario Forever fangames.",
-      endpointMw: "Super Mario Worker Project levels.",
+      endpointMw: "Mario Worker 1.1 / Super Mario Worker Project levels.",
       endpointAssets: "Creative assets: engines, sprites, effects and tools.",
       endpointSoftendo: "Softendo / Buziol Games titles.",
       endpointOriginalMf: "Every release of the original Mario Forever.",
