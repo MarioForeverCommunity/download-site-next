@@ -15,7 +15,7 @@ const props = defineProps({
     default: "next"
   },
   // "chip" (legacy floating control) | "menu" (new settings menu row)
-  // | "row" (legacy global-settings button)
+  // | "row" (legacy global-settings button) | "label" (legacy topbar text link)
   variant: {
     type: String,
     default: "menu"
@@ -80,6 +80,7 @@ const SWAP_ICON = ["M4 8h13", "M14 5l3 3-3 3", "M20 16H7", "M10 13l-3 3 3 3"];
     </template>
     <template v-else>
       <svg
+        v-if="variant !== 'label'"
         width="14"
         height="14"
         viewBox="0 0 24 24"
@@ -126,6 +127,30 @@ const SWAP_ICON = ["M4 8h13", "M14 5l3 3-3 3", "M20 16H7", "M10 13l-3 3 3 3"];
     background: var(--nx-fill);
     color: var(--nx-ink);
     text-decoration: none;
+  }
+
+  /* Topbar text link in the legacy design: keeps the default link blue so it
+     stands out from the grey topbar links, without the underline. */
+  .design-switch.is-label {
+    color: #008cff;
+    font-size: 13px;
+    line-height: inherit;
+    text-decoration: none;
+  }
+
+  .design-switch.is-label:hover,
+  .design-switch.is-label:focus {
+    color: #006eff;
+    text-decoration: none;
+  }
+
+  :global(body.dark) .design-switch.is-label {
+    color: #4da3ff;
+  }
+
+  :global(body.dark) .design-switch.is-label:hover,
+  :global(body.dark) .design-switch.is-label:focus {
+    color: #30acff;
   }
 
   /* Inside the legacy Global Settings dialog: follows that dialog's own button

@@ -1,5 +1,6 @@
 <script setup>
 import { navTop, topBar } from "../config.js";
+import DesignSwitch from "./DesignSwitch.vue";
 
 // The redesigned site may offer more languages than the legacy page. A
 // `show_legacy_en: false` flag keeps a Chinese-only legacy page Chinese-only even
@@ -122,7 +123,7 @@ onBeforeUnmount(() => {
           aria-haspopup="true"
           :aria-label="displayLan() == 'zh' ? '打开菜单' : 'Open menu'"
         >
-          <span class="menu-label">{{ displayLan() == 'zh' ? '社区站点' : 'External Links' }}</span>
+          <span class="menu-label">{{ displayLan() == 'zh' ? '社区站点' : 'Links' }}</span>
           <svg
             class="chevron"
             :class="{ open: isMenuOpen }"
@@ -156,10 +157,17 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- Right: show a switch only when both legacy languages exist. -->
-      <div style="float: right; display: inline;" v-if="legacyLanguageAvailable(pageEntry, 'zh') && legacyLanguageAvailable(pageEntry, 'en')">
-        <a class="lan-item" :class="displayLan() == 'zh' ? 'active' : ''" @click="$emit('changeLanZh')">中文</a> |
-        <a class="lan-item" :class="displayLan() == 'en' ? 'active' : ''" @click="$emit('changeLanEn')">English</a>
+      <!-- Right: link to the new design, plus a language switch when both legacy languages exist. -->
+      <div class="topbar-right">
+        <DesignSwitch
+          current="legacy"
+          variant="label"
+          :label="displayLan() === 'zh' ? '切换到新版' : 'Try the new look!'"
+        />
+        <span v-if="legacyLanguageAvailable(pageEntry, 'zh') && legacyLanguageAvailable(pageEntry, 'en')">
+          <a class="lan-item" :class="displayLan() == 'zh' ? 'active' : ''" @click="$emit('changeLanZh')">中文</a> |
+          <a class="lan-item" :class="displayLan() == 'en' ? 'active' : ''" @click="$emit('changeLanEn')">English</a>
+        </span>
       </div>
     </div>
   </div>
@@ -447,6 +455,13 @@ body.dark .nav-dropdown-item.active {
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  .topbar-right {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .link-item {

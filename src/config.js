@@ -122,15 +122,7 @@ export const topBar = [
     "name_zh_new": "关注 Mario Forever 社区抖音账号",
     "show_zh_hant": false,
     "show_en" : false
-  },
-  {
-    "link" : "https://github.com/MarioForeverCommunity/download-site-next",
-    "name" : "Source Code",
-    "name_alt" : "Source Code",
-    "show_zh" : false,
-    "show_en" : true,
-    "show_new": false
-  },
+  }
 ]
 
 // navTop - Navigator entries.
