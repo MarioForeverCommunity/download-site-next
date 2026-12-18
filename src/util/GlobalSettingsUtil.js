@@ -46,7 +46,7 @@ export function getLanguage() {
 // the legacy UI keeps their Traditional choice for the next visit to the new one.
 function syncLocaleForLegacyLanguage(language) {
   if (legacyLangOf(getLocale()) === language) return;
-  setLocale(language === "zh" ? "zh-Hans" : "en", { updateUrl: false });
+  setLocale(language === "zh" ? "zh-Hans" : "en");
 }
 
 export function setLanguageZh() {

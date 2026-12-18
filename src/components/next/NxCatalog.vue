@@ -220,24 +220,9 @@ watch(() => props.catalog.activeId.value, (id) => {
   if (id == null) clearDeepLink();
 });
 
-// An author query can arrive from the URL (a doc card's "View all their works").
-// Removing the author pill, resetting the filters or clearing the search box
-// must drop the parameter too, otherwise the filter would come back on the next
-// reload — including after the back-guard's `history.back()` restores the entry
-// that carried it.
-watch(() => props.catalog.authorQuery.value, (value) => {
-  if (typeof window === "undefined") return;
-  if (String(value).trim()) return;
-  scheduleUrlWrite(() => {
-    const url = new URL(window.location.href);
-    if (!url.searchParams.has("author")) return;
-    url.searchParams.delete("author");
-    if (url.toString() === window.location.href) return;
-    // Keep `history.state`: the router's page id and the back-guard sentinel
-    // live there, and replacing it with `{}` would break both.
-    window.history.replaceState(window.history.state, "", url.toString());
-  });
-});
+// The two topbar searches (`?q=` / `?author=`) — including an author query that
+// arrives from a doc card's "View all their works" — are owned by useCatalog,
+// which seeds them from the URL and rewrites them as they change.
 
 // A deep link can name one build (`<record id>::<verKey>`), which is the id of a
 // row produced by expandMfRecord — that is what the drawer's share link contains
@@ -263,12 +248,6 @@ function readDeepLink() {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams(window.location.search);
   const records = props.catalog.allRecords.value;
-
-  // Documentation pages have no catalog of their own, so their "View all their
-  // works" button navigates here with the author in the query string; applying
-  // it makes the landing list identical to what the drawer's own button shows.
-  const author = params.get("author");
-  if (author) props.catalog.setAuthorQuery(author);
 
   const id = params.get("id");
   if (id) {

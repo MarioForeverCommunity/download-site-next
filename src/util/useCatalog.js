@@ -1,6 +1,6 @@
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onScopeDispose } from "vue";
 import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard, setDisplayModeLine } from "./GlobalSettingsUtil.js";
-import { writePageParam } from "./UrlParams.js";
+import { readSearchParam, writePageParam, writeSearchParam } from "./UrlParams.js";
 import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
 import { matchTagStates, nextTagState } from "./TagUtil.js";
@@ -59,8 +59,12 @@ export function useCatalog({
     return record.tags || [];
   }
 
-  const query = ref("");
-  const authorQuery = ref("");
+  // The two topbar searches are mirrored in the address bar (`?q=` for titles,
+  // `?author=` for authors), so any search result can be shared as a link and
+  // restored on reload, the way a Google search URL keeps its query. Both are
+  // seeded from the URL here; writeSearchParam keeps them in step below.
+  const query = ref(readSearchParam("q"));
+  const authorQuery = ref(readSearchParam("author"));
   // { facetKey: [value, ...] } — an empty array means "no restriction".
   const facetValues = ref({});
   const tagStates = ref({});
@@ -524,6 +528,41 @@ export function useCatalog({
   // returns to the same page (both designs read it back through UrlParams.js).
   watch(page, writePageParam);
   watch(pageSize, clampPage);
+
+  // Keep the address in step with the topbar searches too; an emptied box drops
+  // its parameter so a shared link never carries a stale keyword.
+  watch(query, (value) => writeSearchParam("q", value));
+  watch(authorQuery, (value) => writeSearchParam("author", value));
+
+  // Closing a drawer from the UI unwinds its back-guard sentinel with
+  // history.back(). That traversal restores the URL its page entry carried
+  // before the drawer opened, rolling back search params written while the
+  // drawer was open — e.g. "View all works by this author" empties the title box
+  // and sets `?author=`, yet the address bar would end up with the old `?q=`
+  // and no `?author=`. Once the traversal has landed, write the current search
+  // state back so the address bar matches the results on screen.
+  let searchUrlTimer = null;
+  const pagePath = typeof window === "undefined" ? "" : window.location.pathname;
+  function syncSearchUrl() {
+    if (typeof window === "undefined" || window.location.pathname !== pagePath) return;
+    if (searchUrlTimer !== null) clearTimeout(searchUrlTimer);
+    searchUrlTimer = setTimeout(() => {
+      searchUrlTimer = null;
+      if (window.location.pathname !== pagePath) return;
+      writeSearchParam("q", query.value);
+      writeSearchParam("author", authorQuery.value);
+    }, 0);
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("popstate", syncSearchUrl);
+    onScopeDispose(() => {
+      window.removeEventListener("popstate", syncSearchUrl);
+      if (searchUrlTimer !== null) {
+        clearTimeout(searchUrlTimer);
+        searchUrlTimer = null;
+      }
+    });
+  }
 
   // Deep links and the random button can open a record from any page; showing
   // its page makes the highlighted row findable in the list behind the drawer.

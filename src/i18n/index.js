@@ -24,6 +24,7 @@
 // locale — Polish included — with the alternate (English-language) one.
 import { ref } from "vue";
 import { convertText } from "./convert.js";
+import { clearImplicitParams } from "../util/UrlParams.js";
 import en from "./locales/en.js";
 import pl from "./locales/pl.js";
 import zhHans from "./locales/zh-hans.js";
@@ -353,6 +354,9 @@ function localeFromLegacySetting() {
 
 function readInitialLocale() {
   const fromUrl = readUrlLocale();
+  // `?lang=` / `?locale=` are implicit parameters: applied once for this visit
+  // and removed from the address bar, keeping every other query parameter.
+  clearImplicitParams(["lang", "locale"]);
   if (fromUrl) {
     writeSetting(STORAGE_KEY, fromUrl);
     writeSetting(LEGACY_STORAGE_KEY, legacyLangOf(fromUrl));
@@ -385,26 +389,16 @@ function applyHtmlLang(code) {
   document.documentElement.lang = localeInfo(code).htmlLang || code;
 }
 
-function writeLocaleParam(code) {
-  if (typeof window === "undefined") return;
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", code);
-    // `history.state` carries the router's page id and the back-guard sentinel;
-    // replacing it with `{}` would break both.
-    window.history.replaceState(window.history.state, "", url.toString());
-  } catch (_e) {
-    // Non-http(s) contexts: the choice is still stored and applied.
-  }
-}
-
 /**
  * Switch the interface locale.
+ *
+ * `lang` is an implicit URL parameter: it is read and removed when a page is
+ * opened with it, so a language switch only updates the stored setting and the
+ * document — never the address bar.
  *
  * @param {string} next - locale code or alias
  * @param {object} [options]
  * @param {boolean} [options.persist=true] - remember the choice in localStorage
- * @param {boolean} [options.updateUrl=true] - mirror it into `?lang=`
  * @returns {string} the resolved locale code
  */
 export function setLocale(next, options = {}) {
@@ -417,7 +411,6 @@ export function setLocale(next, options = {}) {
     // Traditional Chinese visitor must land on the Simplified legacy site.
     writeSetting(LEGACY_STORAGE_KEY, legacyLangOf(code));
   }
-  if (options.updateUrl !== false) writeLocaleParam(code);
   applyHtmlLang(code);
   return code;
 }
@@ -433,12 +426,16 @@ export function applyLocale(code) {
  * The module resolves its locale once at import time, so a `?lang=` carried by
  * a link or a history entry would otherwise be ignored inside the single-page
  * app. The router calls this before navigating, i.e. before the target page's
- * setup resolves its locale again.
+ * setup resolves its locale again. The parameter is implicit: it is consumed and
+ * removed from the address bar whether or not it changed the active locale.
  *
  * @returns {boolean} whether the URL changed the active locale
  */
 export function syncLocaleFromUrl() {
   const code = readUrlLocale();
+  // Drop the implicit parameter even when the locale is unchanged, so it never
+  // lingers in the address bar after a navigation or popstate.
+  clearImplicitParams(["lang", "locale"]);
   if (!code || code === currentLocale.value) return false;
   setLocale(code);
   return true;

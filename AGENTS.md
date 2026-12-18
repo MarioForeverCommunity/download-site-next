@@ -134,7 +134,7 @@ DESIGN.md                     新版设计的布局、交互与交接说明（�
 
 ### 6.1 设计选择与默认值
 
-- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。只有用户在新版界面主动点击「切换到经典设计」才把旧版写入 localStorage；`?design=legacy` 只对本次访问生效、不写入存储（否则旧版仍是默认设计时无意访问过旧版的访客，会在新版成为默认后被困在旧版）。`?design=next` 仍写回 localStorage，避免旧版的多页跳转丢失选择。
+- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。`?design=` 与 `?lang=` 是**隐式参数**：页面读取并应用后立即从地址栏清除，同时保留其他查询参数。只有用户在新版界面主动点击「切换到经典设计」才把旧版写入 localStorage；`?design=legacy` 只对本次访问生效、不写入存储（否则旧版仍是默认设计时无意访问过旧版的访客，会在新版成为默认后被困在旧版）。`?design=next` 仍写回 localStorage，避免旧版的多页跳转丢失选择。
 - 别名：`new` / `modern` / `beta` → `next`；`old` / `classic` → `legacy`。
 - 默认值：`3.0.0` 正式版发布前为旧版；`3.0.0` 稳定版及之后的版本（含 `3.0.1-beta.x`、`3.1.0-rc.x` 等预发布版）为新版。发版前验收新版需用 `?design=next` 或界面内开关。
 - 切换会整页重载，以重新执行入口 `main.js`；不要改成组件内热切换（两套界面的全局副作用如 `dark-mode.css` 的裸标签样式无法干净交接）。
@@ -167,7 +167,7 @@ src/pages/<entry>/main.js
 - 新版 MF 详情的下载版本胶囊始终把标记为最新的版本排在前面，组内沿用 YAML 顺序。新版详情的版本胶囊超过 10 个时默认显示排序后的前 10 个，并保留标记为最新、当前选中和卡片指定的版本，可展开其余版本或重新收起。
 - 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/UrlParams.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`。MF 制作软件由 `src/util/Misc.js` 的 `getMfSoftware()` 统一判定，经典版、新版和静态 API 共用。调整平台、`old-versions` 或 variant 拆分等规则时，核对 `src/pages/mf-games/MfGames.vue` 和 `scripts/generate-api.js` 对应行为。
-- 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
+- 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；新版顶部标题搜索实时写入 `?q=`（作者搜索写入 `?author=`），空值移除参数，刷新或复制地址栏即可还原搜索；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
 - `<SoftendoEntry>` 的版本与下载参数配置新版卡片的下载按钮，`ver` / `default-ver` 同时指定新版详情打开时预选的版本。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本与下载方式，详见 [DESIGN.md](DESIGN.md#softendo-文档卡片)。
 - MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情组件，版本取自 `public/data/smwp-versions.yaml`，主下载选最新正式版，图集沿用 Markdown 的 `imagesSmwp` 顺序。版本表与卡片元数据不写入静态 API；MW 作品原有的运行环境链接由前端和 API 共用的 `SmwpCatalog.js` 生成。普通 `smwp_ver` 选同一主・次・修订号下的最新正式修复，无正式版时用该版本的最新测试版；明确指定后缀时精确匹配。
@@ -200,7 +200,7 @@ src/pages/<entry>/main.js
 - 手机顶栏标题在**任何非简体界面**（英文 / 波兰语 / 繁中）都取侧栏短标签（`option_zh_hant` / `option_alt` / `option`），简体与桌面端用完整 `title`；引擎页与 MW 资源页的繁体完整标题过长，必须走这条分支。这个短标题只用于手机顶栏，全屏面板内的菜单项仍用完整 `title`；≤860px 的非手机窗口顶栏也用完整标题，只有菜单项回到精简标签。**窄桌面端（861–1024px）仅 mw-levels 例外**：非简体界面也取侧栏短标签，因为它的完整标题过长会挤顶栏；其它页面在窄桌面端仍用完整 `title`，简体中文的 mw-levels 也不受影响。
 - 详情 / 筛选 / 文档抽屉各自负责 `pushBackGuard` + `lockScroll`，卸载时必须释放，否则页面会永久锁滚动或吞掉返回键。
 - `NxDetail` 灯箱翻页必须统一经过 `navigateLightbox()`，按**输入来源**而不是视口宽度决定表现：手指滑动（含平板）维持双图滑动条并允许连续横划，左右箭头与键盘方向键不分视口宽度立即换图；详情抽屉的图集（`NxGallery` 的 `activeStep`）随之同步——滑动时以同一方向滚动一页，箭头 / 方向键时即时落位；一指拖放大图用按帧合并的位置更新，惯性保留。zoom-in / shrink 的 WAAPI 动画必须由单一句柄拥有，切图、resize、接手手势、关闭和卸载时先采纳可见帧或明确重置，再取消动画；任何 `nextTick` 几何回调需验证操作代次及图片身份，避免旧图坐标写到新图。
-- 任何 URL 写入都用 `replaceState` 并保留其他查询参数（尤其 `design`），否则分享链接、直达链接或设计选择会丢失。
+- 任何 URL 写入都用 `replaceState` 并保留其他查询参数（尤其 `id` / `q` / `author` / `page`），否则分享链接、直达链接或搜索状态会丢失。`design` / `lang` 是隐式参数，只在进入页面时应用并被清除，不要长期保留在地址栏。
 - `general.css` 对页面全局 `text-align: center` 的规则同样可能影响新版；新面板需显式声明 `text-align: left`。
 
 ### 6.7 图标（Font Awesome）
@@ -368,10 +368,10 @@ src/pages/<entry>/main.js
 
 ### 9.4 旧版联动
 
-- `setLocale()` 同时写 `locale` 与 `language`（旧版用的 `zh` / `en`），因此切换设计后语言一致。
-- `otherDesignHref()` 会把 `?lang=` 改写为目标设计可用的语言：进入旧版时用各 locale 的 `legacy`（`zh-Hant` → `zh`，其他新语言 → `en`）；回到新版时写回完整 locale。
+- `setLocale()` 同时写 `locale` 与 `language`（旧版用的 `zh` / `en`），因此切换设计后语言一致；它不再把语言写进地址栏（`lang` 是隐式参数）。
+- `otherDesignHref()` 生成的设计切换链接携带 `design`，回到新版时再附带完整 locale 的 `lang`；目标页应用后会把这两个隐式参数从地址栏清除（只保留其余查询参数）。进入旧版时链接不带 `lang`，旧版语言仍由共享的 `language` 设置决定（各 locale 的 `legacy`：`zh-Hant` → `zh`，其他新语言 → `en`）。
 - 旧版页面继续只用 `getLanguage()` / `setLanguageZh()` / `setLanguageEn()`，不要在新版调用它们。
-- URL 支持 `?lang=<code>`（别名如 `zh-TW` 亦可），首次访问按 `?lang=` → `locale` → `language` → 浏览器语言 → `en` 的顺序解析。
+- URL 支持 `?lang=<code>`（别名如 `zh-TW` 亦可，另接受 `locale=` 别名），应用后即从地址栏清除并保留其他查询参数；首次访问按 `?lang=` → `locale` → `language` → 浏览器语言 → `en` 的顺序解析。
 
 ### 9.5 其它约定
 

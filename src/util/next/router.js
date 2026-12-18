@@ -92,8 +92,9 @@ export async function navigateTo(pageId, options = {}) {
   const redirected = requestedPageId !== pageId;
 
   // The i18n module resolves its locale once at import time. A link or history
-  // entry may carry a different `?lang=`; apply it before the target page's
-  // setup resolves the locale again, so soft navigation honours the URL.
+  // entry may carry a different `?lang=`; apply it (and strip the implicit
+  // parameter) before the target page's setup resolves the locale again, so
+  // soft navigation honours the URL and keeps the address bar clean.
   syncLocaleFromUrl();
 
   const module = await route.load();
@@ -118,9 +119,9 @@ export async function navigateTo(pageId, options = {}) {
   if (options.replace || overSentinel) {
     // Boot and popstate both land on the entry the address bar already names,
     // so its query string must survive the normalisation: dropping it erased a
-    // shared `?id=` deep link (and `?design=`) before the page could read it.
-    // A real navigation to another entry still starts with a clean URL, and an
-    // explicit `query` always wins over the current one.
+    // shared `?id=` deep link before the page could read it. A real navigation
+    // to another entry still starts with a clean URL, and an explicit `query`
+    // always wins over the current one.
     if (!options.query && (pageIdFromPath(window.location.pathname) === pageId || redirected)) {
       target.search = window.location.search;
     }

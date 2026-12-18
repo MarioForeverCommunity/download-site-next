@@ -12,6 +12,38 @@ function replaceParam(key, value, remove = false) {
   window.history.replaceState(window.history.state, "", url.toString());
 }
 
+/**
+ * 移除已应用的隐式参数（design / lang 等），保留其余查询参数、hash 与历史状态。
+ * 这些参数只用于进入页面时传递设置，应用后不应留在地址栏。
+ */
+export function clearImplicitParams(keys) {
+  if (typeof window === "undefined") return;
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of keys) {
+      if (!url.searchParams.has(key)) continue;
+      url.searchParams.delete(key);
+      changed = true;
+    }
+    if (!changed) return;
+    window.history.replaceState(window.history.state, "", url.toString());
+  } catch (_e) {
+    // 非 http(s) 环境：忽略地址栏清理，设置仍已生效。
+  }
+}
+
+/** 新版顶部搜索框的关键词（标题 / 作者），空字符串表示未填写。 */
+export function readSearchParam(key) {
+  return (readParam(key) || "").trim();
+}
+
+/** 搜索词写入地址栏以便分享；空值移除参数，其余查询参数与历史状态保留。 */
+export function writeSearchParam(key, value) {
+  const text = String(value ?? "").trim();
+  replaceParam(key, text, !text);
+}
+
 /** 目录页码缺省或非法时按第 1 页处理。 */
 export function readPageParam() {
   const value = Math.floor(Number(readParam("page")));

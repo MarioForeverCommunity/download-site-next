@@ -2,6 +2,7 @@ import { ref } from "vue";
 import packageJson from "../../package.json";
 import { navTop } from "../config.js";
 import { getLocale, legacyLangOf } from "../i18n/index.js";
+import { clearImplicitParams } from "./UrlParams.js";
 
 // Design variants of this site.
 //
@@ -11,10 +12,12 @@ import { getLocale, legacyLangOf } from "../i18n/index.js";
 //
 // Resolution order: `?design=` URL parameter (drives the current page, so a
 // shared link opens in the design it was copied from) -> stored choice ->
-// DEFAULT_DESIGN. Only an explicit switch in the UI stores a choice; the legacy
-// design in particular is never persisted from a URL alone, so visitors who
-// merely saw the legacy UI while it was still the default move on to the new
-// design when the default flips.
+// DEFAULT_DESIGN. The parameter is implicit: it is applied once on load and then
+// removed from the address bar, keeping every other query parameter. Only an
+// explicit switch in the UI stores a choice; the legacy design in particular is
+// never persisted from a URL alone, so visitors who merely saw the legacy UI
+// while it was still the default move on to the new design when the default
+// flips.
 //
 // The choice lives in localStorage under the same `design` key, mirroring the
 // theme (`darkMode`, see Theme.js): a cookie would only live for the browser
@@ -86,6 +89,9 @@ function storeDesign(value) {
 
 function readInitialDesign() {
   const fromUrl = readUrlDesign();
+  // Implicit parameter: consume it so the address bar shows only the page's own
+  // query (deep links, searches, page number).
+  clearImplicitParams(["design"]);
   // Only an explicit switch inside the site writes the legacy preference (see
   // `setDesign`). An English page that requires the new design leaves that preference intact.
   if (fromUrl === NEXT_DESIGN) storeDesign(fromUrl);
@@ -152,12 +158,14 @@ export function hasLegacyPage(pathname = typeof window === "undefined" ? "" : wi
  * Build a link to the current page rendered in the requested design, keeping the
  * current query string (e.g. `?game=` deep links) intact.
  *
- * The language travels with the link only when going *to* the redesigned UI: a
- * shared link has to reopen in the language it was copied from. The hand-off to
- * the legacy design drops `?lang=` on purpose — the legacy UI has no locale
- * system, it reads the stored `language` key, and leaving a new-design tag on a
- * legacy URL would only misdescribe it (a Chinese-only or English-only page
- * cannot honour it anyway).
+ * `design` and `lang` travel as implicit parameters: the target page applies
+ * them on load and removes them from its address bar, leaving the rest of the
+ * query untouched. The language travels with the link only when going *to* the
+ * redesigned UI: a shared link has to reopen in the language it was copied from.
+ * The hand-off to the legacy design drops `?lang=` on purpose — the legacy UI has
+ * no locale system, it reads the stored `language` key, and leaving a new-design
+ * tag on a legacy URL would only misdescribe it (a Chinese-only or English-only
+ * page cannot honour it anyway).
  *
  * The language the legacy design opens in is therefore decided by the stored
  * `language` key, which `setLocale()` keeps in step: a locale that is new in the

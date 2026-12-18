@@ -2210,7 +2210,8 @@ function onDownloadClick(event, item) {
 // The shared address must name the catalog that owns the record, not the page
 // the drawer happens to be open on: a documentation page embeds the same drawer
 // through NxEntryPreview (see NxEntry.vue), and its own address cannot reopen
-// the record. `design=next` is kept because only the redesigned catalog reads
+// the record. `design=next` travels as an implicit parameter (applied on load,
+// then stripped from the address bar) because only the redesigned catalog reads
 // the `?id=` deep link — a recipient still on the legacy UI would otherwise land
 // on a page where the drawer never opens.
 const KIND_PAGE = {
