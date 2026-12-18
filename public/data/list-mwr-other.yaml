@@ -17,6 +17,15 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX World Vol.86
+  author: PB Games
+  date: 2026-12-18
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/7zntsd9zir1b40l/XXX_World_Vol.86.rar/file
+  file_name: XXX World Vol.86.rar
 - game: XXX Street City V1.53
   author: PB Games
   date: 2026-12-16
