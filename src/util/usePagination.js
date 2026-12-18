@@ -1,5 +1,5 @@
 import { ref, computed, watch } from "vue";
-import { getPageSize } from "./Language.js";
+import { getPageSize } from "./GlobalSettingsUtil.js";
 import { readPageParam, writePageParam } from "./UrlParams.js";
 
 /** Shared page state. Each catalog registers its watchers in catalog order. */

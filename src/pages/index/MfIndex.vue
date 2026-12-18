@@ -2,7 +2,7 @@
 import { ref, getCurrentInstance, onMounted, onBeforeUnmount, watch } from 'vue'
 import axios from 'axios'
 import DownloadHeader from '../../components/HeaderNav.vue'
-import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/Language.js"
+import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/GlobalSettingsUtil.js"
 import { navTop, setPageTitle } from "../../config.js"
 import indexZh from '../../markdown/zh-hans/mf-index.md'
 import indexEn from '../../markdown/en/mf-index.md'

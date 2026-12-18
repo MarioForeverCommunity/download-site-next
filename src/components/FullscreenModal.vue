@@ -9,7 +9,7 @@ import { getSoftendoGameName, getSoftwareLabel, getTypeLabel, getSoftendoYearRan
 import { formatSmwpVersion, normalizeSmwpVersions, smwpRuntimesOf } from '../util/SmwpCatalog.js';
 import { getAssetFileUrl, getAssetSource } from '../util/AssetUtil.js';
 import { getTagLabel, getTagColor } from '../util/TagUtil.js';
-import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
+import { getUseDirectLink, getShowFileSize, filterDownloadEntries, showSourceLink } from '../util/GlobalSettingsUtil.js';
 import { getMfEngine, getMfSoftware, parseVer } from '../util/Misc.js';
 import { formatMfEngines } from '../util/MfEngineLabels.js';
 import { useBackGuard } from '../util/useBackGuard.js';
@@ -55,6 +55,7 @@ const showFileSize = getShowFileSize();
 
 // 根据直链开关转换资源站链接（非资源站链接不受影响）
 const effectiveResourceUrl = (url) => useDirectLink.value ? toResourceDirectUrl(url) : url;
+const filterVisibleDownloads = (entries) => filterDownloadEntries(entries);
 
 const isMwLevel = computed(() => {
   return props.category === 'mw-levels';
@@ -230,6 +231,9 @@ const sourceUrls = computed(() => {
 
   return result;
 });
+
+// 发布页链接：只受「禁用无效链接」控制，「仅保留社区资源站下载链接」不作用于它
+const visibleSourceUrls = computed(() => sourceUrls.value.filter((source) => showSourceLink(source.url, source.invalid)));
 
 const repoUrl = computed(() => {
   if (!props.game) return null;
@@ -444,7 +448,7 @@ const downloadEntries = computed(() => {
       }
     }
 
-    return entries;
+    return filterVisibleDownloads(entries);
   }
 
   if (isMwLevel.value) {
@@ -477,7 +481,7 @@ const downloadEntries = computed(() => {
         isData: false
       });
     }
-    return entries;
+    return filterVisibleDownloads(entries);
   }
 
   if (isAssets.value) {
@@ -542,7 +546,7 @@ const downloadEntries = computed(() => {
       }
     }
 
-    return entries;
+    return filterVisibleDownloads(entries);
   }
 
   if (!props.game.ver) return [];
@@ -624,12 +628,12 @@ const downloadEntries = computed(() => {
     }
   }
 
-  return entries;
+  return filterVisibleDownloads(entries);
 });
 
 const dataDownloadEntries = computed(() => {
   if (isAssets.value && props.dataPackages) {
-    return props.dataPackages.map(({ name, url }) => ({ name, url: effectiveResourceUrl(url) }));
+    return filterVisibleDownloads(props.dataPackages.map(({ name, url, invalid }) => ({ name, url: effectiveResourceUrl(url), invalid })));
   }
   if (!props.game || !props.game.currentVer) return [];
 
@@ -653,9 +657,9 @@ const dataDownloadEntries = computed(() => {
       name = props.lan === 'zh' ? '下载数据包' : 'Download Data';
     }
 
-    entries.push({ name, url: item.url });
+    entries.push({ name, url: item.url, invalid: item.invalid });
   }
-  return entries;
+  return filterVisibleDownloads(entries);
 });
 
 const videos = computed(() => {
@@ -1031,8 +1035,8 @@ onBeforeUnmount(() => {
 
           <div v-if="!isSoftendo" class="content-section">
             <h3 class="section-title">{{ lan === 'zh' ? '发布链接' : 'Original source' }}</h3>
-            <ul v-if="sourceUrls.length > 0" class="source-list">
-              <li v-for="(source, index) in sourceUrls" :key="index">
+            <ul v-if="visibleSourceUrls.length > 0" class="source-list">
+              <li v-for="(source, index) in visibleSourceUrls" :key="index">
                 <span v-if="source.versionDisplay" class="version-label">({{ source.versionDisplay }})</span>
                 <span v-if="source.invalid" class="source-link invalid">{{ source.url }}</span>
                 <a

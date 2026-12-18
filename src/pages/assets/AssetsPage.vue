@@ -2,13 +2,12 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import axios from 'axios';
 import DownloadHeader from '../../components/HeaderNav.vue';
-import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/Language.js";
+import { getLanguage, setLanguageZh, setLanguageEn, getUseDirectLink, useLegacyCatalogSort, getShowFileSize, filterDownloadEntries } from "../../util/GlobalSettingsUtil.js";
 import SiteFooter from '../../components/SiteFooter.vue';
 import AssetCard from '../../components/AssetCard.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getUseDirectLink, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js";
 import Icon from "../../components/icons/Icon.vue";
 import { filterList, getStrFromList } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
@@ -371,7 +370,7 @@ async function fetchFileSizes(download) {
   urls.push(...resourceUrls.map(u => u.url));
 
   // Collect download entries URLs
-  const entries = getDownloadEntries(download, lan.value);
+  const entries = getVisibleDownloadEntries(download);
   urls.push(...entries.map(e => e.url));
 
   try {
@@ -389,6 +388,10 @@ function getSingleFileSize(download) {
   if (urls.length === 0) return null;
   const url = urls[0].url;
   return fileSizeMap.value[url] || null;
+}
+
+function getVisibleDownloadEntries(download) {
+  return filterDownloadEntries(getDownloadEntries(download, lan.value));
 }
 
 function getAssetImage(asset) {
@@ -577,7 +580,7 @@ const { floatingStyles } = useFloating(reference, floating,
               </a>
             </template>
           </span>
-          <template v-for="entry in getDownloadEntries(selectedDownload, lan)" :key="entry.url">
+          <template v-for="entry in getVisibleDownloadEntries(selectedDownload)" :key="entry.url">
             <a class="download" :href="entry.url" target="_blank">{{ entry.desc }}</a>
             <ClipboardButton
               v-if="entry.code"

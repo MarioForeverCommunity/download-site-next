@@ -1,7 +1,6 @@
 <script setup>
 import { computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { downloadOptions } from "../../util/next/downloadOptions.js";
-import { getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/Language.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";

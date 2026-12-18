@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { getLanguage, getUseDirectLink, getShowFileSize, getDefaultSort, setDefaultSort, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from '../util/Language.js';
+import { getLanguage, getUseDirectLink, getShowFileSize, getDefaultSort, setDefaultSort, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, downloadOptions } from '../util/GlobalSettingsUtil.js';
 import DesignSwitch from './DesignSwitch.vue';
 import Icon from './icons/Icon.vue';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
@@ -20,6 +20,8 @@ const tempShowFileSize = ref(true);
 const tempDefaultSort = ref('date_desc');
 const tempPageSize = ref(50);
 const tempGalleryAutoplay = ref(3000);
+const tempHideInvalid = ref(false);
+const tempFileHubOnly = ref(false);
 
 const sortOptions = [
   { value: "name_asc", labelZh: "名称正序", labelEn: "Name (A to Z)" },
@@ -71,6 +73,8 @@ function toggleSettings() {
     tempDefaultSort.value = defaultSort.value;
     tempPageSize.value = pageSize.value;
     tempGalleryAutoplay.value = galleryAutoplay.value;
+    tempHideInvalid.value = downloadOptions.hideInvalid;
+    tempFileHubOnly.value = downloadOptions.fileHubOnly;
     disableScroll();
   } else {
     enableScroll();
@@ -83,6 +87,8 @@ function confirmSettings() {
   setDefaultSort(tempDefaultSort.value);
   setPageSize(tempPageSize.value);
   setGalleryAutoplay(tempGalleryAutoplay.value);
+  downloadOptions.hideInvalid = tempHideInvalid.value;
+  downloadOptions.fileHubOnly = tempFileHubOnly.value;
   showSettings.value = false;
   enableScroll();
 }
@@ -139,6 +145,14 @@ useBackGuard(() => showSettings.value, cancelSettings);
           <label class="settings-item">
             <input type="checkbox" v-model="tempShowFileSize" />
             <span>{{ lan === 'zh' ? '显示文件大小' : 'Show file sizes' }}</span>
+          </label>
+          <label class="settings-item">
+            <input type="checkbox" v-model="tempHideInvalid" />
+            <span>{{ lan === 'zh' ? '禁用无效链接' : 'Hide invalid links' }}</span>
+          </label>
+          <label class="settings-item">
+            <input type="checkbox" v-model="tempFileHubOnly" />
+            <span>{{ lan === 'zh' ? '仅保留社区资源站下载链接' : 'Keep only Community File Hub downloads' }}</span>
           </label>
           <div class="settings-item settings-item-design">
             <span>{{ lan === 'zh' ? '界面设计' : 'Interface' }}</span>

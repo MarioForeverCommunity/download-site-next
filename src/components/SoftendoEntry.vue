@@ -2,7 +2,7 @@
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
-import { getLanguage } from "../util/Language.js"
+import { getLanguage } from "../util/GlobalSettingsUtil.js"
 import { normalizeSoftendoList, getSoftendoGameName, findSoftendoEntry } from "../util/SoftendoUtil.js"
 import { readList } from "../util/ReadList.js"
 import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"

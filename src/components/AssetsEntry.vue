@@ -2,10 +2,9 @@
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { computed, ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
-import { getLanguage } from "../util/Language.js"
+import { getLanguage,  getUseDirectLink, getShowFileSize, getGalleryAutoplay, filterDownloadEntries } from "../util/GlobalSettingsUtil.js"
 import { parseVer } from "../util/Misc.js"
 import { getName, getDownloadEntries, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink, getShowFileSize } from "../util/Language.js"
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw, getVariantDisplayName } from "../util/useAssetsList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
 import AssetCard from "./AssetCard.vue"
@@ -16,7 +15,6 @@ import { useBackGuard } from "../util/useBackGuard.js"
 import { batchFetchFileSizes } from "../util/OpenListApi.js"
 import { getAssetResourceURLs } from "../util/AssetUtil.js"
 import { getAssetImagesSync } from "../util/ImageUtil.js"
-import { getGalleryAutoplay } from "../util/Language.js"
 
 const FullscreenModal = defineAsyncComponent(() => import("./FullscreenModal.vue"))
 
@@ -139,7 +137,7 @@ async function fetchFileSizes(download) {
   urls.push(...resourceUrls.map(u => u.url))
 
   // Collect download entries URLs
-  const entries = getDownloadEntries(download, lan.value)
+  const entries = getVisibleDownloadEntries(download)
   urls.push(...entries.map(e => e.url))
 
   try {
@@ -157,6 +155,11 @@ function getSingleFileSize(download) {
   if (urls.length === 0) return null
   const url = urls[0].url
   return fileSizeMap.value[url] || null
+}
+
+// 下载弹框与详情共用「禁用无效链接」「仅保留社区资源站下载链接」两项设置
+function getVisibleDownloadEntries(download) {
+  return filterDownloadEntries(getDownloadEntries(download, lan.value))
 }
 
 const applyVariant = (entry, desiredVariant, desiredVer) => {
@@ -351,7 +354,7 @@ watch(galleryRef, (element, _previous, onCleanup) => {
                 </a>
               </template>
             </span>
-            <template v-for="entry in getDownloadEntries(selectedDownload, lan)" :key="entry.url">
+            <template v-for="entry in getVisibleDownloadEntries(selectedDownload)" :key="entry.url">
               <a class="download" :href="entry.url" target="_blank">{{ entry.desc }}</a>
               <ClipboardButton
                 v-if="entry.code"

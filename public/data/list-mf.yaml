@@ -2240,6 +2240,7 @@
   wiki_en_url:
   description_zh: 每日构建版本仅在 GitHub 上提供，资源站暂不提供每日构建版本下载。
   description_en: Nightly builds are only available on GitHub. File Hub does not provide mirror downloads for nightly builds.
+  homepage: https://mario.games.nonk.dev/
   repo: https://github.com/toggins/Klawiatura
   ver:
   - dev (Win64):
@@ -15554,6 +15555,7 @@
       file_name: Mario Worker - Letter Worlds Series v1.0 (direct3D9).rar
       file_url:
   - World Z:
+      engine: mfeditor-based
       ver_alt:
       date: 2020-05-16
       source_url: https://www.youtube.com/watch?v=nDrWJsdfgfU
@@ -15563,6 +15565,7 @@
       file_name: Mario Worker - World Z.rar
       file_url:
   - World Y:
+      engine: mfeditor-based
       ver_alt:
       date: 2019-10-25
       source_url: https://www.youtube.com/watch?v=umV6pdwkNBg
@@ -15572,6 +15575,7 @@
       file_name: Mario Worker - World Y.rar
       file_url:
   - World X:
+      engine: mfeditor-based
       ver_alt:
       date: 2018-07-27
       source_url: https://www.youtube.com/watch?v=1ISrAfwj1nk
@@ -15581,6 +15585,7 @@
       file_name: Mario Worker - World X.rar
       file_url:
   - World W:
+      engine: mfeditor-based
       ver_alt:
       date: 2017-10-02
       source_url: https://www.youtube.com/watch?v=5N7lD4SfsaE
@@ -15590,6 +15595,7 @@
       file_name: Mario Worker - World W.rar
       file_url:
   - World V:
+      engine: mfeditor-based
       ver_alt:
       date: 2017-04-08
       source_url: https://www.youtube.com/watch?v=WorgIf4BSGE
@@ -15599,6 +15605,7 @@
       file_name: Mario Worker - World V.rar
       file_url:
   - World U:
+      engine: mfeditor-based
       ver_alt:
       date: 2017-03-01
       source_url: https://www.youtube.com/watch?v=o1x2_s8JJ60
@@ -15608,6 +15615,7 @@
       file_name: Mario Worker - World U.rar
       file_url:
   - World T:
+      engine: mfeditor-based
       ver_alt:
       date: 2016-09-01
       source_url: https://www.youtube.com/watch?v=44BKIisd7NY
@@ -15617,6 +15625,7 @@
       file_name: Mario Worker - World T.rar
       file_url:
   - World S:
+      engine: mfeditor-based
       ver_alt:
       date: 2016-02-25
       source_url: https://www.youtube.com/watch?v=N2B1lLAqAto
@@ -15626,6 +15635,7 @@
       file_name: Mario Worker - World S.zip
       file_url:
   - World R:
+      engine: mfeditor-based
       ver_alt:
       date: 2015-08-29
       source_url: https://www.youtube.com/watch?v=zY2Jf8w4ChY
@@ -15635,6 +15645,7 @@
       file_name: Mario Worker - World R.zip
       file_url:
   - World Q:
+      engine: world-10-engine
       ver_alt:
       date: 2015-04-07
       source_url: https://www.youtube.com/watch?v=91R40ujniGM
@@ -15644,6 +15655,7 @@
       file_name: Mario Worker - World Q.zip
       file_url:
   - World P:
+      engine: world-10-engine
       ver_alt:
       date: 2015-02-07
       source_url: https://www.youtube.com/watch?v=rXb8HYb4kyY
@@ -15653,6 +15665,7 @@
       file_name: Mario Worker - World P.zip
       file_url:
   - World O:
+      engine: world-10-engine
       ver_alt:
       date: 2014-10-05
       source_url: https://www.youtube.com/watch?v=N3L9xFD6-Yg
@@ -15662,6 +15675,7 @@
       file_name: Mario Worker - World O.zip
       file_url:
   - World N:
+      engine: world-10-engine
       ver_alt:
       date: 2014-07-17
       source_url: https://www.youtube.com/watch?v=E3eWTp4uCII
@@ -15671,6 +15685,7 @@
       file_name: Mario Worker - World N.zip
       file_url:
   - World M:
+      engine: world-10-engine
       ver_alt:
       date: 2014-05-17
       source_url: https://www.youtube.com/watch?v=6QL-4aOtegE
@@ -15680,6 +15695,7 @@
       file_name: Mario Worker - World M.zip
       file_url:
   - World L:
+      engine: world-10-engine
       ver_alt:
       date: 2014-01-14
       source_url: https://www.youtube.com/watch?v=D9SJRf-2dp0
@@ -15689,6 +15705,7 @@
       file_name: Mario Worker - World L.zip
       file_url:
   - World K:
+      engine: world-10-engine
       ver_alt:
       date: 2013-10-20
       source_url: https://www.youtube.com/watch?v=j5jWGuu1sI4
@@ -15698,6 +15715,7 @@
       file_name: Mario Worker - World K.zip
       file_url:
   - World J:
+      engine: dunami-mario-forever-engine
       ver_alt:
       date: 2013-09-17
       source_url: https://www.youtube.com/watch?v=nlWu1F5MMDI
@@ -15707,6 +15725,7 @@
       file_name: Mario Worker - World J.zip
       file_url:
   - World I:
+      engine: dunami-mario-forever-engine
       ver_alt:
       date: 2013-08-15
       source_url: https://www.youtube.com/watch?v=5bxMosgONxU
@@ -15716,6 +15735,7 @@
       file_name: Mario Worker - World I.zip
       file_url:
   - World F (recompiled):
+      engine: mfeditor-based
       ver_alt:
       date: 2022-10-13
       source_url: https://www.youtube.com/watch?v=3w5rdSt5WY0

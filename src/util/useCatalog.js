@@ -1,5 +1,5 @@
 import { ref, computed, watch } from "vue";
-import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard, setDisplayModeLine } from "./Language.js";
+import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard, setDisplayModeLine } from "./GlobalSettingsUtil.js";
 import { writePageParam } from "./UrlParams.js";
 import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";

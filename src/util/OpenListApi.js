@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getShowFileSize } from './Language.js';
+import { getShowFileSize } from './GlobalSettingsUtil.js';
 
 // OpenList API configuration
 const OPENLIST_BASE_URL = 'https://file.marioforever.net';

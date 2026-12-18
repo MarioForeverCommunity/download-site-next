@@ -3,6 +3,7 @@ import { parseVer } from "../util/Misc.js";
 import Icon from "./icons/Icon.vue";
 import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
 import { getSourceIcon } from "../util/SourceUtil.js";
+import { showSourceLink } from "../util/GlobalSettingsUtil.js";
 import { formatSmwpVersion, normalizeSmwpVersions } from "../util/SmwpCatalog.js";
 import Tooltip from "./ToolTip.vue";
 import SearchHighlight from "./SearchHighlight.vue";
@@ -48,6 +49,11 @@ const getImageUrl = () => {
 // Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
 // keep the generic link icon.
 const sourceIconName = () => getSourceIcon(getSourceLink(props.game, props.lan)) || 'link';
+// 发布页入口：只受「禁用无效链接」控制，「仅保留社区资源站下载链接」不作用于它
+const sourceLinkVisible = () => showSourceLink(
+  getSourceLink(props.game, props.lan),
+  !getSourceLinkValidity(props.game, props.lan)
+);
 const smwpVersionText = () => normalizeSmwpVersions(props.game.smwp_ver)
   .join(" / ");
 const smwpVersionTitle = () => normalizeSmwpVersions(props.game.smwp_ver)
@@ -258,7 +264,7 @@ const getHomepageUrl = () => {
           </a>
           <template #popper>{{ lan == 'en' ? 'Homepage' : '主页' }}</template>
         </Tooltip>
-        <Tooltip v-if="getSourceLink(game, lan) && sourceIconName() != 'youtube'">
+        <Tooltip v-if="sourceLinkVisible() && sourceIconName() != 'youtube'">
           <a
             :href="getSourceLink(game, lan)"
             target="_blank"
@@ -274,7 +280,7 @@ const getHomepageUrl = () => {
             </span>
           </template>
         </Tooltip>
-        <Tooltip v-if="getSourceLink(game, lan) && sourceIconName() == 'youtube'">
+        <Tooltip v-if="sourceLinkVisible() && sourceIconName() == 'youtube'">
           <a :href="getSourceLink(game, lan)" target="_blank">
             <Icon :name="sourceIconName()" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
           </a>

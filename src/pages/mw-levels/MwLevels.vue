@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import DownloadHeader from '../../components/HeaderNav.vue';
-import { getLanguage, setLanguageZh, setLanguageEn, getDisplayMode, setDisplayModeLine, setDisplayModeCard } from "../../util/Language.js";
+import { getLanguage, setLanguageZh, setLanguageEn, getDisplayMode, setDisplayModeLine, setDisplayModeCard, filterDownloadEntries, showDownloadLink, getUseDirectLink, getDefaultSort, useLegacyCatalogSort, getShowFileSize } from "../../util/GlobalSettingsUtil.js";
 import SiteFooter from '../../components/SiteFooter.vue';
 import { navTop, setPageTitle } from "../../config.js";
 import { readList } from "../../util/ReadList.js";
@@ -12,8 +12,7 @@ import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import Icon from "../../components/icons/Icon.vue";
 import introZh from '../../markdown/zh-hans/mw-levels.md';
-import { getAuthor, getDownloadLink, getDownloadDesc, getDownloadCode, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js"
+import { getAuthor, getDownloadEntries, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import axios from 'axios';
@@ -313,6 +312,11 @@ function smwpFileSize(url) {
   return url ? (fileSizeMap.value[url] || null) : null;
 }
 
+// 下载弹框与详情共用「禁用无效链接」「仅保留社区资源站下载链接」两项设置
+function getVisibleDownloadEntry(download, language = lan) {
+  return filterDownloadEntries(getDownloadEntries(download, language))[0] || null;
+}
+
 async function fetchFileSizes(download) {
   if (!download) {
     fileSizeMap.value = {};
@@ -332,10 +336,10 @@ async function fetchFileSizes(download) {
     urls.push(...download.file_urls.map(u => u.url));
   }
 
-  // Collect download link
-  const downloadLink = getDownloadLink(download, lan);
-  if (downloadLink) {
-    urls.push(downloadLink);
+  // Collect the download link currently visible under global download settings.
+  const downloadEntry = getVisibleDownloadEntry(download, lan);
+  if (downloadEntry?.url) {
+    urls.push(downloadEntry.url);
   }
 
   // Collect data file URLs
@@ -344,7 +348,7 @@ async function fetchFileSizes(download) {
   }
 
   // Collect data download URL
-  if (download.currentVer?.data_download_url) {
+  if (showDownloadLink(download.currentVer?.data_download_url, download.currentVer?.data_download_url_invalid)) {
     urls.push(download.currentVer.data_download_url);
   }
 
@@ -886,21 +890,21 @@ const { floatingStyles } = useFloating(reference, floating,
               </a>
             </template>
           </span>
-          <template v-if="getDownloadLink(selectedDownload, 'zh')">
+          <template v-if="getVisibleDownloadEntry(selectedDownload, 'zh')">
             <a
               class="download"
-              :href="getDownloadLink(selectedDownload, 'zh')"
+              :href="getVisibleDownloadEntry(selectedDownload, 'zh').url"
               target="_blank"
-            >{{ getDownloadDesc(selectedDownload, 'zh') }}</a>
+            >{{ getVisibleDownloadEntry(selectedDownload, 'zh').desc }}</a>
+            <ClipboardButton
+              v-if="getVisibleDownloadEntry(selectedDownload, 'zh').code"
+              :code="getVisibleDownloadEntry(selectedDownload, 'zh').code"
+              :link="getVisibleDownloadEntry(selectedDownload, 'zh').url"
+              lan="zh"
+            />
           </template>
-          <ClipboardButton
-            v-if="getDownloadCode(selectedDownload, 'zh')"
-            :code="getDownloadCode(selectedDownload, 'zh')"
-            :link="getDownloadLink(selectedDownload, 'zh')"
-            lan="zh"
-          ></ClipboardButton>
         </div>
-        <div v-if="selectedDownload.currentVer && (selectedDownload.currentVer.data_download_url || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line" style="margin-top: 8px;">
+        <div v-if="selectedDownload.currentVer && (showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid) || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line" style="margin-top: 8px;">
           <span class="download-title">下载 {{ selectedDownload.game }} 数据包</span>
         </div>
         <!-- Single data file: show file size above buttons -->
@@ -912,7 +916,7 @@ const { floatingStyles } = useFloating(reference, floating,
         <div v-if="selectedDownload.currentVer && selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 1 && fileSizeLoading" class="file-size-loading">
           获取数据包大小中...
         </div>
-        <div v-if="selectedDownload.currentVer && (selectedDownload.currentVer.data_download_url || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line">
+        <div v-if="selectedDownload.currentVer && (showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid) || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line">
           <span v-if="selectedDownload.currentVer.data_file_urls">
             <!-- Single data file: normal button -->
             <template v-if="selectedDownload.currentVer.data_file_urls.length <= 1">
@@ -939,7 +943,7 @@ const { floatingStyles } = useFloating(reference, floating,
               </a>
             </template>
           </span>
-          <template v-if="selectedDownload.currentVer.data_download_url">
+          <template v-if="showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid)">
             <a class="download" :href="selectedDownload.currentVer.data_download_url" target="_blank">
               {{ getDownloadInfo(null, selectedDownload.currentVer.data_download_url, 'zh').desc }}
               <template v-if="selectedDownload.currentVer.data_code">

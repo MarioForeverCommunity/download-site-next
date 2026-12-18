@@ -1,5 +1,5 @@
 <script setup>
-import { pickListLink } from "../../util/next/downloadOptions.js";
+import { pickDownloadLink } from "../../util/GlobalSettingsUtil.js";
 // Inline record preview used inside the documentation pages.
 //
 // Two things matter here and were missing from the first iteration:
@@ -70,7 +70,7 @@ const subtitle = computed(() => {
 const primary = computed(() => {
   if (!props.record) return null;
   if (props.record.buttonDownloads) {
-    return pickListLink(props.record.buttonDownloads);
+    return pickDownloadLink(props.record.buttonDownloads);
   }
   // Prefer the record's own resolved download list: when the markdown pins a
   // version (`ver="..."`), that list already points at the pinned build, while
@@ -79,7 +79,7 @@ const primary = computed(() => {
     ? props.record.downloads
     : (props.record.versions && props.record.versions[0] ? props.record.versions[0].downloads : null);
   if (!list) return null;
-  return pickListLink(list);
+  return pickDownloadLink(list);
 });
 
 // ── in-place detail drawer ───────────────────────────────────

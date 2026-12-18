@@ -18,7 +18,7 @@ import { ensureMwList, resolveMwLevel } from "../../util/useMwList.js";
 import { buildMwRecords } from "../../util/next/records.js";
 import { loadImageIndex } from "../../util/ImageUtil.js";
 import { searchWithFuzzyFallback, fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js";
-import { getDefaultSort, getDisplayModeState, setDisplayModeCard, setDisplayModeLine } from "../../util/Language.js";
+import { getDefaultSort, getDisplayModeState, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
 import { navigateTo } from "../../util/next/router.js";
 import { abandonBackGuard } from "../../util/backGuard.js";
 

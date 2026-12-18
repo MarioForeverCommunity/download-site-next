@@ -5,7 +5,7 @@ import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { getTagLabel } from "../TagUtil.js";
 import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
-import { getUseDirectLink } from "../Language.js";
+import { getUseDirectLink } from "../GlobalSettingsUtil.js";
 import { toDate } from "../DateUtil.js";
 import { downloadName, sourceName } from "../../config.js";
 import { dataLangOf, localizedField, localizeText, prefersAltLinks, tFor } from "../../i18n/index.js";

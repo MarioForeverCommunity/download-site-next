@@ -15,7 +15,7 @@ import { readList } from "../../util/ReadList.js";
 import { normalizeOriginalMfSoftendoEntry } from "../../util/SoftendoUtil.js";
 import { buildSoftendoRecords } from "../../util/next/records.js";
 import { toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getDisplayModeState, getUseDirectLink, setDisplayModeCard, setDisplayModeLine } from "../../util/Language.js";
+import { getDisplayModeState, getUseDirectLink, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({

@@ -21,10 +21,9 @@ import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
-import { getShowFileSize } from "../../util/Language.js";
+import { getShowFileSize, downloadOptions, showDownloadLink } from "../../util/GlobalSettingsUtil.js";
 import { getLabMergedLevels } from "../../util/Lab.js";
 import { groupSmwpDataDownloads, smwpRuntimesOf } from "../../util/SmwpCatalog.js";
-import { downloadOptions, showDetailDownload } from "../../util/next/downloadOptions.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
 import { buildPageUrl } from "../../util/next/router.js";
@@ -1938,7 +1937,7 @@ const facts = computed(() => {
 const downloads = computed(() => visibleDownloads(version.value?.downloads));
 
 function visibleDownloads(items) {
-  return (items || []).filter((item) => showDetailDownload(item.url, item.invalid));
+  return (items || []).filter((item) => showDownloadLink(item.url, item.invalid));
 }
 
 function showReleasePost(url, invalid) {
@@ -2090,13 +2089,13 @@ const smwpRuntimeDownloads = computed(() => {
   if (!record) return [];
   if (record.kind === "mwr") {
     if (record.bundled) return [];
-    return showDetailDownload(record.smwpUrl)
+    return showDownloadLink(record.smwpUrl)
       ? [{ key: record.smwpUrl, url: record.smwpUrl, label: mwrDownloadLabel(record.smwpVersion) }]
       : [];
   }
   if (!isMwFamily(record) || record.bundled) return [];
   return smwpRuntimesOf(record)
-    .filter(runtime => runtime.url && showDetailDownload(runtime.url))
+    .filter(runtime => runtime.url && showDownloadLink(runtime.url))
     .map(runtime => ({
       key: `${runtime.version || ""}|${runtime.url}`,
       url: runtime.url,
@@ -2106,7 +2105,7 @@ const smwpRuntimeDownloads = computed(() => {
 const smwpRuntimeDataDownloads = computed(() => {
   if (!isMwFamily(props.record) || props.record.bundled) return [];
   const groups = groupSmwpDataDownloads(smwpRuntimesOf(props.record), mwEditorVersionDisplay)
-    .filter(group => showDetailDownload(group.url));
+    .filter(group => showDownloadLink(group.url));
   return groups.map(group => {
     const versions = group.versions.join(" / ");
     return {

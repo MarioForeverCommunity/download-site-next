@@ -2,10 +2,9 @@
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
-import { getLanguage } from "../util/Language.js"
+import { getLanguage, getUseDirectLink, getGalleryAutoplay, getShowFileSize, filterDownloadEntries, showDownloadLink } from "../util/GlobalSettingsUtil.js"
 import { parseVer } from "../util/Misc.js"
 import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl, hasJ2meFile } from "../util/GameUtil.js"
-import { getUseDirectLink, getGalleryAutoplay, getShowFileSize } from "../util/Language.js"
 import { getGameImageSync, getShowcaseImagesSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMfList, findMfByName, resolveVerRaw } from "../util/useMfList.js"
 import { Carousel, Slide, Navigation } from "vue3-carousel"
@@ -402,13 +401,18 @@ function getDataResourceDirectUrl(download) {
   return useDirectLink.value ? toResourceDirectUrl(url) : url
 }
 
+// 下载弹框与详情共用「禁用无效链接」「仅保留社区资源站下载链接」两项设置
 function getDownloadEntriesForView(download) {
-  return getDownloadEntries(download, lan.value)
+  return filterDownloadEntries(getDownloadEntries(download, lan.value));
+}
+
+function showDataDownloadLink(download) {
+  return showDownloadLink(download?.currentVer?.data_download_url, download?.currentVer?.data_download_url_invalid);
 }
 
 function hasDataDownload(download) {
   if (!download?.currentVer) return false
-  return !!download.currentVer.data_download_url || !!getDataResourceURL(download, lan.value)
+  return showDataDownloadLink(download) || !!getDataResourceURL(download, lan.value)
 }
 </script>
 
@@ -582,26 +586,28 @@ function hasDataDownload(download) {
             <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
           </div>
           <div v-if="hasDataDownload(selectedDownload)" class="button-line">
-            <template v-if="selectedDownload.currentVer.data_download_url">
+            <template v-if="showDataDownloadLink(selectedDownload) || getDataResourceURL(selectedDownload, lan)">
               <a
                 class="download"
                 v-if="getDataResourceURL(selectedDownload, lan)"
                 :href="getDataResourceDirectUrl(selectedDownload)"
                 target="_blank"
               >{{ lan == "en" ? "Community File Hub" : "社区资源站" }}</a>
-              <a class="download" :href="selectedDownload.currentVer.data_download_url" target="_blank">
-                {{ getDownloadInfo(null, selectedDownload.currentVer.data_download_url, lan).desc }}
-                <template v-if="selectedDownload.currentVer.data_code">
-                  ({{ getCodeLabel(selectedDownload.currentVer.data_download_url, lan) }}: {{ selectedDownload.currentVer.data_code }})
-                </template>
-              </a>
-              <ClipboardButton
-                v-if="selectedDownload.currentVer.data_code"
-                :code="selectedDownload.currentVer.data_code"
-                :link="selectedDownload.currentVer.data_download_url"
-                :lan="lan"
-                style="margin-left:2px;"
-              />
+              <template v-if="showDataDownloadLink(selectedDownload)">
+                <a class="download" :href="selectedDownload.currentVer.data_download_url" target="_blank">
+                  {{ getDownloadInfo(null, selectedDownload.currentVer.data_download_url, lan).desc }}
+                  <template v-if="selectedDownload.currentVer.data_code">
+                    ({{ getCodeLabel(selectedDownload.currentVer.data_download_url, lan) }}: {{ selectedDownload.currentVer.data_code }})
+                  </template>
+                </a>
+                <ClipboardButton
+                  v-if="selectedDownload.currentVer.data_code"
+                  :code="selectedDownload.currentVer.data_code"
+                  :link="selectedDownload.currentVer.data_download_url"
+                  :lan="lan"
+                  style="margin-left:2px;"
+                />
+              </template>
             </template>
           </div>
         </div>

@@ -4,7 +4,7 @@ import NxEntryPreview from "./NxEntryPreview.vue";
 import { getLocale, useI18n } from "../../i18n/index.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 import { assetTypeLabel } from "../../util/next/records.js";
-import { getUseDirectLink } from "../../util/Language.js";
+import { getUseDirectLink } from "../../util/GlobalSettingsUtil.js";
 import { toResourceDirectUrl } from "../../util/GameUtil.js";
 import { smwpEditor, loadSmwpCatalog } from "../../util/SmwpEntry.js";
 import { getSmwpDataPackageUrl } from "../../util/SmwpCatalog.js";

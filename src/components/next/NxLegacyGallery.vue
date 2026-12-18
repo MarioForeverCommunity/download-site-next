@@ -10,7 +10,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { Carousel, Slide, Pagination, Navigation } from "vue3-carousel";
 import "vue3-carousel/dist/carousel.css";
-import { getGalleryAutoplay } from "../../util/Language.js";
+import { getGalleryAutoplay } from "../../util/GlobalSettingsUtil.js";
 
 // The original markdown showed two 4:3 slides side by side from 800px up and a
 // single full-width slide on phones; keep that switch.

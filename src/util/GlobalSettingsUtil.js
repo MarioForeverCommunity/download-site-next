@@ -1,4 +1,4 @@
-import { computed, ref, watch } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 import { getLocale, legacyLangOf, setLocale } from "../i18n/index.js";
 
 // Global settings outlive the browser session, like the theme and the design
@@ -228,4 +228,107 @@ export function getGalleryAutoplay() {
 export function setGalleryAutoplay(value) {
   const ms = Number(value);
   galleryAutoplay.value = GALLERY_AUTOPLAY_VALUES.includes(ms) ? ms : 3000;
+}
+
+// ── 下载链接偏好（全局共享状态，新旧版共用，localStorage 持久化） ──────────────
+//
+// 三个开关：
+//   hideInvalid  禁用无效链接（列表、详情、下载弹框）
+//   hideSources  详情中隐藏发布页 / 站外来源链接（仅新版读取）
+//   fileHubOnly  仅保留社区资源站（file.marioforever.net）下载链接
+//
+// 存储键沿用 `nextDownloadOptions`，旧版与新版读写同一份数据，切换设计后保持。
+// 判定逻辑集中在这里，页面与组件不要再各写一份过滤规则。
+const DOWNLOAD_OPTIONS_KEY = "nextDownloadOptions";
+
+function readDownloadOptions() {
+  try {
+    return JSON.parse(localStorage.getItem(DOWNLOAD_OPTIONS_KEY));
+  } catch (_e) {
+    // 存储不可用或内容损坏：按未保存处理。
+    return null;
+  }
+}
+
+const savedDownloadOptions = readDownloadOptions();
+
+export const downloadOptions = reactive({
+  hideInvalid: savedDownloadOptions?.hideInvalid === true,
+  hideSources: savedDownloadOptions?.hideSources === true,
+  fileHubOnly: savedDownloadOptions?.fileHubOnly === true
+});
+
+watch(downloadOptions, (value) => {
+  try {
+    localStorage.setItem(DOWNLOAD_OPTIONS_KEY, JSON.stringify(value));
+  } catch (_e) {
+    // 存储不可用时保留内存中的选择，本次访问仍然生效。
+  }
+});
+
+/** 链接是否已失效：显式 `invalid` 标记，或 URL 以 `~` 前缀标记失效。 */
+export function isInvalidLink(url, invalid) {
+  return invalid === true || String(url || "").startsWith("~");
+}
+
+/** 链接是否指向社区资源站。直链（`/d/`）与目录链接同属该域名。 */
+export function isFileHubLink(url) {
+  if (!url) return false;
+  try {
+    return new URL(String(url).replace(/^~/, "")).hostname === "file.marioforever.net";
+  } catch (_e) {
+    return false;
+  }
+}
+
+/**
+ * 下载链接是否显示。适用于详情、下载弹框、Entry 卡片等一切「下载」入口。
+ * 同时受「禁用无效链接」与「仅保留社区资源站下载链接」两项控制。
+ */
+export function showDownloadLink(url, invalid) {
+  if (!url) return false;
+  if (downloadOptions.hideInvalid && isInvalidLink(url, invalid)) return false;
+  if (!downloadOptions.fileHubOnly) return true;
+  return isFileHubLink(url);
+}
+
+/**
+ * 非下载链接（发布页、Wiki、主页、源码等）是否显示。
+ * 只受「禁用无效链接」控制 —— 「仅保留社区资源站下载链接」不作用于这些入口。
+ */
+export function showSourceLink(url, invalid) {
+  if (!url) return false;
+  return !(downloadOptions.hideInvalid && isInvalidLink(url, invalid));
+}
+
+/** 过滤一组下载项（`{ url, invalid }`），用于详情与下载弹框。 */
+export function filterDownloadEntries(entries) {
+  return (entries || []).filter((entry) => showDownloadLink(entry?.url, entry?.invalid));
+}
+
+function pickFirstAvailable(links) {
+  const available = (links || []).filter((link) => link?.url);
+  return available.find((link) => !isInvalidLink(link.url, link.invalid))
+    || (downloadOptions.hideInvalid ? null : available[0])
+    || null;
+}
+
+/**
+ * 列表 / 卡片上的单个**非下载**入口（发布页等）：从一组链接里挑出应显示的那个。
+ * 只受「禁用无效链接」控制。
+ */
+export function pickListLink(links) {
+  return pickFirstAvailable(links);
+}
+
+/**
+ * 列表 / 卡片上的单个**下载**入口：同时受「禁用无效链接」与
+ * 「仅保留社区资源站下载链接」控制。
+ */
+export function pickDownloadLink(links) {
+  const available = (links || []).filter((link) => link?.url);
+  const allowed = downloadOptions.fileHubOnly
+    ? available.filter((link) => isFileHubLink(link.url))
+    : available;
+  return pickFirstAvailable(allowed);
 }

@@ -5,7 +5,7 @@ import Icon from './icons/Icon.vue';
 import { readList } from '../util/ReadList.js';
 import { getFormattedFileSize } from '../util/OpenListApi.js';
 import { toResourceDirectUrl } from '../util/GameUtil.js';
-import { getUseDirectLink, getShowFileSize } from '../util/Language.js';
+import { getUseDirectLink, getShowFileSize } from '../util/GlobalSettingsUtil.js';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 

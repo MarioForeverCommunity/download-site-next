@@ -8,7 +8,7 @@ import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
 import { prepareConversion } from "../../../i18n/convert.js";
-import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink } from "../../../util/GlobalSettingsUtil.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureAssetsList } from "../../../util/useAssetsList.js";
 import { useCatalog } from "../../../util/useCatalog.js";

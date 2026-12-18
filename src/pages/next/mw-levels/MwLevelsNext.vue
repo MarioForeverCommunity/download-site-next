@@ -10,7 +10,7 @@ import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
 import { isConversionReady, prepareConversion } from "../../../i18n/convert.js";
-import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink } from "../../../util/GlobalSettingsUtil.js";
 import { getLabMergedLevels } from "../../../util/Lab.js";
 import { setPageTitle } from "../../../config.js";
 import { ensureMwList } from "../../../util/useMwList.js";

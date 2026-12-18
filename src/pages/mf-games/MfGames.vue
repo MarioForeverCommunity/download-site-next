@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import DownloadHeader from '../../components/HeaderNav.vue';
-import { getLanguage, setLanguageZh, setLanguageEn, getDisplayMode, setDisplayModeLine, setDisplayModeCard } from "../../util/Language.js";
+import { getLanguage, setLanguageZh, setLanguageEn, getDisplayMode, setDisplayModeLine, setDisplayModeCard, getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort, getShowFileSize, filterDownloadEntries, showDownloadLink } from "../../util/GlobalSettingsUtil.js";
 import { navTop } from "../../config.js";
 import SiteFooter from '../../components/SiteFooter.vue';
 import { readList } from "../../util/ReadList.js";
@@ -17,7 +17,6 @@ import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
 import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform, hasJ2meFile } from "../../util/GameUtil.js"
-import { getUseDirectLink, getDefaultSort, getExpandAllVersions, useLegacyCatalogSort, getShowFileSize } from "../../util/Language.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -992,7 +991,8 @@ function getDownloadEntriesForView(game) {
   if (!game) {
     return [];
   }
-  return getDownloadEntries(game, lan.value);
+  // 下载弹框与详情共用「禁用无效链接」「仅保留社区资源站下载链接」两项设置
+  return filterDownloadEntries(getDownloadEntries(game, lan.value));
 }
 
 async function fetchFileSize(game) {
@@ -1067,7 +1067,8 @@ function hasDataDownload(game) {
   if (!game || !game.currentVer) {
     return false;
   }
-  return !!(game.currentVer.data_download_url || getDataResourceURL(game, lan.value));
+  return showDownloadLink(game.currentVer.data_download_url, game.currentVer.data_download_url_invalid)
+    || !!getDataResourceURL(game, lan.value);
 }
 
 // 当年份或平台筛选变化时，更新不匹配的条目的 currentVer 并重新排序
@@ -1460,21 +1461,26 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
           <span v-else-if="fileSizeLoading" class="file-size-loading">{{ lan == 'en' ? 'Fetching data file size...' : '获取数据包大小中...' }}</span>
         </div>
         <div v-if="hasDataDownload(selectedDownload)" class="button-line">
-          <template v-if="selectedDownload.currentVer.data_download_url">
+          <template v-if="showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid) || getDataResourceURL(selectedDownload, lan)">
             <a
               class="download"
               v-if="getDataResourceURL(selectedDownload, lan)"
               :href="getDataResourceDirectUrl(selectedDownload)"
               target="_blank"
             >{{ lan == "en" ? "Community File Hub" : "社区资源站" }}</a>
-            <a class="download" :href="selectedDownload.currentVer.data_download_url" target="_blank">
+            <a
+              v-if="showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid)"
+              class="download"
+              :href="selectedDownload.currentVer.data_download_url"
+              target="_blank"
+            >
               {{ getDownloadInfo(null, selectedDownload.currentVer.data_download_url, lan).desc }}
               <template v-if="selectedDownload.currentVer.data_code">
                 ({{ getCodeLabel(selectedDownload.currentVer.data_download_url, lan) }}: {{ selectedDownload.currentVer.data_code }})
               </template>
             </a>
             <ClipboardButton
-              v-if="selectedDownload.currentVer.data_code"
+              v-if="showDownloadLink(selectedDownload.currentVer.data_download_url, selectedDownload.currentVer.data_download_url_invalid) && selectedDownload.currentVer.data_code"
               :code="selectedDownload.currentVer.data_code"
               :link="selectedDownload.currentVer.data_download_url"
               :lan="lan"

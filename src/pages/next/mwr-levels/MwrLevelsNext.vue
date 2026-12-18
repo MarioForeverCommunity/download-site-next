@@ -15,7 +15,7 @@
 import { ref, computed, onMounted, watch, watchEffect } from "vue";
 import NxCatalog from "../../../components/next/NxCatalog.vue";
 import { applyLocale, getLocale, useI18n } from "../../../i18n/index.js";
-import { getDefaultSort, getUseDirectLink } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink } from "../../../util/GlobalSettingsUtil.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";

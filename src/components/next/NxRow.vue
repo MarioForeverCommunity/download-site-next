@@ -1,5 +1,5 @@
 <script setup>
-import { pickListLink } from "../../util/next/downloadOptions.js";
+import { pickDownloadLink, pickListLink } from "../../util/GlobalSettingsUtil.js";
 // One catalog record in list density. The row is a button so the whole strip is
 // a hit target; links inside stop propagation so they still open in a new tab.
 import { computed } from "vue";
@@ -128,7 +128,7 @@ const regionLabel = computed(() => {
 
 const primaryDownload = computed(() => {
   const downloads = props.record.downloads || [];
-  return pickListLink(downloads);
+  return pickDownloadLink(downloads);
 });
 
 // One link is one click. When the entry is really several resource-site files

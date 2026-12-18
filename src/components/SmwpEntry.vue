@@ -3,7 +3,7 @@ import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import AssetCard from "./AssetCard.vue";
 import NxGallery from "./next/NxGallery.vue";
 import FullscreenModal from "./FullscreenModal.vue";
-import { getUseDirectLink, getShowFileSize } from "../util/Language.js";
+import { getUseDirectLink, getShowFileSize } from "../util/GlobalSettingsUtil.js";
 import { toResourceDirectUrl } from "../util/GameUtil.js";
 import { smwpEditor, loadSmwpCatalog } from "../util/SmwpEntry.js";
 import { getSmwpDataPackageUrl } from "../util/SmwpCatalog.js";

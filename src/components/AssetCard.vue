@@ -5,6 +5,7 @@ import { getName, getAuthorList, hasDownloadableContent } from "../util/GameUtil
 import { getVariantDisplayName } from "../util/useAssetsList.js";
 import { getAssetSource } from "../util/AssetUtil.js";
 import { sourceName } from "../config.js";
+import { showSourceLink } from "../util/GlobalSettingsUtil.js";
 import Tooltip from "./ToolTip.vue";
 import SearchHighlight from "./SearchHighlight.vue";
 
@@ -40,6 +41,8 @@ const getAssetImage = () => {
 };
 
 const source = computed(() => getAssetSource(props.asset, props.lan));
+// 发布页入口：只受「禁用无效链接」控制，「仅保留社区资源站下载链接」不作用于它
+const sourceVisible = computed(() => showSourceLink(source.value?.url, source.value?.invalid));
 
 const getAssetSourceDesc = () => {
   const link = source.value?.url;
@@ -209,7 +212,7 @@ const getAssetDescription = (asset) => {
         </Tooltip>
       </div>
       <div class="asset-options">
-        <Tooltip v-if="source">
+        <Tooltip v-if="sourceVisible">
           <a :href="source.url" target="_blank" @click="handleSourceClick">
             <Icon name="link" class="icon button" :class="{ invalid: source.invalid }"></Icon>
           </a>

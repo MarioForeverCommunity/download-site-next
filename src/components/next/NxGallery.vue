@@ -19,7 +19,7 @@ import NxIcon from "./NxIcon.vue";
 import { getLocale, useI18n } from "../../i18n/index.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 import { isNextDesign } from "../../util/Design.js";
-import { getGalleryAutoplay } from "../../util/Language.js";
+import { getGalleryAutoplay } from "../../util/GlobalSettingsUtil.js";
 
 // Legacy design only. Lazy so the redesigned UI never downloads vue3-carousel.
 const NxLegacyGallery = defineAsyncComponent(() => import("./NxLegacyGallery.vue"));
@@ -121,7 +121,7 @@ const emit = defineEmits(["select", "update:active"]);
 const instance = getCurrentInstance();
 const interactive = computed(() => Boolean(instance && instance.vnode.props && instance.vnode.props.onSelect));
 
-// The visitor's global autoplay interval (0 = off, see Language.js).
+// The visitor's global autoplay interval (0 = off, see GlobalSettingsUtil.js).
 const galleryAutoplay = getGalleryAutoplay();
 
 const TRANSITION_MS = 320;

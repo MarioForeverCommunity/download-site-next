@@ -3,9 +3,8 @@ import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { formatSmwpVersion, groupSmwpDataDownloads, smwpDownloadTitle, smwpRuntimesOf } from "../util/SmwpCatalog.js";
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
-import { getLanguage } from "../util/Language.js"
-import { getDownloadCode, getDownloadDesc, getDownloadInfo, getDownloadLink, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
-import { getUseDirectLink, getShowFileSize } from "../util/Language.js"
+import { getLanguage, getUseDirectLink, getShowFileSize, filterDownloadEntries, showDownloadLink } from "../util/GlobalSettingsUtil.js"
+import { getDownloadEntries, getDownloadInfo, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
 import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"
 import { ensureMwList, resolveMwLevel } from "../util/useMwList.js"
 import ClipboardButton from "./ButtonClipboard.vue"
@@ -183,10 +182,10 @@ async function fetchFileSizes(download) {
     urls.push(...download.file_urls.map(u => u.url))
   }
 
-  // Collect download link
-  const downloadLink = getDownloadLink(download, lan.value)
-  if (downloadLink) {
-    urls.push(downloadLink)
+  // Collect the download link currently visible under the global download settings
+  const downloadEntry = getVisibleDownloadEntry(download)
+  if (downloadEntry?.url) {
+    urls.push(downloadEntry.url)
   }
 
   // Collect data file URLs
@@ -195,7 +194,7 @@ async function fetchFileSizes(download) {
   }
 
   // Collect data download URL
-  if (download.currentVer?.data_download_url) {
+  if (showDataDownloadLink(download)) {
     urls.push(download.currentVer.data_download_url)
   }
 
@@ -219,6 +218,15 @@ function getSingleDataFileSize(download) {
   if (!download.currentVer?.data_file_urls || download.currentVer.data_file_urls.length === 0) return null
   const url = download.currentVer.data_file_urls[0].url
   return fileSizeMap.value[url] || null
+}
+
+// 下载弹框与详情共用「禁用无效链接」「仅保留社区资源站下载链接」两项设置
+function getVisibleDownloadEntry(download) {
+  return filterDownloadEntries(getDownloadEntries(download, lan.value))[0] || null
+}
+
+function showDataDownloadLink(download) {
+  return showDownloadLink(download?.currentVer?.data_download_url, download?.currentVer?.data_download_url_invalid)
 }
 
 const loadLevels = async () => {
@@ -334,21 +342,21 @@ const getGameImage = (game) => {
                 </a>
               </template>
             </span>
-            <template v-if="getDownloadLink(selectedDownload, lan)">
+            <template v-if="getVisibleDownloadEntry(selectedDownload)">
               <a
                 class="download"
-                :href="getDownloadLink(selectedDownload, lan)"
+                :href="getVisibleDownloadEntry(selectedDownload).url"
                 target="_blank"
-              >{{ getDownloadDesc(selectedDownload, lan) }}</a>
+              >{{ getVisibleDownloadEntry(selectedDownload).desc }}</a>
+              <ClipboardButton
+                v-if="getVisibleDownloadEntry(selectedDownload).code"
+                :code="getVisibleDownloadEntry(selectedDownload).code"
+                :link="getVisibleDownloadEntry(selectedDownload).url"
+                :lan="lan"
+              ></ClipboardButton>
             </template>
-            <ClipboardButton
-              v-if="getDownloadCode(selectedDownload, lan)"
-              :code="getDownloadCode(selectedDownload, lan)"
-              :link="getDownloadLink(selectedDownload, lan)"
-              :lan="lan"
-            ></ClipboardButton>
           </div>
-          <div v-if="selectedDownload.currentVer && (selectedDownload.currentVer.data_download_url || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line" style="margin-top: 8px;">
+          <div v-if="selectedDownload.currentVer && (showDataDownloadLink(selectedDownload) || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line" style="margin-top: 8px;">
             <span class="download-title">{{ lan == 'en' ? `Download ${getName(selectedDownload, lan)} Data` : `下载 ${getName(selectedDownload, lan)} 数据包` }}</span>
           </div>
           <!-- Single data file: show file size above buttons -->
@@ -360,7 +368,7 @@ const getGameImage = (game) => {
           <div v-if="selectedDownload.currentVer && selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 1 && fileSizeLoading" class="file-size-loading">
             {{ lan == 'en' ? 'Fetching data file sizes...' : '获取数据包大小中...' }}
           </div>
-          <div v-if="selectedDownload.currentVer && (selectedDownload.currentVer.data_download_url || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line">
+          <div v-if="selectedDownload.currentVer && (showDataDownloadLink(selectedDownload) || (selectedDownload.currentVer.data_file_urls && selectedDownload.currentVer.data_file_urls.length > 0))" class="button-line">
             <span v-if="selectedDownload.currentVer.data_file_urls">
               <!-- Single data file: normal button -->
               <template v-if="selectedDownload.currentVer.data_file_urls.length <= 1">
@@ -387,7 +395,7 @@ const getGameImage = (game) => {
                 </a>
               </template>
             </span>
-            <template v-if="selectedDownload.currentVer.data_download_url">
+            <template v-if="showDataDownloadLink(selectedDownload)">
               <a class="download" :href="selectedDownload.currentVer.data_download_url" target="_blank">
                 {{ getDownloadInfo(null, selectedDownload.currentVer.data_download_url, lan).desc }}
                 <template v-if="selectedDownload.currentVer.data_code">

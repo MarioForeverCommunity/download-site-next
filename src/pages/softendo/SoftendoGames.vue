@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch } from "vue";
 import DownloadHeader from "../../components/HeaderNav.vue";
-import { getLanguage, setLanguageZh, setLanguageEn, getDefaultSort, useLegacyCatalogSort } from "../../util/Language.js";
+import { getLanguage, setLanguageZh, setLanguageEn, getDefaultSort, useLegacyCatalogSort } from "../../util/GlobalSettingsUtil.js";
 import { navTop, setPageTitle } from "../../config.js";
 import SiteFooter from "../../components/SiteFooter.vue";
 import SoftendoGameCard from "../../components/SoftendoGameCard.vue";

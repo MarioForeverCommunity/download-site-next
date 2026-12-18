@@ -9,7 +9,7 @@ import NxCatalog from "../../../components/next/NxCatalog.vue";
 import NxIcon from "../../../components/next/NxIcon.vue";
 import { applyLocale, getLocale, localeNeedsConversion, useI18n } from "../../../i18n/index.js";
 import { prepareConversion, isConversionReady } from "../../../i18n/convert.js";
-import { getDefaultSort, getUseDirectLink, getExpandAllVersions } from "../../../util/Language.js";
+import { getDefaultSort, getUseDirectLink, getExpandAllVersions } from "../../../util/GlobalSettingsUtil.js";
 import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMfList } from "../../../util/useMfList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";

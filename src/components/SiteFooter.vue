@@ -1,6 +1,6 @@
 <script setup>
 import { siteVersion } from '../config.js'
-import { getLanguage } from '../util/Language.js'
+import { getLanguage } from '../util/GlobalSettingsUtil.js'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import ChangelogModal from './ChangelogModal.vue'
 
