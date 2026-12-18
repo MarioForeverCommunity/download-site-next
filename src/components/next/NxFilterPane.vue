@@ -11,6 +11,7 @@
 import { computed, ref, onMounted, onBeforeUnmount, watch } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { useI18n } from "../../i18n/index.js";
+import { normalizedIncludes } from "../../util/SearchUtil.js";
 
 const props = defineProps({
   catalog: {
@@ -234,6 +235,8 @@ const text = computed(() => ({
   all: t("filter.all"),
   rangeHint: t("filter.rangeHint"),
   tagHint: t("filter.tagHint"),
+  searchTags: t("filter.searchTags"),
+  noTagMatch: t("filter.noTagMatch"),
   anyYear: t("filter.anyYear"),
   title: t("filter.title"),
   close: t("common.close"),
@@ -338,6 +341,12 @@ const visibleImageOptions = computed(() => imageOptions.value.filter((option) =>
 
 const tagList = computed(() => catalog.value.tagList.value);
 const tagState = (tag) => catalog.value.tagStates.value[tag] || null;
+const tagQuery = ref("");
+const filteredTagList = computed(() => {
+  const query = tagQuery.value.trim();
+  if (!query) return tagList.value;
+  return tagList.value.filter((item) => normalizedIncludes(item.label, query) || normalizedIncludes(item.tag, query));
+});
 
 const isRangeMode = computed(() => catalog.value.dateMode.value === "range");
 
@@ -701,12 +710,41 @@ function selectSingle(facet, value) {
         v-show="!isCollapsed('tags')"
         class="nx-pane-body"
       >
+        <div class="nx-tag-search">
+          <span class="nx-tag-search-icon">
+            <NxIcon
+              name="search"
+              :size="12"
+            />
+          </span>
+          <input
+            v-model="tagQuery"
+            class="nx-tag-search-input"
+            type="search"
+            :placeholder="text.searchTags"
+            :aria-label="text.searchTags"
+          />
+          <button
+            v-if="tagQuery"
+            type="button"
+            class="nx-tag-search-clear"
+            :aria-label="t('common.clear')"
+            @click="tagQuery = ''"
+          >×</button>
+        </div>
         <p class="nx-chip-hint">
           {{ catalog.tagHint.value || text.tagHint }}
         </p>
-        <div class="nx-chips">
+        <p
+          v-if="!filteredTagList.length"
+          class="nx-tag-empty"
+        >{{ text.noTagMatch }}</p>
+        <div
+          v-else
+          class="nx-chips"
+        >
           <button
-            v-for="item in tagList"
+            v-for="item in filteredTagList"
             :key="item.tag"
             type="button"
             class="nx-chip"

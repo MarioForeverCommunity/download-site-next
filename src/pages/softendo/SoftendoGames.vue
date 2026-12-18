@@ -341,6 +341,15 @@ const genreGameCount = computed(() => {
 
 // Genre tag modal state
 const tempGenreStates = ref({});
+const genreSearchQuery = ref("");
+
+const filteredGenres = computed(() => {
+  const query = genreSearchQuery.value.trim();
+  if (!query) return availableGenres.value;
+  return availableGenres.value.filter((genre) =>
+    normalizedIncludes(getTagLabel(genre, lan.value), query) || normalizedIncludes(genre, query)
+  );
+});
 
 const activeGenreCount = computed(() => Object.keys(filter_option.value.genres).length);
 
@@ -355,15 +364,18 @@ const tempGenreMatchCount = computed(() => {
 
 function openGenreModal() {
   tempGenreStates.value = { ...filter_option.value.genres };
+  genreSearchQuery.value = "";
   showGenreModal.value = true;
 }
 
 function confirmGenreModal() {
   filter_option.value.genres = { ...tempGenreStates.value };
+  genreSearchQuery.value = "";
   showGenreModal.value = false;
 }
 
 function cancelGenreModal() {
+  genreSearchQuery.value = "";
   showGenreModal.value = false;
 }
 
@@ -594,9 +606,30 @@ const getGameImage = (game) => {
         </div>
 
         <div class="tag-modal-body">
-          <div class="tag-modal-grid">
+          <div class="tag-modal-search">
+            <Icon
+              name="search"
+              class="tag-modal-search-icon"
+            />
+            <input
+              v-model="genreSearchQuery"
+              class="tag-modal-search-input"
+              type="search"
+              :placeholder="lan === 'zh' ? '搜索标签...' : 'Search tags...'"
+              :aria-label="lan === 'zh' ? '搜索标签' : 'Search tags'"
+            />
+            <button
+              v-if="genreSearchQuery"
+              type="button"
+              class="tag-modal-search-clear"
+              :aria-label="lan === 'zh' ? '清除' : 'Clear'"
+              @click="genreSearchQuery = ''"
+            >&times;</button>
+          </div>
+          <p v-if="filteredGenres.length === 0" class="tag-modal-empty">{{ lan === 'zh' ? '无匹配标签' : 'No matching tags' }}</p>
+          <div v-else class="tag-modal-grid">
             <span
-              v-for="genre in availableGenres"
+              v-for="genre in filteredGenres"
               :key="genre"
               class="tag-pill"
               :class="{
@@ -984,6 +1017,88 @@ const getGameImage = (game) => {
     flex: 1;
   }
 
+  .tag-modal-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.9em;
+  }
+
+  .tag-modal-search-icon {
+    position: absolute;
+    left: 0.85em;
+    width: 0.95em;
+    height: 0.95em;
+    color: #999;
+    pointer-events: none;
+  }
+
+  .tag-modal-search-input {
+    width: 100%;
+    height: 2.5em;
+    padding: 0 2.2em 0 2.5em;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background: #f7f7f7;
+    color: #333;
+    font-size: 0.9em;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .tag-modal-search-input::placeholder {
+    color: #999;
+  }
+
+  .tag-modal-search-input::-webkit-search-cancel-button,
+  .tag-modal-search-input::-webkit-search-decoration {
+    display: none;
+    -webkit-appearance: none;
+  }
+
+  .tag-modal-search-input:hover {
+    border-color: #ccc;
+  }
+
+  .tag-modal-search-input:focus {
+    border-color: #aaa;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07);
+  }
+
+  .tag-modal-search-clear {
+    position: absolute;
+    right: 0.45em;
+    width: 1.7em;
+    height: 1.7em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #999;
+    font-size: 1em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .tag-modal-search-clear:hover {
+    background: #e8e8e8;
+    color: #333;
+  }
+
+  .tag-modal-empty {
+    margin: 0;
+    padding: 0.5em 0;
+    font-size: 0.85em;
+    color: #888;
+  }
+
   .tag-modal-grid {
     display: flex;
     flex-wrap: wrap;
@@ -1184,6 +1299,43 @@ const getGameImage = (game) => {
 
   body.dark .tag-pill-selected.tag-pill-state-not {
     opacity: 0.6;
+  }
+
+  body.dark .tag-modal-search-icon {
+    color: #888;
+  }
+
+  body.dark .tag-modal-search-input {
+    border-color: #4a4a4a;
+    background: #333;
+    color: #eee;
+  }
+
+  body.dark .tag-modal-search-input::placeholder {
+    color: #888;
+  }
+
+  body.dark .tag-modal-search-input:hover {
+    border-color: #5a5a5a;
+  }
+
+  body.dark .tag-modal-search-input:focus {
+    border-color: #777;
+    background: #3a3a3a;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+  }
+
+  body.dark .tag-modal-search-clear {
+    color: #888;
+  }
+
+  body.dark .tag-modal-search-clear:hover {
+    background: #444;
+    color: #eee;
+  }
+
+  body.dark .tag-modal-empty {
+    color: #777;
   }
 
   body.dark .tag-modal-help {

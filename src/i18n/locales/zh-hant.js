@@ -100,6 +100,8 @@ export default {
       anyYear: "全部年份",
       rangeHint: "包含起始日與結束日，精確至日。",
       tagHint: "點擊切換狀態：或 (OR 滿足任一) → 與 (+AND 全部滿足) → 非 (-NOT 排除) → 關閉",
+      searchTags: "搜尋標籤...",
+      noTagMatch: "無符合的標籤",
       excludedCount: "保留其他篩選條件時，此標籤排除的作品數",
       image: "圖片",
       imageWith: "僅顯示有圖片的遊戲",

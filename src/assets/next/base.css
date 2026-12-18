@@ -1368,6 +1368,91 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   line-height: 1.45;
 }
 
+.nx-tag-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.nx-tag-search-icon {
+  position: absolute;
+  left: 9px;
+  display: inline-flex;
+  color: var(--nx-faint);
+  pointer-events: none;
+}
+
+.nx-tag-search-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 26px 0 28px;
+  border: 1px solid var(--nx-line);
+  border-radius: var(--nx-r-lg);
+  background: var(--nx-fill);
+  color: var(--nx-ink);
+  font-size: 12px;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nx-tag-search-input::placeholder {
+  color: var(--nx-faint);
+}
+
+.nx-tag-search-input::-webkit-search-cancel-button,
+.nx-tag-search-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.nx-tag-search-input:hover {
+  border-color: var(--nx-line-2);
+}
+
+.nx-tag-search-input:focus {
+  background: var(--nx-canvas);
+  border-color: var(--nx-accent-border);
+  box-shadow: 0 0 0 3px var(--nx-accent-soft);
+}
+
+.nx-pane .nx-tag-search-input:focus-visible {
+  outline: none;
+  border-radius: var(--nx-r-lg);
+}
+
+.nx-tag-search-clear {
+  position: absolute;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nx-faint);
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nx-tag-search-clear:hover {
+  background: var(--nx-fill-2);
+  color: var(--nx-ink);
+}
+
+.nx-tag-empty {
+  margin: 0 0 2px;
+  font-size: 11px;
+  color: var(--nx-faint);
+}
+
 /* date range */
 .nx-daterange {
   display: flex;
