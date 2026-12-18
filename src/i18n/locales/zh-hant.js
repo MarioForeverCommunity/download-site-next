@@ -199,6 +199,7 @@ export default {
       single_level: "單一關卡",
       collab: "合作",
       demo: "試玩版",
+      test: "測試",
       minigame: "小遊戲",
       joke: "玩笑",
       gun: "武器",

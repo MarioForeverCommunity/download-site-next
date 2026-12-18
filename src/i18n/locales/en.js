@@ -212,6 +212,7 @@ export default {
       single_level: "Single Level",
       collab: "Collab",
       demo: "Demo",
+      test: "Test",
       minigame: "Minigame",
       joke: "Joke",
       gun: "Gun",

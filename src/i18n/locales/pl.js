@@ -197,6 +197,7 @@ export default {
       single_level: "Pojedynczy poziom",
       collab: "Współpraca",
       demo: "Demo",
+      test: "Test",
       minigame: "Minigra",
       joke: "Żart",
       gun: "Broń",

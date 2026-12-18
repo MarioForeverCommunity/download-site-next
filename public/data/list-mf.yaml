@@ -945,6 +945,8 @@
   game_alt:
   tag:
   - Single Level
+  - Demo
+  - Test
   author: docky
   author_alt:
   type: international
@@ -2236,10 +2238,44 @@
   software: other
   wiki_zh_url:
   wiki_en_url:
+  description_zh: 每日构建版本仅在 GitHub 上提供，资源站暂不提供每日构建版本下载。
+  description_en: Nightly builds are only available on GitHub. File Hub does not provide mirror downloads for nightly builds.
   repo: https://github.com/toggins/Klawiatura
   ver:
-  - v1.3.0 (Win64):
+  - dev (Win64):
       current: true
+      ver_alt:
+      date: 2025-11-08
+      source_url: https://marioforever.space/topic/20/
+      source_url_alt:
+      download_url: https://github.com/toggins/Klawiatura/releases/download/dev/Klawiatura-dev-Win64.zip
+      code:
+      download_url_alt:
+      file_name:
+      file_url:
+  - dev (Win32):
+      current: true
+      ver_alt:
+      date: 2025-11-08
+      source_url: https://marioforever.space/topic/20/
+      source_url_alt:
+      download_url: https://github.com/toggins/Klawiatura/releases/download/dev/Klawiatura-dev-Win32.zip
+      code:
+      download_url_alt:
+      file_name:
+      file_url:
+  - dev (Linux):
+      current: true
+      ver_alt:
+      date: 2025-11-08
+      source_url: https://marioforever.space/topic/20/
+      source_url_alt:
+      download_url: https://github.com/toggins/Klawiatura/releases/download/dev/Klawiatura-dev-Linux.zip
+      code:
+      download_url_alt:
+      file_name:
+      file_url:
+  - v1.3.0 (Win64):
       ver_alt:
       date: 2026-03-10
       source_url: https://marioforever.space/topic/20/
@@ -2250,7 +2286,6 @@
       file_name: Klawiatura-v1.3.0-Win64.zip
       file_url:
   - v1.3.0 (WinXP):
-      current: true
       ver_alt:
       date: 2026-03-10
       source_url: https://marioforever.space/topic/20/
@@ -2261,7 +2296,6 @@
       file_name: Klawiatura-v1.3.0-WinXP.zip
       file_url:
   - v1.3.0 (Linux):
-      current: true
       ver_alt:
       date: 2026-03-10
       source_url: https://marioforever.space/topic/20/
@@ -2362,7 +2396,6 @@
       file_name: Klawiatura-v1.0.0-Linux.zip
       file_url:
   - KlaEditor:
-      current: true
       ver_alt:
       date: 2025-11-26
       software: gamemaker
@@ -5276,6 +5309,9 @@
   file_url:
 - game: Mario Forever - Decasamsara 2
   game_alt:
+  tag:
+  - Test
+  - Demo
   author: 马里奥X7
   author_alt: MarioX7
   type: chinese
@@ -18384,6 +18420,7 @@
   game_alt: MRI2 New Year Test Level
   tag:
   - New Year
+  - Test
   author: w1194600239
   author_alt:
   type: chinese
@@ -18869,6 +18906,9 @@
       file_url:
 - game: Lootbox Mushroom Test
   game_alt:
+  tag:
+  - Single Level
+  - Test
   author: 幽霊鬼yuureiki
   author_alt:
   type: international
@@ -18876,15 +18916,26 @@
   wiki_zh_url:
   wiki_en_url:
   ver:
-  ver_alt:
-  date: 2019-08-18
-  source_url: https://marioforeverforum.boards.net/thread/984/lootbox-mushroom-test
-  source_url_alt:
-  download_url: https://www.mediafire.com/file/iqvxdoqche0c9mz/Lootbox_Mushroom_v0.2.rar/file
-  code:
-  download_url_alt:
-  file_name: Lootbox Mushroom v0.2.rar
-  file_url:
+  - v0.2:
+      ver_alt:
+      date: 2019-08-18
+      source_url: https://marioforeverforum.boards.net/thread/984/lootbox-mushroom-test
+      source_url_alt:
+      download_url: https://www.mediafire.com/file/iqvxdoqche0c9mz/Lootbox_Mushroom_v0.2.rar/file
+      code:
+      download_url_alt:
+      file_name: Lootbox Mushroom v0.2.rar
+      file_url:
+  - v0.1:
+      ver_alt:
+      date: 2019-08-13
+      source_url: https://marioforeverforum.boards.net/thread/984/lootbox-mushroom-test
+      source_url_alt:
+      download_url: https://www.mediafire.com/file/8cw91w0p15uscna/Furret%27s_Lootbox_Mushroom.rar/file
+      code:
+      download_url_alt:
+      file_name: Furrets Lootbox Mushroom.rar
+      file_url:
 - game: DEADLY LEVEL 2 DELUXE
   game_alt:
   tag:
@@ -22395,6 +22446,7 @@
   game_alt:
   tag:
   - Demo
+  - Test
   author: LuNiney
   author_alt:
   type: international
@@ -24517,7 +24569,7 @@
 - game: Mario Forever World 12
   game_alt:
   tag:
-  - Demo
+  - Test
   author: 超级马里奥神
   author_alt: Super Mario God
   type: chinese
