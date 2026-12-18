@@ -209,6 +209,7 @@ Each version in `versions`:
 | `current` | Boolean | Whether this version is the current version |
 | `software` | String \| string array | Software used to create this version. Accepts a single value or an array, with duplicate array values removed. Used if explicitly specified, otherwise falls back to the game-level `software` (`"mmf"` if ultimately unspecified). |
 | `engine` | String \| string array | This version's template identifiers. A version-level value overrides the game-level value. If neither is specified, the value is `"other"`. |
+| `platform` | String | This version's platform: `Windows` / `Linux` / `macOS` / `Android` / `iOS` / `J2ME` / `Flash`. A version-level `platform` field in YAML can name a known platform manually and overrides automatic extension and version-name detection |
 | `source` | Object | Release link, see "Expired Link Flags" |
 | `download` | Object | Official download link and extraction code (including alternative code `codeAlt`) |
 | `dataDownload` | Object | External download link and extraction code for the data package (e.g. music), see below |
@@ -261,6 +262,7 @@ Entries without version data have an empty `currentVersion` array.
       "versionAlt": null,
       "date": "2026-07-09",
       "current": true,
+      "platform": "Windows",
       "source": {
         "url": "https://www.marioforever.net/thread-3825-1-1.html",
         "urlAlt": null, "invalid": false, "invalidAlt": false
@@ -711,7 +713,7 @@ For MW records, `version`, `version_all`, and `version_not` match across every e
 
 For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 
-MF platforms use the site's detection rules. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
+MF platforms use the site's detection rules; a known platform set manually by the version-level `platform` field takes precedence over extension detection. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 
 Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 

@@ -208,7 +208,7 @@ src/pages/<entry>/main.js
 - 全站图标来自 **Font Awesome Free**，以 SVG 按需引入（`@fortawesome/free-solid-svg-icons` / `free-brands-svg-icons` + `@fortawesome/vue-fontawesome`）。名称表统一在 `src/components/icons/iconMap.js`，两套界面共用。
 - 旧版用 `<Icon name="download" class="icon" />`（`src/components/icons/Icon.vue`），尺寸与颜色由调用处的 `.icon` 等作用域样式控制；新版用 `<NxIcon name="download" :size="14" />`（`src/components/next/NxIcon.vue`），`size` 是显式像素值。**新增图标先登记名称再用**，不要再建单图标 `.vue`。
 - `src/components/icons/fa.js` 关闭了 FA 的自动 CSS 注入，避免 `.svg-inline--fa` 的全局规则污染旧版。代价是 FA 自带的 `overflow: visible` 也不会生成，因此 `Icon.vue` / `NxIcon.vue` 必须保留该样式：多个 FA 路径超出 `viewBox`，默认 `overflow: hidden` 会裁边并让图标看起来没有居中。
-- 平台标识使用品牌图标：`android` / `apple` / `linux` / `windows` / `java` / `ios`（FA Free 无独立 iOS 图标，用 App Store 标识与 macOS 的 Apple 图标区分）。旧版卡片与列表的平台角标由 `GameUtil.js` 的 `getMfPlatform()` 按**当前展示的版本**判定（规则与目录页的 `detectPlatform` 一致，切换版本后图标随之变化）；新版详情抽屉通过 `NxDetail.vue` 的 `PLATFORM_ICONS` 映射。平台判定同时识别 `iOS`（版本号 / 文件名含 `ios` / `ipados`，或 `.ipa` 安装包），目前尚无 iOS 作品，规则为后续收录预留。
+- 平台标识使用品牌图标：`android` / `apple` / `linux` / `windows` / `java` / `ios` / `flash`（FA Free 无独立 iOS 与 Flash 图标，分别用 App Store 标识与闪电图标区分）。旧版卡片与列表的平台角标由 `GameUtil.js` 的 `getMfPlatform()` 按**当前展示的版本**判定（规则与目录页的 `detectPlatform` 一致，切换版本后图标随之变化）；新版详情抽屉通过 `NxDetail.vue` 的 `PLATFORM_ICONS` 映射。平台判定同时识别 `iOS`（版本号 / 文件名含 `ios` / `ipados`，或 `.ipa` 安装包）与 `Flash`（`.swf`），目前尚无 iOS 作品，规则为后续收录预留。版本级 `platform` 字段可手动指定已知平台并强制覆盖自动检测，规则统一在 `src/util/Misc.js` 的 `detectPlatform()`。
 - Font Awesome Free 图标为 CC BY 4.0：新版关于页技术栈与旧版页脚保留许可署名，不要删除。
 - 构建时 `vite.config.js` 把 `@fortawesome` 单独拆成 `fontawesome` 可缓存 chunk；不要把图标重新并入页面 chunk。
 
@@ -238,6 +238,7 @@ src/pages/<entry>/main.js
 | `homepage_zh` / `homepage_en` | `homepage.zh` / `homepage.en` | 主页链接 |
 | `repo` | `homepage.repo` | 源码仓库 |
 | 版本级 `current` | 版本级 `current` | 显式标记当前版本，支持多 current |
+| 版本级 `platform` | 版本级 `platform` | 手动指定已知平台（`Windows` / `Linux` / `macOS` / `Android` / `iOS` / `J2ME` / `Flash`），强制覆盖扩展名和版本号自动检测；仅版本级，作品级无效 |
 | 版本级 `code_alt` | `download.codeAlt` | 备用提取码 |
 | 版本级 `data_code` | `dataDownload.code` | 数据包提取码 |
 

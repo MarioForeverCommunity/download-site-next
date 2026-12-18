@@ -31,7 +31,7 @@ export function prepare(record, category, index) {
     year: list(dates.map(date => date.slice(0, 4))),
     software: list(record.software, builds.map(build => build.software)),
     engine: category === "mf" ? list(builds.length ? builds.flatMap(build => build.engine) : record.engine) : [],
-    platform: category === "mf" ? list(builds.map(build => detectPlatform(build.version, build.resource?.fileName))) : [],
+    platform: category === "mf" ? list(builds.map(build => build.platform || detectPlatform(build.version, build.resource?.fileName))) : [],
     language: list(record.language), genre: list(record.genre),
     version: list(record.version, record.mwrVer, record.smwpVer, record.smwpVersions, builds.flatMap(build => [build.version, build.versionAlt])),
   };

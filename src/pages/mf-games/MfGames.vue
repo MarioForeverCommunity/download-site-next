@@ -11,12 +11,12 @@ import GameLineHeader from '../../components/GameLineHeader.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getAuthor, getName, getAuthorList } from "../../util/GameUtil.js";
-import { getMfEngine, getMfSoftware, parseVer } from "../../util/Misc.js";
+import { getMfEngine, getMfSoftware, parseVer, getMfPlayNoteType, isPhoneDevice } from "../../util/Misc.js";
 import { mfEngineLabel } from "../../util/MfEngineLabels.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
-import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform, hasJ2meFile } from "../../util/GameUtil.js"
+import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -658,7 +658,7 @@ const filteredGames = computed(() => {
       && (!hasPlatformFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
         const verKey = Object.keys(verRaw)[0];
         const verObj = verRaw[verKey];
-        return detectPlatform(verKey, verObj.file_name) === platform;
+        return detectPlatform(verKey, verObj.file_name, verObj.platform) === platform;
       })))
       // Pre-check: entry must have at least one version matching software
       && (!hasSoftwareFilter || (Array.isArray(a.ver) && a.ver.some((verRaw) => {
@@ -704,7 +704,7 @@ const filteredGames = computed(() => {
               match = match && parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(year);
             }
             if (hasPlatformFilter) {
-              match = match && detectPlatform(verKey, verObj.file_name) === platform;
+              match = match && detectPlatform(verKey, verObj.file_name, verObj.platform) === platform;
             }
             if (hasSoftwareFilter) {
               match = match && matchesSoftware(entry, verObj);
@@ -792,7 +792,7 @@ const filteredGames = computed(() => {
           // 类型判断
           const typeVal = verObj.type || entry.type;
           const typeMatch = filter_option.value.type === "" || typeVal == filter_option.value.type || filter_option.value.force;
-          const platformVal = detectPlatform(verKey, verObj.file_name);
+          const platformVal = detectPlatform(verKey, verObj.file_name, verObj.platform);
           const platformMatch = filter_option.value.platform === "" || platformVal === filter_option.value.platform;
           const softwareMatch = matchesSoftware(entry, verObj);
           const entryTags = entry.tag ? (Array.isArray(entry.tag) ? entry.tag : [entry.tag]) : [];
@@ -912,10 +912,8 @@ fetchYamlUpdate().then(() => {
 // Get window width.
 
 const wideScreen = ref(window.innerWidth >= 1100);
-const isMobile = ref(window.innerWidth <= 480);
 window.addEventListener('resize', () => {
   wideScreen.value = window.innerWidth >= 1100;
-  isMobile.value = window.innerWidth <= 480;
 })
 
 // Display mode toggle (line/card)
@@ -959,48 +957,12 @@ const { floatingStyles } = useFloating(reference, floating,
     whileElementsMounted: autoUpdate,
   });
 
-// 根据文件名判断tooltip类型
+// 根据平台与文件名判断tooltip类型；平台优先级与目录筛选一致
 function getTooltipType(download) {
-  if (!download || !download.currentVer || !download.currentVer.file_name) {
+  if (!download || !download.currentVer) {
     return 'archive'; // 默认为压缩包
   }
-
-  const fileName = download.currentVer.file_name.toLowerCase();
-
-  if (fileName.endsWith('.swf')) {
-    return 'flash';
-  }
-
-  // 检查是否包含安装相关关键词
-  if (fileName.includes('install') || fileName.includes('setup') || fileName.includes('安装')) {
-    return 'installer';
-  }
-
-  // 检查是否为exe文件
-  if (fileName.endsWith('.exe')) {
-    return 'exe';
-  }
-
-  if (fileName.endsWith('.apk')) {
-    return 'apk';
-  }
-
-  const verKey = (download.currentVerStr || '').toLowerCase();
-  // iOS 版以未签名 .ipa 分发，提示需自行签名；版本号标记与平台判定同一套词边界规则。
-  if (/(^|[^a-z])(ios|ipados)([^a-z]|$)/.test(verKey) || fileName.endsWith('.ipa')) {
-    return 'ios';
-  }
-  if (verKey.includes('linux') || fileName.includes('linux') ||
-      fileName.endsWith('.tar.xz') || fileName.endsWith('.tar.gz') || fileName.endsWith('.tgz')) {
-    return 'linux';
-  }
-  if (verKey.includes('macos') || fileName.includes('macos') ||
-      fileName.endsWith('.dmg') || fileName.endsWith('.app')) {
-    return 'macos';
-  }
-
-  // 默认为压缩包
-  return 'archive';
+  return getMfPlayNoteType(download.currentVerStr, download.currentVer.file_name, download.currentVer.platform);
 }
 
 function getDownloadEntriesForView(game) {
@@ -1099,7 +1061,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
       if (!Array.isArray(entry.ver)) continue;
       const currentMatches = entry.currentVer
         ? (hasYearFilter ? parseInt(entry.currentVer.date.toISOString().split('-')[0]) == parseInt(year) : true) &&
-          (hasPlatformFilter ? detectPlatform(entry.currentVerStr, entry.currentVer.file_name) === platform : true)
+          (hasPlatformFilter ? detectPlatform(entry.currentVerStr, entry.currentVer.file_name, entry.currentVer.platform) === platform : true)
         : false;
       if (!currentMatches) {
         // 按日期倒序找到最新匹配版本
@@ -1113,7 +1075,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
           const verObj = verRaw[verKey];
           let ok = true;
           if (hasYearFilter) ok = ok && parseInt(verObj.date.toISOString().split('-')[0]) == parseInt(year);
-          if (hasPlatformFilter) ok = ok && detectPlatform(verKey, verObj.file_name) === platform;
+          if (hasPlatformFilter) ok = ok && detectPlatform(verKey, verObj.file_name, verObj.platform) === platform;
           return ok;
         });
         if (match) {
@@ -1373,24 +1335,28 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
         <div class="download-title">
           {{ lan == 'en' ? "Download" : "下载" }} {{ getName(selectedDownload, lan) }} {{ lan == 'en' && selectedDownload.currentVerStrAlt ? selectedDownload.currentVerStrAlt : selectedDownload.currentVerStr }}
           <Tooltip
-            v-if="lan == 'zh' && !hasJ2meFile(selectedDownload?.currentVer?.file_name)"
+            v-if="lan == 'zh' && getTooltipType(selectedDownload)"
             :in-card="false"
             @show-tooltip="(obj)=>tooltipMouseEnter(obj)"
             @hide-tooltip="(obj) => tooltipMouseLeave(obj)"
           >
             <Icon name="question" class="icon button-shift" style="vertical-align: middle; cursor: help;" />
             <template #popper>
-              <span v-if="isMobile && getTooltipType(selectedDownload) === 'apk'" style="text-align: left; display: block;">
-                本作品为 .apk 文件，可在安卓手机上直接安装运行。<br>
-                安装前请确保设备允许安装“未知来源”的应用。
+              <span v-if="getTooltipType(selectedDownload) === 'ios'" style="text-align: left; display: block;">
+                本作品为 iOS 版，提供 .ipa 安装文件，需使用 AltStore、SideStore、Sideloadly 等侧载工具，配合 Apple ID 对应用进行签名后安装。<br><br>
+                使用免费 Apple ID 签名的应用，有效期通常为 7 天，到期后需重新签名才能继续使用；免费账号还存在同时安装应用数量等限制。通过付费 Apple Developer 账号签名的应用，有效期最长可达 1 年。<br><br>
+                每次签名（包括到期后的重新签名）通常需要一台 Windows 或 macOS 电脑。使用 Windows 电脑时，需预先安装官方安装包版本（非 Microsoft Store 版本）的 iTunes 以及官方版本的 iCloud。<br><br>
+                首次使用侧载工具时，请按照其官方安装指南完成必要的设备信任、配对及开发者模式设置（iOS 16 及以上版本通常需要启用开发者模式）。
               </span>
-              <span v-else-if="isMobile && getTooltipType(selectedDownload) === 'ios'" style="text-align: left; display: block;">
-                本作品为 iOS 版，提供 .ipa 文件，需使用 AltStore、Sideloadly 等工具配合 Apple ID 自行签名后侧载；免费账号的签名 7 天后失效，需重新签名才能继续游玩（付费开发者账号的有效期更长）。<br>
-                请从可信渠道获取签名工具，并妥善保管 Apple ID 与描述文件。
+              <span v-else-if="isPhoneDevice() && getTooltipType(selectedDownload) === 'apk'" style="text-align: left; display: block;">
+                本作品为 Android 版，提供 .apk 文件，可在安卓手机上直接安装运行。<br><br>
+                下载 APK 文件后，请在文件管理器中找到该文件并点击打开，按照系统提示完成安装。若系统提示阻止安装，请前往手机「设置」，为当前使用的文件管理器等应用开启「允许安装未知应用」权限。不同 Android 版本及手机品牌的设置路径可能有所差异。<br><br>
+                在部分较新系统上，安装非应用商店来源的应用还可能触发额外的安全验证；安装前可暂时断开网络连接（关闭 Wi-Fi 与移动数据），通常能跳过大部分验证步骤，安装完成后再恢复网络；或按照系统提示完成相应操作。
               </span>
-              <span v-else-if="isMobile" style="text-align: left; display: block;">
-                您当前正在使用手机浏览本页面。本作品为电脑平台设计，通常无法在手机上直接运行。<br>
-                如需游玩，请将下载的文件传输至电脑并在电脑上操作。
+              <span v-else-if="isPhoneDevice()" style="text-align: left; display: block;">
+                您当前正在使用手机浏览本页面。本作品为电脑平台设计，通常无法在手机上直接运行。<br><br>
+                如需游玩，可将文件传输至电脑上运行；也可以尝试在手机上借助 PC 模拟器（如最新版盖世游戏、GameNative）运行电脑版，但部分作品可能出现画面故障或无法运行。<br><br>
+                参考教程：<a href="https://www.marioforever.net/thread-3885-1-1.html" target="_blank" rel="noopener noreferrer">https://www.marioforever.net/thread-3885-1-1.html</a>
               </span>
               <template v-else>
                 <span v-if="getTooltipType(selectedDownload) === 'installer'" style="text-align: left; display: block;">
@@ -1402,22 +1368,23 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
                   建议将其放在一个独立文件夹中，避免与其他作品的文件混合存放，不要将文件放在桌面。
                 </span>
                 <span v-else-if="getTooltipType(selectedDownload) === 'apk'" style="text-align: left; display: block;">
-                  本作品为 .apk 文件，为安卓设备专用，电脑无法直接运行。<br>
-                  请在安卓设备上安装后游玩。
-                </span>
-                <span v-else-if="getTooltipType(selectedDownload) === 'ios'" style="text-align: left; display: block;">
-                  本作品为 iOS 版，提供 .ipa 文件，需使用 AltStore、Sideloadly 等工具配合 Apple ID 自行签名后侧载；免费账号的签名 7 天后失效，需重新签名才能继续游玩（付费开发者账号的有效期更长）。<br>
-                  请从可信渠道获取签名工具，并妥善保管 Apple ID 与描述文件。
+                  本作品为 Android 版，提供 .apk 安装文件，为安卓设备专用，电脑无法直接运行。<br>
+                  请将文件传输至安卓手机或平板，在文件管理器中找到该文件并点击安装；如确需在电脑上运行，可使用 Android 模拟器。<br>
                 </span>
                 <span v-else-if="getTooltipType(selectedDownload) === 'macos'" style="text-align: left; display: block;">
-                  本作品为 macOS 版，提供 .dmg 镜像文件。<br>
-                  双击 .dmg 文件挂载后，将游戏图标拖入「应用程序（Applications）」文件夹即可完成安装。<br>
-                  若首次打开提示“无法打开”，请在「系统设置 → 隐私与安全性」中点击“仍要打开”。
+                  本作品为 macOS 版，macOS 作品分为 .dmg 磁盘映像或 .app 应用程序两种格式。<br><br>
+                  若为 .dmg 文件：双击挂载磁盘映像，然后将游戏图标拖入「应用程序（Applications）」文件夹即可完成安装。<br><br>
+                  若为 .app 应用程序（通常以压缩包形式提供）：请先解压，解压后直接双击 .app 即可运行；也可以将其拖入「应用程序（Applications）」文件夹以便管理。<br><br>
+                  如果首次启动时 macOS 提示无法打开游戏或无法验证开发者，请按照以下步骤操作：<br><br>
+                  1. 尝试打开游戏，在弹出的安全提示中点击「完成」。<br>
+                  2. 打开「系统设置 → 隐私与安全性」，向下滚动至「安全性」区域。<br>
+                  3. 找到关于该游戏被阻止打开的提示，点击「仍要打开」。<br>
+                  4. 根据提示进行确认，必要时输入管理员密码，即可完成首次启动。之后通常无需重复此操作。
                 </span>
                 <span v-else-if="getTooltipType(selectedDownload) === 'linux'" style="text-align: left; display: block;">
-                  本作品为 Linux 版，提供可执行文件（或 .tar.gz / .tar.xz 压缩包，需先解压）。<br>
-                  请赋予执行权限后运行：chmod +x 文件名 && ./文件名<br>
-                  若双击无法启动，可右键选择「允许作为程序执行」，或在终端中进入文件所在目录执行。
+                  本作品为 Linux 版。如下载的是压缩包，请先解压到用户目录（例如主文件夹）下。<br><br>
+                  如系统提示文件不可执行，可在终端中进入作品所在目录，执行 chmod +x 文件名 为其赋予执行权限。<br><br>
+                  随后双击启动主程序即可；若双击无法启动，请检查文件管理器是否设置为直接运行可执行文件，或在终端中进入作品所在目录执行 ./文件名 启动。
                 </span>
                 <span v-else-if="getTooltipType(selectedDownload) === 'flash'" style="text-align: left; display: block;">
                   游玩本作需使用 <a href="https://file.marioforever.net/Mario%20Forever/Softendo%20%E5%85%B6%E4%BB%96%E6%B8%B8%E6%88%8F%E4%B8%8B%E8%BD%BD/flash/swf/flash-player/" target="_blank" rel="noopener noreferrer">Adobe Flash Player</a> 或 <a href="https://ruffle.rs/" target="_blank" rel="noopener noreferrer">Ruffle</a>。

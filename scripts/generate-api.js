@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
-import { getMfEngine, getMfSoftware } from '../src/util/Misc.js';
+import { detectPlatform, getMfEngine, getMfSoftware } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
 import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions, usesMw44Folder } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
@@ -403,6 +403,7 @@ function buildMf() {
         current: currentKeys.has(verKey),
         software: getMfSoftware(entry, ver),
         engine: getMfEngine(entry, ver),
+        platform: detectPlatform(verKey, ver.file_name, ver.platform),
         source: {
           url: srcUrl || null,
           urlAlt: srcUrlAlt || null,

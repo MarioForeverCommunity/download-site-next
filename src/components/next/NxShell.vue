@@ -18,6 +18,7 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { navTop, topBar, siteVersion } from "../../config.js";
 
 import { getTheme, toggleTheme } from "../../util/Theme.js";
+import { isPhoneDevice } from "../../util/Misc.js";
 import { getLabMergedLevels } from "../../util/Lab.js";
 import {
   getLocale,
@@ -677,18 +678,6 @@ const isIconRail = computed(() => railCollapsed.value
   && !isDrawer.value
   && typeof window !== "undefined"
   && window.innerWidth > 860);
-
-// A narrow window is not necessarily a phone: tablets and resized desktop
-// windows also fall below 860px. Only real phones get the full-window panel.
-function isPhoneDevice() {
-  if (typeof navigator === "undefined") return true;
-  const data = navigator.userAgentData;
-  if (data && typeof data.mobile === "boolean") return data.mobile;
-  const ua = navigator.userAgent || "";
-  if (/iPhone|iPod|Windows Phone/i.test(ua)) return true;
-  if (/Android/i.test(ua)) return /Mobile/i.test(ua);
-  return false;
-}
 
 function updateViewport() {
   const width = window.innerWidth;

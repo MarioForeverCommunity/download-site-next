@@ -209,6 +209,7 @@ function getDescription(item, lan = 'zh') {
 | `current` | 布尔 | 该版本是否为当前版本 |
 | `software` | 字符串 \| 字符串数组 | 该版本的制作软件，支持单个值或数组（数组会去重）：显式指定则用之，否则回退到游戏级 `software`（最终未指定时为 `"mmf"`） |
 | `engine` | 字符串 \| 字符串数组 | 该版本所用的制作模板标识。版本级取值覆盖作品级取值，两处都未指定时为 `"other"`。 |
+| `platform` | 字符串 | 该版本的平台：`Windows` / `Linux` / `macOS` / `Android` / `iOS` / `J2ME` / `Flash`。YAML 中可用版本级 `platform` 字段手动指定已知平台，指定后强制覆盖扩展名与版本号的自动检测 |
 | `source` | 对象 | 发布链接，见「失效链接标记」 |
 | `download` | 对象 | 官方下载链接与提取码（含备用提取码 `codeAlt`） |
 | `dataDownload` | 对象 | 数据包（如音乐）的外部下载链接与提取码，见下 |
@@ -261,6 +262,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
       "versionAlt": null,
       "date": "2026-07-09",
       "current": true,
+      "platform": "Windows",
       "source": {
         "url": "https://www.marioforever.net/thread-3825-1-1.html",
         "urlAlt": null, "invalid": false, "invalidAlt": false
@@ -693,7 +695,7 @@ for g in games:
 - `count`：随机结果数，默认 10，最多 100
 - `filesize`：默认开启，返回结果中的资源站链接对象附带 `size`；传 `filesize=0`（或 `false`）跳过文件大小查询，结果不含 `size` 字段
 
-MF 平台沿用站点判定；MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
+MF 平台沿用站点判定；版本级 `platform` 手动指定的已知平台优先，覆盖扩展名检测。MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 

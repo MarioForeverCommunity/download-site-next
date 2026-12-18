@@ -510,7 +510,7 @@ function mfVersions(entry, lan) {
   const mapped = versions.map((verRaw) => {
     const verKey = Object.keys(verRaw)[0];
     const ver = verRaw[verKey] || {};
-    const platform = detectPlatform(verKey, ver.file_name);
+    const platform = detectPlatform(verKey, ver.file_name, ver.platform);
     const software = getMfSoftware(entry, ver);
     const fileKey = isContentZh(lan) ? "file_url_zh" : "file_url_en";
     const dataKey = isContentZh(lan) ? "data_file_url_zh" : "data_file_url_en";

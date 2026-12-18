@@ -19,6 +19,7 @@ import { formatMfEngines } from "../../util/MfEngineLabels.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
+import { getMfPlayNoteType, isPhoneDevice } from "../../util/Misc.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
@@ -158,17 +159,10 @@ let lastTap = null;
 const activeVersion = ref(null);
 const versionsExpanded = ref(false);
 const versionPreviewLimit = 10;
-// The legacy download modal tailored its help text to phones; the drawer keeps
-// that split so a reader on a phone is not told to run an .exe.
-const isMobile = ref(false);
-function updateIsMobile() {
-  isMobile.value = window.innerWidth <= 800;
-}
 
 // Resizing can flip a zoomed picture between "overflows, pannable" and "fits
 // whole, frozen in the middle"; keep both the flag and the position in step.
 function onLightboxResize() {
-  updateIsMobile();
   // Cached geometry and animation targets belong to the old viewport.
   cancelWheelZoom();
   cancelSettle();
@@ -439,32 +433,12 @@ const hasPlayNotes = computed(() => (
 function playNote(type) {
   const key = `detail.playNotes.${PLAY_NOTE_TYPES.includes(type) ? type : "archive"}`;
   const note = t(key);
-  return note === key ? [] : note.split("\n").filter(Boolean);
+  return note === key ? [] : note.split("\n");
 }
 
 // Same classification as the legacy modal's tooltip (MfGamesEntry.vue).
-function playTypeOf(files, verKey) {
-  const names = files.map((name) => String(name).toLowerCase());
-  if (names.some((name) => name.endsWith(".swf"))) return "flash";
-  if (names.some((name) => name.includes("install") || name.includes("setup") || name.includes("安装"))) {
-    return "installer";
-  }
-  if (names.some((name) => name.endsWith(".exe"))) return "exe";
-  if (names.some((name) => name.endsWith(".apk"))) return "apk";
-  const key = String(verKey || "").toLowerCase();
-  // iOS builds ship as unsigned .ipa files; a version keyed "iOS" is treated the
-  // same way, matching detectPlatform()'s word-boundary rule.
-  if (/(^|[^a-z])(ios|ipados)([^a-z]|$)/.test(key) || names.some((name) => name.endsWith(".ipa"))) {
-    return "ios";
-  }
-  if (key.includes("linux") || names.some((name) => name.includes("linux")
-    || name.endsWith(".tar.xz") || name.endsWith(".tar.gz") || name.endsWith(".tgz"))) {
-    return "linux";
-  }
-  if (key.includes("macos") || names.some((name) => name.includes("macos") || name.endsWith(".dmg") || name.endsWith('.app'))) {
-    return "macos";
-  }
-  return "archive";
+function playTypeOf(files, verKey, platform) {
+  return getMfPlayNoteType(verKey, files, platform);
 }
 
 const playNotes = computed(() => {
@@ -472,13 +446,13 @@ const playNotes = computed(() => {
   const v = version.value;
   if (!v || !v.downloads || v.downloads.length === 0) return [];
   const files = (v.files || []).filter(Boolean);
-  if (v.platform === "J2ME") return [];
-  const type = playTypeOf(files, v.verKey);
-  // On a phone the generic note ("this is a computer build") is wrong for the
-  // two mobile platforms, so Android and iOS keep their own instructions.
-  if (isMobile.value) {
+  const type = playTypeOf(files, v.verKey, v.platform);
+  if (!type) return [];
+  // iOS reads the same on phones and computers; only Android has a separate
+  // phone install note, and desktop builds warn when opened on a phone.
+  if (type === "ios") return playNote("ios");
+  if (isPhoneDevice()) {
     if (type === "apk") return playNote("apkMobile");
-    if (type === "ios") return playNote("ios");
     return playNote("mobile");
   }
   return playNote(type);
@@ -2462,7 +2436,6 @@ let themeObserver = null;
 
 onMounted(() => {
   document.addEventListener("keydown", onKeydown);
-  updateIsMobile();
   window.addEventListener("resize", onLightboxResize);
   theme.value = document.documentElement.dataset.nxTheme || "light";
   themeObserver = new MutationObserver(() => {

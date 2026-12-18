@@ -3,6 +3,9 @@ import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
 import { SMWP_MW44_URL, normalizeSmwpVersions, usesMw44Folder } from "./SmwpCatalog.js"
 import { localizedField } from "../i18n/index.js"
+import { detectPlatform, hasJ2meFile } from "./Misc.js"
+
+export { detectPlatform, hasJ2meFile };
 
 export function getSourceLink(item, lan) {
   if (lan == "en" && item.currentVer.source_url_alt) {
@@ -265,50 +268,6 @@ export function getVersion(item, lan) {
   return null;
 }
 
-export function hasJ2meFile(fileName) {
-  const fileNames = Array.isArray(fileName) ? fileName : [fileName];
-  return fileNames.some((name) => {
-    const lowerName = String(name || "").toLowerCase();
-    return lowerName.includes("j2me") || lowerName.endsWith(".jar");
-  });
-}
-
-// 平台判定（版本级），全站唯一实现：旧版目录页的平台筛选、新版记录模型
-// （src/util/next/records.js）与卡片 / 列表的平台角标都调用它，避免规则漂移。
-// 版本号或文件名含 linux / macOS / android / ios（含 ipados），或对应的压缩包 /
-// 镜像 / 移动端安装包扩展名。iOS 作品尚未收录，规则先留好，后续放上 .ipa 即可识别。
-// Flash 作品按 .swf 扩展名识别。
-export function detectPlatform(verKey, fileName) {
-  const verLower = String(verKey || "").toLowerCase();
-  const fileNames = Array.isArray(fileName) ? fileName : [fileName];
-  if (hasJ2meFile(fileNames)) {
-    return "J2ME";
-  }
-  if (fileNames.some((name) => String(name || "").toLowerCase().endsWith(".swf"))) {
-    return "Flash";
-  }
-  const rawName = fileNames[0];
-  const fileLower = String(rawName || "").toLowerCase();
-  // iOS 标记必须是独立词（"iOS"、"iOS 版"、"(iOS)"）：文件名里的 "Marios"、
-  // "studios" 只是恰好含 ios 三个字母，不能算 iOS 作品。
-  const iosWord = /(^|[^a-z])(ios|ipados)([^a-z]|$)/;
-  if (verLower.includes("linux") || fileLower.includes("linux") ||
-      fileLower.endsWith(".tar.xz") || fileLower.endsWith(".tar.gz") || fileLower.endsWith(".tgz")) {
-    return "Linux";
-  }
-  if (verLower.includes("macos") || fileLower.includes("macos") || fileLower.endsWith(".dmg") || fileLower.endsWith('.app')) {
-    return "macOS";
-  }
-  if (verLower.includes("android") || fileLower.includes("android") || fileLower.endsWith(".apk")) {
-    return "Android";
-  }
-  // iOS / iPadOS：版本号或文件名带独立标记，或 App Store 安装包（.ipa）。
-  if (iosWord.test(verLower) || iosWord.test(fileLower) || fileLower.endsWith(".ipa")) {
-    return "iOS";
-  }
-  return "Windows";
-}
-
 // 当前展示版本的平台（小写 slug，供角标判断）。角标必须精确到版本：
 // 卡片与列表只根据正在显示的那个版本判断，切换版本后图标随之变化，
 // 不再因为任意旧版本存在该平台而一直显示。
@@ -316,7 +275,7 @@ export function getMfPlatform(item) {
   if (!item || !item.currentVer) {
     return null;
   }
-  return detectPlatform(item.currentVerStr, item.currentVer.file_name).toLowerCase();
+  return detectPlatform(item.currentVerStr, item.currentVer.file_name, item.currentVer.platform).toLowerCase();
 }
 
 export function getResourceURL(item, lan) {

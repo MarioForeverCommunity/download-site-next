@@ -30,6 +30,18 @@ definitions:
           - gamemaker
           - flash
           - other
+  Platform:
+    oneOf:
+    - type: 'null'
+    - type: string
+      enum:
+        - Windows
+        - Linux
+        - macOS
+        - Android
+        - iOS
+        - J2ME
+        - Flash
   GameElement:
     allOf:
     - type: object
@@ -202,6 +214,8 @@ definitions:
         "$ref": "#/definitions/Software"
       engine:
         "$ref": "#/definitions/Engine"
+      platform:
+        "$ref": "#/definitions/Platform"
     required:
     - date
     title: varObj

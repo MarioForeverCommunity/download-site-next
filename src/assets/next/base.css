@@ -2820,6 +2820,29 @@ button.nx-author-link {
   overflow-wrap: break-word;
 }
 
+.nx-play-note p + p,
+.nx-play-note p + ol,
+.nx-play-note p + ul {
+  margin-top: 6px;
+}
+
+.nx-play-note ol,
+.nx-play-note ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--nx-ink-2);
+}
+
+.nx-play-note ol {
+  list-style: decimal;
+}
+
+.nx-play-note ul {
+  list-style: disc;
+}
+
 .nx-play-note a {
   color: var(--nx-accent);
   text-decoration: none;
