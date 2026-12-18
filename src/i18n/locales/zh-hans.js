@@ -378,6 +378,7 @@ export default {
         mobile: "您当前正在使用手机浏览本页面。本作品为电脑平台设计，通常无法在手机上直接运行。\n如需游玩，请将下载的文件传输至电脑并在电脑上操作。",
         macos: "本作品为 macOS 版，提供 .dmg 镜像文件。\n双击 .dmg 文件挂载后，将游戏图标拖入「应用程序（Applications）」文件夹即可完成安装。\n若首次打开提示“无法打开”，请在「系统设置 → 隐私与安全性」中点击“仍要打开”。",
         linux: "本作品为 Linux 版，提供可执行文件（或 .tar.gz / .tar.xz 压缩包，需先解压）。\n请赋予执行权限后运行：chmod +x 文件名 && ./文件名\n若双击无法启动，可右键选择「允许作为程序执行」，或在终端中进入文件所在目录执行。",
+        flash: "游玩本作需使用 [Adobe Flash Player](https://file.marioforever.net/Mario%20Forever/Softendo%20%E5%85%B6%E4%BB%96%E6%B8%B8%E6%88%8F%E4%B8%8B%E8%BD%BD/flash/swf/flash-player/) 或 [Ruffle](https://ruffle.rs/)。",
         archive: "本作品以压缩包形式提供，需使用解压软件（如 7-Zip）解压。\n请将所有文件解压至一个单独文件夹，避免与其他作品的文件混合存放，不要将文件放在桌面。\n解压完成后，打开生成的 .exe 文件即可启动游戏。",
       },
     },

@@ -1,4 +1,56 @@
 ---
+- game: Luigi Forever Flash
+  game_alt:
+  tag:
+  - Mod
+  author: Squiggles9631
+  author_alt:
+  type: international
+  software: flash
+  engine: flash
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  - 2026-12-18 ver.:
+      ver_alt:
+      date: 2026-12-18
+      source_url:
+      source_url_alt:
+      download_url: https://cdn.discordapp.com/attachments/795227667375849564/1583347733610242068/LuigiForeverFlash.swf
+      code:
+      download_url_alt:
+      file_name: LuigiForeverFlash.swf
+      file_url:
+  - 2024-08-04 ver.:
+      ver_alt:
+      date: 2024-08-04
+      source_url:
+      source_url_alt:
+      download_url: https://cdn.discordapp.com/attachments/1251592391954272317/1269425871995797626/Luigi_Forever_Flash.swf
+      code:
+      download_url_alt:
+      file_name: Luigi_Forever_Flash_20240804.swf
+      file_url:
+  - 2024-08-03 ver.:
+      ver_alt:
+      date: 2024-08-03
+      source_url:
+      source_url_alt:
+      download_url: https://cdn.discordapp.com/attachments/1251592391954272317/1269075149618155600/Luigi_Forever_Flash.swf
+      code:
+      download_url_alt:
+      file_name: Luigi_Forever_Flash_20240803.swf
+      file_url:
+  - 2024-06-15 ver.:
+      ver_alt:
+      date: 2024-06-15
+      source_url:
+      source_url_alt:
+      download_url: https://cdn.discordapp.com/attachments/1251592391954272317/1251592392092422275/Luigi_Forever_Flash.swf
+      code:
+      download_url_alt:
+      file_name: Luigi_Forever_Flash_20240615.swf
+      file_url:
 - game: MFCL 2 1-4 EX
   game_alt:
   tag:

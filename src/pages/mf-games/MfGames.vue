@@ -967,6 +967,10 @@ function getTooltipType(download) {
 
   const fileName = download.currentVer.file_name.toLowerCase();
 
+  if (fileName.endsWith('.swf')) {
+    return 'flash';
+  }
+
   // 检查是否包含安装相关关键词
   if (fileName.includes('install') || fileName.includes('setup') || fileName.includes('安装')) {
     return 'installer';
@@ -991,7 +995,7 @@ function getTooltipType(download) {
     return 'linux';
   }
   if (verKey.includes('macos') || fileName.includes('macos') ||
-      fileName.endsWith('.dmg')) {
+      fileName.endsWith('.dmg') || fileName.endsWith('.app')) {
     return 'macos';
   }
 
@@ -1189,6 +1193,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
             <option value="Android">Android</option>
             <option value="iOS">iOS</option>
             <option value="J2ME">J2ME</option>
+            <option value="Flash">Flash</option>
           </select>&nbsp;
         </div>
         <div class="inline-block">
@@ -1198,6 +1203,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
             <option value="mmf">Clickteam Fusion</option>
             <option value="godot">Godot Engine</option>
             <option value="gamemaker">GameMaker</option>
+            <option value="flash">Flash</option>
             <option value="other">{{ lan == "en" ? "Other" : "其他" }}</option>
           </select>&nbsp;
         </div>
@@ -1412,6 +1418,9 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
                   本作品为 Linux 版，提供可执行文件（或 .tar.gz / .tar.xz 压缩包，需先解压）。<br>
                   请赋予执行权限后运行：chmod +x 文件名 && ./文件名<br>
                   若双击无法启动，可右键选择「允许作为程序执行」，或在终端中进入文件所在目录执行。
+                </span>
+                <span v-else-if="getTooltipType(selectedDownload) === 'flash'" style="text-align: left; display: block;">
+                  游玩本作需使用 <a href="https://file.marioforever.net/Mario%20Forever/Softendo%20%E5%85%B6%E4%BB%96%E6%B8%B8%E6%88%8F%E4%B8%8B%E8%BD%BD/flash/swf/flash-player/" target="_blank" rel="noopener noreferrer">Adobe Flash Player</a> 或 <a href="https://ruffle.rs/" target="_blank" rel="noopener noreferrer">Ruffle</a>。
                 </span>
                 <span v-else style="text-align: left; display: block;">
                   本作品以压缩包形式提供，需使用解压软件（如 7-Zip）解压。<br>

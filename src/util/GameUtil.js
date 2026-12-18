@@ -277,11 +277,15 @@ export function hasJ2meFile(fileName) {
 // （src/util/next/records.js）与卡片 / 列表的平台角标都调用它，避免规则漂移。
 // 版本号或文件名含 linux / macOS / android / ios（含 ipados），或对应的压缩包 /
 // 镜像 / 移动端安装包扩展名。iOS 作品尚未收录，规则先留好，后续放上 .ipa 即可识别。
+// Flash 作品按 .swf 扩展名识别。
 export function detectPlatform(verKey, fileName) {
   const verLower = String(verKey || "").toLowerCase();
   const fileNames = Array.isArray(fileName) ? fileName : [fileName];
   if (hasJ2meFile(fileNames)) {
     return "J2ME";
+  }
+  if (fileNames.some((name) => String(name || "").toLowerCase().endsWith(".swf"))) {
+    return "Flash";
   }
   const rawName = fileNames[0];
   const fileLower = String(rawName || "").toLowerCase();
@@ -292,7 +296,7 @@ export function detectPlatform(verKey, fileName) {
       fileLower.endsWith(".tar.xz") || fileLower.endsWith(".tar.gz") || fileLower.endsWith(".tgz")) {
     return "Linux";
   }
-  if (verLower.includes("macos") || fileLower.includes("macos") || fileLower.endsWith(".dmg")) {
+  if (verLower.includes("macos") || fileLower.includes("macos") || fileLower.endsWith(".dmg") || fileLower.endsWith('.app')) {
     return "macOS";
   }
   if (verLower.includes("android") || fileLower.includes("android") || fileLower.endsWith(".apk")) {

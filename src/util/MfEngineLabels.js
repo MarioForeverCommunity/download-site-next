@@ -7,6 +7,7 @@ const ENGINE_NAMES = new Map([
   ["dunami-mario-forever-engine", "Dunami Mario Forever Engine"],
   ["factory-engine", "Factory Engine"],
   ["feather-engine", "Feather Engine"],
+  ["flash", "Flash"],
   ["geography-engine", "Geography Engine Ultimate"],
   ["klawiatura-engine", "Klawiatura Engine"],
   ["lake-thorn-engine", "Lake Thorn Engine"],

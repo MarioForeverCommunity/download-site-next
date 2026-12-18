@@ -2817,7 +2817,19 @@ button.nx-author-link {
   font-size: 12px;
   line-height: 1.65;
   color: var(--nx-ink-2);
-  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.nx-play-note a {
+  color: var(--nx-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+.nx-play-note a:hover {
+  border-bottom-color: currentColor;
 }
 
 .nx-dl {

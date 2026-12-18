@@ -104,7 +104,7 @@ const facets = computed(() => {
       countFrom: (record) => record.platforms || [],
       options: {
         records: list,
-        list: ["Windows", "Linux", "macOS", "Android", "iOS", "J2ME"].map((value) => ({ value, label: value })),
+        list: ["Windows", "Linux", "macOS", "Android", "iOS", "J2ME", "Flash"].map((value) => ({ value, label: value })),
       },
     }),
     makeFacet({
@@ -118,6 +118,7 @@ const facets = computed(() => {
           { value: "mmf", label: t("software.mmf") },
           { value: "godot", label: t("software.godot") },
           { value: "gamemaker", label: t("software.gamemaker") },
+          { value: "flash", label: t("software.flash") },
           { value: "other", label: t("software.other") },
         ],
       },

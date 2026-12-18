@@ -8,6 +8,7 @@ import {
   faArrowUp,
   faArrowUpRightFromSquare,
   faBars,
+  faBolt,
   faBook,
   faBox,
   faCalendarDays,
@@ -109,6 +110,9 @@ export const ICONS = {
   linux: faLinux,
   windows: faWindows,
   java: faJava,
+  // Font Awesome Free has no Flash glyph; the bolt keeps Flash distinct from
+  // the other platform marks.
+  flash: faBolt,
   readme: faReadme,
   clipboard: faCopy,
   rotate: faRotateLeft,

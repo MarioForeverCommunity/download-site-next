@@ -173,6 +173,10 @@ const getHomepageUrl = () => {
         <Icon name="java" class="icon platform-icon"></Icon>
         <template #popper>{{ lan === 'en' ? 'J2ME' : 'J2ME 版' }}</template>
       </Tooltip>
+      <Tooltip v-if="getMfPlatform(game) === 'flash'">
+        <Icon name="flash" class="icon platform-icon"></Icon>
+        <template #popper>{{ lan === 'en' ? 'Flash' : 'Flash 版' }}</template>
+      </Tooltip>
       <Tooltip v-if="getImageUrl()">
         <Icon name="image" class="icon image-icon"></Icon>
         <template #popper>

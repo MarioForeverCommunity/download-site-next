@@ -354,6 +354,7 @@ const PLATFORM_ICONS = {
   Android: "android",
   iOS: "ios",
   J2ME: "java",
+  Flash: "flash",
 };
 
 function platformIcon(platform) {
@@ -427,7 +428,7 @@ const visibleVersions = computed(() => versionsExpanded.value ? pickerVersions.v
 // Traditional Chinese (or English/Polish) drawer omits it rather than mixing two
 // scripts or showing a half-translated block. `te()` alone is not enough: the
 // locale fallback chain would still reach the Simplified messages.
-const PLAY_NOTE_TYPES = ["installer", "exe", "apk", "apkMobile", "ios", "mobile", "macos", "linux", "archive"];
+const PLAY_NOTE_TYPES = ["installer", "exe", "apk", "apkMobile", "ios", "mobile", "macos", "linux", "flash", "archive"];
 
 const hasPlayNotes = computed(() => (
   dataLangOf(props.locale) === "zh"
@@ -444,6 +445,7 @@ function playNote(type) {
 // Same classification as the legacy modal's tooltip (MfGamesEntry.vue).
 function playTypeOf(files, verKey) {
   const names = files.map((name) => String(name).toLowerCase());
+  if (names.some((name) => name.endsWith(".swf"))) return "flash";
   if (names.some((name) => name.includes("install") || name.includes("setup") || name.includes("安装"))) {
     return "installer";
   }
@@ -459,7 +461,7 @@ function playTypeOf(files, verKey) {
     || name.endsWith(".tar.xz") || name.endsWith(".tar.gz") || name.endsWith(".tgz"))) {
     return "linux";
   }
-  if (key.includes("macos") || names.some((name) => name.includes("macos") || name.endsWith(".dmg"))) {
+  if (key.includes("macos") || names.some((name) => name.includes("macos") || name.endsWith(".dmg") || name.endsWith('.app'))) {
     return "macos";
   }
   return "archive";
@@ -481,6 +483,12 @@ const playNotes = computed(() => {
   }
   return playNote(type);
 });
+
+// Play notes are rendered as markdown so the Flash note's links to the Adobe
+// Flash Player archive and Ruffle stay clickable; plain notes are unaffected.
+const playNotesHtml = computed(() => (
+  playNotes.value.length ? md.render(playNotes.value.join("\n")) : ""
+));
 
 // Gallery = title image first, then every showcase shot. The adapter already
 // de-duplicates, so no further filtering is needed here. A non-expanded
@@ -2819,7 +2827,10 @@ onBeforeUnmount(() => {
                     class="nx-section-label"
                     style="margin-bottom: 3px;"
                   >{{ text.playNote }}</div>
-                  <p>{{ playNotes.join("\n") }}</p>
+                  <div
+                    class="nx-play-note-body"
+                    v-html="playNotesHtml"
+                  />
                 </div>
               </div>
 
