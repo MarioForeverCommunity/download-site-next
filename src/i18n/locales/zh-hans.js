@@ -22,6 +22,7 @@ export default {
       clear: "清除",
       notFound: "未找到该条目",
       download: "下载",
+      loadImage: "点击加载图片",
     },
     shell: {
       search: "搜索标题…",
@@ -415,6 +416,9 @@ export default {
       fileSize: "文件大小",
       fileSizeText: "显示文件大小和获取提示",
       fileSizeHint: "关闭后不再请求文件大小，也不显示「获取中……」等提示",
+      dataSaver: "省流量模式",
+      dataSaverText: "开启省流量模式",
+      dataSaverHint: "开启后，列表不显示缩略图，卡片、详情截图与文档作品卡片默认显示占位符，点击图片位后才加载图片；开启将在下次进入时生效，关闭立即生效",
       design: "界面设计",
       legacy: "切换到经典设计",
       close: "关闭",

@@ -3973,6 +3973,17 @@ html .nx-doc .carousel .carousel__next {
   color: #16181a;
 }
 
+/* Data saver detail screenshots: holds the gallery's place with the same
+   rounded frame until the visitor clicks it to load the pictures. */
+.nx-detail-gallery-ph {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--nx-fill);
+}
+
 /* The record's logo banner, centred under the description heading. It is
    artwork rather than a screenshot, so it never joins the gallery above. */
 .nx-detail-logo {

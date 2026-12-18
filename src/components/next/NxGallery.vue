@@ -16,10 +16,11 @@
 // real slide without a transition, so the loop is seamless in both directions.
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, defineAsyncComponent, getCurrentInstance } from "vue";
 import NxIcon from "./NxIcon.vue";
+import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import { getLocale, useI18n } from "../../i18n/index.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 import { isNextDesign } from "../../util/Design.js";
-import { getGalleryAutoplay } from "../../util/GlobalSettingsUtil.js";
+import { getDataSaver, getGalleryAutoplay, isImageRevealed, revealImage } from "../../util/GlobalSettingsUtil.js";
 
 // Legacy design only. Lazy so the redesigned UI never downloads vue3-carousel.
 const NxLegacyGallery = defineAsyncComponent(() => import("./NxLegacyGallery.vue"));
@@ -149,6 +150,22 @@ const isSingle = computed(() => count.value <= 1);
 // this component too. There the screenshots block must keep its original
 // vue3-carousel look, which NxLegacyGallery renders unchanged.
 const isLegacy = computed(() => !isNextDesign());
+
+// Data saver (new design only): a bare gallery — one embedded straight into a
+// write-up rather than behind a card or drawer placeholder — keeps its picture
+// request back until the visitor clicks the slot. Hosts that already show their
+// own placeholder (the entry cards and the record drawer) reveal the very same
+// picture set, so their gallery opens straight away instead of asking twice.
+const dataSaver = getDataSaver();
+const saverKey = computed(() => props.images.join("\n"));
+const showSaver = computed(() => !isLegacy.value
+  && dataSaver.value
+  && count.value > 0
+  && !isImageRevealed(saverKey.value));
+
+function revealSaver() {
+  revealImage(saverKey.value);
+}
 
 // Fallback aspect ratio for slides whose picture has not decoded yet.
 const fallbackRatio = computed(() => {
@@ -324,6 +341,7 @@ const { t } = useI18n(() => activeLocale.value);
 const text = computed(() => ({
   prev: t("gallery.prev"),
   next: t("gallery.next"),
+  loadImage: t("common.loadImage"),
 }));
 
 // Move to a track position. Wrapping is handled on transitionend: after
@@ -453,7 +471,7 @@ const KEY_REPEAT_MS = 150;
 let lastKeyStepAt = 0;
 
 function onKeydown(event) {
-  if (!props.keyboard || count.value < 2) return;
+  if (!props.keyboard || count.value < 2 || showSaver.value) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   const target = event.target;
@@ -552,6 +570,9 @@ function restartAutoplay() {
   // lightbox is open) must not leave the old interval running.
   if (autoplayTimer) clearInterval(autoplayTimer);
   autoplayTimer = null;
+  // Data saver keeps the pictures unrequested; stepping a hidden track would
+  // only move the slider behind the placeholder.
+  if (showSaver.value) return;
   if (!props.autoplay || isSingle.value || !galleryAutoplay.value) return;
   // Through `next()` so the auto-advance wraps the same way a click does; stepping
   // the position directly would be refused on the wrap clone.
@@ -570,6 +591,8 @@ watch(() => props.images, () => {
 
 watch(() => props.autoplay, restartAutoplay);
 watch(galleryAutoplay, restartAutoplay);
+// Leaving the data saver placeholder starts the carousel the visitor just loaded.
+watch(showSaver, (on) => { if (!on) restartAutoplay(); });
 
 // Two-way link with a controlling parent (`v-model:active`): the record drawer
 // keeps its lightbox index here, so paging in the lightbox moves the carousel,
@@ -643,8 +666,19 @@ onBeforeUnmount(() => {
       'is-narrow': pagerTier === 'narrow',
     }"
   >
+    <div
+      v-if="showSaver"
+      class="nx-gallery-saver"
+    >
+      <NxImagePlaceholder
+        :label="text.loadImage"
+        :locale="activeLocale"
+        @load="revealSaver"
+      />
+    </div>
+
     <NxLegacyGallery
-      v-if="isLegacy && count > 0"
+      v-else-if="isLegacy && count > 0"
       :show-pagination="legacyPagination"
       :images="images"
       :alt="alt"
@@ -749,6 +783,18 @@ onBeforeUnmount(() => {
   .nx-gallery {
     width: 100%;
     min-width: 0;
+  }
+
+  /* ── data saver placeholder ───────────────────────────────── */
+  /* Same box as the card multi-image placeholder (NxEntryPreview): full width,
+     4:3, capped at 320px tall. */
+  .nx-gallery-saver {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 320px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--nx-fill);
   }
 
   /* ── single image ─────────────────────────────────────────── */

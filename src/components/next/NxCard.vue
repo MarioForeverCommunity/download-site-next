@@ -5,7 +5,9 @@ import { computed } from "vue";
 import { formatIsoDate, mwVersionDisplayText } from "../../util/next/records.js";
 import { getMwCupTagColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
+import { getDataSaver, isImageRevealed, revealImage } from "../../util/GlobalSettingsUtil.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
+import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import NxHighlight from "./NxHighlight.vue";
 import NxNewBadge from "./NxNewBadge.vue";
 import { useI18n } from "../../i18n/index.js";
@@ -42,6 +44,11 @@ const emit = defineEmits(["open"]);
 const { t } = useI18n(() => props.locale);
 
 const theme = getTheme();
+const dataSaver = getDataSaver();
+
+const showImagePlaceholder = computed(() => !!props.record.image
+  && dataSaver.value
+  && !isImageRevealed(props.record.image));
 
 const metaDate = computed(() => formatIsoDate(props.record.date));
 
@@ -155,8 +162,22 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
     @keydown.space.prevent="emit('open', record)"
   >
     <div class="nx-card-shot">
+      <div
+        v-if="showImagePlaceholder"
+        class="nx-card-shot-ph"
+      >
+        <NxImagePlaceholder
+          :label="t('common.loadImage')"
+          :locale="locale"
+          :kind="record.kind"
+          :asset-type="record.assetType"
+          :worker="!!record.isMwGame"
+          variant="cover"
+          @load="revealImage(record.image)"
+        />
+      </div>
       <img
-        v-if="record.image"
+        v-else-if="record.image"
         :src="record.image"
         :alt="record.name"
         loading="lazy"
@@ -167,6 +188,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
         :locale="locale"
         :kind="record.kind"
         :asset-type="record.assetType"
+        :worker="!!record.isMwGame"
         variant="cover"
       />
     </div>
@@ -271,6 +293,11 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
 </template>
 
 <style scoped>
+  .nx-card-shot-ph {
+    position: absolute;
+    inset: 0;
+  }
+
   .nx-card-version {
     display: flex;
     align-items: center;

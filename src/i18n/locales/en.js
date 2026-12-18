@@ -36,6 +36,7 @@ export default {
       clear: "Clear",
       notFound: "Record not found",
       download: "Download",
+      loadImage: "Click to load image",
     },
     shell: {
       search: "Search title…",
@@ -430,6 +431,9 @@ export default {
       fileSize: "File sizes",
       fileSizeText: "Show file sizes and loading hints",
       fileSizeHint: "When off, file sizes are not requested and loading hints such as “Fetching...” are hidden",
+      dataSaver: "Data saver",
+      dataSaverText: "Enable data saver",
+      dataSaverHint: "When on, list view hides thumbnails, and cards, detail screenshots and entry cards show a placeholder until you click the image slot to load it; turning it on takes effect the next time the page loads, turning it off takes effect immediately",
       design: "Interface",
       legacy: "Switch to legacy design",
       close: "Close",

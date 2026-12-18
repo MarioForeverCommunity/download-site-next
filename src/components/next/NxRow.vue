@@ -1,5 +1,5 @@
 <script setup>
-import { pickDownloadLink, pickListLink } from "../../util/GlobalSettingsUtil.js";
+import { getDataSaver, pickDownloadLink, pickListLink } from "../../util/GlobalSettingsUtil.js";
 // One catalog record in list density. The row is a button so the whole strip is
 // a hit target; links inside stop propagation so they still open in a new tab.
 import { computed } from "vue";
@@ -77,6 +77,7 @@ const contentLang = computed(() => dataLangOf(props.locale));
 const altLinksFirst = computed(() => prefersAltLinks(props.locale));
 
 const theme = getTheme();
+const dataSaver = getDataSaver();
 
 const dateText = computed(() => formatIsoDate(props.record.date));
 
@@ -268,6 +269,7 @@ function openLinks(event) {
   >
     <div class="nx-row-title">
       <div
+        v-if="!dataSaver"
         class="nx-thumb"
         :class="{ 'is-empty': !record.image }"
       >
@@ -283,6 +285,7 @@ function openLinks(event) {
           :locale="locale"
           :kind="record.kind"
           :asset-type="record.assetType"
+          :worker="!!record.isMwGame"
           variant="thumb"
         />
       </div>

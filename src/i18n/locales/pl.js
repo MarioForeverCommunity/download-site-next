@@ -27,6 +27,7 @@ export default {
       clear: "Wyczyść",
       notFound: "Nie znaleziono pozycji",
       download: "Pobierz",
+      loadImage: "Kliknij, aby wczytać obraz",
     },
     shell: {
       search: "Szukaj tytułu…",
@@ -414,6 +415,9 @@ export default {
       fileSize: "Rozmiary plików",
       fileSizeText: "Pokazuj rozmiary plików i podpowiedzi ładowania",
       fileSizeHint: "Po wyłączeniu rozmiary plików nie są pobierane, a podpowiedzi takie jak „Pobieranie...” są ukryte",
+      dataSaver: "Oszczędzanie danych",
+      dataSaverText: "Włącz oszczędzanie danych",
+      dataSaverHint: "Po włączeniu tej opcji widok listy ukrywa miniatury, a na kartach, zrzutach ekranu w widoku szczegółów i kartach wpisów obrazy są zastępowane placeholderami. Kliknięcie placeholdera powoduje wczytanie obrazu. Włączenie tej opcji zaczyna obowiązywać po ponownym załadowaniu strony, natomiast jej wyłączenie działa natychmiast.",
       design: "Interfejs",
       legacy: "Przełącz na poprzedni układ",
       close: "Zamknij",

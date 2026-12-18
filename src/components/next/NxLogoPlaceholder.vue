@@ -28,10 +28,17 @@ const props = defineProps({
   variant: {
     type: String,
     default: "cover"
+  },
+  // Softendo titles that are Mario Worker games (see SoftendoWorkerUrl.js)
+  // use the MW mark instead of the Mario Forever one.
+  worker: {
+    type: Boolean,
+    default: false
   }
 });
 
 const isWorkerMark = computed(() => props.kind === "mw"
+  || props.worker
   || (props.kind === "asset" && ["mwtool", "editor"].includes(props.assetType)));
 
 // MWR (Mario Worker Remake) records are a different product from both Mario

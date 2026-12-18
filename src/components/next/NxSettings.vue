@@ -1,6 +1,6 @@
 <script setup>
 import { computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay } from "../../util/GlobalSettingsUtil.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";
@@ -44,6 +44,9 @@ const text = computed(() => ({
     value,
     label: value === 0 ? t("settings.galleryAutoplayOff") : t("settings.galleryAutoplaySec", { n: value / 1000 }),
   })),
+  dataSaver: t("settings.dataSaver"),
+  dataSaverText: t("settings.dataSaverText"),
+  dataSaverHint: t("settings.dataSaverHint"),
   downloads: t("settings.downloads"),
   downloadToggles: ["hideInvalid", "hideSources", "fileHubOnly"].map((key) => ({
     key,
@@ -74,6 +77,7 @@ const useDirectLink = getUseDirectLink();
 const showFileSize = getShowFileSize();
 const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
+const dataSaverPreference = getDataSaverPreference();
 const labMergedLevels = getLabMergedLevels();
 
 // The Android back button closes the drawer instead of leaving the page.
@@ -223,6 +227,28 @@ onBeforeUnmount(() => {
             </div>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.galleryAutoplayHint }}
+            </p>
+          </section>
+
+          <section class="nx-section">
+            <div class="nx-section-label">{{ text.dataSaver }}</div>
+            <div class="nx-checks">
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: dataSaverPreference }"
+                :aria-pressed="dataSaverPreference"
+                :title="text.dataSaverHint"
+                @click="dataSaverPreference = !dataSaverPreference"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="dataSaverPreference" name="check" :size="10" />
+                </span>
+                <span>{{ text.dataSaverText }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.dataSaverHint }}
             </p>
           </section>
 

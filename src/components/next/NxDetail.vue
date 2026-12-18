@@ -12,6 +12,7 @@ import NxIcon from "./NxIcon.vue";
 import NxNewBadge from "./NxNewBadge.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
+import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import { withRelativeDate } from "../../util/DateUtil.js";
 import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwEditorVersionDisplay, mwVersionDisplayText } from "../../util/next/records.js";
 import { formatMfEngines } from "../../util/MfEngineLabels.js";
@@ -21,7 +22,7 @@ import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
 import { getDescriptionSync } from "../../util/ImageUtil.js";
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
-import { getShowFileSize, downloadOptions, showDownloadLink } from "../../util/GlobalSettingsUtil.js";
+import { getDataSaver, getShowFileSize, downloadOptions, isImageRevealed, revealImage, showDownloadLink } from "../../util/GlobalSettingsUtil.js";
 import { getLabMergedLevels } from "../../util/Lab.js";
 import { groupSmwpDataDownloads, smwpRuntimesOf } from "../../util/SmwpCatalog.js";
 import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
@@ -68,6 +69,9 @@ const isMwFamily = (record) => !!record && (record.kind === "mw" || record.kind 
 // index the carousel above binds, so paging in one pages the other.
 const lightbox = ref(false);
 const galleryIndex = ref(0);
+// Data saver: the screenshots slot stays a click-to-load placeholder until the
+// visitor asks for the pictures; the reveal is remembered per gallery.
+const dataSaver = getDataSaver();
 // Direction the last page change took, handed to the carousel so it can follow the
 // lightbox: a swipe slides it, the arrows and keys leave it instant.
 const galleryStep = ref(0);
@@ -338,6 +342,7 @@ const text = computed(() => ({
   collab: t("detail.collab"),
   galleryPrev: t("gallery.prev"),
   galleryNext: t("gallery.next"),
+  loadImage: t("common.loadImage"),
 }));
 
 // OS badge in the "versions & downloads" line: the brand glyph carries the
@@ -487,6 +492,16 @@ const gallery = computed(() => {
   if (!record) return [];
   return record.galleryImages || record.images || [];
 });
+
+const galleryKey = computed(() => gallery.value.join("\n"));
+
+const showGalleryPlaceholder = computed(() => dataSaver.value
+  && gallery.value.length > 0
+  && !isImageRevealed(galleryKey.value));
+
+function revealGallery() {
+  revealImage(galleryKey.value);
+}
 
 const lightboxImg = computed(() => gallery.value[galleryIndex.value] || null);
 
@@ -2551,9 +2566,26 @@ onBeforeUnmount(() => {
           >
             <div class="nx-section-label">{{ text.screenshots }}</div>
 
+            <!-- Data saver: the screenshots stay unloaded until the placeholder
+                 is clicked, so nothing is fetched until asked for. -->
+            <div
+              v-if="showGalleryPlaceholder"
+              class="nx-detail-gallery-ph"
+            >
+              <NxImagePlaceholder
+                :label="text.loadImage"
+                :locale="locale"
+                :kind="record.kind"
+                :asset-type="record.assetType"
+                :worker="!!record.isMwGame"
+                variant="cover"
+                @load="revealGallery"
+              />
+            </div>
             <!-- one shared gallery component, so the drawer, the entry cards
                  and the documentation pages cannot drift apart -->
             <NxGallery
+              v-else
               v-model:active="galleryIndex"
               :images="gallery"
               :alt="record.name"

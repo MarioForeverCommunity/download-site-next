@@ -230,6 +230,40 @@ export function setGalleryAutoplay(value) {
   galleryAutoplay.value = GALLERY_AUTOPLAY_VALUES.includes(ms) ? ms : 3000;
 }
 
+// 省流量模式（仅新版读取，localStorage 持久化）：开启后图片默认不加载，
+// 列表隐藏缩略图，卡片、详情截图与文档作品卡片显示占位符，点击图片位后才加载。
+// 设置变更写入 localStorage：开启留到下次加载页面时生效，避免当前页面突然
+// 收起图片；关闭则立即生效。
+const savedDataSaver = readSetting("dataSaver") === "true";
+const dataSaver = ref(savedDataSaver);
+const dataSaverPreference = ref(savedDataSaver);
+
+watch(dataSaverPreference, (value) => {
+  writeSetting("dataSaver", value);
+  if (!value) dataSaver.value = false;
+});
+
+export function getDataSaver() {
+  return dataSaver;
+}
+
+/** 设置弹框用：已保存的省流量模式偏好；开启下次加载生效，关闭立即生效。 */
+export function getDataSaverPreference() {
+  return dataSaverPreference;
+}
+
+// 已点击加载过的图片（省流量模式）：跨列表 / 卡片切换与组件重建保留，
+// 避免已经加载过的图片退回到占位符。
+const revealedImages = reactive(new Set());
+
+export function isImageRevealed(key) {
+  return !!key && revealedImages.has(key);
+}
+
+export function revealImage(key) {
+  if (key) revealedImages.add(key);
+}
+
 // ── 下载链接偏好（全局共享状态，新旧版共用，localStorage 持久化） ──────────────
 //
 // 三个开关：

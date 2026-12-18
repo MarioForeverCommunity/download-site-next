@@ -3,6 +3,7 @@ import { getMfEngine, getMfSoftware } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
+import { isSoftendoWorkerGame } from "../SoftendoWorkerUrl.js";
 import { getTagLabel } from "../TagUtil.js";
 import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
 import { getUseDirectLink } from "../GlobalSettingsUtil.js";
@@ -1499,6 +1500,7 @@ export function buildSoftendoRecords(entries, lan) {
       platform: null,
       software: entry.software || null,
       softendoType: entry.type,
+      isMwGame: isSoftendoWorkerGame(entry.game),
       softwareTags,
       tags: genres.map((genre) => ({ key: genre, label: tagLabel(genre, lan) })),
       // Language pills sit in the type column next to the genres, but stay out

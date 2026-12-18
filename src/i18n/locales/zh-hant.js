@@ -30,6 +30,7 @@ export default {
       clear: "清除",
       notFound: "找不到此項目",
       download: "下載",
+      loadImage: "點擊載入圖片",
     },
     shell: {
       search: "搜尋標題…",
@@ -424,6 +425,9 @@ export default {
       fileSize: "檔案大小",
       fileSizeText: "顯示檔案大小與取得提示",
       fileSizeHint: "關閉後不再請求檔案大小，也不顯示「取得中……」等提示",
+      dataSaver: "節省數據用量",
+      dataSaverText: "開啟節省數據用量",
+      dataSaverHint: "開啟此功能後，列表檢視將隱藏縮圖；卡片、詳細資訊截圖及項目卡片則會顯示預留位置，直到點擊圖片區塊將其載入；開啟後將於下次進入時生效，關閉立即生效",
       design: "介面設計",
       legacy: "切換至經典設計",
       close: "關閉",

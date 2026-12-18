@@ -10,12 +10,13 @@ import { getOriginalMfDownloadUrl, mfRatingScore } from "../../util/OriginalMfUt
 import { ref, computed, onMounted } from "vue";
 import NxDetail from "./NxDetail.vue";
 import NxIcon from "./NxIcon.vue";
+import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import NxMfRating from "./NxMfRating.vue";
 import { readList } from "../../util/ReadList.js";
 import { normalizeOriginalMfSoftendoEntry } from "../../util/SoftendoUtil.js";
 import { buildSoftendoRecords } from "../../util/next/records.js";
 import { toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getDisplayModeState, getUseDirectLink, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
+import { getDataSaver, getDisplayModeState, getUseDirectLink, isImageRevealed, revealImage, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -29,6 +30,7 @@ const props = defineProps({
 const { t } = useI18n(() => props.locale);
 
 const useDirectLink = getUseDirectLink();
+const dataSaver = getDataSaver();
 const versions = ref([]);
 const selectedVersion = ref(null);
 const cardView = computed(() => getDisplayModeState().value === "card");
@@ -142,7 +144,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="nx-mf-table">
+  <div
+    class="nx-mf-table"
+    :class="{ 'is-no-thumb': dataSaver && !cardView }"
+  >
     <div class="nx-results-bar nx-mf-view" :class="{ 'nx-mf-card-view': cardView }">
       <p class="nx-mf-note">
         <NxIcon name="warning" :size="14" />
@@ -204,7 +209,33 @@ onMounted(async () => {
         @keydown.enter.self.prevent="selectedVersion = version"
         @keydown.space.self.prevent="selectedVersion = version"
       >
-        <div :class="cardView ? 'nx-card-shot' : 'nx-thumb'">
+        <div
+          v-if="cardView"
+          class="nx-card-shot"
+        >
+          <div
+            v-if="dataSaver && !isImageRevealed(version.screenshot)"
+            class="nx-mf-shot-ph"
+          >
+            <NxImagePlaceholder
+              :label="t('common.loadImage')"
+              :locale="locale"
+              variant="cover"
+              @load="revealImage(version.screenshot)"
+            />
+          </div>
+          <img
+            v-else
+            :src="version.screenshot"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div
+          v-else-if="!dataSaver"
+          class="nx-thumb"
+        >
           <img
             :src="version.screenshot"
             alt=""
@@ -311,6 +342,11 @@ onMounted(async () => {
     padding: 12px;
   }
 
+  .nx-mf-shot-ph {
+    position: absolute;
+    inset: 0;
+  }
+
   .nx-card-body .nx-mf-actions {
     flex-flow: row wrap;
   }
@@ -342,6 +378,14 @@ onMounted(async () => {
 
   .nx-mf-head > .nx-th:first-child {
     grid-column: span 2;
+  }
+
+  .nx-mf-table.is-no-thumb .nx-mf-row {
+    grid-template-columns: 132px 100px 76px minmax(0, 1fr);
+  }
+
+  .nx-mf-table.is-no-thumb .nx-mf-head > .nx-th:first-child {
+    grid-column: auto;
   }
 
   .nx-mf-ver {
@@ -406,6 +450,14 @@ onMounted(async () => {
 
     .nx-mf-row.nx-mf-head {
       display: none;
+    }
+
+    .nx-mf-table.is-no-thumb .nx-mf-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "ver actions"
+        "date actions"
+        "rating actions";
     }
 
     .nx-mf-row .nx-thumb {

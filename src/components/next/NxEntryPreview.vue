@@ -1,5 +1,5 @@
 <script setup>
-import { pickDownloadLink } from "../../util/GlobalSettingsUtil.js";
+import { getDataSaver, isImageRevealed, pickDownloadLink, revealImage } from "../../util/GlobalSettingsUtil.js";
 // Inline record preview used inside the documentation pages.
 //
 // Two things matter here and were missing from the first iteration:
@@ -11,6 +11,7 @@ import { ref, computed } from "vue";
 import NxIcon from "./NxIcon.vue";
 import NxDetail from "./NxDetail.vue";
 import NxGallery from "./NxGallery.vue";
+import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import { formatIsoDate, assetTypeLabel } from "../../util/next/records.js";
 import { navigateTo } from "../../util/next/router.js";
 import { abandonBackGuard } from "../../util/backGuard.js";
@@ -45,9 +46,20 @@ const text = computed(() => ({
   details: t("entry.details"),
   loading: t("entry.loading"),
   notFound: t("common.notFound"),
+  loadImage: t("common.loadImage"),
 }));
 
 const gallery = computed(() => (props.record && props.record.images ? props.record.images : []));
+
+const dataSaver = getDataSaver();
+const mediaKey = computed(() => gallery.value.join("\n"));
+const showMediaPlaceholder = computed(() => dataSaver.value
+  && gallery.value.length > 0
+  && !isImageRevealed(mediaKey.value));
+
+function revealMedia() {
+  revealImage(mediaKey.value);
+}
 
 const subtitle = computed(() => {
   const record = props.record;
@@ -195,7 +207,22 @@ const repoUrl = computed(() => {
         v-if="gallery.length === 1"
         class="nx-entry-media is-single"
       >
+        <div
+          v-if="showMediaPlaceholder"
+          class="nx-entry-media-ph"
+        >
+          <NxImagePlaceholder
+            :label="text.loadImage"
+            :locale="locale"
+            :kind="record.kind"
+            :asset-type="record.assetType"
+            :worker="!!record.isMwGame"
+            variant="cover"
+            @load="revealMedia"
+          />
+        </div>
         <img
+          v-else
           :src="gallery[0]"
           :alt="record.name"
           loading="lazy"
@@ -209,7 +236,22 @@ const repoUrl = computed(() => {
         v-else-if="gallery.length > 1"
         class="nx-entry-gallery"
       >
+        <div
+          v-if="showMediaPlaceholder"
+          class="nx-entry-media-ph"
+        >
+          <NxImagePlaceholder
+            :label="text.loadImage"
+            :locale="locale"
+            :kind="record.kind"
+            :asset-type="record.assetType"
+            :worker="!!record.isMwGame"
+            variant="cover"
+            @load="revealMedia"
+          />
+        </div>
         <NxGallery
+          v-else
           :images="gallery"
           :alt="record.name"
           :locale="locale"
@@ -263,5 +305,16 @@ const repoUrl = computed(() => {
 
   .nx-entry-gallery {
     margin-top: 10px;
+  }
+
+  /* One placeholder box for both the single picture and the slider, so the two
+     card layouts keep the same media height before the pictures are loaded. */
+  .nx-entry-media-ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 320px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--nx-fill);
   }
 </style>
