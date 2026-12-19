@@ -200,9 +200,17 @@ export function getTagColor(tag, isDark) {
 
 // Runtime flags (the MW catalog's 自带 MW / BGM) are not content tags: they keep
 // the legacy design's own hues, drawn as a tinted pill rather than a solid fill.
+// The dark variant swaps the pale fill for a deep tint so the pills do not glare
+// on dark rows.
 const TONE_TAG_COLOR_MAP = {
-  mw: { bg: "#fdf1e0", border: "#f0a44a", text: "#b45309" },
-  bgm: { bg: "#fdeef4", border: "#f0a0c0", text: "#a50036" },
+  mw: {
+    light: { bg: "#fdf1e0", border: "#f0a44a", text: "#b45309" },
+    dark: { bg: "#38291a", border: "#c9863f", text: "#e6a95f" },
+  },
+  bgm: {
+    light: { bg: "#fdeef4", border: "#f0a0c0", text: "#a50036" },
+    dark: { bg: "#381c28", border: "#c9749a", text: "#e895b8" },
+  },
 };
 
 // MW 杯卡片的四个路径标记（年份 / 届次 / 阶段 / 轮次）按位置固定配色，
@@ -245,7 +253,8 @@ export function getMwCupTagPillColor(index, isDark) {
 // Colours for a record's tag pill, shared by the list and card views so the same
 // flag never reads as two different things.
 export function getTagPillColor(tag, isDark) {
-  if (tag && TONE_TAG_COLOR_MAP[tag.tone]) return TONE_TAG_COLOR_MAP[tag.tone];
+  const tone = tag && TONE_TAG_COLOR_MAP[tag.tone];
+  if (tone) return isDark ? tone.dark : tone.light;
   return getTagColor(tag ? tag.key : "", isDark);
 }
 
