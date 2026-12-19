@@ -391,7 +391,16 @@ export function useCatalog({
     : matchingRecords.value));
   const filteredTagCounts = computed(() => {
     const counts = new Map();
-    for (const record of matchingRecords.value) {
+    // 标签计数只受“与”状态约束；“或”状态不参与收窄，保持其他标签的原数字。
+    // 仅当存在“与”标签（或“非”标签）时才重算，否则直接复用当前匹配结果。
+    const hasOrTag = Object.values(tagStates.value).includes("or");
+    const baseStates = {};
+    for (const [tag, state] of Object.entries(tagStates.value)) {
+      if (state === "or") continue;
+      baseStates[tag] = state;
+    }
+    const baseRecords = hasOrTag ? collectMatches(baseStates) : matchingRecords.value;
+    for (const record of baseRecords) {
       const recordTags = recordTagsFor(record);
       if (recordTags == null) continue;
       for (const tag of new Set(recordTagKeys(recordTags))) {

@@ -45,6 +45,11 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  // 是否显示标签说明（筛选栏信息按钮与标签悬停提示）；MWR 目录暂不提供。
+  showTagGuide: {
+    type: Boolean,
+    default: true
+  },
   showDate: {
     type: Boolean,
     default: true
@@ -340,6 +345,11 @@ function removeFilter(item) {
   }
 }
 
+function activeTagLabel(key) {
+  const item = props.catalog.tagList.value.find((entry) => entry.tag === key);
+  return item ? item.label : key;
+}
+
 const searchPills = computed(() => {
   const pills = [];
   if (props.catalog.query.value.trim()) {
@@ -463,7 +473,10 @@ defineExpose({ randomRecord, open });
 </script>
 
 <template>
-  <div class="nx-content">
+  <div
+    class="nx-content"
+    :class="{ 'is-no-tag-guide': !showTagGuide }"
+  >
     <!-- results bar: count, sorting, last updated, active filters, view + random -->
     <div class="nx-results-bar">
       <span
@@ -497,10 +510,12 @@ defineExpose({ randomRecord, open });
           v-for="(pill, index) in allPills"
           :key="`${pill.type}-${pill.key}-${pill.value || ''}-${index}`"
           class="nx-filter-pill"
+          :data-tag-tip="pill.type === 'tag' ? pill.key : null"
+          :data-tag-label="pill.type === 'tag' ? activeTagLabel(pill.key) : null"
         >
           <span
             class="nx-filter-pill-label"
-            :title="pill.label"
+            :data-nx-tip="pill.type === 'tag' ? null : pill.label"
           >{{ pill.label }}</span>
           <button
             type="button"
@@ -540,7 +555,7 @@ defineExpose({ randomRecord, open });
             :class="{ 'is-on': filtersOpen }"
             :aria-expanded="filtersOpen"
             :aria-label="text.filters"
-            :title="text.filters"
+            :data-nx-tip="text.filters"
             @click="toggleFilters()"
           >
             <NxIcon
@@ -553,7 +568,7 @@ defineExpose({ randomRecord, open });
             type="button"
             class="nx-icon-btn"
             :aria-label="text.random"
-            :title="text.random"
+            :data-nx-tip="text.random"
             @click="randomRecord()"
           >
             <NxIcon
@@ -566,7 +581,7 @@ defineExpose({ randomRecord, open });
             type="button"
             class="nx-icon-btn"
             :aria-label="catalog.view.value === 'cards' ? text.listView : text.cardView"
-            :title="catalog.view.value === 'cards' ? text.listView : text.cardView"
+            :data-nx-tip="catalog.view.value === 'cards' ? text.listView : text.cardView"
             @click="catalog.toggleView()"
           >
             <NxIcon
@@ -595,6 +610,7 @@ defineExpose({ randomRecord, open });
         :facets="facets"
         :locale="locale"
         :show-tags="showTags"
+        :show-tag-guide="showTagGuide"
         :image-labels="imageLabels"
         @close="closeFilters"
       >

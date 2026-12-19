@@ -238,7 +238,6 @@ onBeforeUnmount(() => {
                 class="nx-check"
                 :class="{ on: dataSaverPreference }"
                 :aria-pressed="dataSaverPreference"
-                :title="text.dataSaverHint"
                 @click="dataSaverPreference = !dataSaverPreference"
               >
                 <span class="nx-check-box">
@@ -274,7 +273,7 @@ onBeforeUnmount(() => {
                 class="nx-check"
                 :class="{ on: useDirectLink }"
                 :aria-pressed="useDirectLink"
-                :title="text.directHint"
+                :data-nx-tip="text.directHint"
                 @click="useDirectLink = !useDirectLink"
               >
                 <span class="nx-check-box">
@@ -287,7 +286,7 @@ onBeforeUnmount(() => {
                 class="nx-check"
                 :class="{ on: showFileSize }"
                 :aria-pressed="showFileSize"
-                :title="text.fileSizeHint"
+                :data-nx-tip="text.fileSizeHint"
                 @click="showFileSize = !showFileSize"
               >
                 <span class="nx-check-box">

@@ -242,6 +242,7 @@ watch(locale, () => {
     :facets="facets"
     :sorters="sorters"
     :locale="locale"
+    :show-tag-guide="false"
     show-random
     :updated="docUpdated"
     row-class="is-mw"

@@ -377,7 +377,7 @@ watch(locale, load);
           type="button"
           class="nx-icon-btn"
           :aria-label="view === 'cards' ? text.listView : text.cardView"
-          :title="view === 'cards' ? text.listView : text.cardView"
+          :data-nx-tip="view === 'cards' ? text.listView : text.cardView"
           @click="toggleView()"
         >
           <NxIcon

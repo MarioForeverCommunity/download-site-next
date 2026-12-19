@@ -1099,6 +1099,8 @@ onBeforeUnmount(() => {
                 v-for="(tagItem, index) in gameTags"
                 :key="index"
                 class="tag-pill"
+                :data-tag-tip="tagItem"
+                :data-tag-label="getTagLabel(tagItem, lan)"
                 :style="{
                   '--tag-bg': getTagColor(tagItem, false).bg,
                   '--tag-border': getTagColor(tagItem, false).border,

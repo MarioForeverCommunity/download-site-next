@@ -173,7 +173,7 @@ onMounted(async () => {
               type="button"
               class="nx-icon-btn"
               :aria-label="viewLabel"
-              :title="viewLabel"
+              :data-nx-tip="viewLabel"
               @click="toggleView"
             >
               <NxIcon :name="cardView ? 'list' : 'grid'" :size="14" />
@@ -257,7 +257,7 @@ onMounted(async () => {
               :href="directUrl(version, 'installer')"
               target="_blank"
               rel="noopener"
-              :title="version.toolbar ? t('mfTable.toolbarAdware') : undefined"
+              :data-nx-tip="version.toolbar ? t('mfTable.toolbarAdware') : undefined"
               @click.stop="confirmToolbar(version, $event)"
             >
               <NxIcon name="download" :size="12" />

@@ -1,6 +1,7 @@
 import { tFor } from "../i18n/index.js";
 
 const ENGINE_NAMES = new Map([
+  ["better-engine", "Better Engine"],
   ["cauldron-engine", "Cauldron Engine"],
   ["cloud-engine", "Cloud Engine"],
   ["decasamsara-editor", "Decasamsara Editor"],
@@ -8,7 +9,7 @@ const ENGINE_NAMES = new Map([
   ["factory-engine", "Factory Engine"],
   ["feather-engine", "Feather Engine"],
   ["flash", "Flash"],
-  ["geography-engine", "Geography Engine Ultimate"],
+  ["geography-engine", "Geography Engine"],
   ["klawiatura-engine", "Klawiatura Engine"],
   ["lake-thorn-engine", "Lake Thorn Engine"],
   ["mario-forever-berry-editor", "Mario Forever Berry Editor"],

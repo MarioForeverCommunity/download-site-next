@@ -292,6 +292,7 @@ publishShellHandlers({
     :facets="facets"
     :sorters="sorters"
     :locale="locale"
+    :show-tag-guide="!labMode"
     show-random
     :updated="docUpdated"
     row-class="is-mw"

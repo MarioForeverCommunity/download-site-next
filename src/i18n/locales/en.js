@@ -114,6 +114,8 @@ export default {
       tagHint: "Click to cycle: OR → AND (+) → NOT (-) → off",
       searchTags: "Search tags...",
       noTagMatch: "No matching tags",
+      searchOptions: "Search engines...",
+      noOptionMatch: "No matching engines",
       excludedCount: "Results excluded by this tag with the other filters still applied",
       image: "Images",
       imageWith: "Only entries with images",
@@ -195,9 +197,20 @@ export default {
       tool: "Tool",
       mwtool: "MW tool",
     },
+    assetTypeTooltip: {
+      engine: "Engine",
+      editor: "Editor",
+      addon: "Addon",
+      effect: "Effect",
+      sprite: "Sprite",
+      tool: "Tool",
+      mwtool: "Tool (Mario Worker)",
+    },
     region: {
       chinese: "Chinese",
       international: "International",
+      chineseTooltip: "Chinese",
+      internationalTooltip: "International",
     },
     tag: {
       ai_generated: "AI Generated",
@@ -264,8 +277,16 @@ export default {
       level_editor: "Level Editor",
       vertical_scroll: "Vertical-scroll",
       tower_defence: "Tower Defence",
+      story: "Story",
+      arcade: "Arcade",
+      find_the_differences: "Find the Differences",
       bundled_mw: "Bundled MW",
       custom_bgm: "Custom music",
+    },
+    tagGuide: {
+      title: "Tag Guide",
+      open: "Open tag guide",
+      close: "Close tag guide",
     },
     mwcupTag: {
       edition_1: "1st Edition",
@@ -318,6 +339,8 @@ export default {
       newRelease: "NEW",
       latest: "LATEST",
       repack: "REPACK",
+      newReleaseHint: "New release",
+      latestHint: "Latest version",
     },
     unit: {
       versions: {

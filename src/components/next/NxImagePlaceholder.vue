@@ -41,7 +41,7 @@ defineEmits(["load"]);
   <button
     type="button"
     class="nx-img-ph"
-    :title="label"
+    :data-nx-tip="label"
     :aria-label="label"
     @click.stop="$emit('load')"
     @keydown.enter.stop

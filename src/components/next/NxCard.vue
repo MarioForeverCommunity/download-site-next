@@ -112,6 +112,21 @@ const regionLabel = computed(() => {
   return null;
 });
 
+const regionTip = computed(() => {
+  const region = props.record.region;
+  if (region === "chinese") return t("region.chineseTooltip");
+  if (region === "international") return t("region.internationalTooltip");
+  return "";
+});
+
+// assets 类型说明沿用旧版提示文案，缺少词条时回退到简短类型名。
+const assetTypeTip = computed(() => {
+  if (!props.record.assetType) return "";
+  const key = `assetTypeTooltip.${props.record.assetType}`;
+  const text = t(key);
+  return text !== key ? text : (props.record.assetTypeLabel || "");
+});
+
 // Cards have no version column, so the identifying version has to appear in the
 // body. What counts as "the version" differs per catalog:
 //   assets - the variant name and its version ("Full", "0.10.7.1")
@@ -225,6 +240,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           v-if="regionLabel"
           class="nx-dot"
           :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
+          :data-nx-tip="regionTip"
         >{{ regionLabel }}</span>
       </div>
       <div
@@ -241,6 +257,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
         <span
           v-if="showLatestBadge"
           class="nx-dot nx-dot-cur nx-card-latest"
+          :data-nx-tip="t('badge.latestHint')"
         >{{ t("badge.latest") }}</span>
         <!-- Runtime badges lead the extension pills in every level catalog,
              matching the list row. -->
@@ -249,6 +266,10 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"
+          :data-tag-tip="tag.key"
+          :data-tag-label="tag.label"
+          :data-tag-tip-desc="tag.description"
+          :data-tag-tone="tag.tone"
         >{{ tag.label }}</span>
         <!-- MWR level-format extensions follow the runtime badges. -->
         <span
@@ -269,6 +290,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           v-if="record.assetType"
           class="nx-dot"
           :class="`nx-type-${record.assetType}`"
+          :data-nx-tip="assetTypeTip"
         >{{ record.assetTypeLabel }}</span>
         <span
           v-for="soft in softwareTags"
@@ -281,6 +303,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           :key="tag.key"
           class="nx-tag"
           :style="tag.style"
+          :data-tag-tip="tag.key"
+          :data-tag-label="tag.label"
         >{{ tag.label }}</span>
         <span
           v-for="tag in languageTags"

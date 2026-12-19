@@ -37,6 +37,8 @@ import ChangelogDrawer from "./ChangelogDrawer.vue";
 import NxDocDrawer from "./NxDocDrawer.vue";
 import NxSettings from "./NxSettings.vue";
 import NxIcon from "./NxIcon.vue";
+import NxTooltipLayer from "./NxTooltipLayer.vue";
+import TagTipLayer from "../TagTipLayer.vue";
 import { lockScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard, abandonBackGuard } from "../../util/backGuard.js";
 import { currentPageId, navigateTo, pageIdForHref, pageRevision } from "../../util/next/router.js";
@@ -857,7 +859,7 @@ watch(showChangelog, (open) => {
             type="button"
             class="nx-icon-btn nx-close nx-rail-close"
             :aria-label="t('common.close')"
-            :title="t('common.close')"
+            :data-nx-tip="t('common.close')"
             @click.stop="railOpen = false"
           >
             <NxIcon
@@ -877,7 +879,7 @@ watch(showChangelog, (open) => {
             :href="item.link"
             :aria-current="item.id === pageId ? 'page' : undefined"
             :aria-label="navItemLabel(item)"
-            :title="isIconRail ? optionLabel(item) : undefined"
+            :data-nx-tip="isIconRail ? optionLabel(item) : undefined"
           >
             <span class="nx-rail-icon"><NxIcon :name="NAV_ICONS[item.id] || 'list'" :size="isIconRail ? 18 : 14" /></span>
             <span>{{ navItemLabel(item) }}</span>
@@ -889,7 +891,7 @@ watch(showChangelog, (open) => {
             class="nx-rail-item nx-rail-links-trigger"
             :class="{ on: openMenu === 'rail-links' }"
             :aria-label="t('shell.elsewhere')"
-            :title="t('shell.elsewhere')"
+            :data-nx-tip="t('shell.elsewhere')"
             :aria-expanded="openMenu === 'rail-links'"
             aria-haspopup="true"
             aria-controls="nx-rail-links-menu"
@@ -923,7 +925,7 @@ watch(showChangelog, (open) => {
             href="./about.html"
             :aria-current="pageId === 'about' ? 'page' : undefined"
             :aria-label="t('shell.aboutSite')"
-            :title="isIconRail ? t('shell.aboutSite') : undefined"
+            :data-nx-tip="isIconRail ? t('shell.aboutSite') : undefined"
           >
             <span class="nx-rail-icon"><NxIcon name="mail" :size="isIconRail ? 18 : 14" /></span>
             <span>{{ t("shell.aboutSite") }}</span>
@@ -933,7 +935,7 @@ watch(showChangelog, (open) => {
             class="nx-rail-item"
             :class="{ on: showChangelog }"
             :aria-label="t('shell.changelog')"
-            :title="isIconRail ? t('shell.changelog') : undefined"
+            :data-nx-tip="isIconRail ? t('shell.changelog') : undefined"
             :aria-expanded="showChangelog"
             @click="showChangelog = true"
           >
@@ -946,7 +948,7 @@ watch(showChangelog, (open) => {
             target="_blank"
             rel="noopener"
             :aria-label="t('shell.sourceCode')"
-            :title="isIconRail ? t('shell.sourceCode') : undefined"
+            :data-nx-tip="isIconRail ? t('shell.sourceCode') : undefined"
           >
             <span class="nx-rail-icon"><NxIcon name="github" :size="isIconRail ? 18 : 14" /></span>
             <span>{{ t("shell.sourceCode") }}</span>
@@ -971,7 +973,7 @@ watch(showChangelog, (open) => {
                   :href="commitUrl"
                   target="_blank"
                   rel="noopener"
-                  :title="t('shell.viewCommit')"
+                  :data-nx-tip="t('shell.viewCommit')"
                 >{{ commitShort }}</a>)
               </template>
             </span>
@@ -1031,7 +1033,7 @@ watch(showChangelog, (open) => {
           class="nx-icon-btn nx-rail-collapse"
           :aria-expanded="!railCollapsed"
           :aria-label="railCollapsed ? t('shell.expandRail') : t('shell.collapseRail')"
-          :title="railCollapsed ? t('shell.expandRail') : t('shell.collapseRail')"
+          :data-nx-tip="railCollapsed ? t('shell.expandRail') : t('shell.collapseRail')"
           @click="railCollapsed = !railCollapsed"
         >
           <NxIcon
@@ -1107,7 +1109,7 @@ watch(showChangelog, (open) => {
             :class="{ 'is-on': docOpen }"
             :aria-expanded="docOpen"
             :aria-label="t('shell.aboutDoc')"
-            :title="t('shell.aboutDoc')"
+            :data-nx-tip="t('shell.aboutDoc')"
             @click="docOpen = true"
           >
             <NxIcon
@@ -1163,7 +1165,7 @@ watch(showChangelog, (open) => {
             type="button"
             class="nx-icon-btn"
             :aria-label="theme === 'dark' ? t('shell.lightMode') : t('shell.darkMode')"
-            :title="theme === 'dark' ? t('shell.lightMode') : t('shell.darkMode')"
+            :data-nx-tip="theme === 'dark' ? t('shell.lightMode') : t('shell.darkMode')"
             @click="toggleTheme()"
           >
             <NxIcon
@@ -1178,7 +1180,7 @@ watch(showChangelog, (open) => {
             :class="{ 'is-on': settingsOpen }"
             :aria-expanded="settingsOpen"
             :aria-label="t('shell.settings')"
-            :title="t('shell.settings')"
+            :data-nx-tip="t('shell.settings')"
             @click="settingsOpen = true"
           >
             <NxIcon
@@ -1216,13 +1218,16 @@ watch(showChangelog, (open) => {
       @close="settingsOpen = false"
     />
 
+    <NxTooltipLayer />
+    <TagTipLayer :locale="displayLocale" />
+
     <Transition name="nx-fade">
       <button
         v-if="showBackToTop"
         type="button"
         class="nx-to-top"
         :aria-label="t('shell.backToTop')"
-        :title="t('shell.backToTop')"
+        :data-nx-tip="t('shell.backToTop')"
         @click="scrollToTop"
       >
         <NxIcon

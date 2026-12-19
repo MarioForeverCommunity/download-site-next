@@ -1673,6 +1673,15 @@ const tagColors = computed(() => (props.record ? props.record.tags.map((tag, ind
     : getTagPillColor(tag, theme.value === "dark"),
 })) : []));
 
+// assets 详情“信息”中的类型使用长版类型文本。
+const assetTypeLongLabel = computed(() => {
+  const record = props.record;
+  if (!record || record.kind !== "asset" || !record.assetType) return "";
+  const key = `assetTypeTooltip.${record.assetType}`;
+  const text = t(key);
+  return text !== key ? text : (record.assetTypeLabel || "");
+});
+
 // The legacy catalog linked an author's name to their folder on the File Hub,
 // but only where such a folder exists: international MF works, Android builds
 // and MW levels. The helper mirrors that decision by handing
@@ -1827,7 +1836,7 @@ const facts = computed(() => {
 
   if (record.kind === "asset") {
     rows.push({ label: t.author, value: record.author });
-    rows.push({ label: t.type, value: record.assetTypeLabel });
+    rows.push({ label: t.type, value: assetTypeLongLabel.value });
     if (version.value && version.value.label) rows.push({ label: t.variant, value: version.value.label });
     if (record.date) rows.push({ label: t.date, value: dateValue(record.date) });
     if (releaseSources.value.length) {
@@ -2487,7 +2496,9 @@ onBeforeUnmount(() => {
               <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
             </h2>
             <div class="nx-drawer-sub">
-              <span v-if="record.kind === 'asset' && record.assetTypeLabel">{{ record.assetTypeLabel }}</span>
+              <span
+                v-if="record.kind === 'asset' && record.assetTypeLabel"
+              >{{ record.assetTypeLabel }}</span>
               <!-- A multi-author level is labelled 合作作品 here like it is in the
                    list; the facts section below still names every author. -->
               <template v-if="record.displayAuthor || record.author">
@@ -2518,7 +2529,7 @@ onBeforeUnmount(() => {
               class="nx-close"
               type="button"
               :aria-label="text.share"
-              :title="text.share"
+              :data-nx-tip="text.share"
               @click="onShare"
             >
               <NxIcon
@@ -2626,6 +2637,8 @@ onBeforeUnmount(() => {
                 :key="tag.key"
                 class="nx-tag"
                 :style="{ color: tag.colors.text, borderColor: tag.colors.border, background: tag.colors.bg }"
+                :data-tag-tip="tag.key"
+                :data-tag-label="tag.label"
               >{{ tag.label }}</span>
             </div>
           </div>
@@ -2653,6 +2666,7 @@ onBeforeUnmount(() => {
                 <span
                   v-if="v.latest"
                   class="nx-pick-cur"
+                  :data-nx-tip="t('badge.latestHint')"
                 >{{ text.latest }}</span>
               </button>
               <button
@@ -2684,7 +2698,7 @@ onBeforeUnmount(() => {
                   <span
                     v-if="version.platform"
                     class="nx-dot nx-dot-plain nx-platform-dot"
-                    :title="version.platform"
+                    :data-nx-tip="version.platform"
                     :aria-label="version.platform"
                   >
                     <NxIcon
@@ -2749,7 +2763,7 @@ onBeforeUnmount(() => {
                     :href="item.url"
                     target="_blank"
                     rel="noopener"
-                    :title="item.code ? `${codeCopyHint(item)}: ${item.code}` : item.label"
+                    :data-nx-tip="item.code ? `${codeCopyHint(item)}: ${item.code}` : item.label"
                     @click="onDownloadClick($event, item)"
                   >
                     <NxIcon
@@ -2858,7 +2872,7 @@ onBeforeUnmount(() => {
                     :href="item.url"
                     target="_blank"
                     rel="noopener"
-                    :title="item.code ? `${codeCopyHint(item)}: ${item.code}` : item.label"
+                    :data-nx-tip="item.code ? `${codeCopyHint(item)}: ${item.code}` : item.label"
                     @click="onDownloadClick($event, item)"
                   >
                     <NxIcon
@@ -2900,7 +2914,7 @@ onBeforeUnmount(() => {
                 :href="runtime.url"
                 target="_blank"
                 rel="noopener"
-                :title="text.downloadIt"
+                :data-nx-tip="text.downloadIt"
               >
                 <NxIcon
                   name="download"

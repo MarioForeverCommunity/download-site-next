@@ -1145,6 +1145,24 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   text-decoration: underline;
 }
 
+/* 标签分组标题旁的信息按钮：打开标签说明抽屉。 */
+.nx-pane-info {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nx-muted);
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.nx-pane-info:hover {
+  color: var(--nx-ink);
+}
+
 /* Section header doubles as the collapse toggle: the caret sits right after the
    title, and the button stretches so the whole header row is clickable. */
 .nx-pane-toggle {
@@ -1373,6 +1391,10 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   display: flex;
   align-items: center;
   margin-bottom: 2px;
+}
+
+.nx-facet-search {
+  margin-bottom: 8px;
 }
 
 .nx-tag-search-icon {

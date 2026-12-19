@@ -126,6 +126,8 @@ const facets = computed(() => {
     makeFacet({
       key: "engine",
       label: t("assetType.engine"),
+      as: "chips",
+      searchable: true,
       getter: enginesOf,
       options: { records: list, list: engineOptions },
     }),

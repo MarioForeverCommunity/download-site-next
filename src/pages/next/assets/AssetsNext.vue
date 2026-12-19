@@ -54,6 +54,13 @@ const SORT_MAP = {
 
 const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: false };
 
+// 类型筛选项显示完整说明文本；缺少对应语言词条时回退到简短类型名。
+function typeOptionLabel(value) {
+  const key = `assetTypeTooltip.${value}`;
+  const text = t(key);
+  return text !== key ? text : t(`assetType.${value}`);
+}
+
 const facets = computed(() => [
   makeFacet({
     key: "type",
@@ -63,7 +70,7 @@ const facets = computed(() => [
       records: rawRecords.value,
       list: ASSET_TYPE_KEYS.map((value) => ({
         value,
-        label: t(`assetType.${value}`),
+        label: typeOptionLabel(value),
       })),
     },
   }),

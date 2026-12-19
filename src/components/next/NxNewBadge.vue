@@ -18,7 +18,10 @@ const isNew = computed(() => {
 
 <template>
   <template v-if="isNew">
-    {{ " " }}<span class="nx-new-badge">{{ t("badge.newRelease") }}</span>
+    {{ " " }}<span
+      class="nx-new-badge"
+      :data-nx-tip="t('badge.newReleaseHint')"
+    >{{ t("badge.newRelease") }}</span>
   </template>
 </template>
 

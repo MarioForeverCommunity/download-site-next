@@ -18,6 +18,8 @@ import ButtonDarkMode from "../../components/ButtonDarkMode.vue";
 import GlobalSettings from "../../components/GlobalSettings.vue";
 import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue";
 import FullscreenModal from "../../components/FullscreenModal.vue";
+import TagGlossaryList from "../../components/TagGlossaryList.vue";
+import TagTipLayer from "../../components/TagTipLayer.vue";
 import { disableScroll, enableScroll } from "../../util/ScrollLock.js";
 import { useBackGuard } from "../../util/useBackGuard.js";
 import { getTagColor, getTagLabel, matchTagStates, nextTagState } from "../../util/TagUtil.js";
@@ -340,6 +342,7 @@ const genreGameCount = computed(() => {
 });
 
 // Genre tag modal state
+const showGenreGuide = ref(false);
 const tempGenreStates = ref({});
 const genreSearchQuery = ref("");
 
@@ -365,17 +368,20 @@ const tempGenreMatchCount = computed(() => {
 function openGenreModal() {
   tempGenreStates.value = { ...filter_option.value.genres };
   genreSearchQuery.value = "";
+  showGenreGuide.value = false;
   showGenreModal.value = true;
 }
 
 function confirmGenreModal() {
   filter_option.value.genres = { ...tempGenreStates.value };
   genreSearchQuery.value = "";
+  showGenreGuide.value = false;
   showGenreModal.value = false;
 }
 
 function cancelGenreModal() {
   genreSearchQuery.value = "";
+  showGenreGuide.value = false;
   showGenreModal.value = false;
 }
 
@@ -578,88 +584,119 @@ const getGameImage = (game) => {
     <div v-if="showGenreModal" class="tag-modal-overlay" @click="cancelGenreModal">
       <div class="tag-modal" @click.stop>
         <div class="tag-modal-header">
-          <h3>{{ lan === 'zh' ? '标签筛选' : 'Genre Filter' }}</h3>
+          <h3>{{ showGenreGuide ? (lan === 'zh' ? '标签说明' : 'Tag Guide') : (lan === 'zh' ? '标签筛选' : 'Genre Filter') }}</h3>
+          <button
+            type="button"
+            class="tag-guide-open"
+            :class="{ on: showGenreGuide }"
+            :aria-label="showGenreGuide ? (lan === 'zh' ? '返回标签筛选' : 'Back to tag filter') : (lan === 'zh' ? '查看标签说明' : 'Open tag guide')"
+            :title="showGenreGuide ? (lan === 'zh' ? '返回标签筛选' : 'Back to tag filter') : (lan === 'zh' ? '查看标签说明' : 'Open tag guide')"
+            :aria-pressed="showGenreGuide"
+            @click.stop="showGenreGuide = !showGenreGuide"
+          >
+            <Icon name="info" class="icon" />
+          </button>
         </div>
 
-        <div v-if="Object.keys(tempGenreStates).length > 0" class="tag-modal-selected">
-          <span class="tag-selected-label">{{ lan === 'zh' ? '已选：' : 'Selected: ' }}</span>
-          <template v-for="(state, genre) in tempGenreStates" :key="genre">
-            <span
-              class="tag-pill tag-pill-sm tag-pill-selected"
-              :class="{
-                'tag-pill-state-or': state === 'or',
-                'tag-pill-state-and': state === 'and',
-                'tag-pill-state-not': state === 'not',
-              }"
-              :style="{
-                '--tag-bg': getTagColor(genre, false).bg,
-                '--tag-border': getTagColor(genre, false).border,
-                '--tag-text': getTagColor(genre, false).text,
-                '--tag-bg-dark': getTagColor(genre, true).bg,
-                '--tag-border-dark': getTagColor(genre, true).border,
-                '--tag-text-dark': getTagColor(genre, true).text,
-              }"
-            ><span class="tag-state-indicator">{{ state === 'or' ? '∨' : state === 'and' ? '+' : '−' }}</span>{{ getTagLabel(genre, lan) }}<span class="tag-remove" @click="removeGenreState(genre)">&times;</span></span>
-          </template>
-          <button class="tag-clear-all" @click="tempGenreStates = {}">{{ lan === 'zh' ? '清除全部' : 'Clear all' }}</button>
-          <span class="tag-match-count">{{ lan === 'zh' ? `${tempGenreMatchCount} 个匹配` : `${tempGenreMatchCount} match${tempGenreMatchCount !== 1 ? 'es' : ''}` }}</span>
-        </div>
-
-        <div class="tag-modal-body">
-          <div class="tag-modal-search">
-            <Icon
-              name="search"
-              class="tag-modal-search-icon"
-            />
-            <input
-              v-model="genreSearchQuery"
-              class="tag-modal-search-input"
-              type="search"
-              :placeholder="lan === 'zh' ? '搜索标签...' : 'Search tags...'"
-              :aria-label="lan === 'zh' ? '搜索标签' : 'Search tags'"
-            />
-            <button
-              v-if="genreSearchQuery"
-              type="button"
-              class="tag-modal-search-clear"
-              :aria-label="lan === 'zh' ? '清除' : 'Clear'"
-              @click="genreSearchQuery = ''"
-            >&times;</button>
+        <template v-if="!showGenreGuide">
+          <div v-if="Object.keys(tempGenreStates).length > 0" class="tag-modal-selected">
+            <span class="tag-selected-label">{{ lan === 'zh' ? '已选：' : 'Selected: ' }}</span>
+            <template v-for="(state, genre) in tempGenreStates" :key="genre">
+              <span
+                class="tag-pill tag-pill-sm tag-pill-selected"
+                :class="{
+                  'tag-pill-state-or': state === 'or',
+                  'tag-pill-state-and': state === 'and',
+                  'tag-pill-state-not': state === 'not',
+                }"
+                :data-tag-tip="genre"
+                :data-tag-label="getTagLabel(genre, lan)"
+                :style="{
+                  '--tag-bg': getTagColor(genre, false).bg,
+                  '--tag-border': getTagColor(genre, false).border,
+                  '--tag-text': getTagColor(genre, false).text,
+                  '--tag-bg-dark': getTagColor(genre, true).bg,
+                  '--tag-border-dark': getTagColor(genre, true).border,
+                  '--tag-text-dark': getTagColor(genre, true).text,
+                }"
+              ><span class="tag-state-indicator">{{ state === 'or' ? '∨' : state === 'and' ? '+' : '−' }}</span>{{ getTagLabel(genre, lan) }}<span class="tag-remove" @click="removeGenreState(genre)">&times;</span></span>
+            </template>
+            <button class="tag-clear-all" @click="tempGenreStates = {}">{{ lan === 'zh' ? '清除全部' : 'Clear all' }}</button>
+            <span class="tag-match-count">{{ lan === 'zh' ? `${tempGenreMatchCount} 个匹配` : `${tempGenreMatchCount} match${tempGenreMatchCount !== 1 ? 'es' : ''}` }}</span>
           </div>
-          <p v-if="filteredGenres.length === 0" class="tag-modal-empty">{{ lan === 'zh' ? '无匹配标签' : 'No matching tags' }}</p>
-          <div v-else class="tag-modal-grid">
-            <span
-              v-for="genre in filteredGenres"
-              :key="genre"
-              class="tag-pill"
-              :class="{
-                'tag-pill-state-or': tempGenreStates[genre] === 'or',
-                'tag-pill-state-and': tempGenreStates[genre] === 'and',
-                'tag-pill-state-not': tempGenreStates[genre] === 'not',
-              }"
-              :style="{
-                '--tag-bg': getTagColor(genre, false).bg,
-                '--tag-border': getTagColor(genre, false).border,
-                '--tag-text': getTagColor(genre, false).text,
-                '--tag-bg-dark': getTagColor(genre, true).bg,
-                '--tag-border-dark': getTagColor(genre, true).border,
-                '--tag-text-dark': getTagColor(genre, true).text,
-              }"
-              @click="cycleGenreState(genre)"
-            >
-              <span v-if="tempGenreStates[genre]" class="tag-state-indicator">{{ tempGenreStates[genre] === 'or' ? '∨' : tempGenreStates[genre] === 'and' ? '+' : '−' }}</span>{{ getTagLabel(genre, lan) }}<span class="tag-game-count">{{ genreGameCount[genre] || 0 }}</span>
-            </span>
-          </div>
-          <p class="tag-modal-help">{{ lan === 'zh' ? '点击标签切换状态：∨ 或（满足任一）→ + 与（全部满足）→ − 非（排除）→ 关闭' : 'Click to cycle: ∨ OR (any) → + AND (all) → − NOT (exclude) → Off' }}</p>
-        </div>
 
-        <div class="tag-modal-footer">
-          <button class="md-button md-button-secondary" @click="cancelGenreModal">{{ lan === 'zh' ? '取消' : 'Cancel' }}</button>
-          <button class="md-button" @click="confirmGenreModal">{{ lan === 'zh' ? '确认' : 'Confirm' }}</button>
-        </div>
+          <div class="tag-modal-body">
+            <div class="tag-modal-search">
+              <Icon
+                name="search"
+                class="tag-modal-search-icon"
+              />
+              <input
+                v-model="genreSearchQuery"
+                class="tag-modal-search-input"
+                type="search"
+                :placeholder="lan === 'zh' ? '搜索标签...' : 'Search tags...'"
+                :aria-label="lan === 'zh' ? '搜索标签' : 'Search tags'"
+              />
+              <button
+                v-if="genreSearchQuery"
+                type="button"
+                class="tag-modal-search-clear"
+                :aria-label="lan === 'zh' ? '清除' : 'Clear'"
+                @click="genreSearchQuery = ''"
+              >&times;</button>
+            </div>
+            <p v-if="filteredGenres.length === 0" class="tag-modal-empty">{{ lan === 'zh' ? '无匹配标签' : 'No matching tags' }}</p>
+            <div v-else class="tag-modal-grid">
+              <span
+                v-for="genre in filteredGenres"
+                :key="genre"
+                class="tag-pill"
+                :class="{
+                  'tag-pill-state-or': tempGenreStates[genre] === 'or',
+                  'tag-pill-state-and': tempGenreStates[genre] === 'and',
+                  'tag-pill-state-not': tempGenreStates[genre] === 'not',
+                }"
+                :data-tag-tip="genre"
+                :data-tag-label="getTagLabel(genre, lan)"
+                :style="{
+                  '--tag-bg': getTagColor(genre, false).bg,
+                  '--tag-border': getTagColor(genre, false).border,
+                  '--tag-text': getTagColor(genre, false).text,
+                  '--tag-bg-dark': getTagColor(genre, true).bg,
+                  '--tag-border-dark': getTagColor(genre, true).border,
+                  '--tag-text-dark': getTagColor(genre, true).text,
+                }"
+                @click="cycleGenreState(genre)"
+              >
+                <span v-if="tempGenreStates[genre]" class="tag-state-indicator">{{ tempGenreStates[genre] === 'or' ? '∨' : tempGenreStates[genre] === 'and' ? '+' : '−' }}</span>{{ getTagLabel(genre, lan) }}<span class="tag-game-count">{{ genreGameCount[genre] || 0 }}</span>
+              </span>
+            </div>
+            <p class="tag-modal-help">{{ lan === 'zh' ? '点击标签切换状态：∨ 或（满足任一）→ + 与（全部满足）→ − 非（排除）→ 关闭' : 'Click to cycle: ∨ OR (any) → + AND (all) → − NOT (exclude) → Off' }}</p>
+          </div>
+
+          <div class="tag-modal-footer">
+            <button class="md-button md-button-secondary" @click="cancelGenreModal">{{ lan === 'zh' ? '取消' : 'Cancel' }}</button>
+            <button class="md-button" @click="confirmGenreModal">{{ lan === 'zh' ? '确认' : 'Confirm' }}</button>
+          </div>
+        </template>
+
+        <template v-else>
+          <div class="tag-modal-body">
+            <TagGlossaryList
+              :lan="lan"
+              :available-tags="availableGenres"
+            />
+          </div>
+          <div class="tag-modal-footer">
+            <button class="md-button md-button-secondary" @click="showGenreGuide = false">{{ lan === 'zh' ? '返回筛选' : 'Back to filters' }}</button>
+          </div>
+        </template>
       </div>
     </div>
   </Transition>
+
+  <TagTipLayer :locale="lan" />
 </template>
 
 <style scoped>
@@ -965,6 +1002,9 @@ const getGameImage = (game) => {
   }
 
   .tag-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
     padding: 1em 1.2em 0.6em;
     border-bottom: 1px solid #eee;
   }
@@ -972,6 +1012,42 @@ const getGameImage = (game) => {
   .tag-modal-header h3 {
     margin: 0;
     font-size: 1.15em;
+  }
+
+  .tag-guide-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #888;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .tag-guide-open .icon {
+    display: block;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    color: inherit;
+    transform: none;
+  }
+
+  .tag-guide-open:hover,
+  .tag-guide-open.on {
+    color: #333;
+  }
+
+  body.dark .tag-guide-open {
+    color: #999;
+  }
+
+  body.dark .tag-guide-open:hover,
+  body.dark .tag-guide-open.on {
+    color: #ddd;
   }
 
   .tag-modal-selected {

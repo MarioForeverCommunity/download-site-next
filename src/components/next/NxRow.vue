@@ -127,6 +127,21 @@ const regionLabel = computed(() => {
   return null;
 });
 
+const regionTip = computed(() => {
+  const region = props.record.region;
+  if (region === "chinese") return t("region.chineseTooltip");
+  if (region === "international") return t("region.internationalTooltip");
+  return "";
+});
+
+// assets 类型说明沿用旧版提示文案，缺少词条时回退到简短类型名。
+const assetTypeTip = computed(() => {
+  if (!props.record.assetType) return "";
+  const key = `assetTypeTooltip.${props.record.assetType}`;
+  const text = t(key);
+  return text !== key ? text : (props.record.assetTypeLabel || "");
+});
+
 const primaryDownload = computed(() => {
   const downloads = props.record.downloads || [];
   return pickDownloadLink(downloads);
@@ -366,7 +381,7 @@ function openLinks(event) {
         <span
           v-if="hiddenVersions"
           class="nx-cell-line nx-cell-more"
-          :title="currentVersions.join(' / ')"
+          :data-nx-tip="currentVersions.join(' / ')"
         >{{ t("unit.moreVersions", { n: hiddenVersions }) }}</span>
       </template>
       <template v-else>{{ versionText || "—" }}</template>
@@ -398,15 +413,18 @@ function openLinks(event) {
         v-if="record.assetType"
         class="nx-dot"
         :class="`nx-type-${record.assetType}`"
+        :data-nx-tip="assetTypeTip"
       >{{ record.assetTypeLabel }}</span>
       <span
         v-if="isLatest"
         class="nx-dot nx-dot-cur"
+        :data-nx-tip="t('badge.latestHint')"
       >{{ t("badge.latest") }}</span>
       <span
         v-if="regionLabel"
         class="nx-dot"
         :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
+        :data-nx-tip="regionTip"
       >{{ regionLabel }}</span>
       <!-- MW and MWR runtime flags lead the extension and content tags. -->
       <span
@@ -414,6 +432,10 @@ function openLinks(event) {
         :key="tag.key"
         class="nx-tag"
         :style="tag.style"
+        :data-tag-tip="tag.key"
+        :data-tag-label="tag.label"
+        :data-tag-tip-desc="tag.description"
+        :data-tag-tone="tag.tone"
       >{{ tag.label }}</span>
       <!-- MWR level-format classification follows the runtime flags. -->
       <span
@@ -426,6 +448,8 @@ function openLinks(event) {
         :key="tag.key"
         class="nx-tag"
         :style="tag.style"
+        :data-tag-tip="tag.key"
+        :data-tag-label="tag.label"
       >{{ tag.label }}</span>
       <!-- MW level-file extensions come after the runtime badges. -->
       <span
@@ -451,7 +475,7 @@ function openLinks(event) {
       <button
         v-if="primaryDownload && downloadChoice"
         type="button"
-        :title="downloadActionLabel"
+        :data-nx-tip="downloadActionLabel"
         :aria-label="downloadActionLabel"
         @click.stop="emit('open', record)"
       >
@@ -462,7 +486,7 @@ function openLinks(event) {
         :href="primaryDownload.url"
         target="_blank"
         rel="noopener"
-        :title="downloadActionLabel"
+        :data-nx-tip="downloadActionLabel"
         :aria-label="downloadActionLabel"
         @click="openLinks"
       >
@@ -473,7 +497,7 @@ function openLinks(event) {
         :href="sourceLink.url"
         target="_blank"
         rel="noopener"
-        :title="sourceActionLabel"
+        :data-nx-tip="sourceActionLabel"
         :aria-label="sourceActionLabel"
         @click="openLinks"
       >
@@ -484,7 +508,7 @@ function openLinks(event) {
         :href="record.links.repo"
         target="_blank"
         rel="noopener"
-        :title="t('detail.repo')"
+        :data-nx-tip="t('detail.repo')"
         :aria-label="t('detail.repo')"
         @click="openLinks"
       >
@@ -495,7 +519,7 @@ function openLinks(event) {
         :href="record.links.wiki"
         target="_blank"
         rel="noopener"
-        :title="t('detail.wiki')"
+        :data-nx-tip="t('detail.wiki')"
         :aria-label="t('detail.wiki')"
         @click="openLinks"
       >
@@ -506,7 +530,7 @@ function openLinks(event) {
         :href="record.links.home"
         target="_blank"
         rel="noopener"
-        :title="t('detail.homepage')"
+        :data-nx-tip="t('detail.homepage')"
         :aria-label="t('detail.homepage')"
         @click="openLinks"
       >

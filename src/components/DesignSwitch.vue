@@ -65,7 +65,8 @@ const SWAP_ICON = ["M4 8h13", "M14 5l3 3-3 3", "M20 16H7", "M10 13l-3 3 3 3"];
 <template>
   <a
     :href="href"
-    :title="text"
+    :title="variant === 'menu' ? undefined : text"
+    :data-nx-tip="variant === 'menu' ? text : undefined"
     :aria-label="text"
     :class="['design-switch', `is-${variant}`]"
     :data-current="effectiveCurrent"

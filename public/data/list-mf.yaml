@@ -51,6 +51,26 @@
       download_url_alt:
       file_name: Luigi_Forever_Flash_20240615.swf
       file_url:
+- game: 'Mario Forever: How Many Bowser At The Same Time?'
+  game_alt:
+  tag:
+  - Single Level
+  author: NayaneMarinho
+  author_alt:
+  type: international
+  engine: better-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver: v1.0.0
+  ver_alt:
+  date: 2026-12-17
+  source_url: https://gamejolt.com/games/howmanybowseratthesametime/1131136
+  source_url_alt:
+  download_url: https://gamejolt.com/get/build?game=1131136&build=2105242
+  code:
+  download_url_alt:
+  file_name: how-many-bowser-at-the-same-time..exe
+  file_url:
 - game: MFCL 2 1-4 EX
   game_alt:
   tag:
@@ -726,6 +746,24 @@
   code:
   download_url_alt:
   file_name: MARIO FOREVER - ALTERNATIVE REALITY.zip
+  file_url:
+- game: 'Mario Forever - Tokyo Banger Race'
+  game_alt:
+  author: NayaneMarinho
+  author_alt:
+  type: international
+  engine: better-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver: v1.0.0
+  ver_alt:
+  date: 2026-09-06
+  source_url: https://gamejolt.com/games/mftokyobangerrace/1097298
+  source_url_alt:
+  download_url: https://gamejolt.com/get/build?game=1097298&build=2025548
+  code:
+  download_url_alt:
+  file_name: mf-world-tbr-tokyo-banger-race.exe
   file_url:
 - game: Mario Forever ACE
   game_alt:
@@ -1489,6 +1527,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   - Port
   author: Sanyario
   author_alt:
@@ -1671,7 +1710,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -1679,7 +1718,7 @@
   date: 2026-05-02
   source_url: https://gamejolt.com/games/mf_retromantra/1067452
   source_url_alt:
-  download_url: https://gamejolt.com/games/mf_retromantra/1067452
+  download_url: https://gamejolt.com/get/build?game=1067452&build=1948002
   code:
   download_url_alt:
   file_name: playable-retromantra.exe
@@ -2126,7 +2165,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   description_zh: 可能包含恐怖元素。
   description_en: May include scare elements.
   wiki_zh_url:
@@ -2136,7 +2175,7 @@
   date: 2026-04-01
   source_url: https://gamejolt.com/games/maltigiscream/1060794
   source_url_alt:
-  download_url: https://gamejolt.com/games/maltigiscream/1060794
+  download_url: https://gamejolt.com/get/build?game=1060794&build=1930545
   code:
   download_url_alt:
   file_name: maltigi-scream.exe
@@ -2467,7 +2506,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2475,7 +2514,7 @@
   date: 2026-03-02
   source_url: https://gamejolt.com/games/castle/1054092
   source_url_alt:
-  download_url: https://gamejolt.com/games/castle/1054092
+  download_url: https://gamejolt.com/get/build?game=1054092&build=1913787
   code:
   download_url_alt:
   file_name: enemy-castle.exe
@@ -2487,7 +2526,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2495,7 +2534,7 @@
   date: 2026-03-02
   source_url: https://gamejolt.com/games/boyfriendfnf/1054037
   source_url_alt:
-  download_url: https://gamejolt.com/games/boyfriendfnf/1054037
+  download_url: https://gamejolt.com/get/build?game=1054037&build=1913751
   code:
   download_url_alt:
   file_name: boyfriend-fnf-funk-mix.exe
@@ -2507,7 +2546,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v1.0.0
@@ -2515,7 +2554,7 @@
   date: 2026-02-28
   source_url: https://gamejolt.com/games/small_fire_mario/1053656
   source_url_alt:
-  download_url: https://gamejolt.com/games/small_fire_mario/1053656
+  download_url: https://gamejolt.com/get/build?game=1053656&build=1912471
   code:
   download_url_alt:
   file_name: small-fire-mario.exe
@@ -2680,7 +2719,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.0
@@ -2688,7 +2727,7 @@
   date: 2026-02-11
   source_url: https://gamejolt.com/games/koopalings/1049921
   source_url_alt:
-  download_url: https://gamejolt.com/games/koopalings/1049921
+  download_url: https://gamejolt.com/get/build?game=1049921&build=1902801
   code:
   download_url_alt:
   file_name: koopalings.exe
@@ -2762,7 +2801,7 @@
   author: NayaneMarinho
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver: v0.1.3
@@ -2770,7 +2809,7 @@
   date: 2026-02-06
   source_url: https://gamejolt.com/games/bowserbecomesmario/1048764
   source_url_alt:
-  download_url: https://gamejolt.com/games/bowserbecomesmario/1048764
+  download_url: https://gamejolt.com/get/build?game=1048764&build=1899776
   code:
   download_url_alt:
   file_name: bowser-becomes-mario.exe
@@ -4091,7 +4130,7 @@
   author: Team Nebula
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -4523,7 +4562,7 @@
       date: 2025-02-18
       source_url: https://www.youtube.com/watch?v=sQSxa0Koxms
       source_url_alt:
-      download_url: https://gamejolt.com/games/marioforeverexe/964595
+      download_url: https://gamejolt.com/get/build?game=964595&build=1720407
       code:
       download_url_alt:
       file_name: mario-forever.zip
@@ -4533,7 +4572,7 @@
       date: 2025-01-24
       source_url: https://www.youtube.com/watch?v=sQSxa0Koxms
       source_url_alt:
-      download_url: https://gamejolt.com/games/marioforeverexe/964595
+      download_url:
       code:
       download_url_alt:
       file_name: Mario Forever.EXE/v1.1.0/mario-forever.zip
@@ -4543,7 +4582,7 @@
       date: 2025-01-13
       source_url: https://www.youtube.com/watch?v=sQSxa0Koxms
       source_url_alt:
-      download_url: https://gamejolt.com/games/marioforeverexe/964595
+      download_url:
       code:
       download_url_alt:
       file_name: Mario Forever.EXE/v1.0.5/mario-forever.zip
@@ -5159,7 +5198,6 @@
   game_alt:
   tag:
   - Contest
-  - Single Level
   author: Dr.Chaos Kirby
   author_alt:
   type: chinese
@@ -5262,7 +5300,7 @@
       date: 2026-10-12
       source_url: https://www.youtube.com/watch?v=SLNZpO46gEw
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url: https://gamejolt.com/get/build?game=931270&build=2049904
       code:
       download_url_alt:
       file_name: amfr-adv-demo-101.rar
@@ -5272,7 +5310,7 @@
       date: 2026-09-11
       source_url: https://www.youtube.com/watch?v=SLNZpO46gEw
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url:
       code:
       download_url_alt:
       file_name: amfr-adv-demo.rar
@@ -5283,7 +5321,7 @@
       date: 2025-07-19
       source_url: https://www.youtube.com/watch?v=LV8asbnEHt4
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url: https://gamejolt.com/get/build?game=931270&build=1796169
       code:
       download_url_alt:
       file_name: amfr-v101.rar
@@ -5293,7 +5331,7 @@
       date: 2025-06-29
       source_url: https://www.youtube.com/watch?v=LV8asbnEHt4
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url:
       code:
       download_url_alt:
       file_name: another-mario-forever-remake.rar
@@ -5303,7 +5341,7 @@
       date: 2024-12-30
       source_url: https://www.youtube.com/watch?v=M7x2nGfEKRg
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url:
       code:
       download_url_alt:
       file_name: amfr-demov11.zip
@@ -5313,7 +5351,7 @@
       date: 2024-10-20
       source_url: https://www.youtube.com/watch?v=M7x2nGfEKRg
       source_url_alt:
-      download_url: https://gamejolt.com/games/amfr/931270
+      download_url:
       code:
       download_url_alt:
       file_name: amfr-demo.rar
@@ -5363,7 +5401,6 @@
 - game: Mario Forever - Decasamsara 2
   game_alt:
   tag:
-  - Test
   - Demo
   author: 马里奥X7
   author_alt: MarioX7
@@ -6241,6 +6278,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   author: rAgnarok5
   author_alt:
   type: international
@@ -6279,6 +6317,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   author: Meteo Dream
   author_alt:
   type: international
@@ -6312,6 +6351,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   author: rAgnarok5
   author_alt:
   type: international
@@ -6331,6 +6371,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   author: rAgnarok5
   author_alt:
   type: international
@@ -6578,6 +6619,7 @@
   game_alt:
   tag:
   - Minix
+  - Arcade
   author: CasperTheMarioForeverFan
   author_alt:
   type: international
@@ -6588,7 +6630,7 @@
   date: 2024-07-08
   source_url: https://www.youtube.com/watch?v=7avmfUa0sV4
   source_url_alt:
-  download_url: https://gamejolt.com/games/mario-minix-rebirth/909455
+  download_url: https://gamejolt.com/get/build?game=909455&build=1603276
   code:
   download_url_alt:
   file_name: mario-minix-rebirth.zip
@@ -6897,7 +6939,7 @@
   date: 2024-05-18
   source_url: https://gamejolt.com/games/mf11645/897583
   source_url_alt:
-  download_url: https://gamejolt.com/games/mf11645/897583
+  download_url: https://gamejolt.com/get/build?game=897583&build=1577660
   code:
   download_url_alt:
   file_name: mf-1.16.45.zip
@@ -8440,7 +8482,7 @@
   author: MrMikhy
   author_alt:
   type: international
-  engine: rainbow-engine-mod
+  engine: better-engine
   wiki_zh_url:
   wiki_en_url:
   ver:
@@ -12020,7 +12062,7 @@
 - game: Runner
   game_alt:
   tag:
-  - Single Level
+  - Arcade
   author: LooPeR231
   author_alt:
   type: international
@@ -14491,7 +14533,7 @@
   - v0.1.9:
       ver_alt:
       date: 2026-12-05
-      source_url:
+      source_url: https://gamejolt.com/games/MFTLW/1067401
       source_url_alt:
       download_url: https://www.mediafire.com/file/bfqgy9sr3qcy74m/MFTLW.zip/file
       code:
@@ -14533,7 +14575,7 @@
       date: 2026-09-30
       source_url:
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFTLW/1067401
+      download_url:
       code:
       download_url_alt:
       file_name: MFTLW v0.1.5.zip
@@ -14543,7 +14585,7 @@
       date: 2026-08-13
       source_url:
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFTLW/1067401
+      download_url:
       code:
       download_url_alt:
       file_name: MFTLW v0.1.3.zip
@@ -14553,7 +14595,7 @@
       date: 2026-08-09
       source_url:
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFTLW/1067401
+      download_url:
       code:
       download_url_alt:
       file_name: MFTLW v0.1.2.zip
@@ -14563,7 +14605,7 @@
       date: 2026-08-02
       source_url:
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFTLW/1067401
+      download_url:
       code:
       download_url_alt:
       file_name: MFTLW v0.1.1.zip
@@ -16127,7 +16169,7 @@
   date: 2021-01-16
   source_url: https://gamejolt.com/games/mfclassicrecreation/576701
   source_url_alt:
-  download_url: https://gamejolt.com/games/mfclassicrecreation/576701
+  download_url: https://gamejolt.com/get/build?game=576701&build=963350
   code:
   download_url_alt:
   file_name: project-buzoil-prototype.exe
@@ -16546,7 +16588,7 @@
   date: 2020-11-17
   source_url: https://gamejolt.com/games/theworldofidioticplatforming1/552247
   source_url_alt:
-  download_url: https://gamejolt.com/games/theworldofidioticplatforming1/552247
+  download_url: https://gamejolt.com/get/build?game=552247&build=931238
   code:
   download_url_alt:
   file_name: idioticplatformingv2.exe
@@ -17004,9 +17046,9 @@
   ver: v1.0.0
   ver_alt:
   date: 2020-08-18
-  source_url: https://gamejolt.com/games/super-mario-ghost-remastered/527774
+  source_url: ~https://gamejolt.com/games/super-mario-ghost-remastered/527774
   source_url_alt:
-  download_url: https://gamejolt.com/games/super-mario-ghost-remastered/527774
+  download_url:
   code:
   download_url_alt:
   file_name: super-mario-ghost-deluxe.exe
@@ -17026,7 +17068,7 @@
   date: 2020-08-16
   source_url: https://gamejolt.com/games/mf1/526276
   source_url_alt:
-  download_url: https://gamejolt.com/games/mf1/526276
+  download_url: https://gamejolt.com/get/build?game=526276&build=886228
   code:
   download_url_alt:
   file_name: mario-forever-demo-update.exe
@@ -19580,7 +19622,7 @@
   date: 2019-02-21
   source_url: https://gamejolt.com/games/MarioForeverRun2017/398244
   source_url_alt:
-  download_url: https://gamejolt.com/games/MarioForeverRun2017/398244
+  download_url: https://gamejolt.com/get/build?game=398244&build=672139
   code:
   download_url_alt:
   file_name: mario-forever-run.exe
@@ -19744,7 +19786,7 @@
       date: 2018-12-19
       source_url: https://gamejolt.com/games/MFworld16ReturnorRemade/385343
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFworld16ReturnorRemade/385343
+      download_url: https://gamejolt.com/get/build?game=385343&build=650261
       code:
       download_url_alt:
       file_name: mf-world-16-remade-softendo-version.exe
@@ -19754,7 +19796,7 @@
       date: 2018-12-18
       source_url: https://gamejolt.com/games/MFworld16ReturnorRemade/385343
       source_url_alt:
-      download_url: https://gamejolt.com/games/MFworld16ReturnorRemade/385343
+      download_url: https://gamejolt.com/get/build?game=385343&build=650071
       code:
       download_url_alt:
       file_name: mf-world-16-remade.exe
@@ -19774,7 +19816,7 @@
   date: 2018-11-17
   source_url: https://gamejolt.com/games/MarioForeverTheAdventureContinuesDemo/379581
   source_url_alt:
-  download_url: https://gamejolt.com/games/MarioForeverTheAdventureContinuesDemo/379581
+  download_url: https://gamejolt.com/get/build?game=379581&build=639893
   code:
   download_url_alt:
   file_name: mario-forever-the-adventure-continues-demo.exe
@@ -20389,6 +20431,26 @@
       download_url_alt:
       file_name: 【V1.0.0】xfx world.zip
       file_url:
+- game: Mario Forever Mario VS Flandre
+  game_alt:
+  tag:
+  - Single Level
+  author: Alex Zaki
+  author_alt:
+  type: international
+  engine: rainbow-engine-mod
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2018-07-25
+  source_url: https://www.youtube.com/watch?v=XNT9sm69hE8
+  source_url_alt:
+  download_url: https://www.dropbox.com/scl/fi/p4egyk8d5w79o8bmomud4/Mario-Forever-Mario-VS-Flandre.exe?rlkey=ryuuhzcabsot8mdpmhh3pf2wv&dl=0
+  code:
+  download_url_alt:
+  file_name: Mario Forever Mario VS Flandre.exe
+  file_url:
 - game: Mario Forever 3 Alpha
   game_alt:
   author: mfparadise
@@ -21373,6 +21435,7 @@
   game_alt:
   tag:
   - Christmas
+  - Festive
   - Single Level
   author: The Lemon Tree
   author_alt:
@@ -21920,16 +21983,37 @@
   engine: world-10-engine
   wiki_zh_url:
   wiki_en_url:
-  ver: v2.0
-  ver_alt:
-  date: 2017-04-16
-  source_url: https://www.youtube.com/watch?v=OU61v1eY82A
-  source_url_alt:
-  download_url: https://www.mediafire.com/file/o5o5w50d1yjppi5/Mario+Forever+World+DB+v2.0.exe
-  code:
-  download_url_alt:
-  file_name: Mario Forever World DB v2.0.exe
-  file_url:
+  ver:
+  - v2.0:
+      ver_alt:
+      date: 2017-04-16
+      source_url: https://www.youtube.com/watch?v=OU61v1eY82A
+      source_url_alt:
+      download_url: https://www.mediafire.com/file/o5o5w50d1yjppi5/Mario+Forever+World+DB+v2.0.exe
+      code:
+      download_url_alt:
+      file_name: Mario Forever World DB v2.0.exe
+      file_url:
+  - v1.1:
+      ver_alt:
+      date: 2014-12-28
+      source_url: https://www.youtube.com/watch?v=wQQf-AbVGdQ
+      source_url_alt:
+      download_url: https://www.mediafire.com/download/9xx1m273bp1r1id/Mario+Forever+World+DB+v1.1+by+12345678904441+and+chomikmg3.exe
+      code:
+      download_url_alt:
+      file_name: Mario Forever World DB v1.1 by 12345678904441 and chomikmg3.exe
+      file_url:
+  - v1.0:
+      ver_alt:
+      date: 2014-11-06
+      source_url: https://www.youtube.com/watch?v=NBcthqhbGR8
+      source_url_alt:
+      download_url: https://www.mediafire.com/download/hbyu4d9brkby8nt/Mario+Forever+World+DB+by+12345678904441+and+chomikmg3.exe
+      code:
+      download_url_alt:
+      file_name: Mario Forever World DB by 12345678904441 and chomikmg3.exe
+      file_url:
 - game: Mario Forever Chaos World
   game_alt:
   author: radel1996
@@ -23718,6 +23802,26 @@
   download_url_alt:
   file_name: Mario Forever Fangame - Lost Map 2.rar
   file_url:
+- game: Mario Forever Bowser 50 lives
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: world-10-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2015-03-29
+  source_url: https://www.youtube.com/watch?v=YiNahWWTnyo
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/9x4gc5srykyrq3r/Mario+Forever+Bowser+50+lives.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever Bowser 50 lives.exe
+  file_url:
 - game: 'Mario Worker: The contest II'
   game_alt:
   tag:
@@ -23943,6 +24047,7 @@
   game_alt:
   tag:
   - Christmas
+  - Festive
   - Single Level
   author: '12345678904441'
   author_alt:
@@ -23955,7 +24060,7 @@
   date: 2014-12-11
   source_url: https://www.youtube.com/watch?v=Os6mQrnTgn8
   source_url_alt:
-  download_url: http://www.mediafire.com/download/j53os2p28saaa24/Mario+Forever+My+Christmas+Level+by+12345678904441.exe
+  download_url: https://www.mediafire.com/download/j53os2p28saaa24/Mario+Forever+My+Christmas+Level+by+12345678904441.exe
   code:
   download_url_alt:
   file_name: Mario Forever My Christmas Level by 12345678904441.exe
@@ -23980,6 +24085,37 @@
   download_url_alt:
   file_name: Hide Castle Treasury.exe
   file_url:
+- game: Mario Forever Level Castle
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: world-10-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  - v1.05:
+      ver_alt:
+      date: 2014-12-28
+      source_url: https://www.youtube.com/watch?v=wQQf-AbVGdQ
+      source_url_alt:
+      download_url: https://www.mediafire.com/download/ptepfc2bwhjwct1/Mario+Forever+Level+Castle+v1.05+by+12345678904441.exe
+      code:
+      download_url_alt:
+      file_name: Mario Forever Level Castle v1.05 by 12345678904441.exe
+      file_url:
+  - v1.0:
+      ver_alt:
+      date: 2014-11-16
+      source_url: https://www.youtube.com/watch?v=RXa7-Ome7SM
+      source_url_alt:
+      download_url: https://www.mediafire.com/download/2cdgbb3kut2b577/Mario+Forever+Level+Castle.exe
+      code:
+      download_url_alt:
+      file_name: Mario Forever Level Castle.exe
+      file_url:
 - game: 疯狂的斜眼番外篇
   game_alt: Crazy Funny Face Extra
   alias:
@@ -24032,7 +24168,7 @@
   date: 2014-10-25
   source_url: https://gamejolt.com/games/mikl2014_archivegames/115929
   source_url_alt:
-  download_url: https://gamejolt.com/games/mikl2014_archivegames/115929
+  download_url: https://gamejolt.com/get/build?game=115929&build=1528111
   code:
   download_url_alt:
   file_name: mario-forever-mikls-worlds-25-octomber-2014.exe
@@ -24156,6 +24292,86 @@
       download_url_alt:
       file_name: smfl_dev1.exe
       file_url:
+- game: Mario Forever Mushroom Level
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: world-10-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-10-18
+  source_url: https://www.youtube.com/watch?v=7gIOrutY108
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/nznparr8fcc8heo/Mario+Forever+Mushroom+level.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever Mushroom level.exe
+  file_url:
+- game: Mario Forever Dark Bowser
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: dunami-mario-forever-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-09-28
+  source_url: https://www.youtube.com/watch?v=ZhHtcd0EkuA
+  source_url_alt:
+  download_url:
+  code:
+  download_url_alt:
+  file_name: Mario Forever Dark Bowser.exe
+  file_url:
+- game: Mario Forever Level Tanks and Bowser
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: dunami-mario-forever-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-09-13
+  source_url: https://www.youtube.com/watch?v=-is42FbXKbk
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/3tkbtlye7tec8gj/Mario+Forever+Level+Tanks+and+Bowser.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever Level Tanks and Bowser.exe
+  file_url:
+- game: Mario Forever World BA - 3
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: dunami-mario-forever-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-09-01
+  source_url: https://www.youtube.com/watch?v=F5PIXEharqw
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/fk7wj9ba4kx40n4/Mario+Forever+World+BA+-+3.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever World BA - 3.exe
+  file_url:
 - game: 飞鱼的复仇
   game_alt: Cheep Cheep's Revenge
   tag:
@@ -24175,6 +24391,46 @@
   code:
   download_url_alt:
   file_name: 飞鱼的复仇.exe
+  file_url:
+- game: Mario Forever World BA - 2
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: dunami-mario-forever-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-08-31
+  source_url: https://www.youtube.com/watch?v=2rBTcoORfsc
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/zp1j27dj768dr2x/Mario+Forever+World+BA+-+2.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever World BA - 2.exe
+  file_url:
+- game: Mario Forever World BA - 1
+  game_alt:
+  tag:
+  - Single Level
+  author: '12345678904441'
+  author_alt:
+  type: international
+  engine: dunami-mario-forever-engine
+  wiki_zh_url:
+  wiki_en_url:
+  ver:
+  ver_alt:
+  date: 2014-08-30
+  source_url: https://www.youtube.com/watch?v=1EFFldIdskU
+  source_url_alt:
+  download_url: https://www.mediafire.com/download/dnrxz55jxt50w41/Mario+Forever+World+BA+-+1.exe
+  code:
+  download_url_alt:
+  file_name: Mario Forever World BA - 1.exe
   file_url:
 - game: Mario Forever Fantastic Land World 1 复刻
   game_alt: Mario Forever Fantastic Land World 1 Remake
@@ -24651,7 +24907,7 @@
 - game: Mario Forever World 12
   game_alt:
   tag:
-  - Test
+  - Demo
   author: 超级马里奥神
   author_alt: Super Mario God
   type: chinese

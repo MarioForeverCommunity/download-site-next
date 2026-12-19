@@ -10,8 +10,10 @@
 // "has any of" / "has all of" / "excludes" are genuinely different questions.
 import { computed, ref, onMounted, onBeforeUnmount, watch } from "vue";
 import NxIcon from "./NxIcon.vue";
+import NxTagGlossary from "./NxTagGlossary.vue";
 import { useI18n } from "../../i18n/index.js";
 import { normalizedIncludes } from "../../util/SearchUtil.js";
+import { hasTagDescription } from "../../util/TagUtil.js";
 
 const props = defineProps({
   catalog: {
@@ -36,6 +38,10 @@ const props = defineProps({
     default: false
   },
   showTags: {
+    type: Boolean,
+    default: true
+  },
+  showTagGuide: {
     type: Boolean,
     default: true
   },
@@ -235,8 +241,11 @@ const text = computed(() => ({
   all: t("filter.all"),
   rangeHint: t("filter.rangeHint"),
   tagHint: t("filter.tagHint"),
+  tagGuide: t("tagGuide.open"),
   searchTags: t("filter.searchTags"),
   noTagMatch: t("filter.noTagMatch"),
+  searchOptions: t("filter.searchOptions"),
+  noOptionMatch: t("filter.noOptionMatch"),
   anyYear: t("filter.anyYear"),
   title: t("filter.title"),
   close: t("common.close"),
@@ -339,8 +348,21 @@ const visibleImageOptions = computed(() => imageOptions.value.filter((option) =>
   return true;
 }));
 
+const facetQueries = ref({});
+
+function facetOptions(facet) {
+  const query = (facetQueries.value[facet.key] || "").trim();
+  if (!query) return facet.options;
+  return facet.options.filter((option) => normalizedIncludes(option.label, query)
+    || normalizedIncludes(option.value, query));
+}
+
 const tagList = computed(() => catalog.value.tagList.value);
 const tagState = (tag) => catalog.value.tagStates.value[tag] || null;
+const tagGuideOpen = ref(false);
+// MW / MWR 标签暂不提供说明：当前目录没有任何带说明的标签、或所在目录关闭说明时不显示信息按钮。
+const hasTagGuide = computed(() => props.showTagGuide
+  && tagList.value.some((item) => hasTagDescription(item.tag)));
 const tagQuery = ref("");
 const filteredTagList = computed(() => {
   const query = tagQuery.value.trim();
@@ -426,7 +448,7 @@ function selectSingle(facet, value) {
         type="button"
         class="nx-icon-btn nx-close nx-pane-close"
         :aria-label="text.close"
-        :title="text.close"
+        :data-nx-tip="text.close"
         @click.stop="emit('close')"
       >
         <NxIcon
@@ -477,26 +499,57 @@ function selectSingle(facet, value) {
         v-show="!isCollapsed(facet.key)"
         class="nx-pane-body"
       >
-        <div
-          v-if="facet.as === 'chips'"
-          class="nx-chips"
-        >
-          <button
-            v-for="option in facet.options"
-            :key="option.value"
-            type="button"
-            class="nx-chip"
-            :class="{ 'on-or': isFacetOn(facet.key, option.value) }"
-            :aria-pressed="isFacetOn(facet.key, option.value)"
-            @click="catalog.toggleFacet(facet.key, option.value)"
+        <template v-if="facet.as === 'chips'">
+          <div
+            v-if="facet.searchable"
+            class="nx-tag-search nx-facet-search"
           >
-            {{ option.label }}
-            <span
-              v-if="option.count != null"
-              class="nx-chip-n"
-            >{{ chipCount(option.count, filteredFacetCounts.get(facet.key)?.get(option.value)) }}</span>
-          </button>
-        </div>
+            <span class="nx-tag-search-icon">
+              <NxIcon
+                name="search"
+                :size="12"
+              />
+            </span>
+            <input
+              v-model="facetQueries[facet.key]"
+              class="nx-tag-search-input"
+              type="search"
+              :placeholder="text.searchOptions"
+              :aria-label="text.searchOptions"
+            />
+            <button
+              v-if="facetQueries[facet.key]"
+              type="button"
+              class="nx-tag-search-clear"
+              :aria-label="t('common.clear')"
+              @click="facetQueries[facet.key] = ''"
+            >×</button>
+          </div>
+          <p
+            v-if="!facetOptions(facet).length"
+            class="nx-tag-empty"
+          >{{ text.noOptionMatch }}</p>
+          <div
+            v-else
+            class="nx-chips"
+          >
+            <button
+              v-for="option in facetOptions(facet)"
+              :key="option.value"
+              type="button"
+              class="nx-chip"
+              :class="{ 'on-or': isFacetOn(facet.key, option.value) }"
+              :aria-pressed="isFacetOn(facet.key, option.value)"
+              @click="catalog.toggleFacet(facet.key, option.value)"
+            >
+              {{ option.label }}
+              <span
+                v-if="option.count != null"
+                class="nx-chip-n"
+              >{{ chipCount(option.count, filteredFacetCounts.get(facet.key)?.get(option.value)) }}</span>
+            </button>
+          </div>
+        </template>
 
         <div
           v-else
@@ -700,6 +753,19 @@ function selectSingle(facet, value) {
           />
         </button>
         <button
+          v-if="hasTagGuide"
+          type="button"
+          class="nx-pane-info"
+          :aria-label="text.tagGuide"
+          :data-nx-tip="text.tagGuide"
+          @click.stop="tagGuideOpen = true"
+        >
+          <NxIcon
+            name="info"
+            :size="11"
+          />
+        </button>
+        <button
           v-if="catalog.activeTagCount.value"
           type="button"
           class="nx-pane-reset"
@@ -751,6 +817,8 @@ function selectSingle(facet, value) {
             :class="tagState(item.tag) ? `on-${tagState(item.tag)}` : ''"
             :aria-pressed="!!tagState(item.tag)"
             :data-tag="item.tag"
+            :data-tag-tip="item.tag"
+            :data-tag-label="item.label"
             @click="catalog.cycleTag(item.tag)"
           >
             <span
@@ -764,7 +832,7 @@ function selectSingle(facet, value) {
             {{ item.label }}
             <span
               class="nx-chip-n"
-              :title="tagState(item.tag) === 'not' ? t('filter.excludedCount') : undefined"
+              :data-nx-tip="tagState(item.tag) === 'not' ? t('filter.excludedCount') : undefined"
             >{{ chipCount(item.count, catalog.filteredTagCounts.value.get(item.tag)) }}</span>
           </button>
         </div>
@@ -837,5 +905,12 @@ function selectSingle(facet, value) {
         </div>
       </div>
     </section>
+
+    <NxTagGlossary
+      :show="tagGuideOpen"
+      :locale="locale"
+      :available-tags="tagList.map((item) => item.tag)"
+      @close="tagGuideOpen = false"
+    />
   </aside>
 </template>

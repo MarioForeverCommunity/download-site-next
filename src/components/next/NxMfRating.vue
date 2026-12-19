@@ -15,7 +15,7 @@ const score = computed(() => mfRatingScore(props.rating));
     class="nx-mf-rating"
     role="img"
     :aria-label="`${label} ${rating}`"
-    :title="`${label} ${rating}`"
+    :data-nx-tip="`${label} ${rating}`"
   >
     <span
       v-for="n in 5"

@@ -854,13 +854,25 @@ export function expandMfRecord(record) {
 // Runtime flags (bundled editor / replacement BGM) are deliberately separate
 // from content tags: they drive the runtime facet and badges, while MWR's
 // tri-state tag filter and "Untagged" bucket must only see content tags.
-export function buildRuntimeTags(flags, locale) {
+export function buildRuntimeTags(flags, locale, options = {}) {
+  const kind = options.kind || "mw";
+  const runtimeName = options.runtimeName || "MW";
   const tags = [];
   if (flags && flags.bundled) {
-    tags.push({ key: "mw", label: tr(locale, "tag.bundled_mw"), tone: "mw" });
+    tags.push({
+      key: "mw",
+      label: tr(locale, "tag.bundled_mw"),
+      description: `${tr(locale, "detail.bundled")} ${runtimeName}`,
+      tone: "mw",
+    });
   }
   if (flags && flags.hasBgm) {
-    tags.push({ key: "bgm", label: "BGM", tone: "bgm" });
+    tags.push({
+      key: "bgm",
+      label: "BGM",
+      description: tr(locale, kind === "mwr" ? "detail.mwrBgmNote" : "detail.bgmNote"),
+      tone: "bgm",
+    });
   }
   return tags;
 }
@@ -1027,10 +1039,6 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     // 关卡仍在 mw-levels/，两者索引分开。
     const { image, images, logoImage } = collectImages(entry, isMwCup ? "mwcup-levels" : "mw-levels");
 
-    const runtimeTags = buildRuntimeTags({
-      bundled: entry.has_bundled_smwp,
-      hasBgm: entry.has_bgm,
-    }, lan);
     const tags = [];
     if (isMwCup) {
       for (const tag of entry.tag || []) {
@@ -1057,6 +1065,16 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     ));
     const smwpVersion = smwpVersions[0] || null;
     const smwpDisplayVersion = smwpDisplayVersions[0] || "";
+    // 与详情抽屉「运行环境」使用同一版本文本（含 SMWP 前缀及多版本拼接）。
+    const runtimeVersionText = mwVersionDisplayText({
+      smwpDisplayVersions,
+      smwpDisplayVersion,
+      smwpVersion,
+    });
+    const runtimeTags = buildRuntimeTags({
+      bundled: entry.has_bundled_smwp,
+      hasBgm: entry.has_bgm,
+    }, lan, { kind: "mw", runtimeName: runtimeVersionText || "MW" });
 
     const sourceRuntimes = Array.isArray(entry.smwpRuntimes)
       ? entry.smwpRuntimes
@@ -1534,7 +1552,7 @@ export function buildSoftendoRecords(entries, lan) {
  * one — otherwise a platform that only exists on a non-current version would
  * report 0 while the filter still matched it.
  */
-export function makeFacet({ key, label, options, getter, countFrom, as, single }) {
+export function makeFacet({ key, label, options, getter, countFrom, as, single, searchable }) {
   const counts = new Map();
   const countGetter = countFrom || getter;
   for (const record of options.records) {
@@ -1551,6 +1569,7 @@ export function makeFacet({ key, label, options, getter, countFrom, as, single }
     label,
     as,
     single,
+    searchable,
     options: options.list.map((option) => ({
       ...option,
       count: counts.get(option.value) || 0,
@@ -1654,6 +1673,14 @@ function prioritizeMwrTags(tags) {
   return ordered;
 }
 
+function mwrRuntimeDisplayName(value) {
+  const v = String(value || "").trim();
+  if (!v) return "";
+  if (v === "MCM") return "Mario Constructor Master";
+  if (v === "Android") return "Mario Worker Android";
+  return `Mario Worker Remake ${v}`.trim();
+}
+
 export function buildMwrRecords(entries, lan) {
   const duplicateSuffixes = mwrDuplicateSuffixes(entries);
   return entries.map((entry) => {
@@ -1682,7 +1709,7 @@ export function buildMwrRecords(entries, lan) {
     const runtimeTags = buildRuntimeTags({
       bundled: entry.has_bundled_mwr,
       hasBgm: entry.has_bgm,
-    }, lan);
+    }, lan, { kind: "mwr", runtimeName: mwrRuntimeDisplayName(entry.mwr_ver) || "MW" });
 
     // Screenshots and the write-up follow the same folder convention as the MW
     // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and

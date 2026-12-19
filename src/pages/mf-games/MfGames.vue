@@ -30,6 +30,8 @@ import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
 import { createGameImageResolver, getShowcaseImagesSync, getLogoImageSync, getGameImageSync } from "../../util/ImageUtil.js";
 import { withAutoTags } from "../../util/useMfList.js";
 import FullscreenModal from '../../components/FullscreenModal.vue';
+import TagGlossaryList from '../../components/TagGlossaryList.vue';
+import TagTipLayer from '../../components/TagTipLayer.vue';
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js';
 import { useBackGuard } from '../../util/useBackGuard.js';
 import { getFormattedFileSize } from '../../util/OpenListApi.js';
@@ -511,6 +513,7 @@ function openRandomGame() {
 }
 
 const showTagModal = ref(false);
+const showTagGuide = ref(false);
 const tempTagStates = ref({});
 const tagSearchQuery = ref("");
 
@@ -544,6 +547,7 @@ const tempTagMatchCount = computed(() => {
 function openTagModal() {
   tempTagStates.value = { ...filter_option.value.tags };
   tagSearchQuery.value = "";
+  showTagGuide.value = false;
   showTagModal.value = true;
   disableScroll();
 }
@@ -551,12 +555,14 @@ function openTagModal() {
 function confirmTagModal() {
   filter_option.value.tags = { ...tempTagStates.value };
   tagSearchQuery.value = "";
+  showTagGuide.value = false;
   showTagModal.value = false;
   enableScroll();
 }
 
 function cancelTagModal() {
   tagSearchQuery.value = "";
+  showTagGuide.value = false;
   showTagModal.value = false;
   enableScroll();
 }
@@ -1556,88 +1562,119 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
     <div v-if="showTagModal" class="tag-modal-overlay" @click="cancelTagModal">
       <div class="tag-modal" @click.stop>
         <div class="tag-modal-header">
-          <h3>{{ lan === 'zh' ? '标签筛选' : 'Tag Filter' }}</h3>
+          <h3>{{ showTagGuide ? (lan === 'zh' ? '标签说明' : 'Tag Guide') : (lan === 'zh' ? '标签筛选' : 'Tag Filter') }}</h3>
+          <button
+            type="button"
+            class="tag-guide-open"
+            :class="{ on: showTagGuide }"
+            :aria-label="showTagGuide ? (lan === 'zh' ? '返回标签筛选' : 'Back to tag filter') : (lan === 'zh' ? '查看标签说明' : 'Open tag guide')"
+            :title="showTagGuide ? (lan === 'zh' ? '返回标签筛选' : 'Back to tag filter') : (lan === 'zh' ? '查看标签说明' : 'Open tag guide')"
+            :aria-pressed="showTagGuide"
+            @click.stop="showTagGuide = !showTagGuide"
+          >
+            <Icon name="info" class="icon" />
+          </button>
         </div>
 
-        <div v-if="Object.keys(tempTagStates).length > 0" class="tag-modal-selected">
-          <span class="tag-selected-label">{{ lan === 'zh' ? '已选：' : 'Selected: ' }}</span>
-          <template v-for="(state, tag) in tempTagStates" :key="tag">
-            <span
-              class="tag-pill tag-pill-sm tag-pill-selected"
-              :class="{
-                'tag-pill-state-or': state === 'or',
-                'tag-pill-state-and': state === 'and',
-                'tag-pill-state-not': state === 'not',
-              }"
-              :style="{
-                '--tag-bg': getTagColor(tag, false).bg,
-                '--tag-border': getTagColor(tag, false).border,
-                '--tag-text': getTagColor(tag, false).text,
-                '--tag-bg-dark': getTagColor(tag, true).bg,
-                '--tag-border-dark': getTagColor(tag, true).border,
-                '--tag-text-dark': getTagColor(tag, true).text,
-              }"
-            ><span class="tag-state-indicator">{{ state === 'or' ? '∨' : state === 'and' ? '+' : '−' }}</span>{{ getTagLabel(tag, lan) }}<span class="tag-remove" @click="removeTagState(tag)">&times;</span></span>
-          </template>
-          <button class="tag-clear-all" @click="tempTagStates = {}">{{ lan === 'zh' ? '清除全部' : 'Clear all' }}</button>
-          <span class="tag-match-count">{{ lan === 'zh' ? `${tempTagMatchCount} 个匹配` : `${tempTagMatchCount} match${tempTagMatchCount !== 1 ? 'es' : ''}` }}</span>
-        </div>
-
-        <div class="tag-modal-body">
-          <div class="tag-modal-search">
-            <Icon
-              name="search"
-              class="tag-modal-search-icon"
-            />
-            <input
-              v-model="tagSearchQuery"
-              class="tag-modal-search-input"
-              type="search"
-              :placeholder="lan === 'zh' ? '搜索标签...' : 'Search tags...'"
-              :aria-label="lan === 'zh' ? '搜索标签' : 'Search tags'"
-            />
-            <button
-              v-if="tagSearchQuery"
-              type="button"
-              class="tag-modal-search-clear"
-              :aria-label="lan === 'zh' ? '清除' : 'Clear'"
-              @click="tagSearchQuery = ''"
-            >&times;</button>
+        <template v-if="!showTagGuide">
+          <div v-if="Object.keys(tempTagStates).length > 0" class="tag-modal-selected">
+            <span class="tag-selected-label">{{ lan === 'zh' ? '已选：' : 'Selected: ' }}</span>
+            <template v-for="(state, tag) in tempTagStates" :key="tag">
+              <span
+                class="tag-pill tag-pill-sm tag-pill-selected"
+                :class="{
+                  'tag-pill-state-or': state === 'or',
+                  'tag-pill-state-and': state === 'and',
+                  'tag-pill-state-not': state === 'not',
+                }"
+                :data-tag-tip="tag"
+                :data-tag-label="getTagLabel(tag, lan)"
+                :style="{
+                  '--tag-bg': getTagColor(tag, false).bg,
+                  '--tag-border': getTagColor(tag, false).border,
+                  '--tag-text': getTagColor(tag, false).text,
+                  '--tag-bg-dark': getTagColor(tag, true).bg,
+                  '--tag-border-dark': getTagColor(tag, true).border,
+                  '--tag-text-dark': getTagColor(tag, true).text,
+                }"
+              ><span class="tag-state-indicator">{{ state === 'or' ? '∨' : state === 'and' ? '+' : '−' }}</span>{{ getTagLabel(tag, lan) }}<span class="tag-remove" @click="removeTagState(tag)">&times;</span></span>
+            </template>
+            <button class="tag-clear-all" @click="tempTagStates = {}">{{ lan === 'zh' ? '清除全部' : 'Clear all' }}</button>
+            <span class="tag-match-count">{{ lan === 'zh' ? `${tempTagMatchCount} 个匹配` : `${tempTagMatchCount} match${tempTagMatchCount !== 1 ? 'es' : ''}` }}</span>
           </div>
-          <p v-if="filteredTags.length === 0" class="tag-modal-empty">{{ lan === 'zh' ? '无匹配标签' : 'No matching tags' }}</p>
-          <div v-else class="tag-modal-grid">
-            <span
-              v-for="tag in filteredTags"
-              :key="tag"
-              class="tag-pill"
-              :class="{
-                'tag-pill-state-or': tempTagStates[tag] === 'or',
-                'tag-pill-state-and': tempTagStates[tag] === 'and',
-                'tag-pill-state-not': tempTagStates[tag] === 'not',
-              }"
-              :style="{
-                '--tag-bg': getTagColor(tag, false).bg,
-                '--tag-border': getTagColor(tag, false).border,
-                '--tag-text': getTagColor(tag, false).text,
-                '--tag-bg-dark': getTagColor(tag, true).bg,
-                '--tag-border-dark': getTagColor(tag, true).border,
-                '--tag-text-dark': getTagColor(tag, true).text,
-              }"
-              @click="cycleTagState(tag)"
-            >
-              <span v-if="tempTagStates[tag]" class="tag-state-indicator">{{ tempTagStates[tag] === 'or' ? '∨' : tempTagStates[tag] === 'and' ? '+' : '−' }}</span>{{ getTagLabel(tag, lan) }}<span class="tag-game-count">{{ tagGameCount[tag] || 0 }}</span>
-            </span>
-          </div>
-          <p class="tag-modal-help">{{ lan === 'zh' ? '点击标签切换状态：∨ 或（满足任一）→ + 与（全部满足）→ − 非（排除）→ 关闭' : 'Click to cycle: ∨ OR (any) → + AND (all) → − NOT (exclude) → Off' }}</p>
-        </div>
 
-        <div class="tag-modal-footer">
-          <button class="md-button md-button-secondary" @click="cancelTagModal">{{ lan === 'zh' ? '取消' : 'Cancel' }}</button>
-          <button class="md-button" @click="confirmTagModal">{{ lan === 'zh' ? '确认' : 'Confirm' }}</button>
-        </div>
+          <div class="tag-modal-body">
+            <div class="tag-modal-search">
+              <Icon
+                name="search"
+                class="tag-modal-search-icon"
+              />
+              <input
+                v-model="tagSearchQuery"
+                class="tag-modal-search-input"
+                type="search"
+                :placeholder="lan === 'zh' ? '搜索标签...' : 'Search tags...'"
+                :aria-label="lan === 'zh' ? '搜索标签' : 'Search tags'"
+              />
+              <button
+                v-if="tagSearchQuery"
+                type="button"
+                class="tag-modal-search-clear"
+                :aria-label="lan === 'zh' ? '清除' : 'Clear'"
+                @click="tagSearchQuery = ''"
+              >&times;</button>
+            </div>
+            <p v-if="filteredTags.length === 0" class="tag-modal-empty">{{ lan === 'zh' ? '无匹配标签' : 'No matching tags' }}</p>
+            <div v-else class="tag-modal-grid">
+              <span
+                v-for="tag in filteredTags"
+                :key="tag"
+                class="tag-pill"
+                :class="{
+                  'tag-pill-state-or': tempTagStates[tag] === 'or',
+                  'tag-pill-state-and': tempTagStates[tag] === 'and',
+                  'tag-pill-state-not': tempTagStates[tag] === 'not',
+                }"
+                :data-tag-tip="tag"
+                :data-tag-label="getTagLabel(tag, lan)"
+                :style="{
+                  '--tag-bg': getTagColor(tag, false).bg,
+                  '--tag-border': getTagColor(tag, false).border,
+                  '--tag-text': getTagColor(tag, false).text,
+                  '--tag-bg-dark': getTagColor(tag, true).bg,
+                  '--tag-border-dark': getTagColor(tag, true).border,
+                  '--tag-text-dark': getTagColor(tag, true).text,
+                }"
+                @click="cycleTagState(tag)"
+              >
+                <span v-if="tempTagStates[tag]" class="tag-state-indicator">{{ tempTagStates[tag] === 'or' ? '∨' : tempTagStates[tag] === 'and' ? '+' : '−' }}</span>{{ getTagLabel(tag, lan) }}<span class="tag-game-count">{{ tagGameCount[tag] || 0 }}</span>
+              </span>
+            </div>
+            <p class="tag-modal-help">{{ lan === 'zh' ? '点击标签切换状态：∨ 或（满足任一）→ + 与（全部满足）→ − 非（排除）→ 关闭' : 'Click to cycle: ∨ OR (any) → + AND (all) → − NOT (exclude) → Off' }}</p>
+          </div>
+
+          <div class="tag-modal-footer">
+            <button class="md-button md-button-secondary" @click="cancelTagModal">{{ lan === 'zh' ? '取消' : 'Cancel' }}</button>
+            <button class="md-button" @click="confirmTagModal">{{ lan === 'zh' ? '确认' : 'Confirm' }}</button>
+          </div>
+        </template>
+
+        <template v-else>
+          <div class="tag-modal-body">
+            <TagGlossaryList
+              :lan="lan"
+              :available-tags="availableTags"
+            />
+          </div>
+          <div class="tag-modal-footer">
+            <button class="md-button md-button-secondary" @click="showTagGuide = false">{{ lan === 'zh' ? '返回筛选' : 'Back to filters' }}</button>
+          </div>
+        </template>
       </div>
     </div>
   </Transition>
+
+  <TagTipLayer :locale="lan" />
 </template>
 
 <style scoped>
@@ -2042,6 +2079,9 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
   }
 
   .tag-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
     padding: 1em 1.2em 0.6em;
     border-bottom: 1px solid #eee;
   }
@@ -2049,6 +2089,42 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
   .tag-modal-header h3 {
     margin: 0;
     font-size: 1.15em;
+  }
+
+  .tag-guide-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #888;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .tag-guide-open .icon {
+    display: block;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    color: inherit;
+    transform: none;
+  }
+
+  .tag-guide-open:hover,
+  .tag-guide-open.on {
+    color: #333;
+  }
+
+  body.dark .tag-guide-open {
+    color: #999;
+  }
+
+  body.dark .tag-guide-open:hover,
+  body.dark .tag-guide-open.on {
+    color: #ddd;
   }
 
   .tag-modal-selected {
