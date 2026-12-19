@@ -119,7 +119,7 @@ src/
 │   ├── useCatalog.js         新版目录的搜索、筛选、排序及选中记录
 │   └── next/                 新版路由、外壳状态、记录模型、文档语言和滚动锁
 └── config.js                 站点配置（顶栏、导航、链接识别、页面标题）
-server/                       可选 Bun 查询服务，从 public/api/ 读取静态目录
+server/                       Bun 运行时查询服务（API v2），从 public/api/ 读取静态目录
 skills/mf-data-query/         查询目录数据的中英文使用指南
 .github/workflows/            CI 的 YAML 校验工作流
 dist/                         生产构建输出

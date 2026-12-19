@@ -142,8 +142,8 @@ for (const url of urls) {
   footer: t("about.footer"),
 }));
 
-// The stack the site actually runs on: a Vue SPA over YAML data, a build-time
-// JSON API and a Bun-pinned toolchain.
+// The stack the site actually runs on: a Vue SPA over YAML data, a static
+// JSON API built at build time and an API v2 query service on Bun.
 const TECH_GROUPS = computed(() => [
   {
     label: text.value.techFrontend,
@@ -164,6 +164,7 @@ const TECH_GROUPS = computed(() => [
       { name: "js-yaml", url: "https://github.com/nodeca/js-yaml" },
       { name: "Axios", url: "https://axios-http.com/" },
       { name: "JSON", url: "https://www.json.org/" },
+      { name: "Bun", url: "https://bun.sh/" },
     ],
   },
   {
