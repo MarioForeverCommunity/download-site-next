@@ -27,6 +27,7 @@ import FullscreenModal from '../../components/FullscreenModal.vue';
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getAssetResourceURLs } from "../../util/AssetUtil.js";
 import { getAssetImagesSync, loadImageIndex } from "../../util/ImageUtil.js";
+import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
 const originalLan = ref(getLanguage());
 
 const lan = ref("zh");
@@ -136,10 +137,13 @@ fetchYamlUpdate().then(() => {
 
 const filter_option = ref({
   active : false,
-  name : "",
+  name : readLegacySearchParam(),
   type : "",
   year : "",
 });
+
+// 旧版搜索框与新版共用地址栏参数（`?q=` / `?author=`，见 UrlParams.js）。
+watch(() => filter_option.value.name, (value) => writeLegacySearchParam(value));
 
 function getAssetYear(entry, version) {
   const date = version?.date || entry.date;

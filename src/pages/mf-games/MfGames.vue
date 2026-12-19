@@ -29,6 +29,7 @@ import GlobalSettings from '../../components/GlobalSettings.vue';
 import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
 import { createGameImageResolver, getShowcaseImagesSync, getLogoImageSync, getGameImageSync } from "../../util/ImageUtil.js";
 import { withAutoTags } from "../../util/useMfList.js";
+import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
 import FullscreenModal from '../../components/FullscreenModal.vue';
 import TagGlossaryList from '../../components/TagGlossaryList.vue';
 import TagTipLayer from '../../components/TagTipLayer.vue';
@@ -433,7 +434,7 @@ function sortByDate() {
 
 const filter_option = ref({
   active : false,
-  name : "",
+  name : readLegacySearchParam(),
   year : "",
   type : "",
   platform : "",
@@ -442,6 +443,9 @@ const filter_option = ref({
   tags : {},
   multiImage : false,
 });
+
+// 旧版搜索框与新版共用地址栏参数（`?q=` / `?author=`，见 UrlParams.js）。
+watch(() => filter_option.value.name, (value) => writeLegacySearchParam(value));
 
 const engineOptions = computed(() => {
   const locale = lan.value === "en" ? "en" : "zh-Hans";

@@ -24,6 +24,7 @@ import { disableScroll, enableScroll } from "../../util/ScrollLock.js";
 import { useBackGuard } from "../../util/useBackGuard.js";
 import { getTagColor, getTagLabel, matchTagStates, nextTagState } from "../../util/TagUtil.js";
 import softendoZh from '../../markdown/zh-hans/softendo.md'
+import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
 import softendoEn from '../../markdown/en/softendo.md'
 
 const lan = ref(getLanguage());
@@ -155,13 +156,16 @@ function sortBySoftware() {
 // Filter operations.
 const filter_option = ref({
   active: false,
-  name: "",
+  name: readLegacySearchParam(),
   type: "",
   software: "",
   language: "",
   year: "",
   genres: {}
 });
+
+// 旧版搜索框与新版共用地址栏参数（`?q=` / `?author=`，见 UrlParams.js）。
+watch(() => filter_option.value.name, (value) => writeLegacySearchParam(value));
 
 const availableYears = computed(() => [...new Set(games.value.flatMap(getSoftendoYears))]
   .sort((a, b) => b - a));

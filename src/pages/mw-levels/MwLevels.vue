@@ -28,6 +28,7 @@ import FullscreenModal from '../../components/FullscreenModal.vue';
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js';
 import { useBackGuard } from '../../util/useBackGuard.js';
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
+import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
 const originalLan = ref(getLanguage());
 
 const lan = "zh"
@@ -446,10 +447,13 @@ function sortByDate() {
 
 const filter_option = ref({
   active : false,
-  name : "",
+  name : readLegacySearchParam(),
   year : "",
   withImages : false,
 });
+
+// 旧版搜索框与新版共用地址栏参数（`?q=` / `?author=`，见 UrlParams.js）。
+watch(() => filter_option.value.name, (value) => writeLegacySearchParam(value));
 
 function clearName() {
   filter_option.value.name = "";

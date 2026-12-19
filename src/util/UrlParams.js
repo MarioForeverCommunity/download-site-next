@@ -44,6 +44,32 @@ export function writeSearchParam(key, value) {
   replaceParam(key, text, !text);
 }
 
+/**
+ * 旧版目录只有一个搜索框（Filter），而新版用 `?q=`（标题）与 `?author=`（作者）。
+ * 读取时优先 `q`，没有时回退到 `author`，让两版的搜索链接可以互通。
+ */
+export function readLegacySearchParam() {
+  const q = (readParam("q") || "").trim();
+  if (q) return q;
+  return (readParam("author") || "").trim();
+}
+
+/**
+ * 旧版搜索框写入地址栏：统一记作 `q` 并移除 `author`（旧版没有独立的作者框），
+ * 空值移除参数，其余查询参数与历史状态保留。
+ */
+export function writeLegacySearchParam(value) {
+  if (typeof window === "undefined") return;
+  const text = String(value ?? "").trim();
+  const url = new URL(window.location.href);
+  const currentQ = url.searchParams.get("q");
+  if ((text ? currentQ === text : currentQ === null) && !url.searchParams.has("author")) return;
+  if (text) url.searchParams.set("q", text);
+  else url.searchParams.delete("q");
+  url.searchParams.delete("author");
+  window.history.replaceState(window.history.state, "", url.toString());
+}
+
 /** 目录页码缺省或非法时按第 1 页处理。 */
 export function readPageParam() {
   const value = Math.floor(Number(readParam("page")));
