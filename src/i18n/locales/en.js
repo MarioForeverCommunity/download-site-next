@@ -340,6 +340,8 @@ export default {
       latest: "LATEST",
       repack: "REPACK",
       newReleaseHint: "New release",
+      updated: "UPDATED",
+      updatedHint: "Recently updated",
       latestHint: "Latest version",
     },
     unit: {

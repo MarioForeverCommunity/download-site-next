@@ -653,9 +653,13 @@ export function buildMfRecords(entries, lan) {
   return entries.map((entry) => {
     const versions = mfVersions(entry, lan);
     let releaseDate = null;
+    let updatedDate = null;
     for (const { date } of versions) {
       if (date && Number.isFinite(date.getTime()) && (!releaseDate || date < releaseDate)) {
         releaseDate = date;
+      }
+      if (date && Number.isFinite(date.getTime()) && (!updatedDate || date > updatedDate)) {
+        updatedDate = date;
       }
     }
     const currentVerStr = entry.currentVerStr || (versions[0] && versions[0].verKey) || "";
@@ -700,6 +704,8 @@ export function buildMfRecords(entries, lan) {
       authorZh: authorText(entry, "zh"),
       date: current ? current.date : null,
       releaseDate,
+      // 仅多版本作品需要“最近更新”标记；单版本作品不显示。
+      updatedDate: versions.length > 1 ? updatedDate : null,
       versionLabel: current ? current.label : "",
       // Every current build's version text, newest first; the row prints one per
       // line. A build written without a version ("-") contributes nothing.
@@ -784,6 +790,14 @@ function collectVideos(entry, lan) {
 // Expand a multi-version record into one record per version.
 export function expandMfRecord(record) {
   if (!record || record.versions.length <= 1) return [record];
+  // “更新”标记：所有当前的 current/latest 版本都参与判断（各自按发布日期是否在 30 天内），
+  // 另外日期比这些 current 版本更新的非 current 版本也视为更新版本。
+  let latestCurrentTime = -Infinity;
+  for (const version of record.versions) {
+    if (!version.latest || !version.date) continue;
+    const time = version.date.getTime();
+    if (Number.isFinite(time) && time > latestCurrentTime) latestCurrentTime = time;
+  }
   return record.versions.map((version, index) => {
     // Each row represents one build, so it prefers that build's own title
     // screenshot (`title_<version>.*`); collectImages falls back to the shared
@@ -793,6 +807,15 @@ export function expandMfRecord(record) {
       ...record,
       id: `${record.id}::${version.verKey}`,
       date: version.date,
+      // 展开所有版本时：当前版本以及日期更新的非当前版本，按自身日期判断是否标记“更新”。
+      updatedDate: record.updatedDate && version.date && (
+        version.latest
+        || (Number.isFinite(latestCurrentTime)
+          && Number.isFinite(version.date.getTime())
+          && version.date.getTime() > latestCurrentTime)
+      )
+        ? version.date
+        : null,
       versionLabel: version.displayLabel || version.label,
       // One row is one build, so it lists only its own version even when the work
       // keeps several builds current.

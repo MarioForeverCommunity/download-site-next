@@ -2497,7 +2497,13 @@ onBeforeUnmount(() => {
           <div style="min-width: 0; flex: 1;">
             <h2 class="nx-drawer-title">
               {{ record.name }}
-              <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
+              <NxNewBadge
+                v-if="!hideNewBadge"
+                :date="record.releaseDate"
+                :updated-date="record.updatedDate"
+                :kind="record.kind"
+                :locale="locale"
+              />
             </h2>
             <div class="nx-drawer-sub">
               <span

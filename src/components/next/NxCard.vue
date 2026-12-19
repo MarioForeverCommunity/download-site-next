@@ -210,7 +210,13 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
     <div class="nx-card-body">
       <div class="nx-card-name">
         <NxHighlight :text="record.name" :query="query" />
-        <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
+        <NxNewBadge
+          v-if="!hideNewBadge"
+          :date="record.releaseDate"
+          :updated-date="record.updatedDate"
+          :kind="record.kind"
+          :locale="locale"
+        />
       </div>
       <div class="nx-card-author-row">
         <!-- Softendo's "author" line is its series: shown with the same tinted

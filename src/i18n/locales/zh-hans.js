@@ -315,10 +315,12 @@ export default {
       mlws: "mlws",
     },
     badge: {
-      newRelease: "新",
+      newRelease: "新作",
       latest: "最新",
       repack: "重打包",
-      newReleaseHint: "新发布",
+      newReleaseHint: "新作",
+      updated: "更新",
+      updatedHint: "最近更新",
       latestHint: "最新版本",
     },
     unit: {

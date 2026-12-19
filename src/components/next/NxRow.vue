@@ -7,7 +7,7 @@ import NxIcon from "./NxIcon.vue";
 import NxHighlight from "./NxHighlight.vue";
 import NxNewBadge from "./NxNewBadge.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
-import { formatIsoDate, mwEditorVersionDisplay } from "../../util/next/records.js";
+import { formatIsoDate, mwEditorVersionDisplay, sourceServiceName } from "../../util/next/records.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getSourceIcon } from "../../util/SourceUtil.js";
 import { getTheme } from "../../util/Theme.js";
@@ -168,7 +168,14 @@ const sourceLink = computed(() => {
 // keep the generic link icon.
 const sourceIconName = computed(() => getSourceIcon(sourceLink.value?.url) || "link");
 const downloadActionLabel = computed(() => actionLabel(t("common.download"), primaryDownload.value));
-const sourceActionLabel = computed(() => actionLabel(t("detail.source"), sourceLink.value));
+const sourceActionLabel = computed(() => {
+  const link = sourceLink.value;
+  if (!link) return "";
+  const service = sourceServiceName(link.url, props.locale);
+  const detail = [service, link.invalid ? t("detail.sourceInvalid") : null].filter(Boolean).join(", ");
+  const label = t("detail.source");
+  return detail ? `${label} (${detail})` : label;
+});
 
 function actionLabel(label, link) {
   return link?.invalid ? `${label} (${t("detail.sourceInvalid")})` : label;
@@ -310,7 +317,13 @@ function openLinks(event) {
             v-if="showVariant"
             class="nx-row-variant"
           > ({{ record.variantLabel }})</span>
-          <NxNewBadge v-if="!hideNewBadge" :date="record.releaseDate" :locale="locale" />
+          <NxNewBadge
+            v-if="!hideNewBadge"
+            :date="record.releaseDate"
+            :updated-date="record.updatedDate"
+            :kind="record.kind"
+            :locale="locale"
+          />
         </div>
         <div
           v-if="showNameAlt"

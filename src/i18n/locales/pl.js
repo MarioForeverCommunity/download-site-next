@@ -325,6 +325,8 @@ export default {
       latest: "NAJNOWSZA",
       repack: "REPACK",
       newReleaseHint: "Nowe wydanie",
+      updated: "ZMIANY",
+      updatedHint: "Ostatnio zaktualizowano",
       latestHint: "Najnowsza wersja",
     },
     unit: {
