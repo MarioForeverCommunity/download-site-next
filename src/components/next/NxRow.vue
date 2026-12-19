@@ -34,6 +34,12 @@ const props = defineProps({
     type: Boolean,
     default: true
   },
+  // Desktop drawer mode: the freed pane column gives the tag column room to
+  // list every tag, so the per-record `tagDisplayLimit` cap is lifted.
+  showAllTags: {
+    type: Boolean,
+    default: false
+  },
   showDate: {
     type: Boolean,
     default: true
@@ -88,7 +94,7 @@ const dateText = computed(() => formatIsoDate(props.record.date));
 // `tagDisplayLimit`; the row then shows only the highest-ranked few, while the
 // tag filter and the detail drawer still see the full list.
 const showTags = computed(() => {
-  const limit = props.record.tagDisplayLimit;
+  const limit = props.showAllTags ? 0 : props.record.tagDisplayLimit;
   return limit ? props.record.tags.slice(0, limit) : props.record.tags;
 });
 

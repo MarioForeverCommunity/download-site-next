@@ -1,6 +1,6 @@
 <script setup>
 import { computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference } from "../../util/GlobalSettingsUtil.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";
@@ -38,6 +38,9 @@ const text = computed(() => ({
     value,
     label: value === 0 ? t("settings.pageSizeAll") : t("settings.pageSizeUnit", { n: value }),
   })),
+  filter: t("settings.filter"),
+  filterDrawerText: t("settings.filterDrawerText"),
+  filterDrawerHint: t("settings.filterDrawerHint"),
   galleryAutoplay: t("settings.galleryAutoplay"),
   galleryAutoplayHint: t("settings.galleryAutoplayHint"),
   galleryAutoplays: GALLERY_AUTOPLAY_VALUES.map((value) => ({
@@ -78,6 +81,7 @@ const showFileSize = getShowFileSize();
 const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 const dataSaverPreference = getDataSaverPreference();
+const filterDrawer = getFilterDrawer();
 const labMergedLevels = getLabMergedLevels();
 
 // The Android back button closes the drawer instead of leaving the page.
@@ -198,6 +202,27 @@ onBeforeUnmount(() => {
             </div>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.pageSizeHint }}
+            </p>
+          </section>
+
+          <section class="nx-section">
+            <div class="nx-section-label">{{ text.filter }}</div>
+            <div class="nx-checks">
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: filterDrawer }"
+                :aria-pressed="filterDrawer"
+                @click="filterDrawer = !filterDrawer"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="filterDrawer" name="check" :size="10" />
+                </span>
+                <span>{{ text.filterDrawerText }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.filterDrawerHint }}
             </p>
           </section>
 

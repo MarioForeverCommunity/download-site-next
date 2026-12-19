@@ -11,6 +11,7 @@ import NxCard from "./NxCard.vue";
 import NxDetail from "./NxDetail.vue";
 import NxIcon from "./NxIcon.vue";
 import { setViewDensity } from "../../util/Theme.js";
+import { getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
 import { lockScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
 import { useI18n } from "../../i18n/index.js";
@@ -108,6 +109,7 @@ const text = computed(() => ({
   version: t("catalog.colVersion"),
   date: t("catalog.colDate"),
   tags: t("catalog.colTags"),
+  actions: t("catalog.colActions"),
   emptyTitle: t("catalog.emptyTitle"),
   emptyHint: t("catalog.emptyHint"),
   clear: t("catalog.clearFilters"),
@@ -308,10 +310,20 @@ onMounted(() => {
   // Closing the drawer pops its back-guard sentinel; the entry it restores is
   // the one whose deep link has to be cleaned up (see clearDeepLink).
   window.addEventListener("popstate", onPopState);
+  if (typeof window !== "undefined" && window.matchMedia) {
+    wideTagMedia = window.matchMedia(WIDE_TAG_QUERY);
+    wideTagLayout.value = wideTagMedia.matches;
+    wideTagMedia.addEventListener("change", syncWideTagLayout);
+  }
 });
 
 onBeforeUnmount(() => {
   if (stopDensityWatch) stopDensityWatch();
+  cancelFilterModeFrames();
+  if (wideTagMedia) {
+    wideTagMedia.removeEventListener("change", syncWideTagLayout);
+    wideTagMedia = null;
+  }
   window.removeEventListener("popstate", onPopState);
   // A navigation swaps this catalog out; a write still queued for it would
   // land on the entry of the page that replaced it.
@@ -366,9 +378,57 @@ const allPills = computed(() => [...searchPills.value, ...props.catalog.activeFa
 // On narrow screens the filter pane becomes an overlay instead of a block above
 // the results: a full-width column of facets pushed the catalog below the fold.
 // Real phones get the full-window panel, other narrow devices the right-hand
-// drawer; the toggle lives in the results bar.
+// drawer; the toggle lives in the results bar. On desktop the same drawer is
+// opted into globally (`filterDrawer`), which frees the pane's column for the
+// results.
 const filtersOpen = ref(false);
 const filterPaneRef = ref(null);
+const filterDrawer = getFilterDrawer();
+// The tag column only has room for every tag once the row is at its wide
+// desktop width; in the 861–1240px drawer layout the per-record cap stays.
+const WIDE_TAG_QUERY = "(min-width: 1241px)";
+const wideTagLayout = ref(typeof window !== "undefined"
+  && window.matchMedia
+  && window.matchMedia(WIDE_TAG_QUERY).matches);
+let wideTagMedia = null;
+
+function syncWideTagLayout(event) {
+  wideTagLayout.value = event.matches;
+}
+// Briefly disables the pane's slide transition while the desktop drawer mode
+// itself is being toggled, so switching the setting makes the pane jump to its
+// new position instead of playing a closing animation.
+const filterModeSwitching = ref(false);
+let filterModeFrames = [];
+
+function cancelFilterModeFrames() {
+  for (const frame of filterModeFrames) cancelAnimationFrame(frame);
+  filterModeFrames = [];
+}
+
+function suppressFilterModeTransition() {
+  cancelFilterModeFrames();
+  filterModeSwitching.value = true;
+  // Two frames: the first paints the transition-disabled state, the second
+  // restores the transition once the pane is already in place.
+  filterModeFrames = [
+    requestAnimationFrame(() => {
+      filterModeFrames = [
+        requestAnimationFrame(() => {
+          filterModeFrames = [];
+          filterModeSwitching.value = false;
+        })
+      ];
+    })
+  ];
+}
+
+// Turning the desktop drawer back off closes an open overlay so it cannot stay
+// stuck above the restored inline pane.
+watch(filterDrawer, (enabled) => {
+  if (!enabled) filtersOpen.value = false;
+  suppressFilterModeTransition();
+});
 
 function onFilterScrimPointerDown(event) {
   filterPaneRef.value?.startExternalDrag(event);
@@ -475,7 +535,7 @@ defineExpose({ randomRecord, open });
 <template>
   <div
     class="nx-content"
-    :class="{ 'is-no-tag-guide': !showTagGuide }"
+    :class="{ 'is-no-tag-guide': !showTagGuide, 'is-filter-drawer': filterDrawer, 'is-filter-switching': filterModeSwitching }"
   >
     <!-- results bar: count, sorting, last updated, active filters, view + random -->
     <div class="nx-results-bar">
@@ -547,8 +607,9 @@ defineExpose({ randomRecord, open });
 
         <!-- random sits immediately left of the view switch, per review -->
         <div class="nx-results-actions">
-          <!-- Narrow screens only: opens the filter overlay. On desktop the pane
-               is always visible beside the results, so the button is hidden. -->
+          <!-- Narrow screens, and desktop with the filter drawer setting on:
+               opens the filter overlay. Otherwise the desktop pane stays visible
+               beside the results and the button is hidden. -->
           <button
             type="button"
             class="nx-icon-btn nx-filter-toggle"
@@ -709,7 +770,10 @@ defineExpose({ randomRecord, open });
               v-if="showTags"
               class="nx-row-tags-col"
             >{{ columnLabel("tags", text.tags) }}</span>
-            <span v-if="showActions" />
+            <span
+              v-if="showActions"
+              class="nx-row-actions-head"
+            >{{ columnLabel("actions", text.actions) }}</span>
           </div>
 
           <NxRow
@@ -720,6 +784,7 @@ defineExpose({ randomRecord, open });
             :locale="locale"
             :active="record.id === catalog.activeId.value"
             :show-tags="showTags"
+            :show-all-tags="filterDrawer && wideTagLayout"
             :show-date="showDate"
             :show-actions="showActions"
             :hide-version="hideVersion"

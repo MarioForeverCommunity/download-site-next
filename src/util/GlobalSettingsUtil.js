@@ -208,6 +208,19 @@ export function setPageSize(value) {
   pageSize.value = PAGE_SIZE_VALUES.includes(size) ? size : 50;
 }
 
+// 桌面端筛选面板抽屉化（全局共享状态，新版读取，localStorage 持久化）。
+// 默认关闭：桌面端在结果旁内联显示筛选栏；开启后收进右侧抽屉，为列表与
+// 卡片留出整行宽度。
+const filterDrawer = ref(readSetting("filterDrawer") === "true");
+
+watch(filterDrawer, (value) => {
+  writeSetting("filterDrawer", value);
+});
+
+export function getFilterDrawer() {
+  return filterDrawer;
+}
+
 // 图集自动播放的切换间隔（毫秒，0 表示不自动切换、停在第一张），新版图集共用，缺省 3 秒
 const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
 const savedGalleryAutoplay = readSetting("galleryAutoplay");

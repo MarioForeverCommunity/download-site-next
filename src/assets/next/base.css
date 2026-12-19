@@ -2041,6 +2041,10 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   gap: 2px;
 }
 
+.nx-row-actions-head {
+  text-align: right;
+}
+
 .nx-row-actions a,
 .nx-row-actions button {
   width: 24px;
@@ -4238,6 +4242,89 @@ html .nx-doc .carousel .carousel__next {
   }
 }
 
+/* ── desktop filter drawer ────────────────────────────────── */
+/* Opt-in global setting: above the phone breakpoint the pane leaves the
+   side-by-side layout and behaves like the narrow-screen right-hand drawer, so
+   the results get the full width. Below 861px the regular overlay rules already
+   apply and this class is ignored. */
+@media (min-width: 861px) {
+  .nx-content.is-filter-drawer .nx-filter-toggle {
+    display: inline-flex;
+  }
+
+  .nx-content.is-filter-drawer .nx-filter-scrim {
+    display: block;
+  }
+
+  .nx-content.is-filter-drawer .nx-pane {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(360px, 100vw);
+    max-height: none;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 95;
+    border-right: 0;
+    border-left: 1px solid var(--nx-line);
+    border-bottom: 0;
+    /* No top padding: the sticky heading carries its own and must reach the
+       drawer's top edge (matching the full-window phone panel). */
+    padding: 0 14px calc(28px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--nx-shadow-3);
+    transform: translateX(100%);
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    visibility: hidden;
+    touch-action: pan-y;
+  }
+
+  .nx-content.is-filter-drawer .nx-pane.is-open {
+    transform: translateX(0);
+    transition: transform 0.2s ease, visibility 0s;
+    visibility: visible;
+  }
+
+  /* Switching the global setting itself must not animate the pane into place. */
+  .nx-content.is-filter-drawer.is-filter-switching .nx-pane {
+    transition: none;
+  }
+
+  .nx-content.is-filter-drawer .nx-pane.is-dragging {
+    transition: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Unlike the narrow-screen drawer, the desktop one cannot rely on a swipe to
+     dismiss, so its heading carries the visible title and close button. */
+  .nx-content.is-filter-drawer .nx-pane-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -14px;
+    padding: 12px 14px 8px;
+    background: var(--nx-pane);
+    text-align: left;
+  }
+
+  .nx-content.is-filter-drawer .nx-pane-title {
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .nx-content.is-filter-drawer .nx-icon-btn.nx-pane-close {
+    display: inline-flex;
+  }
+}
+
 /* ── responsive ───────────────────────────────────────────── */
 /* Only the tag column is dropped below 1240px; the title column keeps its
    400px ceiling and simply shrinks toward its floor, because the title is the
@@ -4732,6 +4819,88 @@ html .nx-doc .carousel .carousel__next {
 
   .nx-masthead {
     font-size: 17px;
+  }
+}
+
+/* ── desktop drawer row layout ────────────────────────────── */
+/* With the filter pane in its drawer, the results row has roughly 240px more
+   width. Above the phone breakpoint the first three columns (title, author,
+   version) get wider tracks, and the tag column is restored below 1240px so
+   the classification pills stay readable. Kept after the responsive rules so
+   the drawer-specific templates win over their compact defaults. */
+@media (min-width: 1241px) {
+  .nx-content.is-filter-drawer .nx-row {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 160px) 148px 90px minmax(140px, 1fr) 132px;
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 140px) 104px minmax(140px, 1fr) 132px;
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-tags {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 160px) 148px 90px minmax(132px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-tags {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 140px) 104px minmax(132px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-actions {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 160px) 148px 90px minmax(140px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-actions {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 140px) 104px minmax(140px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-tags.is-no-actions {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 160px) 148px minmax(100px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-tags.is-no-actions {
+    --nx-cols: minmax(260px, 480px) minmax(84px, 140px) 104px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1240px) {
+  .nx-content.is-filter-drawer .nx-row-head > .nx-row-tags-col {
+    display: block;
+  }
+
+  .nx-content.is-filter-drawer .nx-row > .nx-row-tags-col {
+    display: flex;
+  }
+
+  .nx-content.is-filter-drawer .nx-row {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 128px) 116px 76px minmax(104px, 1fr) 112px;
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 120px) 92px minmax(104px, 1fr) 112px;
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-tags {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 128px) 116px 76px minmax(104px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-tags {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 120px) 92px minmax(104px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-actions {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 128px) 116px 76px minmax(104px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-actions {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 120px) 92px minmax(104px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-no-tags.is-no-actions {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 128px) 116px minmax(80px, 1fr);
+  }
+
+  .nx-content.is-filter-drawer .nx-row.is-softendo.is-no-tags.is-no-actions {
+    --nx-cols: minmax(160px, 360px) minmax(72px, 120px) 92px;
   }
 }
 
