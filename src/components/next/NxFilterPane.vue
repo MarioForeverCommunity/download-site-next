@@ -6,14 +6,14 @@
 // should cost one action, not two.
 //
 // Facets are multi-select (values inside one facet are OR-ed) because narrowing
-// a large catalog is rarely a single choice. Tags stay tri-state because
-// "has any of" / "has all of" / "excludes" are genuinely different questions.
+// a large catalog is rarely a single choice. Tags and exclude-capable facets
+// share the same tri-state cycle ("any of" / "all of" / "excludes").
 import { computed, ref, onMounted, onBeforeUnmount, watch } from "vue";
 import NxIcon from "./NxIcon.vue";
 import NxTagGlossary from "./NxTagGlossary.vue";
 import { useI18n } from "../../i18n/index.js";
 import { normalizedIncludes } from "../../util/SearchUtil.js";
-import { hasTagDescription } from "../../util/TagUtil.js";
+import { hasTagDescription, triStateMark } from "../../util/TagUtil.js";
 
 const props = defineProps({
   catalog: {
@@ -417,11 +417,15 @@ function onToInput(event) {
 }
 
 function isFacetOn(key, value) {
-  return (catalog.value.facetValues.value[key] || []).includes(value);
+  return !!catalog.value.facetState(key, value);
+}
+
+function facetChipState(key, value) {
+  return catalog.value.facetState(key, value);
 }
 
 function facetCount(key) {
-  return (catalog.value.facetValues.value[key] || []).length;
+  return Object.keys(catalog.value.facetStates.value[key] || {}).length;
 }
 
 // Single-choice facets replace the selection instead of toggling it.
@@ -526,6 +530,10 @@ function selectSingle(facet, value) {
             >×</button>
           </div>
           <p
+            v-if="facet.hint"
+            class="nx-chip-hint"
+          >{{ facet.hint }}</p>
+          <p
             v-if="!facetOptions(facet).length"
             class="nx-tag-empty"
           >{{ text.noOptionMatch }}</p>
@@ -538,10 +546,14 @@ function selectSingle(facet, value) {
               :key="option.value"
               type="button"
               class="nx-chip"
-              :class="{ 'on-or': isFacetOn(facet.key, option.value) }"
-              :aria-pressed="isFacetOn(facet.key, option.value)"
+              :class="facetChipState(facet.key, option.value) ? `on-${facetChipState(facet.key, option.value)}` : ''"
+              :aria-pressed="!!facetChipState(facet.key, option.value)"
               @click="catalog.toggleFacet(facet.key, option.value)"
             >
+              <span
+                v-if="triStateMark(facetChipState(facet.key, option.value))"
+                class="nx-chip-mark"
+              >{{ triStateMark(facetChipState(facet.key, option.value)) }}</span>
               {{ option.label }}
               <span
                 v-if="option.count != null"
@@ -822,13 +834,9 @@ function selectSingle(facet, value) {
             @click="catalog.cycleTag(item.tag)"
           >
             <span
-              v-if="tagState(item.tag) === 'and'"
+              v-if="triStateMark(tagState(item.tag))"
               class="nx-chip-mark"
-            >+</span>
-            <span
-              v-else-if="tagState(item.tag) === 'not'"
-              class="nx-chip-mark"
-            >−</span>
+            >{{ triStateMark(tagState(item.tag)) }}</span>
             {{ item.label }}
             <span
               class="nx-chip-n"

@@ -90,6 +90,8 @@ const facets = computed(() => {
       label: t("facet.smwp"),
       // Long option set rendered as pills, matching the year filter's shape.
       as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: smwpFacetValue,
       options: {
         records: list,
@@ -246,25 +248,32 @@ function remapSmwpFacetSelection(fromLocale, toLocale) {
   if (fromSimplified === toSimplified) return;
 
   const facetKey = labMode.value ? "version" : "smwp";
-  const selected = new Set(catalog.facetValues.value[facetKey] || []);
+  const states = { ...(catalog.facetStates.value[facetKey] || {}) };
+  function moveState(from, to) {
+    if (!(from in states)) return null;
+    const state = states[from];
+    delete states[from];
+    states[to] = state;
+    return state;
+  }
   if (labMode.value) {
     if (fromSimplified) {
-      const hadMw40 = selected.delete("mw:4.0");
-      const hadMw44 = selected.delete("mw:4.4");
-      if (hadMw40 || hadMw44) selected.add("mw:1.1");
-    } else if (selected.delete("mw:1.1")) {
-      selected.add("mw:4.0");
-      selected.add("mw:4.4");
+      const hadMw40 = moveState("mw:4.0", "mw:1.1");
+      const hadMw44 = moveState("mw:4.4", "mw:1.1");
+      if (hadMw40 || hadMw44) states["mw:1.1"] = hadMw40 || hadMw44;
+    } else {
+      const state = moveState("mw:1.1", "mw:4.0");
+      if (state) states["mw:4.4"] = state;
     }
   } else if (fromSimplified) {
-    const hadMw40 = selected.delete("MW 4.0");
-    const hadMw44 = selected.delete("MW 4.4");
-    if (hadMw40 || hadMw44) selected.add(MW_1_1_LABEL);
-  } else if (selected.delete(MW_1_1_LABEL)) {
-    selected.add("MW 4.0");
-    selected.add("MW 4.4");
+    const hadMw40 = moveState("MW 4.0", MW_1_1_LABEL);
+    const hadMw44 = moveState("MW 4.4", MW_1_1_LABEL);
+    if (hadMw40 || hadMw44) states[MW_1_1_LABEL] = hadMw40 || hadMw44;
+  } else {
+    const state = moveState(MW_1_1_LABEL, "MW 4.0");
+    if (state) states["MW 4.4"] = state;
   }
-  catalog.facetValues.value = { ...catalog.facetValues.value, [facetKey]: Array.from(selected) };
+  catalog.facetStates.value = { ...catalog.facetStates.value, [facetKey]: states };
 }
 
 // Preserve the version filter when switching between the two label schemes:

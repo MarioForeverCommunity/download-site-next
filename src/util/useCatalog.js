@@ -3,7 +3,7 @@ import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard,
 import { readSearchParam, writePageParam, writeSearchParam } from "./UrlParams.js";
 import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
-import { matchTagStates, nextTagState } from "./TagUtil.js";
+import { cycleTriState, matchTagStates, matchTriStates } from "./TagUtil.js";
 
 /**
  * Catalog state for the redesigned list pages.
@@ -16,7 +16,8 @@ import { matchTagStates, nextTagState } from "./TagUtil.js";
  *  - multi-select facets and a tri-state tag filter, rendered as an always-open
  *    secondary sidebar rather than hidden dropdowns. Facets are multi-select
  *    because narrowing a 600-record catalog is rarely a single choice — you
- *    often want "Windows or Linux" in one pass;
+ *    often want "Windows or Linux" in one pass; exclude-capable facets use the
+ *    same tri-state map and matching rules as tags;
  *  - a date filter with two mutually exclusive modes: whole-year, or an exact
  *    range down to the day. They are exclusive because combining them produces
  *    ranges that are hard to reason about ("2021–2023 but also 2019-05-02");
@@ -65,8 +66,10 @@ export function useCatalog({
   // seeded from the URL here; writeSearchParam keeps them in step below.
   const query = ref(readSearchParam("q"));
   const authorQuery = ref(readSearchParam("author"));
-  // { facetKey: [value, ...] } — an empty array means "no restriction".
-  const facetValues = ref({});
+  // { facetKey: { value: "or" | "and" | "not" } } — same tri-state map shape
+  // as tagStates. Facets with `excludeable` cycle through all three states;
+  // others only use "or" (selected) and toggle off.
+  const facetStates = ref({});
   const tagStates = ref({});
   // "list" | "cards". Starts from the remembered choice (the shared
   // `displayMode` setting), so switching catalogs or reloading keeps the view.
@@ -194,7 +197,15 @@ export function useCatalog({
 
   // ── facets / tags ──────────────────────────────────────────
   for (const facet of resolveFacets()) {
-    facetValues.value[facet.key] = [];
+    facetStates.value[facet.key] = {};
+  }
+
+  function facetHasSelection(key) {
+    return Object.keys(facetStates.value[key] || {}).length > 0;
+  }
+
+  function facetState(key, value) {
+    return (facetStates.value[key] || {})[value] || null;
   }
 
   const tagList = computed(() => {
@@ -240,14 +251,15 @@ export function useCatalog({
   const activeFacets = computed(() => {
     const active = [];
     for (const facet of facetDefs.value) {
-      const values = facetValues.value[facet.key] || [];
-      for (const value of values) {
+      for (const [value, state] of Object.entries(facetStates.value[facet.key] || {})) {
         const option = facet.options.find((o) => o.value === value);
+        const marker = state === "and" ? "+ " : state === "not" ? "− " : "";
         active.push({
           type: "facet",
           key: facet.key,
           value,
-          label: `${facet.label}: ${option ? option.label : value}`,
+          state,
+          label: `${facet.label}: ${marker}${option ? option.label : value}`,
         });
       }
     }
@@ -326,10 +338,20 @@ export function useCatalog({
     return count > 0;
   }
 
-  function collectMatches(states, { ignoreFacet, ignoreYears = false } = {}) {
+  function collectMatches(states, { ignoreFacet, ignoreYears = false, facetOverrides = null } = {}) {
     const titleNeedle = query.value.trim();
     const authorNeedle = authorQuery.value.trim();
-    const activeFacetDefs = facetDefs.value.filter((f) => f.key !== ignoreFacet && (facetValues.value[f.key] || []).length > 0);
+    const activeFacetEntries = [];
+    for (const facet of facetDefs.value) {
+      if (facet.key === ignoreFacet) continue;
+      // `facetOverrides` lets option counts evaluate a facet with only some of
+      // its states (e.g. AND narrows counts while OR / NOT do not).
+      const selection = (facetOverrides && facetOverrides[facet.key])
+        || facetStates.value[facet.key] || {};
+      if (Object.keys(selection).length) {
+        activeFacetEntries.push({ facet, selection });
+      }
+    }
     const applyDateFilter = !ignoreYears || !hasYearFilter.value;
 
     const hasTextSearch = !!titleNeedle || !!authorNeedle;
@@ -341,10 +363,8 @@ export function useCatalog({
         && !fieldsMatch(record, titleFields, titleNeedle, textMatcher)
         && !fieldsMatch(record, exactFields, titleNeedle, normalizedIncludes)) return false;
       if (authorNeedle && !fieldsMatch(record, authorFields, authorNeedle, textMatcher)) return false;
-      for (const facet of activeFacetDefs) {
-        // Within one facet the selected values are OR-ed: "Windows or Linux".
-        const values = facetValues.value[facet.key];
-        if (!values.some((value) => facet.test(record, value))) return false;
+      for (const { facet, selection } of activeFacetEntries) {
+        if (!matchTriStates(selection, (value) => facet.test(record, value))) return false;
       }
       if (!matchesImageFilter(record)) return false;
       if (hasTagFilter) {
@@ -380,8 +400,17 @@ export function useCatalog({
   });
 
   function recordsForFacetCount(facet) {
-    if (facet.as === "chips" && (facetValues.value[facet.key] || []).length > 0) {
-      return collectMatches(tagStates.value, { ignoreFacet: facet.key });
+    if (facet.as === "chips" && facetHasSelection(facet.key)) {
+      // Only AND narrows option counts; OR and NOT keep the other counts intact.
+      const andOnly = Object.fromEntries(
+        Object.entries(facetStates.value[facet.key] || {}).filter(([, state]) => state === "and"),
+      );
+      if (!Object.keys(andOnly).length) {
+        return collectMatches(tagStates.value, { ignoreFacet: facet.key });
+      }
+      return collectMatches(tagStates.value, {
+        facetOverrides: { [facet.key]: andOnly },
+      });
     }
     return matchingRecords.value;
   }
@@ -431,19 +460,27 @@ export function useCatalog({
   }
 
   function toggleFacet(key, value) {
-    const current = facetValues.value[key] || [];
-    const set = new Set(current);
-    if (set.has(value)) set.delete(value);
-    else set.add(value);
-    facetValues.value = { ...facetValues.value, [key]: Array.from(set) };
+    const facet = facetDefs.value.find((item) => item.key === key);
+    const current = facetStates.value[key] || {};
+    // Exclude-capable facets use the full tri-state cycle; others toggle OR on/off.
+    const options = facet && facet.excludeable ? undefined : { allowAnd: false, allowNot: false };
+    const next = cycleTriState(current, value, options);
+    facetStates.value = { ...facetStates.value, [key]: next };
   }
 
   function setFacet(key, value) {
-    facetValues.value = { ...facetValues.value, [key]: value ? [value] : [] };
+    facetStates.value = { ...facetStates.value, [key]: value ? { [value]: "or" } : {} };
+  }
+
+  // Remove one value without cycling (used by result pills).
+  function removeFacet(key, value) {
+    const next = { ...(facetStates.value[key] || {}) };
+    delete next[value];
+    facetStates.value = { ...facetStates.value, [key]: next };
   }
 
   function clearFacet(key) {
-    facetValues.value = { ...facetValues.value, [key]: [] };
+    facetStates.value = { ...facetStates.value, [key]: {} };
   }
 
   function setView(value) {
@@ -465,18 +502,14 @@ export function useCatalog({
   function clearAll() {
     query.value = "";
     authorQuery.value = "";
-    const cleared = {};
-    for (const facet of facetDefs.value) cleared[facet.key] = [];
-    facetValues.value = cleared;
+    facetStates.value = Object.fromEntries(facetDefs.value.map((facet) => [facet.key, {}]));
     tagStates.value = {};
     imageFilter.value = "all";
     clearDate();
   }
 
   function clearFacets() {
-    const cleared = {};
-    for (const facet of facetDefs.value) cleared[facet.key] = [];
-    facetValues.value = cleared;
+    facetStates.value = Object.fromEntries(facetDefs.value.map((facet) => [facet.key, {}]));
   }
 
   function toggleSort(field) {
@@ -496,11 +529,7 @@ export function useCatalog({
   }
 
   function cycleTag(tag) {
-    const next = { ...tagStates.value };
-    const state = nextTagState(next[tag]);
-    if (state) next[tag] = state;
-    else delete next[tag];
-    tagStates.value = next;
+    tagStates.value = cycleTriState(tagStates.value, tag);
   }
 
   function removeTag(tag) {
@@ -599,7 +628,8 @@ export function useCatalog({
     setQuery,
     setAuthorQuery,
     // facets & tags
-    facetValues,
+    facetStates,
+    facetState,
     facetDefs,
     recordsForFacetCount,
     tagStates,
@@ -611,6 +641,7 @@ export function useCatalog({
     activeFacets,
     toggleFacet,
     setFacet,
+    removeFacet,
     clearFacet,
     cycleTag,
     removeTag,

@@ -220,6 +220,8 @@ export function buildLabLevelFacets(records, locale, t) {
       key: "version",
       label: t("facet.smwp"),
       as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: (record) => labVersionFacetValue(record, locale),
       options: {
         records,

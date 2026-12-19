@@ -1572,7 +1572,7 @@ export function buildSoftendoRecords(entries, lan) {
  * one — otherwise a platform that only exists on a non-current version would
  * report 0 while the filter still matched it.
  */
-export function makeFacet({ key, label, options, getter, countFrom, as, single, searchable }) {
+export function makeFacet({ key, label, options, getter, countFrom, as, single, searchable, excludeable, hint }) {
   const counts = new Map();
   const countGetter = countFrom || getter;
   for (const record of options.records) {
@@ -1590,6 +1590,8 @@ export function makeFacet({ key, label, options, getter, countFrom, as, single, 
     as,
     single,
     searchable,
+    excludeable,
+    hint,
     options: options.list.map((option) => ({
       ...option,
       count: counts.get(option.value) || 0,

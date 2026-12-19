@@ -348,7 +348,7 @@ function columnLabel(key, fallback) {
 
 // Removing a single active filter from the pill row.
 function removeFilter(item) {
-  if (item.type === "facet") props.catalog.toggleFacet(item.key, item.value);
+  if (item.type === "facet") props.catalog.removeFacet(item.key, item.value);
   else if (item.type === "date") props.catalog.clearDate();
   else if (item.type === "tag") props.catalog.removeTag(item.key);
   else if (item.type === "search") {

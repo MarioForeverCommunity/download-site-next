@@ -278,7 +278,7 @@ const TAG_DESCRIPTIONS = {
     "Creepypasta": "Contains creepypasta elements, such as familiar things being distorted or malevolent entities. Distinct from \"Horror\".",
     "Demo": "Contains early builds showcasing certain aspects of the game before expanding into the full version.",
     "Festive": "Created for a festive season or holiday, without being tied to a specific one.",
-    "Gun": "Features the player using a gun as a weapon rather than as a powerup.",
+    "Gun": "Features a gun-based shooting system that replaces the traditional powerup system.",
     "Halloween": "Released around Halloween or contains Halloween elements. Not automatically \"Horror\".",
     "Hardcore": "Designed to be extremely difficult, usually through restrictions (such as limited powerups or continues) or challenging level design.",
     "Horror": "Contains horror elements, such as jumpscares. Distinct from \"Creepypasta\".",
@@ -300,6 +300,7 @@ const TAG_DESCRIPTIONS = {
     "Speedrun": "Focuses on completing the game or its levels as quickly as possible.",
     "Test": "Created as an experiment rather than as a fully developed game.",
     "Tower Defence": "The player needs to protect their base from waves of enemies using the tools available.",
+    "Unfinished": "Was confirmed by the developer to be unfinished/abandoned and likely won't receive further updates.",
     "Untagged": "Has not been assigned any other tags.",
     "Story": "Features narrative elements or a story.",
     "Arcade": "Prioritises short, replayable sessions, often with the goal of achieving a high score.",
@@ -322,7 +323,7 @@ const TAG_DESCRIPTIONS = {
     "Creepypasta": "Zawiera elementy creepypasty, takie jak zniekształcenie dobrze znanych rzeczy lub złowrogie istoty. Różni się od kategorii „Horror”.",
     "Demo": "Wersja demonstracyjna prezentująca wybrane elementy gry przed wydaniem pełnej wersji.",
     "Festive": "Stworzona z okazji dowolnego święta lub okresu świątecznego, bez powiązania z konkretnym świętem.",
-    "Gun": "Zawiera elementy, w których gracz używa broni palnej jako broni, a nie jako power-upu.",
+    "Gun": "Wykorzystuje system strzelania z broni palnej zamiast tradycyjnego systemu power-upów.",
     "Halloween": "Wydana w okolicach Halloween lub zawiera motywy związane z Halloween. Nie musi być horrorem.",
     "Hardcore": "Zaprojektowana z myślą o ekstremalnie wysokim poziomie trudności, zwykle poprzez ograniczenia (np. power-upów lub liczby kontynuacji) albo wymagające projekty poziomów.",
     "Horror": "Zawiera elementy horroru, takie jak jumpscare'y. Różni się od kategorii „Creepypasta”.",
@@ -344,6 +345,7 @@ const TAG_DESCRIPTIONS = {
     "Speedrun": "Celem gracza jest ukończenie gry lub poziomów w jak najkrótszym czasie.",
     "Test": "Stworzona jako eksperyment, a nie jako w pełni opracowana gra.",
     "Tower Defence": "Gracz musi chronić swoją bazę przed kolejnymi falami przeciwników, korzystając z dostępnych narzędzi.",
+    "Unfinished": "Deweloper potwierdził, że projekt jest niedokończony/porzucony i prawdopodobnie nie doczeka się dalszych aktualizacji.",
     "Untagged": "Nie przypisano żadnych innych tagów.",
     "Story": "Zawiera elementy narracyjne lub fabułę.",
     "Arcade": "Stawia na krótkie, wielokrotnie powtarzane sesje rozgrywki, zazwyczaj z celem zdobycia jak największej liczby punktów.",
@@ -366,7 +368,7 @@ const TAG_DESCRIPTIONS = {
     "Creepypasta": "包含都市传说元素（如对熟悉事物的扭曲、邪恶的杀戮实体等）。区别于“恐怖”。",
     "Demo": "用于展示游戏部分特性的预览版本，后续会扩展为完整版。",
     "Festive": "为任意节日或节庆时期制作（不限定于特定节日）。",
-    "Gun": "包含玩家持有枪械（作为武器而非强化道具）的元素。",
+    "Gun": "采用枪械射击系统取代传统的强化道具系统。",
     "Halloween": "在万圣节前后发布，或包含万圣节元素。不一定等同于“恐怖”。",
     "Hardcore": "难度极高，通常通过限制要素（如强化道具、续关次数等）或设计高难度关卡来实现。",
     "Horror": "包含恐怖元素，例如跳脸惊吓。区别于“都市传说”。",
@@ -388,6 +390,7 @@ const TAG_DESCRIPTIONS = {
     "Speedrun": "玩家需要尽可能快地通关关卡。",
     "Test": "作为实验性项目而非经过完整规划的游戏而制作。",
     "Tower Defence": "玩家需要利用现有工具保护基地，抵御一波又一波的敌人。",
+    "Unfinished": "开发者已确认项目尚未完成，且很可能不再进行后续更新。",
     "Untagged": "未分配其他标签。",
     "Story": "包含叙事元素或故事情节。",
     "Arcade": "侧重于短小且可反复游玩的体验，目标是尽可能获取高分。",
@@ -410,7 +413,7 @@ const TAG_DESCRIPTIONS = {
     "Creepypasta": "包含網路恐怖傳說元素，例如熟悉事物遭到扭曲或出現邪惡實體。與「恐怖」不同。",
     "Demo": "用於展示遊戲部分特色的預覽版本，完整版本通常會在之後推出。",
     "Festive": "為節慶或假日而製作，不限於特定節日。",
-    "Gun": "包含玩家使用槍械作為武器，而非強化道具的元素。",
+    "Gun": "採用槍械射擊系統取代傳統的強化道具系統。",
     "Halloween": "於萬聖節前後發布，或包含萬聖節元素。不一定等同於「恐怖」。",
     "Hardcore": "以極高難度為設計目標，通常透過限制要素（例如強化道具或續關次數）或高難度關卡設計來實現。",
     "Horror": "包含恐怖元素，例如突然的驚嚇。與「都市傳說」不同。",
@@ -432,6 +435,7 @@ const TAG_DESCRIPTIONS = {
     "Speedrun": "以盡可能快速地完成遊戲或關卡為目標。",
     "Test": "作為實驗性專案而製作，而非完整開發的遊戲。",
     "Tower Defence": "玩家需要利用現有工具保護基地，抵禦一波又一波的敵人。",
+    "Unfinished": "開發者已確認專案未完成，且很可能不會再有後續更新。",
     "Untagged": "尚未分配其他標籤。",
     "Story": "包含敘事元素或故事情節。",
     "Arcade": "著重於短暫且可重複遊玩的體驗，通常以取得高分為目標。",
@@ -479,6 +483,7 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Speedrun",
   "Test",
   "Tower Defence",
+  "Unfinished",
   "Untagged",
   "Story",
   "Arcade",
@@ -519,45 +524,99 @@ export function listTagGuideEntries(availableTags) {
     .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 }
 
-// Tag filter state constants
+// Tri-state filter constants, shared by tag filters and facet filters.
 export const TAG_STATE_OR = "or";
 export const TAG_STATE_AND = "and";
 export const TAG_STATE_NOT = "not";
 
 /**
- * Cycle through tag states: null → or → and → not → null (off)
+ * Chip marker for a tri-state value: "+" for AND, "−" for NOT, empty for OR/off.
+ * @param {string|null} state - "or" / "and" / "not" / null
+ * @returns {string}
  */
-export function nextTagState(currentState) {
+export function triStateMark(state) {
+  if (state === TAG_STATE_AND) return "+";
+  if (state === TAG_STATE_NOT) return "−";
+  return "";
+}
+
+/**
+ * Cycle through tri-state values: null → or → and → not → null (off).
+ * `allowAnd` / `allowNot` let callers use the same cycle for OR-only or
+ * OR → NOT filters (e.g. non-excludable facets).
+ * @param {string|null} currentState - Current state
+ * @param {Object} [options]
+ * @param {boolean} [options.allowAnd=true] - Whether OR advances to AND
+ * @param {boolean} [options.allowNot=true] - Whether AND/OR advance to NOT
+ * @returns {string|null}
+ */
+export function nextTriState(currentState, { allowAnd = true, allowNot = true } = {}) {
   if (!currentState) return TAG_STATE_OR;
-  if (currentState === TAG_STATE_OR) return TAG_STATE_AND;
-  if (currentState === TAG_STATE_AND) return TAG_STATE_NOT;
+  if (currentState === TAG_STATE_OR) {
+    if (allowAnd) return TAG_STATE_AND;
+    if (allowNot) return TAG_STATE_NOT;
+    return null;
+  }
+  if (currentState === TAG_STATE_AND) {
+    if (allowNot) return TAG_STATE_NOT;
+    return null;
+  }
   return null;
 }
 
 /**
- * Check if an entry's tags match the given tag states.
- * OR tags: match if entry has ANY of them
- * AND tags: match if entry has ALL of them
- * NOT tags: match if entry has NONE of them
- * All three groups must pass.
+ * Return a new state map after cycling one key (same semantics as nextTriState).
+ * @param {Object} states - Map of key to state ("or"/"and"/"not")
+ * @param {string} key - Key to cycle
+ * @param {Object} [options] - Options passed to nextTriState
+ * @returns {Object}
+ */
+export function cycleTriState(states, key, options) {
+  const next = { ...states };
+  const state = nextTriState(states[key], options);
+  if (state) next[key] = state;
+  else delete next[key];
+  return next;
+}
+
+/**
+ * Legacy alias for nextTriState (used by the classic pages).
+ */
+export function nextTagState(currentState) {
+  return nextTriState(currentState);
+}
+
+/**
+ * Check values against a tri-state map. OR values match if any passes the
+ * predicate, AND if all pass, NOT if none pass. All groups must pass.
+ * @param {Object} states - Map of value to state ("or"/"and"/"not")
+ * @param {(value: string) => boolean} test - Predicate for one value
+ * @returns {boolean}
+ */
+export function matchTriStates(states, test) {
+  const orValues = [];
+  const andValues = [];
+  const notValues = [];
+  for (const [value, state] of Object.entries(states || {})) {
+    if (state === TAG_STATE_OR) orValues.push(value);
+    else if (state === TAG_STATE_AND) andValues.push(value);
+    else if (state === TAG_STATE_NOT) notValues.push(value);
+  }
+  if (orValues.length === 0 && andValues.length === 0 && notValues.length === 0) return true;
+
+  const orMatch = orValues.length === 0 || orValues.some(test);
+  const andMatch = andValues.length === 0 || andValues.every(test);
+  const notMatch = notValues.length === 0 || notValues.every((value) => !test(value));
+
+  return orMatch && andMatch && notMatch;
+}
+
+/**
+ * Check if an entry's tags match the given tag states (classic pages).
  * @param {string[]} entryTags - Tags of the entry
  * @param {Object} tagStates - Map of tag name to state ("or"/"and"/"not")
  * @returns {boolean}
  */
 export function matchTagStates(entryTags, tagStates) {
-  const orTags = [];
-  const andTags = [];
-  const notTags = [];
-  for (const [tag, state] of Object.entries(tagStates)) {
-    if (state === TAG_STATE_OR) orTags.push(tag);
-    else if (state === TAG_STATE_AND) andTags.push(tag);
-    else if (state === TAG_STATE_NOT) notTags.push(tag);
-  }
-  if (orTags.length === 0 && andTags.length === 0 && notTags.length === 0) return true;
-
-  const orMatch = orTags.length === 0 || orTags.some(t => entryTags.includes(t));
-  const andMatch = andTags.length === 0 || andTags.every(t => entryTags.includes(t));
-  const notMatch = notTags.length === 0 || notTags.every(t => !entryTags.includes(t));
-
-  return orMatch && andMatch && notMatch;
+  return matchTriStates(tagStates, (tag) => entryTags.includes(tag));
 }

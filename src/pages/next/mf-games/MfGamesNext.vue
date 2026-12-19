@@ -128,6 +128,8 @@ const facets = computed(() => {
       label: t("assetType.engine"),
       as: "chips",
       searchable: true,
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: enginesOf,
       options: { records: list, list: engineOptions },
     }),

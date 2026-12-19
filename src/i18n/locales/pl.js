@@ -32,7 +32,7 @@ export default {
     shell: {
       search: "Szukaj tytułu…",
       searchAuthor: "Szukaj autora…",
-      random: "Losowa gra",
+      random: "Rzuć losowo",
       settings: "Ustawienia ogólne",
       changelog: "Historia zmian",
       aboutDoc: "O tym katalogu",
@@ -98,7 +98,8 @@ export default {
       all: "Wszystkie",
       anyYear: "Wszystkie lata",
       rangeHint: "Zakres obejmuje obie daty i jest dokładny co do dnia.",
-      tagHint: "Klikaj, aby przełączać: OR → AND (+) → NOT (-) → wyłączone",
+      tagHint: "Klikaj, aby przełączać: OR → +AND → -NOT → wyłączone",
+      excludeHint: "Klikaj, aby przełączać: OR → +AND → -NOT → wyłączone",
       searchTags: "Szukaj tagów...",
       noTagMatch: "Brak pasujących tagów",
       searchOptions: "Szukaj silników...",
