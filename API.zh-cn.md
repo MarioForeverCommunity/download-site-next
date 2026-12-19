@@ -687,6 +687,8 @@ for g in games:
 - `date_from`、`date_to`：一个包含首尾的 ISO 日期区间
 - `date_in`、`date_not`：可重复的 `起始:结束` 区间，任一端可留空
 - `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`：布尔筛选，接受 `1/0` 或 `true/false`。下载只检查是否收录未标失效的作品链接或资源站链接，不实时探测。
+- `recent`：指定最近 1–30 个自然日（含当天）的动态日期范围。值为 `1`–`30` 时取对应天数，`true` 等同 `30`，`false` 或 `0` 反向排除最近 30 天内的作品。匹配任一完整日期（`YYYY-MM-DD`）落在范围内的作品；按请求时动态计算，不写入静态 API，仅年份的日期和未来日期不匹配。
+- `new`：接受与 `recent` 相同的取值（`1`–`30`、`true`、`false`/`0`）。MF 目录按“新作”规则判断：最早版本的完整发布日期落在指定范围内时命中；MW、MWR 等其他目录中 `new` 视为 `recent` 的别名。与 `recent` 一样按请求时动态计算，不写入静态 API。
 - `sort`：`name`、`author`、`date`、`id` 或 `random`；`order`：`asc` 或 `desc`
 - `limit`：默认 10，最大 100；`offset`：分页偏移量
 - `fields`：仅返回指定顶层字段，例如 `fields=id,name,author`
@@ -698,6 +700,8 @@ for g in games:
 MF 平台沿用站点判定；版本级 `platform` 手动指定的已知平台优先，覆盖扩展名检测。MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
+
+MF 目录的 `Inactive` 标签由 API v2 按请求时动态补充：最新版本日期早于服务器当前日期 24 个月的作品，在 `tag` 筛选、`tags` 统计及返回记录的 `tags` 字段中都会包含 `Inactive`。静态 API 不包含该自动标签；自动 `Demo` 标签已由生成脚本写入静态 API 的 MF 记录 `tags` 中（若 YAML 已有同名标签则不重复添加），API v2 可直接查询。
 
 MF 的 `engine`、`engine_all` 和 `engine_not` 按作品所有版本的有效引擎标识匹配。只要某个版本的有效引擎值为 `other`，`engine=other` 就会命中该作品。MF 精简记录返回作品级 `engine`。
 
@@ -711,6 +715,9 @@ MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本�
 /api/v2/search?catalog=all&q=castle&limit=10&summary=1
 /api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31
 /api/v2/mf/search?engine=rainbow-engine&summary=1&fields=id,name,engine
+/api/v2/mf/search?recent=30&sort=date&order=desc&summary=1
+/api/v2/mf/search?new=30&sort=date&order=desc&summary=1
+/api/v2/mwr/search?new=7&sort=date&order=desc&summary=1
 /api/v2/mf/engines
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc

@@ -694,6 +694,8 @@ is the cross-catalog form. The catalogs are `mf`, `mw`, `mwr`, `assets`,
 - `date_from`, `date_to`: one inclusive ISO date range
 - `date_in`, `date_not`: repeatable `FROM:TO` ranges; either side may be empty
 - `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`: boolean filters
+- `recent`: dynamic date window of the last 1–30 calendar days (inclusive of today). A value of `1`–`30` selects that many days, `true` equals `30`, and `false` or `0` invert the filter to exclude works from the last 30 days. Matches works with any full date (`YYYY-MM-DD`) inside the window; computed per request, not stored in the static API. Year-only dates and future dates do not match.
+- `new`: accepts the same values as `recent` (`1`–`30`, `true`, `false`/`0`). In the MF catalog it follows the New Works rule: matches works whose earliest version has a full release date inside the selected window. In MW, MWR and other catalogs, `new` is an alias of `recent`. Like `recent`, it is computed per request and not stored in the static API.
 - `sort`: `name`, `author`, `date`, `id`, or `random`; `order`: `asc` or `desc`
 - `offset`: default `0`
 - `limit`: default `10`, maximum `100`
@@ -717,12 +719,17 @@ MF platforms use the site's detection rules; a known platform set manually by th
 
 Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 
+In the MF catalog, API v2 derives the `Inactive` tag per request: works whose latest version date is more than 24 months before the server's current date include `Inactive` in the `tag` filter, `tags` facets and the `tags` field of returned records. The automatic tag is not stored in the static API. The automatic `Demo` tag is written into MF records' `tags` in the static API by the generator (without duplicating an existing same-named tag), so API v2 can query it directly.
+
 Examples:
 
 ```text
 /api/v2/search?catalog=all&q=castle&limit=10&summary=1
 /api/v2/mwr/search?author=zekotron&version=3.0&limit=20
 /api/v2/mw/search?type=smwp&has_bgm=1&sort=date&order=desc
+/api/v2/mf/search?recent=30&sort=date&order=desc&summary=1
+/api/v2/mf/search?new=30&sort=date&order=desc&summary=1
+/api/v2/mwr/search?new=7&sort=date&order=desc&summary=1
 /api/v2/mwr/random?tag_all=Castle,Dark&tag_not=Snow&count=3
 /api/v2/mwr/search?bundled=1&sort=date&order=desc
 /api/v2/mf/years?date_in=2020-01-01:&date_not=2021-01-01:2021-12-31

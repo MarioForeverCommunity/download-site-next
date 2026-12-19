@@ -1,7 +1,7 @@
 import { serve, env } from "bun";
 import { stat, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { prepare, query, project, facets, InvalidQuery, check, split, boolean } from "./catalog.js";
+import { prepare, query, project, facets, InvalidQuery, check, split, boolean, effectiveTags } from "./catalog.js";
 
 const catalogs = ["mf", "mw", "mwr", "assets", "softendo", "original"];
 const endpoints = ["search", "record", "random", ...Object.keys(facets)];
@@ -235,7 +235,8 @@ async function route(request) {
   const catalog = categories.length === catalogs.length ? "all" : categories.join(",");
   const ids = [...split(params, "id"), ...split(params, "ids")];
   check(endpoint !== "record" || ids.length === 1, "record requires one id");
-  const filter = query(params, ids);
+  const now = new Date();
+  const filter = query(params, ids, now);
   const sort = params.get("sort") ?? "name";
   const order = params.get("order") ?? "asc";
   check(["name", "author", "date", "id", "random"].includes(sort) && ["asc", "desc"].includes(order), "Invalid sort or order");
@@ -250,20 +251,21 @@ async function route(request) {
   const rows = filter((await Promise.all(categories.map(load))).flat());
   if (endpoint === "record") {
     if (!rows.length) return reply({ error: "Record not found" }, 404);
-    const result = project(rows[0], summary, fields);
+    const result = project(rows[0], summary, fields, now);
     return reply({ catalog, result: includeSizes ? await withFileSizes(result) : result });
   }
   if (Object.hasOwn(facets, endpoint)) {
     const counts = new Map();
     for (const row of rows) {
-      for (const value of row.values[facets[endpoint]]) counts.set(value, (counts.get(value) || 0) + 1);
+      const values = facets[endpoint] === "tag" ? effectiveTags(row, now) : row.values[facets[endpoint]];
+      for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
     }
     const results = Array.from(counts, ([value, count]) => ({ value, count })).sort((left, right) => right.count - left.count);
     return reply({ catalog, total: rows.length, results });
   }
   orderRows(rows, sort, order === "desc", random);
   const results = rows.slice(offset, offset + limit).map(row => {
-    const result = project(row, summary, fields);
+    const result = project(row, summary, fields, now);
     if (catalog === "all" && !summary && (!fields.length || fields.includes("catalog"))) result.catalog = row.category;
     return result;
   });

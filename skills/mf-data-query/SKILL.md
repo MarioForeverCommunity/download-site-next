@@ -106,9 +106,12 @@ Prefer `title` for names and aliases, `author` for authors, and `q` when the fie
 - `date_from` / `date_to`: inclusive ISO date bounds (`YYYY-MM-DD`).
 - `date_in` / `date_not`: repeatable `FROM:TO` ranges; either side may be blank, e.g. `date_in=2020-01-01:`.
 - `has_date`, `has_image`, `has_description`, `has_download`, `has_software`, `has_bgm`, `bundled`: use `1`/`0` or `true`/`false`.
+- `recent`: select the last 1–30 calendar days (including today); `1`–`30` sets the number of days, `true` equals `30`, and `false`/`0` excludes works from the last 30 days. Matches works with any full date (`YYYY-MM-DD`) inside the window. Computed per request, not stored in the static API.
+- `new`: accepts the same values as `recent` (`1`–`30`, `true`, `false`/`0`). In MF it matches works whose earliest version release date is inside the selected window; in MW, MWR and other catalogs it is an alias of `recent`. Computed per request.
 - Positive date ranges form a union; any date matching an exclusion range removes the whole record. Year-only records count as overlapping the whole year. Undated records never match positive ranges, while exclusions do not remove them.
 - Date sorting uses the earliest date for ascending order and the latest date for descending order, with undated records last.
 - `has_download` checks listed, non-invalid game or resource links rather than live availability. `has_bgm` and `bundled` apply to both MW and MWR (custom BGM and a bundled editor).
+- For MF records, API v2 dynamically derives the `Inactive` tag (latest version date more than 24 months before the server's current date) for `tag=Inactive` filtering, `/tags` counts and the `tags` field of returned records. The automatic `Demo` tag is written into MF records' `tags` in the static API by the generator (without duplicating an existing same-named tag), so API v2 can query it directly.
 
 ### Sorting, paging, and projection
 

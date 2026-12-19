@@ -250,6 +250,38 @@ function mfResourceLinks(fileName, ver, entry, isDataFile = false, verKey = '') 
 // MF 作品
 // ---------------------------------------------------------------------------
 
+// 与前端 useMfList.js 的自动 Demo 标签判定保持一致（标题或最新版本名/文件名含 Demo 等字样）。
+const DEMO_PATTERN = /(^|[^a-z])(demo|preview|trial)([^a-z]|$)|试玩|試玩|预览|預覽/i;
+
+function demoVersionTime(value) {
+  if (!value) return -Infinity;
+  const date = value instanceof Date ? value : new Date(value);
+  const time = date.getTime();
+  return Number.isNaN(time) ? -Infinity : time;
+}
+
+function looksLikeDemoMf(entry, versions) {
+  if (DEMO_PATTERN.test(entry.game || '') || DEMO_PATTERN.test(entry.game_alt || '')) return true;
+  let latest = null;
+  for (const verRaw of versions) {
+    const verKey = Object.keys(verRaw)[0];
+    const verObj = verRaw[verKey];
+    if (!verObj) continue;
+    if (verObj.current === true) {
+      latest = { verKey, verObj };
+      break;
+    }
+    const time = demoVersionTime(verObj.date);
+    if (!latest || time > latest.time) latest = { verKey, verObj, time };
+  }
+  if (!latest) return false;
+  if (DEMO_PATTERN.test(latest.verKey) || DEMO_PATTERN.test(latest.verObj.ver_alt || '')) return true;
+  const files = Array.isArray(latest.verObj.file_name)
+    ? latest.verObj.file_name
+    : (latest.verObj.file_name ? [latest.verObj.file_name] : []);
+  return files.some(name => DEMO_PATTERN.test(String(name || '')));
+}
+
 function buildMf() {
   const list = loadYaml('list-mf.yaml');
   const imageIndex = loadJson('image-index.json');
@@ -315,6 +347,12 @@ function buildMf() {
           current: entry.current
         }
       }];
+    }
+
+    // 自动 Demo 标签写入静态 API；已有同名标签时不再重复添加。
+    if (looksLikeDemoMf(entry, versions)
+      && !out.tags.some(tag => String(tag).toLowerCase() === 'demo')) {
+      out.tags = [...out.tags, 'Demo'];
     }
 
     // 解析版本元数据（用于 current 判定与旧版本归档）

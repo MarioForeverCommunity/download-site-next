@@ -108,9 +108,12 @@ https://download.marioforever.net/api/v2
 - `date_from` / `date_to`：一个包含首尾的 ISO 日期区间（`YYYY-MM-DD`）。
 - `date_in` / `date_not`：可重复的 `FROM:TO` 区间，任一端可留空，例如 `date_in=2020-01-01:`。
 - `has_date`、`has_image`、`has_description`、`has_download`、`has_software`、`has_bgm`、`bundled`：使用 `1`/`0` 或 `true`/`false`。
+- `recent`：指定最近 1–30 个自然日（含当天）；取值为 `1`–`30` 表示天数，`true` 等同 `30`，`false`/`0` 反向排除最近 30 天。匹配任一完整日期（`YYYY-MM-DD`）落在范围内的作品，按请求动态计算，不进入静态 API。
+- `new`：取值与 `recent` 相同（`1`–`30`、`true`、`false`/`0`）；MF 目录按“新作”规则判断（最早版本发布日期在指定范围内），MW、MWR 等其他目录中视为 `recent` 的别名，按请求动态计算。
 - 正向日期区间取并集；任一日期落入排除区间就会排除整条记录。只有年份的记录按全年参与区间判断。无日期记录不命中正向区间，也不会被排除区间移除。
 - 按日期排序时，升序取最早日期，降序取最晚日期，无日期记录排在最后。
 - `has_download` 只检查是否收录未标失效的作品链接或资源站链接，不实时探测可用性。`has_bgm`、`bundled` 对 MW 和 MWR 均适用，分别表示含自定义 BGM、自带编辑器。
+- MF 目录的 `Inactive` 自动标签（最新版本日期早于服务器当前日期 24 个月）由 API v2 动态补充，可用于 `tag=Inactive` 筛选、`/tags` 统计，并会出现在返回记录的 `tags` 中；自动 `Demo` 标签则由生成脚本写入静态 API 的 MF 记录 `tags` 中（已有同名标签时不重复添加），API v2 可直接查询。
 
 ### 排序、分页与字段投影
 
