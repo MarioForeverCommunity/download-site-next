@@ -1396,7 +1396,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
                   随后双击启动主程序即可；若双击无法启动，请检查文件管理器是否设置为直接运行可执行文件，或在终端中进入作品所在目录执行 ./文件名 启动。
                 </span>
                 <span v-else-if="getTooltipType(selectedDownload) === 'flash'" style="text-align: left; display: block;">
-                  游玩本作需使用 <a href="https://file.marioforever.net/Mario%20Forever/Softendo%20%E5%85%B6%E4%BB%96%E6%B8%B8%E6%88%8F%E4%B8%8B%E8%BD%BD/flash/swf/flash-player/" target="_blank" rel="noopener noreferrer">Adobe Flash Player</a> 或 <a href="https://ruffle.rs/" target="_blank" rel="noopener noreferrer">Ruffle</a>。
+                  游玩本作需使用 Adobe Flash Player 或 Ruffle。
                 </span>
                 <span v-else style="text-align: left; display: block;">
                   本作品以压缩包形式提供，需使用解压软件（如 7-Zip）解压。<br>
@@ -1677,7 +1677,7 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
     </div>
   </Transition>
 
-  <TagTipLayer :locale="lan" />
+  <TagTipLayer :locale="lan" large />
 </template>
 
 <style scoped>
@@ -2014,15 +2014,26 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
   }
 
   .floating-obj {
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #fff;
-    text-align: center;
+    background-color: #fff;
+    color: #17181a;
+    text-align: left;
+    border: 1px solid #e6e4df;
     border-radius: 6px;
     width: max-content;
     max-width: calc(min(800px, 90vw));
-    padding: .25em .75em;
+    padding: 5px 8px;
     z-index: 1002;
+    box-shadow: 0 6px 18px rgba(23, 24, 26, 0.14);
     font-family: Inter, Helvetica, Arial, "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  body.dark .floating-obj {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(22, 23, 26, 0.96);
+    color: #f0f1f3;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   }
 
   /* Tag Count Badge */

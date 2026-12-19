@@ -487,12 +487,15 @@ const getHomepageUrl = () => {
 
   .image-preview {
     max-width: 320px;
+    line-height: 0;
   }
 
   .image-preview img {
+    display: block;
     width: 100%;
     height: auto;
-    margin: 6px 0 4px 0;
+    margin: 3px 0;
+    border-radius: 2px;
   }
 
   body.dark .dot .mw-text {

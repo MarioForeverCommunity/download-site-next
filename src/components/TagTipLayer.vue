@@ -16,6 +16,11 @@ const props = defineProps({
   enabled: {
     type: Boolean,
     default: true
+  },
+  // 旧版界面使用与旧版悬浮提示一致的大号字号。
+  large: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -120,6 +125,7 @@ onBeforeUnmount(() => {
       v-if="tip"
       ref="floating"
       class="tag-tip-layer"
+      :class="{ 'is-large': large }"
       role="tooltip"
       :style="[
         floatingStyles,
@@ -179,6 +185,14 @@ onBeforeUnmount(() => {
     color: #3c3f42;
     white-space: normal;
     overflow-wrap: break-word;
+  }
+
+  .tag-tip-layer.is-large {
+    font-size: 16px;
+  }
+
+  .tag-tip-layer.is-large .tag-tip-pill {
+    font-size: 14px;
   }
 
   body.dark .tag-tip-layer {

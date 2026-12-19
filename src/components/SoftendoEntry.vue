@@ -215,15 +215,26 @@ const getGameImage = () => {
 }
 
 .floating-obj {
-  background-color: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  text-align: center;
+  background-color: #fff;
+  color: #17181a;
+  text-align: left;
+  border: 1px solid #e6e4df;
   border-radius: 6px;
   width: max-content;
   max-width: calc(min(800px, 90vw));
-  padding: .25em .75em;
+  padding: 5px 8px;
   z-index: 1002;
+  box-shadow: 0 6px 18px rgba(23, 24, 26, 0.14);
   font-family: Inter, Helvetica, Arial, "Microsoft YaHei", "PingFang SC", "WenQuanYi Micro Hei", Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+body.dark .floating-obj {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(22, 23, 26, 0.96);
+  color: #f0f1f3;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .entry-gallery {
