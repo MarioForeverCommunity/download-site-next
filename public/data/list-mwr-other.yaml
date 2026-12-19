@@ -17,9 +17,18 @@
 #   code         网盘提取码（可选）
 #   source_url   发布页
 
+- game: XXX Dark (new)
+  author: PB Games
+  date: 2026-12-17
+  mwr_ver: '3.0'
+  type: mfel
+  has_bgm: true
+  source_url:
+  download_url: https://www.mediafire.com/file/15s04jeln61lavo/XXX_Dark.rar/file
+  file_name: XXX Dark (2).rar
 - game: XXX World Vol.86
   author: PB Games
-  date: 2026-12-18
+  date: 2026-12-17
   mwr_ver: '3.0'
   type: mfel
   has_bgm: true
@@ -45,7 +54,7 @@
   has_bundled_mwr: true
   has_bgm: true
   source_url:
-  download_url:
+  download_url: https://www.mediafire.com/file/j640u8r98r44mrw/Mario+Forever+2020+6.0.zip/file
   file_name: Mario Forever 2020 6.0.zip
 - game: Xmas Pack v1.2
   author: Mario1215
