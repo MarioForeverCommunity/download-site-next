@@ -1,5 +1,5 @@
-import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, detectPlatform, matchSourceEntry } from "../GameUtil.js";
-import { getMfEngine, getMfSoftware } from "../Misc.js";
+import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, matchSourceEntry } from "../GameUtil.js";
+import { getMfEngine, getMfSoftware, detectPlatform, isMobilePlatform } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
@@ -116,9 +116,6 @@ function mwCupTagLabel(tag, locale) {
 }
 
 // ── shared helpers ────────────────────────────────────────────
-// The redesigned pages read the same YAML as the legacy pages, so platform and
-export { detectPlatform };
-
 const SOFTWARE_KEYS = ["mmf", "godot", "gamemaker", "flash", "klik", "other"];
 export const ASSET_TYPE_KEYS = ["engine", "editor", "addon", "effect", "sprite", "tool", "mwtool"];
 
@@ -603,7 +600,7 @@ function mfVersions(entry, lan) {
       repacker: ver.repacker || null,
       repackerAlt: ver.repacker_alt || null,
       current: ver.current === true,
-      isApk: String(ver.file_name || "").toLowerCase().endsWith(".apk"),
+      isMobile: isMobilePlatform(verKey, ver.file_name, ver.platform),
       // Raw flag, resolved into `latest` below.
       explicitCurrent: ver.current === true,
     };

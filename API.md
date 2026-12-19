@@ -237,7 +237,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
 
 Entries without version data have an empty `currentVersion` array.
 
-**Old-version archiving for international games (`international`)**: the `resource` / `dataResource` links (`zh` / `en`) of non-current versions (resolved `current === false`) get an `old-versions/` prefix before the file name, pointing to archive paths (except repackaged versions and Android `.apk` files); the `fileName` field keeps the original file name.
+**Old-version archiving for international games (`international`)**: the `resource` / `dataResource` links (`zh` / `en`) of non-current versions (resolved `current === false`) get an `old-versions/` prefix before the file name, pointing to archive paths (except repackaged versions and mobile platforms Android / iOS / J2ME); the `fileName` field keeps the original file name.
 
 <details>
 <summary>Example entry</summary>

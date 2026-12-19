@@ -87,6 +87,14 @@ export function detectPlatform(verKey, fileName, manualPlatform) {
   return "Windows";
 }
 
+export const MOBILE_PLATFORMS = ["Android", "iOS", "J2ME"];
+
+// 手机游戏平台（Android / iOS / J2ME）：统一复用 detectPlatform 的判定结果，
+// 版本级手动指定的 platform 覆盖同样生效。
+export function isMobilePlatform(verKey, fileName, manualPlatform) {
+  return MOBILE_PLATFORMS.includes(detectPlatform(verKey, fileName, manualPlatform));
+}
+
 // 游玩说明分类：与平台判定共用同一规则，版本级 platform 覆盖同样生效。
 // 有专属说明的平台直接返回其类型；J2ME 不显示说明；Windows 再按文件形态区分
 // 安装程序 / 可执行文件 / 压缩包。

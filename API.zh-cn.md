@@ -237,7 +237,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
 
 无版本数据的条目 `currentVersion` 为空数组。
 
-**国外作品（`international`）旧版本归档**：非当前版本（解析后 `current === false`）的 `resource` / `dataResource` 链接（`zh` / `en`）会在文件名前加入 `old-versions/` 指向归档路径（重打包版本与安卓 `.apk` 除外）；`fileName` 字段保留原始文件名。
+**国外作品（`international`）旧版本归档**：非当前版本（解析后 `current === false`）的 `resource` / `dataResource` 链接（`zh` / `en`）会在文件名前加入 `old-versions/` 指向归档路径（重打包版本与手机游戏平台 Android / iOS / J2ME 除外）；`fileName` 字段保留原始文件名。
 
 <details>
 <summary>示例条目</summary>

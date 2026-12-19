@@ -1707,14 +1707,18 @@ function authorFolderHref(record, lan) {
   if (record.kind === "mwr") return getMwrAuthorFolderUrl(rawAuthor || author);
   if (record.kind !== "mf") return null;
 
-  // Like the legacy modal, the Android branch follows the displayed build.
+  // Like the legacy modal, the mobile (Android / iOS) branch follows the displayed build.
   const selected = version.value;
   const item = {
     type: raw.type,
     author_alias: raw.author_alias,
-    // Only used as the "is this an Android build?" probe.
-    currentVer: selected && selected.isApk
-      ? { file_name: (selected.files && selected.files[0]) || "" }
+    currentVerStr: selected ? selected.verKey : "",
+    // Only used as the "is this a mobile build?" probe.
+    currentVer: selected && selected.isMobile
+      ? {
+        file_name: (selected.files && selected.files[0]) || "",
+        platform: selected.platform,
+      }
       : null,
   };
   return getAuthorFolderURL(item, author, lan);

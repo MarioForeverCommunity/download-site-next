@@ -3,9 +3,7 @@ import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
 import { SMWP_MW44_URL, normalizeSmwpVersions, usesMw44Folder } from "./SmwpCatalog.js"
 import { localizedField } from "../i18n/index.js"
-import { detectPlatform, hasJ2meFile } from "./Misc.js"
-
-export { detectPlatform, hasJ2meFile };
+import { detectPlatform, isMobilePlatform } from "./Misc.js"
 
 export function getSourceLink(item, lan) {
   if (lan == "en" && item.currentVer.source_url_alt) {
@@ -286,12 +284,8 @@ export function getResourceURL(item, lan) {
 }
 
 export function getAuthorFolderURL(item, author, lan) {
-  // Android 游戏：统一指向 mobile-fangames，不分国内外。
-  // `file_name` 可为数组（分卷 / 多文件），.apk 判断任一文件命中即可。
-  const fileNames = item.currentVer && item.currentVer.file_name
-    ? (Array.isArray(item.currentVer.file_name) ? item.currentVer.file_name : [item.currentVer.file_name])
-    : [];
-  if (fileNames.some((name) => String(name).toLowerCase().endsWith('.apk'))) {
+  // 手机游戏（Android / iOS / J2ME）：按平台识别，统一指向手机游戏 / mobile-fangames，不分国内外。
+  if (item.currentVer && isMobilePlatform(item.currentVerStr, item.currentVer.file_name, item.currentVer.platform)) {
     const folder = item.author_alias || author || item.first_author;
     if (!folder) {
       return null;
@@ -299,7 +293,7 @@ export function getAuthorFolderURL(item, author, lan) {
     if (lan == "en") {
       return `https://file.marioforever.net/mario-forever/games/mobile-fangames/${encodeURIComponent(folder)}/`;
     }
-    return `https://file.marioforever.net/Mario Forever/安卓游戏/${encodeURIComponent(folder)}/`;
+    return `https://file.marioforever.net/Mario Forever/手机游戏/${encodeURIComponent(folder)}/`;
   }
   // Mario Worker 作品：标题层与英文资源站不同 —— 中文站分「吧友作品 / Mario Worker 4.4 作品」，
   // 英文站压平成 <作者>/
@@ -319,7 +313,7 @@ export function getAuthorFolderURL(item, author, lan) {
     }
     return `${MW_LEVEL_BASE_PATH}吧友作品/${encodeURIComponent(folder)}/`;
   }
-  // 非 Android 保持原有逻辑
+  // 非手机游戏保持原有逻辑
   if (item.type !== "international") {
     return null;
   }
@@ -335,7 +329,7 @@ export function getAuthorFolderURL(item, author, lan) {
 
 // MF 游戏资源站基础路径
 const MF_FILE_BASE_PATHS_ZH = {
-  android: "https://file.marioforever.net/Mario Forever/安卓游戏/",
+  android: "https://file.marioforever.net/Mario Forever/手机游戏/",
   repackaged: "https://file.marioforever.net/Mario Forever/重打包作品/",
   chinese: "https://file.marioforever.net/Mario Forever/国内作品/",
   international: "https://file.marioforever.net/Mario Forever/国外作品/"
@@ -355,21 +349,20 @@ const MF_FILE_BASE_PATHS_EN = {
  * @param {object} entry - 游戏条目
  * @param {string} lan - 语言/来源 ("zh"/"en")
  * @param {boolean} [isDataFile=false] - 是否为数据文件
+ * @param {string} [verKey=""] - 版本号文本，供平台识别使用
  * @returns {string|null} 下载 URL
  */
-export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
+export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false, verKey = "") {
   if (!fileName) return null
-  // 数据文件需同时检查自身与主文件是否为 APK
-  const isApk = isDataFile
-    ? (fileName.toLowerCase().endsWith(".apk") || (ver.file_name && ver.file_name.toLowerCase().endsWith(".apk")))
-    : fileName.toLowerCase().endsWith(".apk")
+  // 按平台识别手机游戏（Android / iOS / J2ME），数据文件跟随主文件平台
+  const platformFile = isDataFile ? (ver.file_name || fileName) : fileName
+  const isMobile = isMobilePlatform(verKey, platformFile, ver.platform)
 
-  // 只有 .apk 走移动端目录。.ipa（iOS）暂时与普通作品放在同一套国内 / 国外 /
-  // 重打包目录，不并入 mobile-fangames；以后要迁移时前端与
-  // scripts/generate-api.js 必须同步修改，否则网页与 API 会给出不同链接。
+  // 手机游戏走 手机游戏 / mobile-fangames 目录，不分国内外；
+  // 前端与 scripts/generate-api.js 必须同步修改，否则网页与 API 会给出不同链接。
   const paths = lan === "zh" ? MF_FILE_BASE_PATHS_ZH : MF_FILE_BASE_PATHS_EN
 
-  if (isApk) {
+  if (isMobile) {
     return encodeResourceUrl(`${paths.android}${entry.first_author}/${fileName}`)
   }
   if (ver.repacker) {

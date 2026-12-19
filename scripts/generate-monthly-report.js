@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { usesMw44Folder } from '../src/util/SmwpCatalog.js';
+import { isMobilePlatform } from '../src/util/Misc.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -92,16 +93,16 @@ const stripInvalidPrefix = (link) => {
 // ---------- 资源站链接规则（与 src/util/GameUtil.js 镜像） ----------
 
 const MF_FILE_BASE_PATHS_ZH = {
-  android: 'https://file.marioforever.net/Mario Forever/安卓游戏/',
+  android: 'https://file.marioforever.net/Mario Forever/手机游戏/',
   repackaged: 'https://file.marioforever.net/Mario Forever/重打包作品/',
   chinese: 'https://file.marioforever.net/Mario Forever/国内作品/',
   international: 'https://file.marioforever.net/Mario Forever/国外作品/'
 };
 
-const getMfFileUrl = (fileName, ver, entry) => {
+const getMfFileUrl = (fileName, ver, entry, verKey = '') => {
   if (!fileName) return null;
   const paths = MF_FILE_BASE_PATHS_ZH;
-  if (fileName.toLowerCase().endsWith('.apk')) {
+  if (isMobilePlatform(verKey, fileName, ver.platform)) {
     return `${paths.android}${entry.first_author}/${fileName}`;
   }
   if (ver.repacker) {
@@ -243,7 +244,7 @@ const applyOldVersionsPrefix = (entry) => {
     .filter((idx) => idx !== -1);
   const trueLatestIdx = allLatestIdxs.length > 0 ? allLatestIdxs[0] : -1;
 
-  versions.forEach(({ verObj }, idx) => {
+  versions.forEach(({ verObj, verStr }, idx) => {
     if (!verObj.file_name) return;
     const archived = verObj.current === false ||
       (
@@ -254,7 +255,7 @@ const applyOldVersionsPrefix = (entry) => {
       archived &&
       !verObj.repacker &&
       !verObj.file_name.startsWith('old-versions/') &&
-      !verObj.file_name.toLowerCase().endsWith('.apk')
+      !isMobilePlatform(verStr, verObj.file_name, verObj.platform)
     ) {
       verObj.file_name = 'old-versions/' + verObj.file_name;
     }
@@ -287,9 +288,9 @@ const getBadge = (entry, year, month) => {
   return sameMonth(new Date(earliest), year, month) ? '新作' : '版本更新';
 };
 
-const getMfResourceUrl = (entry, verObj) => {
+const getMfResourceUrl = (entry, verObj, verStr) => {
   if (verObj.file_url) return verObj.file_url;
-  if (verObj.file_name) return getMfFileUrl(verObj.file_name, verObj, entry);
+  if (verObj.file_name) return getMfFileUrl(verObj.file_name, verObj, entry, verStr);
   return null;
 };
 
@@ -413,7 +414,7 @@ const buildMfBlock = (entry, versions, year, month) => {
   const groups = versions
     .map((ver) => {
       const downloads = [];
-      const resourceUrl = getMfResourceUrl(entry, ver.verObj);
+      const resourceUrl = getMfResourceUrl(entry, ver.verObj, ver.verStr);
       if (resourceUrl) {
         // 仅在同时列出多个版本时才用版本名替换「社区资源站」
         const label = multi && ver.verStr ? ver.verStr : '社区资源站';

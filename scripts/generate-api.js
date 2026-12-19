@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
-import { detectPlatform, getMfEngine, getMfSoftware } from '../src/util/Misc.js';
+import { detectPlatform, getMfEngine, getMfSoftware, isMobilePlatform } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
 import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions, usesMw44Folder } from '../src/util/SmwpCatalog.js';
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
@@ -203,7 +203,7 @@ function readDescriptionFiles(category, dirName) {
 // ---------------------------------------------------------------------------
 
 const MF_BASE_ZH = {
-  android: 'https://file.marioforever.net/Mario Forever/安卓游戏/',
+  android: 'https://file.marioforever.net/Mario Forever/手机游戏/',
   repackaged: 'https://file.marioforever.net/Mario Forever/重打包作品/',
   chinese: 'https://file.marioforever.net/Mario Forever/国内作品/',
   international: 'https://file.marioforever.net/Mario Forever/国外作品/'
@@ -215,15 +215,14 @@ const MF_BASE_EN = {
   international: 'https://file.marioforever.net/mario-forever/games/international-fangames/'
 };
 
-function mfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
+function mfFileUrl(fileName, ver, entry, lan, isDataFile = false, verKey = '') {
   if (!fileName) return null;
-  // 与前端 getMfFileUrl 一致：只有 .apk 走移动端目录，.ipa（iOS）暂时与
-  // 普通作品同目录（国内 / 国外 / 重打包），不并入 mobile-fangames。
-  const isApk = isDataFile
-    ? (fileName.toLowerCase().endsWith('.apk') || (ver.file_name && ver.file_name.toLowerCase().endsWith('.apk')))
-    : fileName.toLowerCase().endsWith('.apk');
+  // 与前端 getMfFileUrl 一致：按平台识别手机游戏（Android / iOS / J2ME），
+  // 统一走手机游戏 / mobile-fangames 目录，不分国内外。
+  const platformFile = isDataFile ? (ver.file_name || fileName) : fileName;
+  const isMobile = isMobilePlatform(verKey, platformFile, ver.platform);
   const paths = lan === 'zh' ? MF_BASE_ZH : MF_BASE_EN;
-  if (isApk) return `${paths.android}${entry.first_author}/${fileName}`;
+  if (isMobile) return `${paths.android}${entry.first_author}/${fileName}`;
   if (ver.repacker) return `${paths.repackaged}${fileName}`;
   if (entry.type === 'chinese') {
     const year = isoYear(ver.date);
@@ -235,15 +234,15 @@ function mfFileUrl(fileName, ver, entry, lan, isDataFile = false) {
   return null;
 }
 
-function mfResourceLinks(fileName, ver, entry, isDataFile = false) {
+function mfResourceLinks(fileName, ver, entry, isDataFile = false, verKey = '') {
   const explicit = isDataFile ? ver.data_file_url : ver.file_url;
   if (explicit) {
     const url = encodeResourceUrl(explicit, true);
     return { zh: url, en: url };
   }
   return {
-    zh: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'zh', isDataFile)),
-    en: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'en', isDataFile))
+    zh: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'zh', isDataFile, verKey)),
+    en: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'en', isDataFile, verKey))
   };
 }
 
@@ -355,18 +354,19 @@ function buildMf() {
       }
     }
 
-    // 国际作品（非安卓）旧版本归档处理：
-    // 以解析后的 current === false 为判断标准，标记旧版本为归档（重打包版本与 apk 除外）。
+    // 国际作品（非手机游戏）旧版本归档处理：
+    // 以解析后的 current === false 为判断标准，标记旧版本为归档（重打包版本与手机游戏平台除外）。
     // 注意：仅记录归档标记，不改动 file_name 字段本身，URL 构建时再前缀 old-versions/
     const archivedKeys = new Map(); // verKey -> { file_name, data_file_name }
     if (entry.type === 'international') {
       for (const m of verMeta) {
         const isCurrent = currentKeys.has(m.verKey);
+        const isMobile = isMobilePlatform(m.verKey, m.ver.file_name, m.ver.platform);
         const decide = (field) => {
           const f = m.ver[field];
           if (!f || m.ver.repacker) return false;
           if (f.startsWith('old-versions/')) return false;
-          if (f.toLowerCase().endsWith('.apk')) return false;
+          if (isMobile) return false;
           return !isCurrent;
         };
         archivedKeys.set(m.verKey, {
@@ -425,11 +425,11 @@ function buildMf() {
         },
         resource: {
           fileName: ver.file_name || null,
-          ...mfResourceLinks(resFileName, ver, entry)
+          ...mfResourceLinks(resFileName, ver, entry, false, verKey)
         },
         dataResource: {
           fileName: ver.data_file_name || null,
-          ...mfResourceLinks(dataFileName, ver, entry, true)
+          ...mfResourceLinks(dataFileName, ver, entry, true, verKey)
         },
         repacker: ver.repacker || null
       };

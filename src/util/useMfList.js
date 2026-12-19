@@ -1,5 +1,5 @@
 import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
-import { parseVer } from "./Misc.js"
+import { parseVer, isMobilePlatform } from "./Misc.js"
 import { getMfFileUrl } from "./GameUtil.js"
 
 let mfListPromise = null
@@ -176,7 +176,9 @@ const normalizeMfEntry = (raw) => {
     const trueLatestIdx = allLatestIdxs.length > 0 ? allLatestIdxs[0] : -1
 
     entry.ver.forEach((verRaw, idx) => {
-      const verObj = verRaw[Object.keys(verRaw)[0]]
+      const verKey = Object.keys(verRaw)[0]
+      const verObj = verRaw[verKey]
+      const isMobile = isMobilePlatform(verKey, verObj.file_name, verObj.platform)
       // file_name 归档
       if (verObj.file_name) {
         const verTime = verObj.date instanceof Date ? verObj.date.getTime() : new Date(verObj.date).getTime()
@@ -192,7 +194,7 @@ const normalizeMfEntry = (raw) => {
               )
             ) &&
             !verObj.file_name.startsWith("old-versions/") &&
-            !verObj.file_name.toLowerCase().endsWith('.apk')
+            !isMobile
         ) {
           verObj.file_name = "old-versions/" + verObj.file_name
         }
@@ -212,7 +214,7 @@ const normalizeMfEntry = (raw) => {
               )
             ) &&
             !verObj.data_file_name.startsWith("old-versions/") &&
-            !verObj.data_file_name.toLowerCase().endsWith('.apk')
+            !isMobile
         ) {
           verObj.data_file_name = "old-versions/" + verObj.data_file_name
         }
@@ -229,16 +231,16 @@ const normalizeMfEntry = (raw) => {
       verObj.file_url_zh = verObj.file_url
       verObj.file_url_en = verObj.file_url
     } else if (verObj.file_name) {
-      verObj.file_url_zh = getMfFileUrl(verObj.file_name, verObj, entry, "zh")
-      verObj.file_url_en = getMfFileUrl(verObj.file_name, verObj, entry, "en")
+      verObj.file_url_zh = getMfFileUrl(verObj.file_name, verObj, entry, "zh", false, verKey)
+      verObj.file_url_en = getMfFileUrl(verObj.file_name, verObj, entry, "en", false, verKey)
     }
 
     if (verObj.data_file_url) {
       verObj.data_file_url_zh = verObj.data_file_url
       verObj.data_file_url_en = verObj.data_file_url
     } else if (verObj.data_file_name) {
-      verObj.data_file_url_zh = getMfFileUrl(verObj.data_file_name, verObj, entry, "zh", true)
-      verObj.data_file_url_en = getMfFileUrl(verObj.data_file_name, verObj, entry, "en", true)
+      verObj.data_file_url_zh = getMfFileUrl(verObj.data_file_name, verObj, entry, "zh", true, verKey)
+      verObj.data_file_url_en = getMfFileUrl(verObj.data_file_name, verObj, entry, "en", true, verKey)
     }
 
     if (verObj.source_url != null && verObj.source_url[0] === "~") {

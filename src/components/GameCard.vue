@@ -130,7 +130,7 @@ const getHomepageUrl = () => {
         </Tooltip>
         <Tooltip v-if="getMfPlatform(game) === 'android'">
           <Icon name="android" class="icon apk-icon platform-icon"></Icon>
-          <template #popper>{{ lan === 'en' ? 'Android' : '安卓游戏' }}</template>
+          <template #popper>{{ lan === 'en' ? 'Android' : '安卓版' }}</template>
         </Tooltip>
         <Tooltip v-if="getMfPlatform(game) === 'linux'">
           <Icon name="linux" class="icon platform-icon"></Icon>

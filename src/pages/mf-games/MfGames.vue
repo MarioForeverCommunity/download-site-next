@@ -11,12 +11,12 @@ import GameLineHeader from '../../components/GameLineHeader.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getAuthor, getName, getAuthorList } from "../../util/GameUtil.js";
-import { getMfEngine, getMfSoftware, parseVer, getMfPlayNoteType, isPhoneDevice } from "../../util/Misc.js";
+import { getMfEngine, getMfSoftware, parseVer, getMfPlayNoteType, isPhoneDevice, isMobilePlatform, detectPlatform } from "../../util/Misc.js";
 import { mfEngineLabel } from "../../util/MfEngineLabels.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
 import Icon from "../../components/icons/Icon.vue";
-import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl, detectPlatform } from "../../util/GameUtil.js"
+import { getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
 import { setPageTitle } from "../../config.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import { getTagLabel, getTagColor, matchTagStates, nextTagState } from "../../util/TagUtil.js"
@@ -141,7 +141,9 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
         // 只保留第一个为真正最新
       const trueLatestIdx = allLatestIdxs.length > 0 ? allLatestIdxs[0] : -1;
       entry.ver.forEach((verRaw, idx) => {
-        const verObj = verRaw[Object.keys(verRaw)[0]];
+        const verKey = Object.keys(verRaw)[0];
+        const verObj = verRaw[verKey];
+        const isMobile = isMobilePlatform(verKey, verObj.file_name, verObj.platform);
         // file_name 归档
         if (verObj.file_name) {
           if (
@@ -156,7 +158,7 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
                 )
               ) &&
               !verObj.file_name.startsWith("old-versions/") &&
-              !verObj.file_name.toLowerCase().endsWith('.apk')
+              !isMobile
           ) {
             verObj.file_name = "old-versions/" + verObj.file_name;
           }
@@ -175,7 +177,7 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
                 )
               ) &&
               !verObj.data_file_name.startsWith("old-versions/") &&
-              !verObj.data_file_name.toLowerCase().endsWith('.apk')
+              !isMobile
           ) {
             verObj.data_file_name = "old-versions/" + verObj.data_file_name;
           }
@@ -185,12 +187,13 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
 
     // Automatically generate file_url if file_name is provided.
     for (const verRaw of entry.ver) {
-      const ver = verRaw[Object.keys(verRaw)[0]];
+      const verKey = Object.keys(verRaw)[0];
+      const ver = verRaw[verKey];
       if (!ver.file_url) {
         if (ver.file_name) {
-          // 检查是否为APK文件，如果是则使用包含作者名的安卓游戏路径
-          ver.file_url_zh = getMfFileUrl(ver.file_name, ver, entry, "zh");
-          ver.file_url_en = getMfFileUrl(ver.file_name, ver, entry, "en");
+          // 按平台识别手机游戏（Android / iOS / J2ME），使用包含作者名的手机游戏路径
+          ver.file_url_zh = getMfFileUrl(ver.file_name, ver, entry, "zh", false, verKey);
+          ver.file_url_en = getMfFileUrl(ver.file_name, ver, entry, "en", false, verKey);
         }
       } else {
         ver.file_url_zh = ver.file_url;
@@ -198,9 +201,9 @@ Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
       }
       if (!ver.data_file_url) {
         if (ver.data_file_name) {
-          // 检查是否为APK相关的数据文件，如果是则使用包含作者名的安卓游戏路径
-          ver.data_file_url_zh = getMfFileUrl(ver.data_file_name, ver, entry, "zh", true);
-          ver.data_file_url_en = getMfFileUrl(ver.data_file_name, ver, entry, "en", true);
+          // 数据文件跟随主文件的平台，手机游戏使用包含作者名的手机游戏路径
+          ver.data_file_url_zh = getMfFileUrl(ver.data_file_name, ver, entry, "zh", true, verKey);
+          ver.data_file_url_en = getMfFileUrl(ver.data_file_name, ver, entry, "en", true, verKey);
         }
       } else {
         ver.data_file_url_zh = ver.data_file_url;
@@ -817,7 +820,7 @@ const filteredGames = computed(() => {
           // 国际作品旧版file_name前缀处理
           let patchedVerRaw = { ...verRaw };
           if (typeVal === "international" && verObj.file_name && !latestIndexes.includes(idx) && !verObj.current) {
-            if (!verObj.file_name.startsWith("old-versions/") && !verObj.file_name.toLowerCase().endsWith('.apk')) {
+            if (!verObj.file_name.startsWith("old-versions/") && !isMobilePlatform(verKey, verObj.file_name, verObj.platform)) {
             // 只patch file_name，不影响原数据
               const newVerObj = { ...verObj, file_name: "old-versions/" + verObj.file_name };
               patchedVerRaw = { [verKey]: newVerObj };

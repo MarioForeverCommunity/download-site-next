@@ -1,5 +1,4 @@
-import { detectPlatform } from "../src/util/GameUtil.js";
-import { getMfEngine } from "../src/util/Misc.js";
+import { getMfEngine, detectPlatform } from "../src/util/Misc.js";
 import { normalizedIncludes, fuzzyMatch, searchWithFuzzyFallback } from "../src/util/SearchUtil.js";
 
 export const facets = { tags: "tag", types: "type", versions: "version", platforms: "platform", software: "software", engines: "engine", years: "year", authors: "author", languages: "language", genres: "genre" };

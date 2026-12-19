@@ -422,7 +422,7 @@ src/pages/<entry>/main.js
 - YAML 键名**不要重复**（后者会覆盖前者）
 - 所有日期用 `YYYY-MM-DD`（YAML 解析需 `YAML11_SCHEMA` 才会得到 Date）
 - 所有端点的资源站链接都**不做 URL 编码**（含中文/空格，由客户端处理）；修改链接规则时需同时改 `src/util/*` 与 `scripts/generate-api.js`
-- `file_name` 以 `.apk` 结尾视为安卓包（路径不同）；`iOS` 的 `.ipa` 暂时与普通作品同目录（国内 / 国外 / 重打包），**不并入** `mobile-fangames`，`GameUtil.js` 与 `scripts/generate-api.js` 两处一致；带 `repacker` 的版本归入重打包目录
+- 是否手机游戏按平台判定（Android / iOS / J2ME，统一调用 `Misc.js` 的 `detectPlatform` / `isMobilePlatform`，版本级 `platform` 手动覆盖生效），统一走 `手机游戏/`（英文站 `mobile-fangames/`）下按作者分目录，不分国内外；`GameUtil.js` 与 `scripts/generate-api.js` 两处一致；带 `repacker` 的版本归入重打包目录
 - 国际作品旧版本会加 `old-versions/` 前缀（`useMfList.js` 与 API 脚本各自实现，规则必须一致）
 - `manualChunks` 用函数形式（Rolldown）
 - `scripts/` 使用 Node.js 全局，`src/` 使用浏览器全局
