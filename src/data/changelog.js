@@ -5,6 +5,44 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.10",
+    date: "2026-12-19",
+    features: [
+      "旧版全局设置新增「禁用无效链接」与「仅保留社区资源站下载链接」两项选择，并与新版共用设置。旧版列表、详情、页面与 Entry 卡片的下载弹框都会按这两项隐藏对应链接",
+      "新版全局设置新增「省流量模式」。开启后列表不显示缩略图，卡片、详情截图、图集与文档条目卡片默认显示占位符，点击图片位后才加载图片；开启将在下次加载页面时生效，关闭立即生效",
+      "新版筛选侧栏和旧版标签筛选弹窗支持搜索标签，可按中文或英文标签名快速筛选",
+      "新版目录的标题搜索和作者搜索会同步到地址栏（`?q=` / `?author=`），刷新页面或把链接发给他人即可还原同一搜索结果；`design` 与 `lang` 改为隐式参数，进入页面时应用后立即从地址栏移除，其余查询参数保持不变",
+      "MF 作品目录新增 Flash 平台，支持在版本中手动指定已知平台（Windows、Linux、macOS、Android、iOS、J2ME、Flash），手动指定的平台会覆盖自动检测；静态 API 与 API v2 同步提供该字段并支持按平台筛选",
+      "新版界面统一改用自定义样式的悬浮提示，并新增标签说明：新版筛选栏与旧版标签筛选窗口均可查看标签说明，悬停标签会显示带标签配色的说明气泡；同时新增 Story、Arcade、Find the Differences 标签",
+      "新版 MF 目录新增橙色「更新」标识：多版本作品的最新版本在 30 天内更新时显示，可与「新作」并存",
+      "API v2 新增动态时间筛选 `recent` 与 `new`，可指定最近 1–30 天（`true` 等同 30 天，`false`/`0` 反向排除最近 30 天）；MF 的 `new` 按最早版本发布日期判断，MW、MWR 等目录的 `new` 等同于 `recent`。MF 的自动标签 `Inactive` 也会在 API v2 的筛选、统计与返回结果中动态包含；自动 `Demo` 标签已写入静态 API 的 MF 记录 `tags`，已有同名标签时不重复添加"
+    ],
+    features_en: [
+      "Legacy global settings now offer Hide invalid links and Keep only Community File Hub downloads, sharing their saved values with the redesigned interface. Lists, details and the download dialogs of legacy pages and entry cards all follow both options",
+      "The redesigned global settings adds a Data saver mode. When on, lists hide thumbnails, while cards, detail screenshots, galleries and documentation entry cards show placeholders until you click an image slot to load it; turning it on takes effect the next time the page loads, and turning it off takes effect immediately",
+      "Tag filters now include a search box to quickly find tags by their names",
+      "Title and author searches in the redesigned catalogs stay in the address bar (`?q=` / `?author=`), so a reload or a shared link restores the same results. `design` and `lang` are now implicit parameters: they are applied when a page opens and removed from the address bar right away, leaving other query parameters untouched",
+      "MF catalog adds a Flash platform, and can set a known platform manually per version (Windows, Linux, macOS, Android, iOS, J2ME, Flash), overriding automatic detection; the static API and API v2 expose the field and support filtering by platform",
+      "The redesigned interface now uses custom-styled tooltips and adds tag descriptions: tag descriptions are available in both the redesigned filter pane and the legacy tag filter window, and hovering over a tag shows an explanation tooltip colored for that tag; Story, Arcade and Find the Differences tags have also been added",
+      "The redesigned MF catalog adds an orange Updated badge for multi-version games whose latest version was updated within 30 days.",
+      "API v2 adds dynamic date filters `recent` and `new`, accepting the last 1–30 days (`true` equals 30 days; `false`/`0` exclude the last 30 days). For MF, `new` checks the earliest version's release date; in MW, MWR and other catalogs `new` is an alias of `recent`. API v2 also dynamically includes the MF Inactive tag in filters, facets and returned results, while the automatic Demo tag is now written into MF records' `tags` in the static API without duplicating an existing same-named tag"
+    ],
+    improvements: [
+      "新版标签筛选在「或」状态下保持其他标签的原数字，仅在存在「与」状态标签时改为统计同时符合的标签数量",
+      "新版 MF 作品目录的引擎筛选改为可搜索的标签列表",
+      "新版列表的发布页按钮提示会标明对应来源网站（如百度贴吧、YouTube）"
+    ],
+    improvements_en: [
+      "In the redesigned tag filter, tags in the OR state no longer narrow the counts of other tags; only when a tag is in the AND state do other tags show counts that match all AND tags together",
+      "The MF catalog engine filter in the redesigned interface is now a searchable chip list",
+      "The source link button tooltip in the redesigned list now names the source site (such as Baidu Tieba or YouTube)"
+    ],
+    fixes: [],
+    fixes_en: [],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.9",
     date: "2026-12-17",
     features: [
@@ -586,7 +624,7 @@ export const changelog = [
     fixes: [
       "J2ME 版本的作品现在能正确识别",
       "下载提示补充 Java、Linux、macOS 版本的说明，Java 版不再显示无关的压缩包提示",
-      "新增「AI 生成」「移植」两个标签",
+      "新增「AI 辅助创作」「移植」两个标签",
       "MW 4.0 作品的作者链接改用 Mario Worker 4.4 的资源站目录"
     ],
     fixes_en: [
