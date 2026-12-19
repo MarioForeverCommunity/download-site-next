@@ -282,6 +282,8 @@ export default {
       story: "Story",
       arcade: "Arcade",
       find_the_differences: "Find the Differences",
+      birthday: "Birthday",
+      subscriber_special: "Subscriber Special",
       bundled_mw: "Bundled MW",
       custom_bgm: "Custom music",
     },

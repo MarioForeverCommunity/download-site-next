@@ -7447,6 +7447,7 @@
   game_alt:
   tag:
   - Single Level
+  - Subscriber Special
   author: Tomek839839
   author_alt:
   type: international
@@ -9668,6 +9669,8 @@
       file_url:
 - game: Mario Forever 27th Birthdays
   game_alt:
+  tag:
+  - Birthday
   author: PB Games
   author_alt:
   type: international
@@ -11328,7 +11331,7 @@
 - game: Mario Forever Kavex 20th Birthday
   game_alt:
   tag:
-  - Single Level
+  - Birthday
   author: Kavex
   author_alt:
   type: international

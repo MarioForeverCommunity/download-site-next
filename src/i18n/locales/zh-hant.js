@@ -269,6 +269,8 @@ export default {
       story: "劇情",
       arcade: "街機",
       find_the_differences: "找不同",
+      birthday: "生日",
+      subscriber_special: "訂閱紀念",
       bundled_mw: "內含 MW",
       custom_bgm: "需要更換 BGM",
     },

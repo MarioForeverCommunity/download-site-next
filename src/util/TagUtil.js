@@ -1,6 +1,7 @@
 const TAG_ZH_MAP = {
   "AI Generated": "AI 辅助创作",
   "April Fools": "愚人节",
+  "Birthday": "生日",
   "Christmas": "圣诞节",
   "Contest": "竞赛",
   "Creepypasta": "都市传说",
@@ -30,6 +31,7 @@ const TAG_ZH_MAP = {
   "Shmup": "STG",
   "Story": "剧情",
   "Arcade": "街机",
+  "Subscriber Special": "订阅纪念",
   // Softendo genres
   "Endless": "无尽",
   "Fighting": "格斗",
@@ -73,6 +75,7 @@ const TAG_ZH_MAP = {
 const TAG_COLOR_MAP = {
   "AI Generated": { bg: "#eceff1", border: "#90a4ae", text: "#546e7a" },
   "April Fools":  { bg: "#e0f7fa", border: "#00bcd4", text: "#0097a7" },
+  "Birthday":     { bg: "#dff8ff", border: "#27d1fe", text: "#0e86b3" },
   "Christmas":    { bg: "#fde3e4", border: "#e06068", text: "#c0303a" },
   "Collab":       { bg: "#ede3f7", border: "#a070d0", text: "#7848a8" },
   "Contest":      { bg: "#fbf0da", border: "#d8a040", text: "#b07820" },
@@ -126,6 +129,7 @@ const TAG_COLOR_MAP = {
   "Inactive":     { bg: "#ececec", border: "#a8a8a8", text: "#6a6a6a" },
   "Story":        { bg: "#ece7f8", border: "#8a6fc8", text: "#6348a4" },
   "Arcade":       { bg: "#e0f2f7", border: "#3c9fc0", text: "#207a9a" },
+  "Subscriber Special": { bg: "#ffe3e9", border: "#ff1a47", text: "#c4123a" },
   // Softendo genres
   "Endless":          { bg: "#eef5e0", border: "#90b060", text: "#6a8840" },
   "Fighting":         { bg: "#fbe6df", border: "#d26848", text: "#a84626" },
@@ -144,6 +148,7 @@ const TAG_COLOR_MAP = {
 const TAG_COLOR_MAP_DARK = {
   "AI Generated": { bg: "#263238", border: "#90a4ae", text: "#b0bec5" },
   "April Fools":  { bg: "#1a3a3a", border: "#00bcd4", text: "#4dd0e1" },
+  "Birthday":     { bg: "#122c36", border: "#27D1FE", text: "#27D1FE" },
   "Christmas":    { bg: "#3a1818", border: "#FF4B52", text: "#FF4B52" },
   "Collab":       { bg: "#2a1a38", border: "#A981DE", text: "#A981DE" },
   "Contest":      { bg: "#382e18", border: "#ECB147", text: "#ECB147" },
@@ -174,6 +179,7 @@ const TAG_COLOR_MAP_DARK = {
   "Inactive":     { bg: "#2a2a2a", border: "#8f8f8f", text: "#9a9a9a" },
   "Story":        { bg: "#251d38", border: "#a98ee8", text: "#a98ee8" },
   "Arcade":       { bg: "#162c36", border: "#5cc0e0", text: "#5cc0e0" },
+  "Subscriber Special": { bg: "#3a121c", border: "#FF1A47", text: "#FF1A47" },
   // Softendo genres
   "Endless":          { bg: "#1e3020", border: "#A0C072", text: "#A0C072" },
   "Fighting":         { bg: "#38201b", border: "#E07A57", text: "#E07A57" },
@@ -271,6 +277,7 @@ const TAG_DESCRIPTIONS = {
   en: {
     "AI Generated": "Contains elements (such as scripts) created with the help of artificial intelligence.",
     "April Fools": "Released on or around April Fools' Day.",
+    "Birthday": "Released as a celebration of the creator's birthday.",
     "Cancelled": "Confirmed by the developer to have been cancelled and will receive no further updates.",
     "Christmas": "Released around Christmas or contains Christmas elements.",
     "Collab": "Created collaboratively by multiple participants rather than a single team.",
@@ -304,6 +311,7 @@ const TAG_DESCRIPTIONS = {
     "Untagged": "Has not been assigned any other tags.",
     "Story": "Features narrative elements or a story.",
     "Arcade": "Prioritises short, replayable sessions, often with the goal of achieving a high score.",
+    "Subscriber Special": "Released as a celebration of the creator reaching a certain subscriber count.",
     "Endless": "Continues indefinitely. The goal is to survive or progress as far as possible.",
     "Fighting": "Features fighting gameplay, typically involving direct combat between opponents.",
     "Find and Click": "The player must click on all specified objects, sometimes hidden, to progress.",
@@ -316,6 +324,7 @@ const TAG_DESCRIPTIONS = {
   pl: {
     "AI Generated": "Zawiera elementy (np. skrypty) stworzone przy pomocy sztucznej inteligencji.",
     "April Fools": "Wydana w dniu Prima Aprilis lub w jego okolicach.",
+    "Birthday": "Wydana z okazji urodzin twórcy.",
     "Cancelled": "Deweloper potwierdził anulowanie projektu i zaprzestanie jego dalszego aktualizowania.",
     "Christmas": "Wydana w okresie Bożego Narodzenia lub zawiera motywy świąteczne.",
     "Collab": "Stworzona wspólnie przez wielu uczestników, a nie przez jeden zespół.",
@@ -349,6 +358,7 @@ const TAG_DESCRIPTIONS = {
     "Untagged": "Nie przypisano żadnych innych tagów.",
     "Story": "Zawiera elementy narracyjne lub fabułę.",
     "Arcade": "Stawia na krótkie, wielokrotnie powtarzane sesje rozgrywki, zazwyczaj z celem zdobycia jak największej liczby punktów.",
+    "Subscriber Special": "Wydana dla uczczenia osiągnięcia przez twórcę określonej liczby subskrybentów.",
     "Endless": "Rozgrywka trwa bez końca. Celem jest przetrwanie lub dotarcie jak najdalej przed śmiercią postaci.",
     "Fighting": "Zawiera elementy bijatyki, zazwyczaj polegające na bezpośredniej walce między przeciwnikami.",
     "Find and Click": "Gracz musi kliknąć wszystkie wskazane obiekty (czasami ukryte), aby kontynuować grę.",
@@ -361,6 +371,7 @@ const TAG_DESCRIPTIONS = {
   "zh-Hans": {
     "AI Generated": "包含由人工智能辅助创作的元素（例如脚本）。",
     "April Fools": "在愚人节期间发布。",
+    "Birthday": "为庆祝创作者生日而发布。",
     "Cancelled": "开发者已确认项目取消，且不再进行任何更新。",
     "Christmas": "在圣诞节前后发布，或包含圣诞元素。",
     "Collab": "由多位参与者共同制作，而非由单一团队完成。",
@@ -394,6 +405,7 @@ const TAG_DESCRIPTIONS = {
     "Untagged": "未分配其他标签。",
     "Story": "包含叙事元素或故事情节。",
     "Arcade": "侧重于短小且可反复游玩的体验，目标是尽可能获取高分。",
+    "Subscriber Special": "为庆祝创作者达到特定订阅人数而发布。",
     "Endless": "游戏无限持续。目标是尽可能生存或推进到更远的地方。",
     "Fighting": "包含格斗元素。",
     "Find and Click": "玩家需要点击所有指定目标（有时目标是隐藏的）来推进游戏。",
@@ -406,6 +418,7 @@ const TAG_DESCRIPTIONS = {
   "zh-Hant": {
     "AI Generated": "包含由人工智慧輔助創作的元素（例如腳本）。",
     "April Fools": "於愚人節當天或前後發布。",
+    "Birthday": "為慶祝創作者生日而發布。",
     "Cancelled": "開發者已確認專案取消，且不會再有後續更新。",
     "Christmas": "於聖誕節前後發布，或包含聖誕節元素。",
     "Collab": "由多位參與者共同製作，而非由單一團隊完成。",
@@ -439,6 +452,7 @@ const TAG_DESCRIPTIONS = {
     "Untagged": "尚未分配其他標籤。",
     "Story": "包含敘事元素或故事情節。",
     "Arcade": "著重於短暫且可重複遊玩的體驗，通常以取得高分為目標。",
+    "Subscriber Special": "為慶祝創作者達到特定訂閱人數而發布。",
     "Endless": "遊戲會無限持續。目標是在角色死亡前盡可能生存或推進到更遠的地方。",
     "Fighting": "包含格鬥玩法，通常涉及對手之間的直接戰鬥。",
     "Find and Click": "玩家需要點擊所有指定目標（有時是隱藏的）才能推進遊戲。",
@@ -454,6 +468,7 @@ const TAG_DESCRIPTIONS = {
 export const TAG_GUIDE_ORDER = Object.freeze([
   "AI Generated",
   "April Fools",
+  "Birthday",
   "Cancelled",
   "Christmas",
   "Collab",
@@ -487,6 +502,7 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Untagged",
   "Story",
   "Arcade",
+  "Subscriber Special",
   "Endless",
   "Fighting",
   "Find and Click",

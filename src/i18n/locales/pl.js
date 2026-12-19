@@ -267,6 +267,8 @@ export default {
       story: "Fabuła",
       arcade: "Arcade",
       find_the_differences: "Znajdź różnice",
+      birthday: "Urodziny",
+      subscriber_special: "Specjalne dla subskrybentów",
       bundled_mw: "Dołączony MW",
       custom_bgm: "Własne muzyka",
     },
