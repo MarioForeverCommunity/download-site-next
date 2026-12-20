@@ -5,6 +5,46 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.11",
+    date: "2026-12-21",
+    features: [
+      "新版界面新增日语和韩语，翻译导航、筛选、设置、标签说明与各页面说明；作品数据和下载来源沿用英文版规则",
+      "目录数据与网站代码正式拆分：作品列表、图片和描述迁移到独立的公开数据仓库维护，数据更新不再需要网站代码提交；构建时会按固定数据版本生成图片索引和静态 API，并以完整版本包原子发布，失败时保留上一版本并可回滚"
+    ],
+    features_en: [
+      "The redesigned interface now supports Japanese and Korean, including navigation, filters, settings, tag guides and page write-ups; catalog data and download-source preferences follow the English rules",
+      "Catalog data is now fully separated from the website codebase: game lists, images and descriptions live in a dedicated public data repository, so data updates no longer require website code commits. Builds generate the image index and static API from a pinned data revision and publish complete immutable releases with safe rollback"
+    ],
+    improvements: [
+      "新版全局设置新增「筛选栏」选项：开启后，桌面端的筛选栏会移入右侧抽屉，点击结果栏的筛选按钮即可展开，让列表和卡片占满整行宽度",
+      "新版 MF、MW 与 MWR 目录的「发布来源」筛选，以及 MF 作品目录的引擎筛选、MW 关卡目录（含合并目录）的 MW 版本与作品类型筛选支持在「或」「与」「非」状态间切换；新版创作资源目录的「类型」和 Softendo 目录的「系列」筛选改为胶囊样式",
+      "深色模式下 MW 与 BGM 运行标签改用更柔和的深色配色",
+      "旧版目录的搜索框会把关键词实时同步到地址栏（`?q=`），刷新页面或分享链接即可还原搜索；旧版与新版搜索参数互通，打开带 `?q=` 或 `?author=` 的链接会预填搜索框（优先 `q`，其次 `author`），在旧版修改搜索后写入 `q` 并移除 `author`",
+      "新版侧边栏新增「数据更新于」提示，显示当前实际部署的数据时间；旧版页面的数据最后更新日期和目录问题入口也改为使用独立数据仓库",
+      "新版与经典版的标签名称和说明进一步统一，同一标签在两个界面中保持一致",
+      "目录分页、文档内嵌作品列表以及详情、设置和更新履历面板的操作更加一致；目录数据临时加载失败后也可以重新尝试加载"
+    ],
+    improvements_en: [
+      "Global settings in the redesigned interface adds a Filter pane option: on desktop the filters can move into a right-hand drawer opened from the results bar, giving lists and cards the full width",
+      "The release source filter in the redesigned MF, MW and MWR catalogs, along with the engine filter in the MF catalog and the MW version and Type filters in the MW levels catalog (including the merged catalog), can now cycle through OR, AND and NOT states; the Type filter in the redesigned Assets catalog and the Series filter in the Softendo catalog now use compact pills",
+      "MW and BGM runtime tag pills now use softer colors in dark mode",
+      "The legacy catalogs' search box now mirrors its keyword in the address bar (`?q=`) as you type, so reloading or sharing the link restores the search. Legacy and redesigned search parameters are interchangeable: opening a link with `?q=` or `?author=` prefills the search box (preferring `q`, falling back to `author`), and editing it writes `q` and removes `author`",
+      "The redesigned navigation rail now shows when the currently deployed data was published. Legacy catalog update dates and catalog issue links also point to the dedicated data repository",
+      "Tag names and explanations now match more consistently between the classic and redesigned interfaces",
+      "Pagination, embedded game lists in documentation, and detail, settings, and changelog panels now behave more consistently; catalog data that fails to load temporarily can also be loaded again"
+    ],
+    fixes: [],
+    fixes_en: [],
+    misc: [
+      "说明页补充并修正 Mario Worker 关卡格式索引，简体中文 MW 关卡说明新增完整索引",
+      "作品目录的字段说明、贡献指南与校验迁移至数据仓库的中英文 README；新增翻译问题反馈模板"
+    ],
+    misc_en: [
+      "The documentation adds and corrects the Mario Worker level format index; the Simplified Chinese MW levels page gains the full index",
+      "Catalog field references, contribution guidance and validation move to the data repository's English and Chinese READMEs, and a translation issue form is added"
+    ]
+  },
+  {
     version: "3.0.0-rc.10",
     date: "2026-12-19",
     features: [
@@ -24,7 +64,7 @@ export const changelog = [
       "Title and author searches in the redesigned catalogs stay in the address bar (`?q=` / `?author=`), so a reload or a shared link restores the same results. `design` and `lang` are now implicit parameters: they are applied when a page opens and removed from the address bar right away, leaving other query parameters untouched",
       "MF catalog adds a Flash platform, and can set a known platform manually per version (Windows, Linux, macOS, Android, iOS, J2ME, Flash), overriding automatic detection; the static API and API v2 expose the field and support filtering by platform",
       "The redesigned interface now uses custom-styled tooltips and adds tag descriptions: tag descriptions are available in both the redesigned filter pane and the legacy tag filter window, and hovering over a tag shows an explanation tooltip colored for that tag; Story, Arcade and Find the Differences tags have also been added",
-      "The redesigned MF catalog adds an orange Updated badge for multi-version games whose latest version was updated within 30 days.",
+      "The redesigned MF catalog adds an orange Updated badge for multi-version games whose latest version was updated within 30 days; it can appear alongside New",
       "API v2 adds dynamic date filters `recent` and `new`, accepting the last 1–30 days (`true` equals 30 days; `false`/`0` exclude the last 30 days). For MF, `new` checks the earliest version's release date; in MW, MWR and other catalogs `new` is an alias of `recent`. API v2 also dynamically includes the MF Inactive tag in filters, facets and returned results, while the automatic Demo tag is now written into MF records' `tags` in the static API without duplicating an existing same-named tag"
     ],
     improvements: [
@@ -65,7 +105,7 @@ export const changelog = [
     ],
     improvements: [
       "两套界面的 Softendo 目录统一原版 Mario Forever 的版本下载，并在简体中文界面显示已有的中文游戏名",
-      "创作资源可按界面语言优先打开对应的发布页，只有一个可用发布链接时各语言均可使用。",
+      "创作资源可按界面语言优先打开对应的发布页，只有一个可用发布链接时各语言均可使用",
       "新版详情的下载区会折叠第 10 个之后的版本，并始终保留最新版、当前选中版本和卡片指定的版本。其余版本可一键展开，MF 作品的最新版始终排在最前面",
       "经典版全屏详情在发布和更新日期旁显示相对时间，例如「10 天前」。新版 MF 作品的所有版本同日发布时，信息区只显示「发布日期」",
       "新版选中筛选条件后，单选框和复选框会同时显示当前结果中的匹配数和该选项的总数，方便查看还剩多少作品",
@@ -76,7 +116,7 @@ export const changelog = [
     ],
     improvements_en: [
       "Both Softendo designs use the same original Mario Forever downloads, and display Chinese game titles where available in the Simplified Chinese interface",
-      "Assets prefers release pages that match the interface language. When only one release link is available, every language can use it.",
+      "Assets prefers release pages that match the interface language. When only one release link is available, every language can use it",
       "Redesigned download panels collapse versions after the first ten while keeping the latest, selected and card-specified versions visible. The remaining versions can be expanded with one click, and MF details always list current versions first",
       "Classic full-screen details show relative time next to release and update dates, such as “10 days ago”. Redesigned MF details show a single Released date when all versions share the same date",
       "When filters are active in the redesigned catalogs, radio buttons and checkboxes show how many current results match each option and how many match across the whole catalog",
