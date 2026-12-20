@@ -1,6 +1,5 @@
 <script setup>
 import { ref, getCurrentInstance, watch } from 'vue'
-import axios from 'axios'
 import DownloadHeader from '../../components/HeaderNav.vue'
 import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/GlobalSettingsUtil.js"
 import introZh from '../../markdown/zh-hans/mw-index.md'
@@ -15,6 +14,7 @@ import AssetsEntry from '../../components/AssetsEntry.vue'
 import SmwpEntry from '../../components/SmwpEntry.vue'
 import SoftendoEntry from '../../components/SoftendoEntry.vue'
 import { clearTabParam } from '../../util/UrlParams.js'
+import { fetchCommitDate, formatCommitDate } from '../../util/next/docUpdated.js'
 
 // MW 杯关卡列表仅新版展示；旧版共享同一篇 markdown，这里给一个空实现避免
 // Vue 解析警告，同时保证旧版页面不出现该区块。
@@ -59,39 +59,17 @@ const lastUpdateEn = ref(null)
 const mdUpdateDateZh = ref(null)
 const mdUpdateDateEn = ref(null)
 
-const formatDate = (date) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-}
-
-const getLatestDate = (mdDate) => {
-  if (!mdDate.value) return null
-  return formatDate(new Date(mdDate.value))
-}
-
 const updateLastUpdate = () => {
-  lastUpdateZh.value = getLatestDate(mdUpdateDateZh)
-  lastUpdateEn.value = getLatestDate(mdUpdateDateEn)
+  lastUpdateZh.value = formatCommitDate(mdUpdateDateZh.value)
+  lastUpdateEn.value = formatCommitDate(mdUpdateDateEn.value)
 }
 
-const fetchMdUpdateZh = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fzh-hans%2Fmw-index.md&page=1&per_page=1").then((response) => {
-    mdUpdateDateZh.value = response.data[0] ? response.data[0].commit.committer.date : null
-  })
-}
-
-const fetchMdUpdateEn = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fen%2Fmw-index.md&page=1&per_page=1").then((response) => {
-    mdUpdateDateEn.value = response.data[0] ? response.data[0].commit.committer.date : null
-  })
-}
-
-Promise.all([fetchMdUpdateZh(), fetchMdUpdateEn()]).then(() => {
+Promise.all([
+  fetchCommitDate("site", "src/markdown/zh-hans/mw-index.md"),
+  fetchCommitDate("site", "src/markdown/en/mw-index.md"),
+]).then(([zhDate, enDate]) => {
+  mdUpdateDateZh.value = zhDate
+  mdUpdateDateEn.value = enDate
   updateLastUpdate()
 })
 </script>

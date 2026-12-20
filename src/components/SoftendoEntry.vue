@@ -1,7 +1,7 @@
 <script setup>
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
-import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
+import { useLegacyFloatingTooltip } from "../util/useLegacyFloatingTooltip.js"
 import { getLanguage } from "../util/GlobalSettingsUtil.js"
 import { normalizeSoftendoList, getSoftendoGameName, findSoftendoEntry } from "../util/SoftendoUtil.js"
 import { readList } from "../util/ReadList.js"
@@ -42,27 +42,13 @@ const notFound = ref(false)
 const selectedGameDetail = ref(null)
 useLegacyDetailLink(() => game.value ? [game.value] : [], "softendo", () => lan.value, entry => { selectedGameDetail.value = entry })
 
-const reference = ref(null)
-const floating = ref(null)
-const floatingText = ref(null)
-const { floatingStyles } = useFloating(reference, floating, {
-  middleware: [flip(), shift(), offset(10)],
-  whileElementsMounted: autoUpdate,
-})
-
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0]
-    floatingText.value = obj[1]
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null
-    floatingText.value = null
-  }
-}
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip()
 
 watch(selectedGameDetail, (newDetail) => {
   if (newDetail) {

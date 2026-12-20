@@ -11,12 +11,11 @@ import { compareSoftendoYearRanges, normalizeSoftendoCatalog, readSoftendoCatalo
 import { createGameImageResolver } from "../../util/ImageUtil.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js";
 import Icon from "../../components/icons/Icon.vue";
-import axios from "axios";
 import Tooltip from "../../components/ToolTip.vue";
 import ButtonBackToTop from "../../components/ButtonBackToTop.vue";
 import ButtonDarkMode from "../../components/ButtonDarkMode.vue";
 import GlobalSettings from "../../components/GlobalSettings.vue";
-import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue";
+import { useLegacyFloatingTooltip } from "../../util/useLegacyFloatingTooltip.js";
 import FullscreenModal from "../../components/FullscreenModal.vue";
 import TagGlossaryList from "../../components/TagGlossaryList.vue";
 import TagTipLayer from "../../components/TagTipLayer.vue";
@@ -26,6 +25,7 @@ import { getTagColor, getTagLabel, matchTagStates, nextTagState } from "../../ut
 import softendoZh from '../../markdown/zh-hans/softendo.md'
 import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
 import softendoEn from '../../markdown/en/softendo.md'
+import { fetchCommitDate, formatCommitDate } from "../../util/next/docUpdated.js";
 
 const lan = ref(getLanguage());
 
@@ -240,51 +240,18 @@ function pageSetLanguageEn() {
 
 // Get last update date.
 const lastUpdate = ref(null);
-const yamlUpdateDate = ref(null);
-
-const formatDate = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-  const seconds = String(date.getSeconds()).padStart(2, "0");
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-};
-
-const fetchYamlUpdate = () => {
-  return axios
-    .get("https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits?path=data%2Flist-softendo.yaml&page=1&per_page=1")
-    .then((response) => {
-      yamlUpdateDate.value = response.data[0].commit.committer.date;
-      lastUpdate.value = formatDate(new Date(yamlUpdateDate.value));
-    });
-};
-
-fetchYamlUpdate();
+fetchCommitDate("data", "data/list-softendo.yaml").then((date) => {
+  lastUpdate.value = formatCommitDate(date);
+});
 
 // Tooltip.
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0];
-    floatingText.value = obj[1];
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null;
-    floatingText.value = null;
-  }
-}
-
-const reference = ref(null);
-const floating = ref(null);
-const floatingText = ref(null);
-const { floatingStyles } = useFloating(reference, floating, {
-  middleware: [flip(), shift(), offset(10)],
-  whileElementsMounted: autoUpdate
-});
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip();
 
 // Collect unique types for filter dropdown.
 const availableTypes = computed(() => {

@@ -1,7 +1,7 @@
 <script setup>
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { computed, ref, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
-import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
+import { useLegacyFloatingTooltip } from "../util/useLegacyFloatingTooltip.js"
 import { getLanguage,  getUseDirectLink, getShowFileSize, getGalleryAutoplay, filterDownloadEntries } from "../util/GlobalSettingsUtil.js"
 import { parseVer } from "../util/Misc.js"
 import { getName, getDownloadEntries, toResourceDirectUrl } from "../util/GameUtil.js"
@@ -61,28 +61,13 @@ useLegacyDetailLink(() => asset.value ? [asset.value] : [], "assets", () => lan.
 useBackGuard(() => selectedDownload.value != null, () => { selectedDownload.value = null })
 useBackGuard(() => tiebaDialog.value != null, () => { tiebaDialog.value = null })
 
-const reference = ref(null)
-const floating = ref(null)
-const floatingText = ref(null)
-const { floatingStyles } = useFloating(reference, floating,
-  {
-    middleware: [flip(), shift(), offset(10)],
-    whileElementsMounted: autoUpdate,
-  })
-
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0]
-    floatingText.value = obj[1]
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null
-    floatingText.value = null
-  }
-}
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip()
 
 watch([selectedDownload, tiebaDialog, selectedAssetDetail], ([newDownload, newTieba, newAssetDetail]) => {
   if (newDownload || newTieba || newAssetDetail) {

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import Icon from './icons/Icon.vue';
+import { readStoredString, writeStoredString } from '../util/StorageUtil.js';
 
 const isDark = ref(false);
 
@@ -15,10 +16,10 @@ function updateDark(val) {
   root.style.colorScheme = val ? 'dark' : 'light';
   if (val) {
     document.body.classList.add('dark');
-    localStorage.setItem('darkMode', '1');
+    writeStoredString('darkMode', '1');
   } else {
     document.body.classList.remove('dark');
-    localStorage.setItem('darkMode', '0');
+    writeStoredString('darkMode', '0');
   }
 }
 
@@ -27,7 +28,7 @@ function toggleDarkMode() {
 }
 
 onMounted(() => {
-  const saved = localStorage.getItem('darkMode');
+  const saved = readStoredString('darkMode');
   if (saved === '1') {
     updateDark(true);
   } else if (saved === '0') {

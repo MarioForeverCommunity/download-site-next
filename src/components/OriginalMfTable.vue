@@ -1,10 +1,9 @@
 <script setup>
-import { getOriginalMfDownloadUrl } from "../util/OriginalMfUtil.js";
+import { getOriginalMfDownloadUrl, toResourceDirectUrl } from "../util/GameUtil.js";
 import { ref, onMounted, watch } from 'vue';
 import Icon from './icons/Icon.vue';
 import { readList } from '../util/ReadList.js';
 import { getFormattedFileSize } from '../util/OpenListApi.js';
-import { toResourceDirectUrl } from '../util/GameUtil.js';
 import { getUseDirectLink, getShowFileSize } from '../util/GlobalSettingsUtil.js';
 import { disableScroll, enableScroll } from '../util/ScrollLock.js';
 import { useBackGuard } from '../util/useBackGuard.js';

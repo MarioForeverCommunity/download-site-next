@@ -15,8 +15,7 @@ import introZh from '../../markdown/zh-hans/mw-levels.md';
 import { getAuthor, getDownloadEntries, getName, getVideoDesc, filterList, getStrFromList, processFileNamesWithVolumes, getDownloadInfo, getCodeLabel, getMwLevelFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
-import axios from 'axios';
-import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
+import { useLegacyFloatingTooltip } from '../../util/useLegacyFloatingTooltip.js';
 import { loadSmwpCatalog } from "../../util/SmwpEntry.js"
 import { formatSmwpVersion, getSmwpDownloadLinks, groupSmwpDataDownloads, normalizeSmwpVersions, smwpDownloadTitle, smwpRuntimesOf } from "../../util/SmwpCatalog.js"
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
@@ -29,6 +28,7 @@ import { disableScroll, enableScroll } from '../../util/ScrollLock.js';
 import { useBackGuard } from '../../util/useBackGuard.js';
 import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
+import { fetchCommitDate, formatCommitDate } from "../../util/next/docUpdated.js";
 const originalLan = ref(getLanguage());
 
 const lan = "zh"
@@ -592,38 +592,8 @@ const { page, pageCount, paged: pagedGames, setPage } = usePagination(filteredGa
 // Get last update date.
 
 const lastUpdate = ref(null);
-
-const yamlUpdateDate = ref(null);
-
-const formatDate = (date) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-};
-
-// Legacy catalogs only track their data file; the write-up's own commit date is
-// no longer part of "last updated" (the redesigned pages track documents).
-const getLatestDate = () => {
-  if (!yamlUpdateDate.value) return null;
-  return formatDate(new Date(yamlUpdateDate.value));
-};
-
-const updateLastUpdate = () => {
-  lastUpdate.value = getLatestDate();
-};
-
-const fetchYamlUpdate = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits?path=data%2Flist-mw.yaml&page=1&per_page=1").then((response) => {
-    yamlUpdateDate.value = response.data[0].commit.committer.date;
-  });
-};
-
-fetchYamlUpdate().then(() => {
-  updateLastUpdate();
+fetchCommitDate("data", "data/list-mw.yaml").then((date) => {
+  lastUpdate.value = formatCommitDate(date);
 });
 
 // Get window width.
@@ -646,28 +616,13 @@ function toggleDisplayMode() {
 
 // Optimized tooltip.
 
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0];
-    floatingText.value = obj[1];
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null;
-    floatingText.value = null;
-  }
-}
-
-const reference = ref(null);
-const floating = ref(null);
-const floatingText = ref(null);
-const { floatingStyles } = useFloating(reference, floating,
-  {
-    middleware: [flip(), shift(), offset(10)],
-    whileElementsMounted: autoUpdate,
-  });
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip();
 
 </script>
 

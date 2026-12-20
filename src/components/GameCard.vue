@@ -1,10 +1,8 @@
 <script setup>
 import { parseVer } from "../util/Misc.js";
 import Icon from "./icons/Icon.vue";
-import { getSourceLink, getSourceLinkValidity, getSourceDesc, getName, getAuthorList, getVersion, getAuthorFolderURL, hasDownloadableContent, getMfPlatform } from "../util/GameUtil.js";
-import { getSourceIcon } from "../util/SourceUtil.js";
-import { showSourceLink } from "../util/GlobalSettingsUtil.js";
-import { formatSmwpVersion, normalizeSmwpVersions } from "../util/SmwpCatalog.js";
+import { getSourceLink, getName, getVersion, getAuthorFolderURL, getMfPlatform } from "../util/GameUtil.js";
+import { gameSmwpVersionText, useGamePresentation } from "../util/useGamePresentation.js";
 import Tooltip from "./ToolTip.vue";
 import SearchHighlight from "./SearchHighlight.vue";
 
@@ -33,15 +31,19 @@ const props = defineProps({
 
 const emit = defineEmits(['selectGame', 'selectVideos', 'showTooltip', 'hideTooltip', 'selectVersion', 'showTiebaDialog', 'showGameDetail', 'selectSmwp']);
 
-const selectVersion = (ver) => {
-  // 通过emit事件通知父组件更新版本信息
-  emit('selectVersion', {
-    ...props.game,
-    currentVer: parseVer(ver),
-    currentVerStr: Object.keys(ver)[0],
-    currentVerStrAlt: parseVer(ver).ver_alt
-  });
-};
+const {
+  selectVersion,
+  handleGameNameClick,
+  handleSourceClick,
+  sourceIconName,
+  sourceLinkVisible,
+  getDisplayAuthorList,
+  getRepoUrl,
+  getHomepageUrl,
+  getSourceDescription,
+  isSourceValid,
+  hasDownloadableContent,
+} = useGamePresentation(props, emit);
 
 const handleImageError = (event) => {
   // 图片加载失败时隐藏图片容器
@@ -51,69 +53,7 @@ const handleImageError = (event) => {
 const getGameImage = () => {
   return props.getGameImage ? props.getGameImage(props.game) : null;
 };
-
-// Known release sites get their own brand mark (YouTube, Bilibili, …); the rest
-// keep the generic link icon.
-const sourceIconName = () => getSourceIcon(getSourceLink(props.game, props.lan)) || 'link';
-// 发布页入口：只受「禁用无效链接」控制，「仅保留社区资源站下载链接」不作用于它
-const sourceLinkVisible = () => showSourceLink(
-  getSourceLink(props.game, props.lan),
-  !getSourceLinkValidity(props.game, props.lan)
-);
-const smwpVersionText = () => normalizeSmwpVersions(props.game.smwp_ver)
-  .map(formatSmwpVersion)
-  .join(" / ");
-
-const handleSourceClick = (event) => {
-  const sourceUrl = getSourceLink(props.game, props.lan);
-  if (sourceUrl && sourceUrl.includes('tieba.baidu.com/p/')) {
-    const postId = sourceUrl.match(/\/p\/(\d+)/);
-    if (postId) {
-      const tid = parseInt(postId[1]);
-      if (tid > 6856592056) {
-        // 对于较新的帖子，直接访问，不弹框
-        return;
-      }
-      event.preventDefault();
-      emit('showTiebaDialog', {
-        originalUrl: sourceUrl,
-        archiveUrl: `https://archive.marioforever.net/post/${postId[1]}`
-      });
-    }
-  }
-};
-
-const handleGameNameClick = () => {
-  emit('showGameDetail', props.game);
-};
-
-const getDisplayAuthorList = () => {
-  const authorList = getAuthorList(props.game, props.lan);
-  if (props.game.category === 'mw' && Array.isArray(authorList)) {
-    return '合作作品';
-  }
-  return authorList;
-};
-
-const getRepoUrl = () => {
-  if (props.game.currentVer && props.game.currentVer.repo) {
-    return props.game.currentVer.repo;
-  }
-  return props.game.repo;
-};
-
-const getHomepageUrl = () => {
-  if (props.game.category === 'mw') {
-    return props.game.homepage || null;
-  }
-  if (props.game.category === 'mf') {
-    if (props.lan === 'zh') {
-      return props.game.homepage_zh || props.game.homepage_en || null;
-    }
-    return props.game.homepage_en || props.game.homepage_zh || null;
-  }
-  return null;
-};
+const smwpVersionText = () => gameSmwpVersionText(props.game, true);
 
 </script>
 
@@ -302,22 +242,22 @@ const getHomepageUrl = () => {
         </Tooltip>
         <Tooltip v-if="sourceLinkVisible() && sourceIconName() != 'youtube'">
           <a :href="getSourceLink(game, lan)" target="_blank" @click="handleSourceClick">
-            <Icon :name="sourceIconName()" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
+            <Icon :name="sourceIconName()" class="icon button" :class="isSourceValid() ? '' : 'invalid'"></Icon>
           </a>
           <template #popper>
             <span class="content-center">
               {{ lan == "en" ? "Source" : "发布页" }}
-              <span v-if="getSourceDesc(game, lan)" class="small"><br>({{ getSourceDesc(game, lan) }}{{ getSourceLinkValidity(game, lan) ? "" : (lan == "en" ? ", Invalid" : ", 已失效") }})</span>
+              <span v-if="getSourceDescription()" class="small"><br>({{ getSourceDescription() }}{{ isSourceValid() ? "" : (lan == "en" ? ", Invalid" : ", 已失效") }})</span>
             </span>
           </template>
         </Tooltip>
         <Tooltip v-if="sourceLinkVisible() && sourceIconName() == 'youtube'">
           <a :href="getSourceLink(game, lan)" target="_blank">
-            <Icon :name="sourceIconName()" class="icon button" :class="getSourceLinkValidity(game, lan) ? '' : 'invalid'"></Icon>
+            <Icon :name="sourceIconName()" class="icon button" :class="isSourceValid() ? '' : 'invalid'"></Icon>
           </a>
           <template #popper>
             {{ lan == "en" ? "YouTube" : "发布视频" }}
-            <span v-if="!getSourceLinkValidity(game, lan)" class="small"><br>(YouTube, {{ lan == "en" ? "Invalid" : "已失效" }})</span>
+            <span v-if="!isSourceValid()" class="small"><br>(YouTube, {{ lan == "en" ? "Invalid" : "已失效" }})</span>
           </template>
         </Tooltip>
         <Tooltip v-if="getRepoUrl()">
@@ -326,7 +266,7 @@ const getHomepageUrl = () => {
           </a>
           <template #popper>{{ lan == 'en' ? 'Source Code' : '源代码' }}</template>
         </Tooltip>
-        <Tooltip v-if="hasDownloadableContent(game)">
+        <Tooltip v-if="hasDownloadableContent()">
           <Icon name="download" class="icon button" @click="$emit('selectGame', game)"></Icon>
           <template #popper>
             {{ lan == "en" ? "Download" : "下载链接" }}

@@ -1,6 +1,5 @@
 <script setup>
 import { ref, getCurrentInstance, onMounted, onBeforeUnmount, watch } from 'vue'
-import axios from 'axios'
 import DownloadHeader from '../../components/HeaderNav.vue'
 import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/GlobalSettingsUtil.js"
 import { navTop, setPageTitle } from "../../config.js"
@@ -16,6 +15,7 @@ import SoftendoEntry from '../../components/SoftendoEntry.vue'
 import { disableScroll, enableScroll } from '../../util/ScrollLock.js'
 import { useBackGuard } from '../../util/useBackGuard.js'
 import { clearTabParam } from '../../util/UrlParams.js'
+import { fetchCommitDate, formatLatestCommitDate } from '../../util/next/docUpdated.js'
 
 const instance = getCurrentInstance()
 if (instance) {
@@ -33,58 +33,19 @@ const mdUpdateDateZh = ref(null)
 const mdUpdateDateEn = ref(null)
 const allDatesLoaded = ref(false)
 
-const formatDate = (date) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-}
-
-const getLatestDateZh = () => {
-  const dates = []
-  if (yamlUpdateDate.value) dates.push(new Date(yamlUpdateDate.value))
-  if (mdUpdateDateZh.value) dates.push(new Date(mdUpdateDateZh.value))
-  if (dates.length === 0) return null
-  const maxDate = new Date(Math.max(...dates))
-  return formatDate(maxDate)
-}
-
-const getLatestDateEn = () => {
-  const dates = []
-  if (yamlUpdateDate.value) dates.push(new Date(yamlUpdateDate.value))
-  if (mdUpdateDateEn.value) dates.push(new Date(mdUpdateDateEn.value))
-  if (dates.length === 0) return null
-  const maxDate = new Date(Math.max(...dates))
-  return formatDate(maxDate)
-}
-
 const updateLastUpdate = () => {
-  lastUpdateZh.value = getLatestDateZh()
-  lastUpdateEn.value = getLatestDateEn()
+  lastUpdateZh.value = formatLatestCommitDate([yamlUpdateDate.value, mdUpdateDateZh.value])
+  lastUpdateEn.value = formatLatestCommitDate([yamlUpdateDate.value, mdUpdateDateEn.value])
 }
 
-const fetchYamlUpdate = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits?path=data%2Flist-original-mf.yaml&page=1&per_page=1").then((response) => {
-    yamlUpdateDate.value = response.data[0].commit.committer.date
-  })
-}
-
-const fetchMdUpdateZh = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fzh-hans%2Fmf-index.md&page=1&per_page=1").then((response) => {
-    mdUpdateDateZh.value = response.data[0].commit.committer.date
-  })
-}
-
-const fetchMdUpdateEn = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=src%2Fmarkdown%2Fen%2Fmf-index.md&page=1&per_page=1").then((response) => {
-    mdUpdateDateEn.value = response.data[0].commit.committer.date
-  })
-}
-
-Promise.all([fetchYamlUpdate(), fetchMdUpdateZh(), fetchMdUpdateEn()]).then(() => {
+Promise.all([
+  fetchCommitDate("data", "data/list-original-mf.yaml"),
+  fetchCommitDate("site", "src/markdown/zh-hans/mf-index.md"),
+  fetchCommitDate("site", "src/markdown/en/mf-index.md"),
+]).then(([yamlDate, zhDate, enDate]) => {
+  yamlUpdateDate.value = yamlDate
+  mdUpdateDateZh.value = zhDate
+  mdUpdateDateEn.value = enDate
   allDatesLoaded.value = true
   updateLastUpdate()
 })

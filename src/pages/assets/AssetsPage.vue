@@ -1,22 +1,20 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
-import axios from 'axios';
 import DownloadHeader from '../../components/HeaderNav.vue';
 import { getLanguage, setLanguageZh, setLanguageEn, getUseDirectLink, useLegacyCatalogSort, getShowFileSize, filterDownloadEntries } from "../../util/GlobalSettingsUtil.js";
 import SiteFooter from '../../components/SiteFooter.vue';
 import AssetCard from '../../components/AssetCard.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
-import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl } from "../../util/GameUtil.js";
+import { getName, getAuthor, getDownloadEntries, toResourceDirectUrl, filterList, getStrFromList } from "../../util/GameUtil.js";
 import Icon from "../../components/icons/Icon.vue";
-import { filterList, getStrFromList } from "../../util/GameUtil.js"
 import { fuzzyMatch, normalizedIncludes, shouldUseFuzzyFallback } from "../../util/SearchUtil.js"
 import ClipboardButton from '../../components/ButtonClipboard.vue';
 import Tooltip from '../../components/ToolTip.vue';
 import ButtonBackToTop from '../../components/ButtonBackToTop.vue';
 import ButtonDarkMode from '../../components/ButtonDarkMode.vue';
 import GlobalSettings from '../../components/GlobalSettings.vue';
-import { useFloating, flip, shift, offset, autoUpdate } from '@floating-ui/vue';
+import { useLegacyFloatingTooltip } from '../../util/useLegacyFloatingTooltip.js';
 import { readList } from "../../util/ReadList.js";
 import { parseVer } from "../../util/Misc.js";
 import introContent from '../../markdown/zh-hans/assets.md';
@@ -28,6 +26,7 @@ import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getAssetResourceURLs } from "../../util/AssetUtil.js";
 import { getAssetImagesSync, loadImageIndex } from "../../util/ImageUtil.js";
 import { readLegacySearchParam, writeLegacySearchParam } from "../../util/UrlParams.js";
+import { fetchCommitDate, formatCommitDate } from "../../util/next/docUpdated.js";
 const originalLan = ref(getLanguage());
 
 const lan = ref("zh");
@@ -101,38 +100,8 @@ useBackGuard(() => selectedDownload.value != null, () => { selectedDownload.valu
 useBackGuard(() => tiebaDialog.value != null, () => { tiebaDialog.value = null; });
 
 const lastUpdate = ref(null);
-
-const yamlUpdateDate = ref(null);
-
-const formatDate = (date) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-};
-
-// Legacy catalogs only track their data file; the write-up's own commit date is
-// no longer part of "last updated" (the redesigned pages track documents).
-const getLatestDate = () => {
-  if (!yamlUpdateDate.value) return null;
-  return formatDate(new Date(yamlUpdateDate.value));
-};
-
-const updateLastUpdate = () => {
-  lastUpdate.value = getLatestDate();
-};
-
-const fetchYamlUpdate = () => {
-  return axios.get("https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits?path=data%2Flist-assets.yaml&page=1&per_page=1").then((response) => {
-    yamlUpdateDate.value = response.data[0].commit.committer.date;
-  });
-};
-
-fetchYamlUpdate().then(() => {
-  updateLastUpdate();
+fetchCommitDate("data", "data/list-assets.yaml").then((date) => {
+  lastUpdate.value = formatCommitDate(date);
 });
 
 const filter_option = ref({
@@ -404,28 +373,13 @@ function getAssetImage(asset) {
 
 // Optimized tooltip.
 
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0];
-    floatingText.value = obj[1];
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null;
-    floatingText.value = null;
-  }
-}
-
-const reference = ref(null);
-const floating = ref(null);
-const floatingText = ref(null);
-const { floatingStyles } = useFloating(reference, floating,
-  {
-    middleware: [flip(), shift(), offset(10)],
-    whileElementsMounted: autoUpdate,
-  });
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip();
 </script>
 
 <template>

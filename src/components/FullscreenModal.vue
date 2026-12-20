@@ -15,7 +15,7 @@ import { formatMfEngines } from '../util/MfEngineLabels.js';
 import { useBackGuard } from '../util/useBackGuard.js';
 import { legacyDetailParam, legacyDetailSlug } from '../util/LegacyDetailLink.js';
 import { createDescriptionMarkdown } from '../util/DescriptionMarkdown.js';
-import { withRelativeDate } from '../util/DateUtil.js';
+import { withRelativeDate } from '../util/RelativeDate.js';
 
 const props = defineProps({
   show: {

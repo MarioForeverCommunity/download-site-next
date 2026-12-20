@@ -1,7 +1,7 @@
 <script setup>
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
-import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
+import { useLegacyFloatingTooltip } from "../util/useLegacyFloatingTooltip.js"
 import { getLanguage, getUseDirectLink, getGalleryAutoplay, getShowFileSize, filterDownloadEntries, showDownloadLink } from "../util/GlobalSettingsUtil.js"
 import { parseVer, getMfPlayNoteType, isPhoneDevice } from "../util/Misc.js"
 import { getDataResourceURL, getDownloadEntries, getDownloadInfo, getName, getResourceURL, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
@@ -82,28 +82,13 @@ const itemsToShow = computed(() => entryWidth.value > 0 && entryWidth.value < 60
 
 const shouldUseCompactSlide = computed(() => entryWidth.value > 0 && entryWidth.value < 600)
 
-const reference = ref(null)
-const floating = ref(null)
-const floatingText = ref(null)
-const { floatingStyles } = useFloating(reference, floating,
-  {
-    middleware: [flip(), shift(), offset(10)],
-    whileElementsMounted: autoUpdate,
-  })
-
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0]
-    floatingText.value = obj[1]
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null
-    floatingText.value = null
-  }
-}
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip()
 
 watch([selectedDownload, selectedVideo, tiebaDialog, selectedGameDetail], ([newDownload, newVideo, newTieba, newDetail]) => {
   if (newDownload || newVideo || newTieba || newDetail) {

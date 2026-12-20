@@ -1,6 +1,5 @@
 <script setup>
 import { ref, getCurrentInstance } from 'vue'
-import axios from 'axios'
 import DownloadHeader from '../../components/HeaderNav.vue'
 import { getLanguage, setLanguageZh, setLanguageEn } from "../../util/GlobalSettingsUtil.js"
 import introEn from '../../markdown/en/engines.md'
@@ -10,6 +9,7 @@ import ButtonDarkMode from '../../components/ButtonDarkMode.vue'
 import GlobalSettings from '../../components/GlobalSettings.vue'
 import SiteFooter from '../../components/SiteFooter.vue'
 import AssetsEntry from '../../components/AssetsEntry.vue'
+import { fetchCommitDate, formatCommitDate } from '../../util/next/docUpdated.js'
 
 const instance = getCurrentInstance()
 if (instance) {
@@ -27,27 +27,9 @@ setPageTitle(titleEn, "en")
 // Same "Last updated" contract as the other documentation pages: the legacy
 // design only has this English write-up, so it tracks markdown/en/engines.md.
 const lastUpdate = ref(null)
-const mdUpdateDate = ref(null)
-
-const formatDate = (date) => {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
-}
-
-axios
-  .get('https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?page=1&per_page=1&path=src%2Fmarkdown%2Fen%2Fengines.md')
-  .then((response) => {
-    mdUpdateDate.value = response.data[0] && response.data[0].commit.committer.date
-    if (mdUpdateDate.value) lastUpdate.value = formatDate(new Date(mdUpdateDate.value))
-  })
-  .catch(() => {
-    lastUpdate.value = null
-  })
+fetchCommitDate("site", "src/markdown/en/engines.md").then((date) => {
+  lastUpdate.value = formatCommitDate(date)
+})
 
 </script>
 

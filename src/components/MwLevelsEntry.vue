@@ -2,7 +2,7 @@
 import { useLegacyDetailLink } from "../util/LegacyDetailLink.js"
 import { formatSmwpVersion, groupSmwpDataDownloads, smwpDownloadTitle, smwpRuntimesOf } from "../util/SmwpCatalog.js";
 import { ref, computed, onMounted, onBeforeUnmount, watch, defineAsyncComponent } from "vue"
-import { useFloating, flip, shift, offset, autoUpdate } from "@floating-ui/vue"
+import { useLegacyFloatingTooltip } from "../util/useLegacyFloatingTooltip.js"
 import { getLanguage, getUseDirectLink, getShowFileSize, filterDownloadEntries, showDownloadLink } from "../util/GlobalSettingsUtil.js"
 import { getDownloadEntries, getDownloadInfo, getName, getVideoDesc, getCodeLabel, toResourceDirectUrl } from "../util/GameUtil.js"
 import { getGameImageSync, loadImageIndex } from "../util/ImageUtil.js"
@@ -72,28 +72,13 @@ useBackGuard(() => selectedSmwp.value != null, () => { selectedSmwp.value = null
 useBackGuard(() => selectedVideo.value != null, () => { selectedVideo.value = null })
 useBackGuard(() => tiebaDialog.value != null, () => { tiebaDialog.value = null })
 
-const reference = ref(null)
-const floating = ref(null)
-const floatingText = ref(null)
-const { floatingStyles } = useFloating(reference, floating,
-  {
-    middleware: [flip(), shift(), offset(10)],
-    whileElementsMounted: autoUpdate,
-  })
-
-function tooltipMouseEnter(obj) {
-  if (obj[0] != reference.value) {
-    reference.value = obj[0]
-    floatingText.value = obj[1]
-  }
-}
-
-function tooltipMouseLeave(obj) {
-  if (obj == reference.value) {
-    reference.value = null
-    floatingText.value = null
-  }
-}
+const {
+  floating,
+  floatingText,
+  floatingStyles,
+  tooltipMouseEnter,
+  tooltipMouseLeave,
+} = useLegacyFloatingTooltip()
 
 watch([selectedDownload, selectedSmwp, selectedVideo, tiebaDialog, selectedGameDetail], ([newDownload, newSmwp, newVideo, newTieba, newDetail]) => {
   if (newDownload || newSmwp || newVideo || newTieba || newDetail) {
