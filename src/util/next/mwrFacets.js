@@ -113,6 +113,9 @@ export function buildMwrFacets(records, locale, t) {
     makeFacet({
       key: "source",
       label: t("facet.source"),
+      as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: sourceFacetValue,
       options: {
         records: list,

@@ -139,6 +139,9 @@ const facets = computed(() => {
       // Each build may point at its own thread; the record's `sources` is the
       // union across versions, so a site is findable without expanding. A record
       // with no post falls into the shared "no release post" bucket.
+      as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: sourceFacetValue,
       options: {
         records: list,
