@@ -8,7 +8,7 @@
 
 download.marioforever.net 提供一套**静态 JSON API**，包含 Mario Forever 同人作品、Super Mario Worker Project 作品、创作资源、Softendo 游戏与原版 Mario Forever 的完整数据，包括各项参数、资源站下载链接、作品图片路径与作品描述内容。
 
-API 在站点构建时由 `scripts/generate-api.js` 从 `public/data/` 下的 YAML 数据生成，随站点一起以静态文件形式部署。因此它**没有后端服务**，也不存在速率限制、鉴权或查询参数——你只需用任意 HTTP 客户端 GET 对应的 JSON 文件，再在本地做筛选。
+静态 API 在发布构建时由 `scripts/generate-api.js` 从独立数据仓 [`download-site-data/data/`](https://github.com/MarioForeverCommunity/download-site-data/tree/main/data) 的 YAML 数据生成，并随完整 release 部署。因此它**没有独立后端服务**，也不存在速率限制、鉴权或查询参数——你只需用任意 HTTP 客户端 GET 对应的 JSON 文件，再在本地做筛选。
 
 ## 快速开始
 
@@ -640,7 +640,7 @@ for g in games:
 
 ## 注意事项
 
-**缓存与更新** — API 随站点构建生成，数据更新频率与站点部署一致。建议客户端缓存并通过 `index.json` 的 `generatedAt` 判断是否需要刷新，避免反复拉取完整数据。
+**缓存与更新** — 静态 API 在发布时从精确的数据提交生成。建议客户端缓存并通过 `index.json` 的 `generatedAt` 判断是否需要刷新，避免反复拉取完整数据。
 
 **文件体积** — `mf.json` 内联了全部描述文本，体积较大（数 MB）。服务端已启用 gzip/brotli 压缩，正常 HTTP 客户端会自动解压。若只需少量字段，请在获取后自行裁剪，或考虑仅在需要时加载。
 
@@ -650,7 +650,7 @@ for g in games:
 
 **结构可能演进** — 本 API 目前未做版本化。若字段结构发生变化，会在仓库提交记录与本文档中说明。生产环境使用建议锁定自建副本，或关注仓库更新。
 
-**数据来源与许可** — 数据来自 `public/data/` 下的 YAML 列表，由 Mario Forever 社区共同维护。项目以 MIT 协议开源，欢迎在协议范围内使用；引用数据时请注明来源为 download.marioforever.net。
+**数据来源与许可** — 数据来自 [`download-site-data/data/`](https://github.com/MarioForeverCommunity/download-site-data/tree/main/data) 下的 YAML 列表与媒体文件，由 Mario Forever 社区共同维护。项目以 MIT 协议开源，欢迎在协议范围内使用；引用数据时请注明来源为 download.marioforever.net。
 
 ## 运行时查询 API v2
 
@@ -730,14 +730,14 @@ MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本�
 
 ## 本地生成
 
-生成数据后用 `bun run api` 启动，默认监听 `127.0.0.1:8787`，可通过 `API_HOST`、`API_PORT` 覆盖。反向代理 `/api/v2/`。请求时检测 JSON 修改时间，业务代码变更后需重启服务。
+服务从 `MFD_API_DIR` 指向的目录读取生成的 JSON。本地使用时把它指向开发缓存或构建产物中的 `api/`，生产环境指向当前 release 的 `api/`；随后可用 `bun run api` 启动，默认监听 `127.0.0.1:8787`，可通过 `API_HOST`、`API_PORT` 覆盖。反向代理 `/api/v2/`。请求时检测解析后的文件路径、修改时间与大小，业务代码变更后需重启服务。
 
-API 由 `scripts/generate-api.js` 生成，输出到 `public/api/`：
+API 由 `scripts/generate-api.js` 生成到发布输出目录：
 
 ```bash
-bun run generate-api
+bun run build
 ```
 
-`bun run build` 会自动执行该步骤，顺序为：生成图片索引 → 生成 API → Vite 构建 → 压缩产物。
+`bun run build` 从 `MFD_DATA_DIR`、`DATA_DIR` 或同级 `mfdownload-data/data` 读取数据工作树，先构建 Vite 页面，再把数据快照复制到 `dist/data/`，生成图片索引和静态 API、压缩 YAML、打包运行时 API，并写出 `manifest.json`。
 
 如需新增字段或端点，请修改 `scripts/generate-api.js`。注意其中的下载链接构建逻辑镜像了 `src/util/` 下的 `GameUtil.js`、`SoftendoUtil.js`、`AssetUtil.js` 与 `src/components/OriginalMfTable.vue`，修改路径规则时请保持两侧一致。

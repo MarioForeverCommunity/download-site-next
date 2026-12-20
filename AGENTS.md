@@ -13,18 +13,18 @@ download.marioforever.net 是一个 **Vue 3 静态站点**，用 Vite + 纯 Java
 - 制作模板（引擎）导航页（Engines，仅英文版）
 - Softendo / Buziol Games 游戏
 
-它本质上是「**数据驱动的目录站**」：全部内容存放在 `public/data/*.yaml`，前端页面运行时读取渲染，构建时再聚合生成一份**静态 JSON API** 供第三方使用；站点自身的更新履历（Changelog）则存放在 `src/data/changelog.js`（见第 7 节）。
+它本质上是「**数据驱动的目录站**」：原始目录数据存放在独立的公开仓库 [`download-site-data`](https://github.com/MarioForeverCommunity/download-site-data)，网站仓库只保留前端、生成器和文档；页面运行时读取 YAML 和图片，发布时再把数据与代码组装成完整 release，并生成**静态 JSON API**。站点自身的更新履历（Changelog）仍在 `src/data/changelog.js`（见第 7 节）。
 
 ## 2. 数据流与「镜像一致性」
 
 ```
-public/data/*.yaml          ← 唯一数据源
+mfdownload-data/data/        ← 唯一数据源（download-site-data 的本地 clone）
    │ 运行时读入（src/util/ReadList.js + 各 use*List.js）
    ▼
 前端页面组件（GameCard、各 Entry 组件……）
    │ 构建时聚合（scripts/generate-api.js）
    ▼
-public/api/*.json           ← 静态 JSON API（生成产物）
+dist/api/*.json              ← 静态 JSON API（发布产物）
 ```
 
 ⚠️ **下载链接与字段的构建规则在「前端 util」与「API 生成脚本」之间是镜像关系**：
@@ -36,7 +36,7 @@ public/api/*.json           ← 静态 JSON API（生成产物）
 
 **例外：MW 杯关卡（`list-mwcup.yaml`）**
 
-1. `public/data/list-mwcup.yaml` **必须始终由脚本生成**：运行 `node scripts/generate-mwcup-list.js`，输入是 MW 杯官网 `levels/index.json` 与 `.docs/users.csv` 的作者英文名映射。**禁止人工修改 `list-mwcup.yaml` 本身**；要更正数据时改输入源或生成脚本，再重新生成。
+1. 数据仓 `data/list-mwcup.yaml` **必须始终由脚本生成**：运行 `node scripts/generate-mwcup-list.js`，输入是 MW 杯官网 `levels/index.json` 与 `.docs/users.csv` 的作者英文名映射。**禁止人工修改 `list-mwcup.yaml` 本身**；要更正数据时改输入源或生成脚本，再重新生成。
 2. MW 杯关卡数据**不进入静态 JSON API**：`scripts/generate-api.js` 不生成 `mwcup` 端点，API 不提供这份数据；站内前端直接读取 `list-mwcup.yaml`。
 
 ## 3. 硬性约束
@@ -56,20 +56,22 @@ public/api/*.json           ← 静态 JSON API（生成产物）
 
 | 命令 | 作用 |
 | --- | --- |
-| `bun run dev` | 本地开发（HMR） |
-| `bun run build` | 生产构建：图片索引 → API → Vite 构建 → 压缩 |
+| `bun run dev` | 本地开发；从 `MFD_DATA_DIR`/`DATA_DIR` 或同级 `mfdownload-data/data` 读取数据并监听变更 |
+| `bun run data:status` | 查看本地数据仓的分支、提交、上下游差距和未提交修改 |
+| `bun run data:pull` | 仅在工作树干净时对数据仓执行 `git pull --ff-only` |
+| `bun run build` | 生成完整候选发布：Vite 构建 → 复制数据 → 图片索引/API → 压缩 → API bundle → manifest |
 | `bun run preview` | 预览生产构建 |
 | `bun run lint`（可加 `-- <file>`） | ESLint 自动修复 |
-| `bun run generate-images` | 生成 `public/data/image-index.json` |
-| `bun run generate-api` | 重新生成 `public/api/` |
-| `bun run deploy` | 执行 deploy.sh |
+| `bun run generate-images` | 单独生成图片索引；一般由 `dev`/`build` 写入缓存或发布目录，避免向原始数据目录写入生成物 |
+| `bun run generate-api` | 单独生成静态 JSON API；一般由 `dev`/`build` 写入缓存或发布目录 |
+| `bun run deploy` | 在本地构建候选 `dist/`；不会覆盖生产 webroot |
 
-> 修改 YAML 数据或 `generate-api.js` 后需运行 `bun run generate-api`；`public/api/` 是**生成产物，禁止手改**（会被 `bun run build` 覆盖）。
+> 本地数据开发建议把远程 `download-site-data` 与网站仓并列克隆为 `mfdownload-data`，并设置 `MFD_DATA_DIR=../mfdownload-data/data`（同级目录存在时可省略）；未提交、已暂存和未跟踪的本地数据都会被使用。`dev` 监听数据变化、重新生成缓存并整页刷新。生产发布由 `deploy/production-deploy.sh` 完成，详见 `deploy/README.md`；`next` 的 Cloudflare Pages 自动部署计划下线，不再作为数据交付链路。
 
 ## 5. 目录结构
 
 ```
-public/data/                  YAML 数据 + 各作品图片
+../mfdownload-data/data/      独立数据仓库（download-site-data）中的 YAML、图片与描述
 ├── list-mf.yaml              MF 同人作品
 ├── list-mw.yaml              SMWP 关卡
 ├── list-mwcup.yaml           MW 杯关卡（生成物，禁止手改；不进 API）
@@ -82,21 +84,18 @@ public/data/                  YAML 数据 + 各作品图片
 ├── image-index.json          （生成物）图片索引
 ├── mf-games|mw-levels|mwcup-levels|mwr-levels|assets|original-mf|softendo/  各目录的图片等静态资料
 └── mf-index|mw-index/        首页图库图片（原版 / MF Remake / MFCE、MW）
-public/api/                   （生成物）静态 JSON API
+deploy/                       服务器发布脚本、systemd 与 logrotate 模板
 scripts/
 ├── generate-api.js           静态 JSON API 生成，复用可在 Node 中直接导入的规则
 ├── generate-mwcup-list.js     MW 杯关卡列表生成（本地维护工具，未随 Git 仓库分发）
 ├── generate-image-index.js   图片索引生成
 ├── asset-image-index.js      创作资源图片目录索引
 ├── generate-monthly-report.js 社区目录月报生成
-├── compress-data.js          构建产物压缩
-├── check_yaml.py             YAML 校验（CI 使用）
-├── mf-list-schema.yaml       MF 列表 JSON Schema
-├── mw-list-schema.yaml       MW 列表 JSON Schema
-├── mwr-list-schema.yaml      MWR 列表 JSON Schema（list-mwr-db.yaml，id 必需）
-├── mwr-other-list-schema.yaml MWR 非 MWDB 列表 JSON Schema（list-mwr-other.yaml，无 id）
-├── assets-list-schema.yaml   Assets 列表 JSON Schema
-└── softendo-list-schema.yaml Softendo 列表 JSON Schema
+├── build.js                  完整 release 构建入口
+├── data-dev-plugin.js        开发期外部数据、索引缓存与整页刷新
+├── data-paths.js             数据目录解析与有效性检查
+├── data-git.js               本地数据仓状态与安全快进
+└── compress-data.js          YAML 产物压缩
 src/
 ├── assets/next/base.css      新版设计的全部令牌与样式（含深色主题）
 ├── boot/                     设计分支启动：entry / legacy / next / NxApp.vue
@@ -119,9 +118,9 @@ src/
 │   ├── useCatalog.js         新版目录的搜索、筛选、排序及选中记录
 │   └── next/                 新版路由、外壳状态、记录模型、文档语言和滚动锁
 └── config.js                 站点配置（顶栏、导航、链接识别、页面标题）
-server/                       Bun 运行时查询服务（API v2），从 public/api/ 读取静态目录
+server/                       Bun 运行时查询服务（API v2），从可配置 API 目录读取静态目录
 skills/mf-data-query/         查询目录数据的中英文使用指南
-.github/workflows/            CI 的 YAML 校验工作流
+.github/                      网站自身的 bug issue 模板和模板配置
 dist/                         生产构建输出
 DESIGN.md                     新版设计的布局、交互与交接说明（改 UI 前先读）
 ```
@@ -170,9 +169,9 @@ src/pages/<entry>/main.js
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；新版顶部标题搜索实时写入 `?q=`（作者搜索写入 `?author=`），空值移除参数，刷新或复制地址栏即可还原搜索；旧版四个目录页的单个 Filter 搜索框与这组参数互通：打开链接时预填（优先 `q`，没有时用 `author`），在旧版编辑搜索后写入 `q` 并移除 `author`（`UrlParams.js` 的 `readLegacySearchParam` / `writeLegacySearchParam`）；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。
 - `<SoftendoEntry>` 的版本与下载参数配置新版卡片的下载按钮，`ver` / `default-ver` 同时指定新版详情打开时预选的版本。旧版全屏弹窗和新版详情面板均按原顺序保留全部版本与下载方式，详见 [DESIGN.md](DESIGN.md#softendo-文档卡片)。
-- MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情组件，版本取自 `public/data/smwp-versions.yaml`，主下载选最新正式版，图集沿用 Markdown 的 `imagesSmwp` 顺序。版本表与卡片元数据不写入静态 API；MW 作品原有的运行环境链接由前端和 API 共用的 `SmwpCatalog.js` 生成。普通 `smwp_ver` 选同一主・次・修订号下的最新正式修复，无正式版时用该版本的最新测试版；明确指定后缀时精确匹配。
+- MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情组件，版本取自数据仓 `data/smwp-versions.yaml`，主下载选最新正式版，图集沿用 Markdown 的 `imagesSmwp` 顺序。版本表与卡片元数据不写入静态 API；MW 作品原有的运行环境链接由前端和 API 共用的 `SmwpCatalog.js` 生成。普通 `smwp_ver` 选同一主・次・修订号下的最新正式修复，无正式版时用该版本的最新测试版；明确指定后缀时精确匹配。
 - 文档页里连续的 MF / Assets / Softendo 条目由 `wrapEntryRows`（`vite.config.js` 的 `markdownSetup` 钩子）在 Markdown 编译时包进 `div.entry-row`；两套设计分别用 `src/assets/entry-cards.css` 与 `src/assets/next/base.css` 的 `.entry-row` grid 按可用宽度自动分列（最小列宽旧版 320px / 新版 340px，≥1200px 固定三列，两张一组仍为两列），因此第四张起、任意张数与换行后的行尾间距都一致，不能再用卡片自身的相邻选择器推导宽度。旧版手机上的卡片与 `<MwLevelsEntry>` 的 `card-container` 都贴到屏幕两侧。改排布时包裹逻辑与两处样式要一起看。
-- 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API（请求失败则隐藏该行），不是构建期注入。
+- 「最后更新」由 `src/util/next/docUpdated.js` 在运行时查询 GitHub commits API：数据文件查询 `download-site-data` 的 `data/...`，站点文档仍查询 `download-site-next`；请求失败则隐藏该行，不是构建期注入。
 - **MWR 目录（`mwr-levels`）是五个目录页之一，规则与其它目录不同**：
   - 数据分两个文件：`list-mwr-db.yaml`（MWDB 镜像，`id` 必需）与 `list-mwr-other.yaml`（非 MWDB 来源，无 `id`）。`useMwrList.js` 按此顺序合并，图片索引、API、`docUpdated` 都必须用同一顺序，否则同名作品的 `_2`/`_3` 后缀会错位。
   - 记录 id 是 `mwr::<game>::<author>`，重名追加 `::2`、`::3`——**不含日期、不含 MWDB id**，因为非 MWDB 作品没有 id，url 参数不能依赖它。
@@ -295,7 +294,7 @@ src/pages/<entry>/main.js
 
 - Assets 的 `variants` 用于多版本/多变体；`download_url`、`code`、`source_url` 可被变体继承
 - `editor` 的资源站链接由前端和 API 共用的 `getAssetFileUrl` 生成。简繁中文用 `/Mario Worker/{path}/`，其他语言用 `/mario-worker/{path_alt}/`；只填一项时各语言使用该项对应的完整基址。
-- Assets 的 `image` 以 `/` 结尾时指向 `public/data/assets/` 下的图集目录，图片索引和 API 使用同一套文件筛选及排序规则；API 的 `image` 是封面，目录条目另有 `images` 数组。
+- Assets 的 `image` 以 `/` 结尾时指向数据仓 `data/assets/` 下的图集目录，图片索引和 API 使用同一套文件筛选及排序规则；API 的 `image` 是封面，目录条目另有 `images` 数组。
 - Softendo 的 `portable` 可为字符串或 `{exe, swf, zip}` 对象，也支持数组
 - Softendo 的 `language` 表示游戏语言（列表页可按语言 / 国旗标识筛选）
 - Assets 的 `author_alt` / `variant_alt` / `description_alt` 提供英文界面下的英文显示
@@ -388,16 +387,16 @@ src/pages/<entry>/main.js
 
 ### 新增 / 修改一个 MF 作品
 
-1. 编辑 `public/data/list-mf.yaml`：单版本字段写在作品级；多版本写在 `ver` 列表内
-2. （可选）在 `public/data/mf-games/<作品名>/` 放置 `title.webp` / `logo.*` / `showcase_*` 与 `description*.md`
-3. 运行 `bun run generate-images && bun run generate-api`
-4. `bun run dev` 本地验证中英文页面与下载链接
+1. 将远程 `download-site-data` 在本机并列克隆为 `mfdownload-data`，编辑 `data/list-mf.yaml`：单版本字段写在作品级；多版本写在 `ver` 列表内
+2. （可选）在 `data/mf-games/<作品名>/` 放置 `title.webp` / `logo.*` / `showcase_*` 与 `description*.md`
+3. 用 `bun run data:status` 确认正在使用预期数据工作树，再运行 `bun run dev`；开发服务器会生成缓存并整页刷新
+4. 数据提交和校验在数据仓库完成；生产发布不再需要修改网站仓库
 
 ### 修改下载链接 / 路径规则
 
 1. 在 `scripts/generate-api.js` 中找到对应的 `*Base*` / `*FileUrl` 逻辑
 2. **同步修改** `src/util/GameUtil.js` / `SoftendoUtil.js` / `AssetUtil.js` 或 `src/components/OriginalMfTable.vue`
-3. `bun run generate-api` 后核对 `public/api/*.json` 中的链接
+3. 用 `bun run build` 或开发模式核对生成到发布目录中的 `api/*.json`；不要手改生成物
 
 ### 新增 / 修改图标
 
@@ -407,7 +406,7 @@ src/pages/<entry>/main.js
 
 ### 修改 API 结构
 
-- 只改 `scripts/generate-api.js`，改完重新生成；**不要手改 `public/api/`**
+- 只改 `scripts/generate-api.js`，改完重新生成；**不要手改 `api/` 生成产物**
 - 字段命名与前端保持一致（camelCase），避免破坏现有消费者
 
 ### 发布新版本
@@ -425,7 +424,7 @@ src/pages/<entry>/main.js
 - 是否手机游戏按平台判定（Android / iOS / J2ME，统一调用 `Misc.js` 的 `detectPlatform` / `isMobilePlatform`，版本级 `platform` 手动覆盖生效），统一走 `手机游戏/`（英文站 `mobile-fangames/`）下按作者分目录，不分国内外；`GameUtil.js` 与 `scripts/generate-api.js` 两处一致；带 `repacker` 的版本归入重打包目录
 - 国际作品旧版本会加 `old-versions/` 前缀（`useMfList.js` 与 API 脚本各自实现，规则必须一致）
 - `manualChunks` 用函数形式（Rolldown）
-- `scripts/` 使用 Node.js 全局，`src/` 使用浏览器全局
+- `scripts/` 运行在 Node.js 或 Bun 环境，`src/` 使用浏览器全局
 - `general.css` 对页面全局 `text-align: center`，新的弹框 / 面板需显式声明 `text-align: left`
 - 页脚与弹框相关：入口要用真 `<a>` 而不是 button 样式模拟；`dark-mode.css` 会给 `footer` 内任意 `span:not(:first-child)` 加竖线，因此弹框要渲染在 `<footer>` 之外
 - 本地 dev 修改 package.json 版本号后需重启 dev server（Vite 对 JSON 导入有模块缓存），生产构建不受影响
@@ -446,8 +445,8 @@ src/pages/<entry>/main.js
 ## 13. 提交与校验
 
 - 提交前运行 `bun run lint`
-- YAML 改动会被 CI（`scripts/check_yaml.py` + schema）校验，本地可用 `python scripts/check_yaml.py` 自检
+- YAML、schema、Issue/PR 模板和数据校验位于 `download-site-data`；数据变更在该仓库的 CI 校验
 - commit message 使用英文（约定式格式，如 `feat(ui): ...`、`chore(data): ...`）
-- 除数据和文档更新外，其余站点改动提交到 `next` 分支（`main` 为线上稳定分支）
+- 站点代码和文档改动提交到 `next` 分支（`main` 为线上稳定分支）；数据更新完全在数据仓库进行
 - 版本号升级与 tag 由 `bun pm version patch` 完成（见第 7、10 节），不要手动改 package.json
 - 本项目无测试框架，改动后需手动验证中英文各入口与响应式
