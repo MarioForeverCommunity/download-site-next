@@ -1,4 +1,5 @@
 import { encodeResourceUrl } from "./ResourceUrl.js"
+import { hasInvalidUrlMarker, unwrapInvalidUrl } from "./DownloadRules.js"
 
 export function getAssetSource(asset, lan) {
   const version = asset.currentVer || asset
@@ -6,7 +7,10 @@ export function getAssetSource(asset, lan) {
   const alt = { raw: version.source_url_alt === undefined ? asset.source_url_alt : version.source_url_alt, invalid: version.source_url_invalid_alt || asset.source_url_invalid_alt }
   const links = (lan === "en" ? [alt, primary] : [primary, alt])
     .filter(({ raw }) => raw)
-    .map(({ raw, invalid }) => ({ url: raw.replace(/^~/, ""), invalid: !!invalid || raw.startsWith("~") }))
+    .map(({ raw, invalid }) => ({
+      url: unwrapInvalidUrl(raw).url,
+      invalid: hasInvalidUrlMarker(raw, invalid),
+    }))
     .filter(({ url }) => url)
   return links.find(({ invalid }) => !invalid) || links[0] || null
 }
@@ -68,7 +72,7 @@ export function getAssetFileUrl(type, fileName, path = "", lan = "zh", pathAlt =
  * @param {string} fileName - 原始文件名
  * @returns {string} 展示名称
  */
-export function getAssetFileDisplayName(fileName) {
+function getAssetFileDisplayName(fileName) {
   let displayFileName = fileName.split("/").pop()
   displayFileName = displayFileName.replace(/\.[^.]*$/, "")
   return displayFileName

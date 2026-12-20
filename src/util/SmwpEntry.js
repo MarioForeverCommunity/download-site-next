@@ -1,4 +1,4 @@
-import { readList } from "./ReadList.js";
+import { createCachedResource, readList } from "./ReadList.js";
 import { buildSmwpCatalog } from "./SmwpCatalog.js";
 
 export const smwpEditor = {
@@ -9,13 +9,11 @@ export const smwpEditor = {
   repo: "https://github.com/InnovationLeap/Super-Mario-Worker-Project-GM82",
 };
 
-let catalogPromise;
+const catalogCache = createCachedResource(async () => buildSmwpCatalog(await readList("smwp-versions.yaml")));
 
 export function loadSmwpCatalog() {
-  catalogPromise ??= readList("smwp-versions.yaml").then(buildSmwpCatalog).catch((error) => {
-    catalogPromise = null;
+  return catalogCache.load().catch((error) => {
     console.warn("Unable to load SMWP versions", error);
     return null;
   });
-  return catalogPromise;
 }

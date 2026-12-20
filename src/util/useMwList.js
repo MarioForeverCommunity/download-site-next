@@ -1,10 +1,10 @@
-import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
+import { buildNameIndex, createCachedResource, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { processFileNamesWithVolumes, getMwLevelFileUrl } from "./GameUtil.js"
 import { loadSmwpCatalog } from "./SmwpEntry.js"
 import { getSmwpDownloadLinks, normalizeSmwpVersions } from "./SmwpCatalog.js"
 import { getGameImageSync, getShowcaseImagesSync } from "./ImageUtil.js"
+import { unwrapInvalidUrl } from "./DownloadRules.js"
 
-let mwListPromise = null
 let mwNameIndex = null
 
 const normalizeMwEntry = (raw, smwpCatalog) => {
@@ -83,16 +83,18 @@ const normalizeMwEntry = (raw, smwpCatalog) => {
     data_file_urls: entry.data_file_urls,
     data_code: entry.data_code
   }
-  if (entry.currentVer.source_url != null && entry.currentVer.source_url[0] === "~") {
-    entry.currentVer.source_url = entry.currentVer.source_url.substring(1)
-    entry.currentVer.source_url_invalid = true
+  if (entry.currentVer.source_url != null) {
+    const invalidUrl = unwrapInvalidUrl(entry.currentVer.source_url)
+    entry.currentVer.source_url = invalidUrl.url
+    entry.currentVer.source_url_invalid = invalidUrl.invalid
   } else {
     entry.currentVer.source_url_invalid = false
   }
 
-  if (entry.currentVer.download_url != null && entry.currentVer.download_url[0] === "~") {
-    entry.currentVer.download_url = entry.currentVer.download_url.substring(1)
-    entry.currentVer.download_url_invalid = true
+  if (entry.currentVer.download_url != null) {
+    const invalidUrl = unwrapInvalidUrl(entry.currentVer.download_url)
+    entry.currentVer.download_url = invalidUrl.url
+    entry.currentVer.download_url_invalid = invalidUrl.invalid
   } else {
     entry.currentVer.download_url_invalid = false
   }
@@ -100,15 +102,14 @@ const normalizeMwEntry = (raw, smwpCatalog) => {
   return entry
 }
 
-export const ensureMwList = async () => {
-  if (mwListPromise) return mwListPromise
-  mwListPromise = Promise.all([readList("list-mw.yaml"), loadSmwpCatalog()]).then(([list, smwpCatalog]) => {
-    const entries = list.map((entry) => normalizeMwEntry(entry, smwpCatalog))
-    mwNameIndex = buildNameIndex(entries, "game", "game_alt")
-    return entries
-  })
-  return mwListPromise
-}
+const mwListCache = createCachedResource(async () => {
+  const [list, smwpCatalog] = await Promise.all([readList("list-mw.yaml"), loadSmwpCatalog()])
+  const entries = list.map((entry) => normalizeMwEntry(entry, smwpCatalog))
+  mwNameIndex = buildNameIndex(entries, "game", "game_alt")
+  return entries
+}, { onReset: () => { mwNameIndex = null } })
+
+export const ensureMwList = () => mwListCache.load()
 
 export function resolveMwLevel(name, author) {
   let candidates = mwNameIndex?.get(normalizeKey(name)) || []

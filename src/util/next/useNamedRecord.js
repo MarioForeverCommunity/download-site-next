@@ -1,7 +1,7 @@
 import { ref, watch } from "vue";
 import { ensureMfList, findMfByName } from "../useMfList.js";
 import { ensureAssetsList, findAssetsByName, resolveVariantRaw } from "../useAssetsList.js";
-import { readList } from "../ReadList.js";
+import { createCachedResource, readList } from "../ReadList.js";
 import { normalizeSoftendoList, findSoftendoEntry, selectSoftendoDownloadVersion } from "../SoftendoUtil.js";
 import { loadImageIndex } from "../ImageUtil.js";
 import { buildAssetRecords, buildMfRecords, buildSoftendoRecords } from "./records.js";
@@ -19,32 +19,35 @@ import { prepareConversion } from "../../i18n/convert.js";
 export function useNamedRecord(kind, props, lan) {
   const record = ref(null);
   const loading = ref(true);
+  let loadSequence = 0;
+  const resource = createCachedResource(async () => {
+    await loadImageIndex().catch(() => null);
+    if (kind === "asset") return resolveAsset(props, lan.value);
+    if (kind === "softendo") return resolveSoftendo(props, lan.value);
+    return resolveMf(props, lan.value);
+  });
 
-  async function load() {
+  async function load({ force = false } = {}) {
+    const sequence = ++loadSequence;
     loading.value = true;
+    if (force) resource.reset();
     try {
-      await loadImageIndex().catch(() => null);
-      if (kind === "asset") {
-        record.value = await resolveAsset(props, lan.value);
-      } else if (kind === "softendo") {
-        record.value = await resolveSoftendo(props, lan.value);
-      } else {
-        record.value = await resolveMf(props, lan.value);
-      }
+      const next = await resource.load();
+      if (sequence === loadSequence) record.value = next;
     } catch (error) {
       console.error(`Failed to resolve ${kind} record:`, error);
-      record.value = null;
+      if (sequence === loadSequence) record.value = null;
     } finally {
-      loading.value = false;
+      if (sequence === loadSequence) loading.value = false;
     }
   }
 
-  watch(lan, load);
-  watch(() => [props.name, props.variant, props.ver, props.defaultVer, props.download, props.portableBranch], load);
+  watch(lan, () => load({ force: true }));
+  watch(() => [props.name, props.variant, props.ver, props.defaultVer, props.download, props.portableBranch], () => load({ force: true }));
 
   load();
 
-  return { record, loading, reload: load };
+  return { record, loading, reload: () => load({ force: true }) };
 }
 
 async function resolveMf(props, lan) {

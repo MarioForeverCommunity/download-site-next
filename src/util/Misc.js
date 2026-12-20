@@ -28,17 +28,17 @@ export function getMfEngine(entry, version) {
   return normalizeEngine(version?.engine) || normalizeEngine(entry?.engine) || "other";
 }
 
-export const KNOWN_PLATFORMS = ["Windows", "Linux", "macOS", "Android", "iOS", "J2ME", "Flash"];
+const KNOWN_PLATFORMS = ["Windows", "Linux", "macOS", "Android", "iOS", "J2ME", "Flash"];
 
 // 版本级 platform 字段只认已知平台名（忽略大小写与首尾空白），未知值回退到自动检测。
-export function normalizePlatform(platform) {
+function normalizePlatform(platform) {
   if (typeof platform !== "string") return null;
   const value = platform.trim().toLowerCase();
   if (!value) return null;
   return KNOWN_PLATFORMS.find((name) => name.toLowerCase() === value) || null;
 }
 
-export function hasJ2meFile(fileName) {
+function hasJ2meFile(fileName) {
   const fileNames = Array.isArray(fileName) ? fileName : [fileName];
   return fileNames.some((name) => {
     const lowerName = String(name || "").toLowerCase();
@@ -87,7 +87,7 @@ export function detectPlatform(verKey, fileName, manualPlatform) {
   return "Windows";
 }
 
-export const MOBILE_PLATFORMS = ["Android", "iOS", "J2ME"];
+const MOBILE_PLATFORMS = ["Android", "iOS", "J2ME"];
 
 // 手机游戏平台（Android / iOS / J2ME）：统一复用 detectPlatform 的判定结果，
 // 版本级手动指定的 platform 覆盖同样生效。

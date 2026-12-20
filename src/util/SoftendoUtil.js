@@ -1,169 +1,42 @@
 import { dataLangOf, labelFrom, normalizeLocale } from "../i18n/index.js";
-import { getOriginalMfDownloadUrl } from "./OriginalMfUtil.js";
+import { getOriginalMfDownloadUrl } from "./GameUtil.js";
 import { readList } from "./ReadList.js";
 import { encodeResourceUrl } from "./ResourceUrl.js";
-import { getSoftendoWorkerBase } from "./SoftendoWorkerUrl.js";
+import {
+  buildSoftendoInstallerUrl,
+  buildSoftendoPortableUrl,
+  isKliktopiaRepackage,
+  softendoPortableItems,
+} from "./DownloadRules.js";
 
-// Base URLs for Softendo downloads (English version - original)
-const BASE_URLS_EN = {
-  mario: {
-    installer: "https://file.marioforever.net/mario-forever/games/softendo/installer/",
-    portable: "https://file.marioforever.net/mario-forever/games/softendo/portable/"
-  },
-  mff: {
-    installer: "https://file.marioforever.net/mario-forever/games/softendo/flash/exe-installer/",
-    portable_swf: "https://file.marioforever.net/mario-forever/games/softendo/flash/swf/mario-forever-flash/",
-    portable_exe: "https://file.marioforever.net/mario-forever/games/softendo/flash/exe/"
-  },
-  flash: {
-    installer: "https://file.marioforever.net/mario-forever/games/softendo/flash/exe-installer/",
-    portable_swf: "https://file.marioforever.net/mario-forever/games/softendo/flash/swf/other/",
-    portable_exe: "https://file.marioforever.net/mario-forever/games/softendo/flash/exe/",
-    portable_zip: "https://file.marioforever.net/mario-forever/games/softendo/flash/zip/"
-  },
-  "non-mario": {
-    installer: "https://file.marioforever.net/mario-forever/games/softendo/non-mario/installer/",
-    portable: "https://file.marioforever.net/mario-forever/games/softendo/non-mario/portable/",
-    kliktopia: "https://file.marioforever.net/mario-forever/games/softendo/non-mario/portable/kliktopia-repackage/"
-  },
-  banesoft: {
-    installer: "https://file.marioforever.net/mario-forever/games/banesoft/installer/",
-    portable: "https://file.marioforever.net/mario-forever/games/banesoft/portable/"
-  }
-};
-
-// Base URLs for Softendo downloads (Chinese version)
-const BASE_URLS_ZH = {
-  mario: {
-    installer: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/安装版/",
-    portable: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/绿色版/"
-  },
-  mff: {
-    installer: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe-installer/",
-    portable_swf: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/swf/mario-forever-flash/",
-    portable_exe: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe/"
-  },
-  flash: {
-    installer: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe-installer/",
-    portable_swf: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/swf/other/",
-    portable_exe: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe/",
-    portable_zip: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/zip/"
-  },
-  "non-mario": {
-    installer: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/installer/",
-    portable: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/portable/",
-    kliktopia: "https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/portable/kliktopia-repackage/"
-  },
-  banesoft: {
-    installer: "https://file.marioforever.net/Mario Forever/Banesoft 相关游戏下载/安装版/",
-    portable: "https://file.marioforever.net/Mario Forever/Banesoft 相关游戏下载/绿色版/"
-  }
-};
-
-// Special URLs for NSMF games (Chinese version only)
-const NSMF_URLS_ZH = {
-  installer: "https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/",
-  portable: "https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/绿色版/"
-};
-
-function getBaseUrl(type, lan, nsmf, gameName) {
-  // The File Hub paths are written in the content language, so a full locale
-  // code (`zh-Hant`) resolves to the same tree as its language (`zh`).
-  const language = dataLangOf(lan);
-  const workerBase = getSoftendoWorkerBase(gameName, language);
-  if (workerBase) return workerBase;
-  // NSMF games use special URLs (Chinese only)
-  if (nsmf && language === "zh") {
-    return NSMF_URLS_ZH;
-  }
-  return language === "zh" ? BASE_URLS_ZH[type] : BASE_URLS_EN[type];
-}
-
-export function isKliktopiaRepackage(verKey) {
-  return verKey && verKey.toLowerCase().includes("kliktopia repackage");
-}
-
-function processPortableItem(value, baseUrl, label) {
-  if (Array.isArray(value)) {
-    // 如果值是数组，生成多个链接
-    return value.map((item, index) => ({
-      label: value.length > 1 ? `${label} ${index + 1}` : label,
-      branch: label,
-      url: encodeResourceUrl(baseUrl + item)
-    }));
-  }
-  if (typeof value === "string") {
-    return [{ label, url: encodeResourceUrl(baseUrl + value) }];
-  }
-  return [];
-}
+export { isKliktopiaRepackage };
 
 export function getInstallerUrl(type, fileName, lan = "en", nsmf = false, gameName) {
-  if (!fileName) return null;
-  const urls = getBaseUrl(type, lan, nsmf, gameName);
-  if (!urls || !urls.installer) return null;
-  return encodeResourceUrl(urls.installer + fileName);
+  const raw = buildSoftendoInstallerUrl(type, fileName, dataLangOf(lan), nsmf, gameName);
+  return raw ? encodeResourceUrl(raw) : null;
 }
 
 export function getPortableUrls(type, portable, lan = "en", nsmf = false, verKey = null, gameName) {
-  if (!portable) return [];
-  const urls = getBaseUrl(type, lan, nsmf, gameName);
-  if (!urls) return [];
-
-  // portable is a simple string filename
-  if (typeof portable === "string") {
-    const useKliktopia = type === "non-mario" && isKliktopiaRepackage(verKey);
-    const baseUrl = useKliktopia ? (urls.kliktopia || urls.portable) : (urls.portable || urls.portable_zip || urls.portable_exe);
-    if (!baseUrl) return [];
-    return [{ label: "portable", url: encodeResourceUrl(baseUrl + portable) }];
-  }
-
-  // portable is an object with exe/swf/zip keys (for flash/mff types)
-  const result = [];
-
-  // Determine base URL for non-mario kliktopia repackage
-  const useKliktopia = type === "non-mario" && isKliktopiaRepackage(verKey);
-  const defaultBaseUrl = useKliktopia ? urls.kliktopia : urls.portable;
-
-  // Handle exe (for flash/mff types)
-  if (portable.exe) {
-    const exeBase = urls.portable_exe || defaultBaseUrl;
-    if (exeBase) {
-      result.push(...processPortableItem(portable.exe, exeBase, "exe"));
-    }
-  }
-
-  // Handle swf (for flash/mff types)
-  if (portable.swf) {
-    const swfBase = type === "mff" ? urls.portable_swf : (urls.portable_swf || defaultBaseUrl);
-    if (swfBase) {
-      result.push(...processPortableItem(portable.swf, swfBase, "swf"));
-    }
-  }
-
-  // Handle zip (for flash types)
-  if (portable.zip) {
-    const zipBase = urls.portable_zip || defaultBaseUrl;
-    if (zipBase) {
-      result.push(...processPortableItem(portable.zip, zipBase, "zip"));
-    }
-  }
-
-  // Handle other keys (for non-mario/mario/banesoft types)
-  if (result.length === 0 && typeof portable === "object") {
-    const baseUrl = defaultBaseUrl || urls.portable_zip || urls.portable_exe;
-    if (baseUrl) {
-      const keys = Object.keys(portable).filter(k => portable[k]);
-      for (const key of keys) {
-        const value = portable[key];
-        if (typeof value === "string" || Array.isArray(value)) {
-          result.push(...processPortableItem(value, baseUrl, key));
-        }
-      }
-    }
-  }
-
-  return result;
+  const language = dataLangOf(lan);
+  const items = softendoPortableItems(type, portable, nsmf, verKey, gameName);
+  const totals = new Map();
+  for (const item of items) totals.set(item.kind, (totals.get(item.kind) || 0) + 1);
+  const seen = new Map();
+  return items.flatMap((item) => {
+    const raw = buildSoftendoPortableUrl(
+      type, item.kind, item.fileName, language, nsmf, verKey, gameName,
+    );
+    if (!raw) return [];
+    const index = (seen.get(item.kind) || 0) + 1;
+    seen.set(item.kind, index);
+    const label = (totals.get(item.kind) || 0) > 1 ? `${item.kind} ${index}` : item.kind;
+    const sourceValue = typeof portable === "object" && portable ? portable[item.kind] : null;
+    return [{
+      label,
+      ...(Array.isArray(sourceValue) ? { branch: item.kind } : {}),
+      url: encodeResourceUrl(raw),
+    }];
+  });
 }
 
 export function getTypeLabel(type) {
@@ -182,17 +55,6 @@ export function getFullTypeLabel(type) {
     mff: "Mario Forever Flash"
   };
   return fullLabels[type] || getTypeLabel(type);
-}
-
-export function getTypeColor(type) {
-  const colors = {
-    mario: { bg: "#ff3330", border: "#b71c1c" },
-    mff: { bg: "#ff9800", border: "#e65100" },
-    flash: { bg: "#9c27b0", border: "#6a1b9a" },
-    "non-mario": { bg: "#008cff", border: "#0d47a1" },
-    banesoft: { bg: "#4caf50", border: "#2e7d32" }
-  };
-  return colors[type] || { bg: "#888", border: "#555" };
 }
 
 export function getSoftwareLabel(software) {
@@ -460,26 +322,6 @@ export function compareSoftendoYearRanges(a, b, asc) {
     return initialOrder || (a.latestYear ?? Infinity) - (b.latestYear ?? Infinity) || 0;
   }
   return (b.latestYear ?? -Infinity) - (a.latestYear ?? -Infinity) || initialOrder || 0;
-}
-
-const GENRE_LABELS_ZH = {
-  "Endless": "无尽",
-  "Find and Click": "益智",
-  "Minix": "Minix",
-  "Multiplayer": "多人游戏",
-  "Other": "其他",
-  "Platformer": "平台跳跃",
-  "Puzzle": "解谜",
-  "Shmup": "STG",
-  "Level Editor": "关卡编辑",
-  "Vertical-scroll": "纵向滚屏"
-};
-
-export function getGenreLabel(genre, lan) {
-  if (dataLangOf(lan) === "zh") {
-    return GENRE_LABELS_ZH[genre] || genre;
-  }
-  return genre;
 }
 
 // Small labelled sets are keyed by locale first, then by the locale's content

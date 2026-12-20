@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { realpath, stat, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { prepare, query, project, facets, InvalidQuery, check, split, boolean, effectiveTags } from "./catalog.js";
+import { FILE_HUB_HOST, extractFileHubPath } from "../src/util/DownloadRules.js";
 
 const catalogs = ["mf", "mw", "mwr", "assets", "softendo", "original"];
 const endpoints = ["search", "record", "random", ...Object.keys(facets)];
@@ -69,8 +70,6 @@ async function fetchFileSize(path) {
 // 资源站链接对象的键集合（mf / mw / assets / softendo / original 的 {fileName,zh,en}、
 // mw 的 {zh}、mwr 的 {fileName,url} 等）。其余对象即使带同名键也不当作文件链接。
 const FILE_LINK_KEYS = new Set(["fileName", "zh", "en", "url", "kind", "nsmf", "toolbar"]);
-const FILE_HUB_HOST = "file.marioforever.net";
-
 // 识别资源站文件链接对象；返回 { path }（path 可为 null，表示无文件的占位对象）。
 // zh 与 en 指向资源站上的同一个文件（只是目录命名不同），优先取 zh，只请求一个。
 function fileLink(node) {
@@ -84,16 +83,8 @@ function fileLink(node) {
     const placeholder = Object.hasOwn(node, "fileName") || Object.hasOwn(node, "url") || (keys.length === 1 && keys[0] === "zh");
     return placeholder ? { path: null } : null;
   }
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname !== FILE_HUB_HOST) return null;
-    let path = decodeURIComponent(parsed.pathname);
-    // 资源站直链（/d/ 前缀）需去掉前缀后才是实际路径（与前端 extractPathFromUrl 一致）
-    if (path.startsWith("/d/")) path = path.slice(3);
-    return { path };
-  } catch {
-    return null;
-  }
+  const path = extractFileHubPath(url);
+  return path ? { path } : null;
 }
 
 function collectFileLinks(node, links) {

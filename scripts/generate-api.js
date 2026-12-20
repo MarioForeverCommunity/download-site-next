@@ -14,10 +14,27 @@ import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
 import { detectPlatform, getMfEngine, getMfSoftware, isMobilePlatform } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
-import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions, usesMw44Folder } from '../src/util/SmwpCatalog.js';
-import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
-import { resolveAssetImages } from '../src/util/AssetImages.js';
+import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions } from '../src/util/SmwpCatalog.js';
 import { buildAssetImageIndex } from './asset-image-index.js';
+import { DEMO_TAG, looksLikeDemoMf } from '../src/util/MfTagRules.js';
+import {
+  buildMfFileUrl,
+  buildMwLevelFileUrl,
+  buildMwLevelFileUrlEn,
+  buildMwrLevelFileUrl,
+  buildOriginalMfDownloadUrl,
+  buildSoftendoInstallerUrl,
+  buildSoftendoPortableUrl,
+  isKliktopiaRepackage,
+  softendoPortableItems,
+} from '../src/util/DownloadRules.js';
+import {
+  IMAGE_EXTENSIONS,
+  findGameInfo,
+  resolveAssetImages,
+  resolveImageMetadata,
+  sanitizeName,
+} from '../src/util/CatalogImageRules.js';
 import { projectRoot, resolveDataDir } from './data-paths.js';
 
 const defaultCacheDir = join(projectRoot, 'node_modules', '.cache', 'mfdownload-data');
@@ -26,8 +43,6 @@ let dataDir = '';
 let apiDir = '';
 let imageIndexPath = null;
 let siteOrigin = 'https://download.marioforever.net';
-
-const IMAGE_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif', '.svg'];
 
 // ---------------------------------------------------------------------------
 // 基础工具
@@ -60,70 +75,9 @@ function normDate(value) {
   return date.toISOString().split('T')[0];
 }
 
-function isoYear(value) {
-  if (!value) return '';
-  const date = value instanceof Date ? value : new Date(value);
-  return Number.isNaN(date.getTime()) ? '' : date.getUTCFullYear().toString();
-}
-
-function getAuthorKey(entry) {
-  const authors = entry.author;
-  if (!authors) return '';
-  return [...toArray(authors)].sort().join(',');
-}
-
-function sanitizeName(name) {
-  if (!name) return '';
-  let sanitized = name.replace(/[:/\\]/g, '');
-  sanitized = sanitized.replace(/\.+$/g, '');
-  return sanitized;
-}
-
-function naturalSort(a, b) {
-  const regex = /(\d+)|(\D+)/g;
-  const aParts = a.match(regex) || [];
-  const bParts = b.match(regex) || [];
-  for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
-    const aPart = aParts[i] || '';
-    const bPart = bParts[i] || '';
-    const aNum = parseInt(aPart, 10);
-    const bNum = parseInt(bPart, 10);
-    if (!Number.isNaN(aNum) && !Number.isNaN(bNum)) {
-      if (aNum !== bNum) return aNum - bNum;
-    } else {
-      const cmp = aPart.localeCompare(bPart);
-      if (cmp !== 0) return cmp;
-    }
-  }
-  return 0;
-}
-
 // ---------------------------------------------------------------------------
 // 图片解析（基于 image-index.json）
 // ---------------------------------------------------------------------------
-
-const REGEX = {
-  titleVersion: /^title_(.+)\.[^.]+$/i,
-  titleImage: /^title_.+\.[^.]+$/i,
-  titleSimple: /^title\.[a-z]+$/i,
-  logoImage: /^logo\.[a-z]+$/i,
-  showcase: /^showcase_.+\.[^.]+$/i
-};
-
-function findGameInfo(imageIndex, category, entry) {
-  const gameName = entry.game || entry.name;
-  if (!gameName) return null;
-  const mapping = imageIndex?.[category];
-  if (!mapping) return null;
-  const infoOrArray = mapping[gameName];
-  if (!infoOrArray) return null;
-  if (category === 'softendo' && !Array.isArray(infoOrArray)) return infoOrArray;
-  if (Array.isArray(infoOrArray)) {
-    const authorKey = getAuthorKey(entry);
-    return infoOrArray.find(info => info.authorKey === authorKey) || null;
-  }
-  return infoOrArray;
-}
 
 function imagePath(category, dirName, img) {
   const parts = [category, dirName, img].filter(Boolean);
@@ -131,48 +85,19 @@ function imagePath(category, dirName, img) {
   return `${siteOrigin}/data/${path}`;
 }
 
-// 版本专属标题图：title_<版本片段>.<ext>，版本名包含该片段即命中。
-// 镜像 src/util/ImageUtil.js findTitleImageForVersion（仅 mf-games 使用）。
-function findTitleImageForVersion(images, currentVerStr) {
-  if (!images || images.length === 0 || !currentVerStr) return null;
-  const titleImages = images.filter(img => REGEX.titleImage.test(img));
-  for (const img of titleImages) {
-    const match = img.match(REGEX.titleVersion);
-    const titleVer = match ? match[1] : null;
-    if (titleVer && currentVerStr.includes(titleVer)) return img;
-  }
-  return null;
-}
-
 function resolveImages(imageIndex, category, entry) {
-  const info = findGameInfo(imageIndex, category, entry);
-  const images = info?.images || [];
-  const dirName = info?.dirName || '';
+  const metadata = resolveImageMetadata(imageIndex, category, entry);
+  const { dir: dirName, images, title, cover, versionTitle, logo, showcase } = metadata;
   const full = images.map(img => imagePath(category, dirName, img));
-
-  const titleImg = images.find(img => REGEX.titleSimple.test(img.toLowerCase())) || null;
-  const logoImg = images.find(img => REGEX.logoImage.test(img.toLowerCase())) || null;
-  const showcaseImages = images.filter(img => REGEX.showcase.test(img)).sort(naturalSort);
-
-  // 与前端 getGameImagePath 的封面选取顺序对齐：
-  //   1. 版本专属标题图 title_<ver>.*（仅 mf-games，且需要当前版本名）
-  //   2. 通用标题图 title.*
-  //   3. 目录内第一张图（字母序）
-  // `title` 保持「通用标题图」语义不变，供只想取 title.* 的消费者使用；
-  // 封面改由 `cover` 给出，避免已有消费者在升级后拿到与旧版不同的 title 值。
-  const verStr = entry.currentVerStr || '';
-  const versionTitle = category === 'mf-games' ? findTitleImageForVersion(images, verStr) : null;
-  const coverImg = versionTitle || titleImg || images[0] || null;
 
   return {
     dir: dirName,
     all: full,
-    title: titleImg ? imagePath(category, dirName, titleImg) : null,
-    // 封面：站点卡片与详情抽屉实际展示的那张图
-    cover: coverImg ? imagePath(category, dirName, coverImg) : null,
+    title: title ? imagePath(category, dirName, title) : null,
+    cover: cover ? imagePath(category, dirName, cover) : null,
     versionTitle: versionTitle ? imagePath(category, dirName, versionTitle) : null,
-    logo: logoImg ? imagePath(category, dirName, logoImg) : null,
-    showcase: showcaseImages.map(img => imagePath(category, dirName, img))
+    logo: logo ? imagePath(category, dirName, logo) : null,
+    showcase: showcase.map(img => imagePath(category, dirName, img))
   };
 }
 
@@ -201,42 +126,6 @@ function readDescriptionFiles(category, dirName) {
   return result;
 }
 
-// ---------------------------------------------------------------------------
-// MF 资源站链接（镜像 src/util/GameUtil.js getMfFileUrl）
-// ---------------------------------------------------------------------------
-
-const MF_BASE_ZH = {
-  android: 'https://file.marioforever.net/Mario Forever/手机游戏/',
-  repackaged: 'https://file.marioforever.net/Mario Forever/重打包作品/',
-  chinese: 'https://file.marioforever.net/Mario Forever/国内作品/',
-  international: 'https://file.marioforever.net/Mario Forever/国外作品/'
-};
-const MF_BASE_EN = {
-  android: 'https://file.marioforever.net/mario-forever/games/mobile-fangames/',
-  repackaged: 'https://file.marioforever.net/mario-forever/games/repackaged-fangames/',
-  chinese: 'https://file.marioforever.net/mario-forever/games/chinese-fangames/',
-  international: 'https://file.marioforever.net/mario-forever/games/international-fangames/'
-};
-
-function mfFileUrl(fileName, ver, entry, lan, isDataFile = false, verKey = '') {
-  if (!fileName) return null;
-  // 与前端 getMfFileUrl 一致：按平台识别手机游戏（Android / iOS / J2ME），
-  // 统一走手机游戏 / mobile-fangames 目录，不分国内外。
-  const platformFile = isDataFile ? (ver.file_name || fileName) : fileName;
-  const isMobile = isMobilePlatform(verKey, platformFile, ver.platform);
-  const paths = lan === 'zh' ? MF_BASE_ZH : MF_BASE_EN;
-  if (isMobile) return `${paths.android}${entry.first_author}/${fileName}`;
-  if (ver.repacker) return `${paths.repackaged}${fileName}`;
-  if (entry.type === 'chinese') {
-    const year = isoYear(ver.date);
-    return `${paths.chinese}${year}/${fileName}`;
-  }
-  if (entry.type === 'international') {
-    return `${paths.international}${entry.first_author}/${fileName}`;
-  }
-  return null;
-}
-
 function mfResourceLinks(fileName, ver, entry, isDataFile = false, verKey = '') {
   const explicit = isDataFile ? ver.data_file_url : ver.file_url;
   if (explicit) {
@@ -244,46 +133,14 @@ function mfResourceLinks(fileName, ver, entry, isDataFile = false, verKey = '') 
     return { zh: url, en: url };
   }
   return {
-    zh: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'zh', isDataFile, verKey)),
-    en: encodeResourceUrl(mfFileUrl(fileName, ver, entry, 'en', isDataFile, verKey))
+    zh: encodeResourceUrl(buildMfFileUrl(fileName, ver, entry, 'zh', isDataFile, verKey)),
+    en: encodeResourceUrl(buildMfFileUrl(fileName, ver, entry, 'en', isDataFile, verKey))
   };
 }
 
 // ---------------------------------------------------------------------------
 // MF 作品
 // ---------------------------------------------------------------------------
-
-// 与前端 useMfList.js 的自动 Demo 标签判定保持一致（标题或最新版本名/文件名含 Demo 等字样）。
-const DEMO_PATTERN = /(^|[^a-z])(demo|preview|trial)([^a-z]|$)|试玩|試玩|预览|預覽/i;
-
-function demoVersionTime(value) {
-  if (!value) return -Infinity;
-  const date = value instanceof Date ? value : new Date(value);
-  const time = date.getTime();
-  return Number.isNaN(time) ? -Infinity : time;
-}
-
-function looksLikeDemoMf(entry, versions) {
-  if (DEMO_PATTERN.test(entry.game || '') || DEMO_PATTERN.test(entry.game_alt || '')) return true;
-  let latest = null;
-  for (const verRaw of versions) {
-    const verKey = Object.keys(verRaw)[0];
-    const verObj = verRaw[verKey];
-    if (!verObj) continue;
-    if (verObj.current === true) {
-      latest = { verKey, verObj };
-      break;
-    }
-    const time = demoVersionTime(verObj.date);
-    if (!latest || time > latest.time) latest = { verKey, verObj, time };
-  }
-  if (!latest) return false;
-  if (DEMO_PATTERN.test(latest.verKey) || DEMO_PATTERN.test(latest.verObj.ver_alt || '')) return true;
-  const files = Array.isArray(latest.verObj.file_name)
-    ? latest.verObj.file_name
-    : (latest.verObj.file_name ? [latest.verObj.file_name] : []);
-  return files.some(name => DEMO_PATTERN.test(String(name || '')));
-}
 
 function buildMf() {
   const list = loadYaml('list-mf.yaml');
@@ -354,8 +211,8 @@ function buildMf() {
 
     // 自动 Demo 标签写入静态 API；已有同名标签时不再重复添加。
     if (looksLikeDemoMf(entry, versions)
-      && !out.tags.some(tag => String(tag).toLowerCase() === 'demo')) {
-      out.tags = [...out.tags, 'Demo'];
+      && !out.tags.some(tag => String(tag).toLowerCase() === DEMO_TAG.toLowerCase())) {
+      out.tags = [...out.tags, DEMO_TAG];
     }
 
     // 解析版本元数据（用于 current 判定与旧版本归档）
@@ -494,29 +351,6 @@ function buildMf() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// MW 资源站链接（镜像 src/util/GameUtil.js getMwLevelFileUrl）
-// ---------------------------------------------------------------------------
-
-const MW_BASE = 'https://file.marioforever.net/Mario Worker/';
-// 英文资源站把 MW 作品压平成 <作者>/，没有「吧友作品 / Mario Worker 4.4 作品」分层
-const MW_EN_BASE = 'https://file.marioforever.net/mario-worker/levels/';
-
-function mwFileUrl(entry, fname) {
-  const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
-  if (usesMw44Folder(entry.smwp_ver)) {
-    return `${MW_BASE}Mario Worker 4.4 作品/${author}/${fname}`;
-  }
-  const folder = author === '合作作品' ? '合作作品' : `吧友作品/${author}`;
-  return `${MW_BASE}${folder}/${fname}`;
-}
-
-// 镜像 src/util/GameUtil.js getMwLevelFileUrlEn
-function mwFileUrlEn(entry, fname) {
-  const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
-  return `${MW_EN_BASE}${author}/${fname}`;
-}
-
 function buildMw() {
   const list = loadYaml('list-mw.yaml');
   const smwpCatalog = buildSmwpCatalog(loadYaml('smwp-versions.yaml'));
@@ -563,8 +397,8 @@ function buildMw() {
         if (fn == null) continue;
         result.push({
           fileName: fn,
-          zh: encodeResourceUrl(mwFileUrl(entry, fn)),
-          en: encodeResourceUrl(mwFileUrlEn(entry, fn))
+          zh: encodeResourceUrl(buildMwLevelFileUrl(entry, fn)),
+          en: encodeResourceUrl(buildMwLevelFileUrlEn(entry, fn))
         });
       }
       return result;
@@ -642,12 +476,10 @@ function buildMwr() {
       .filter(Boolean)
       .map(name => String(name).split('/').pop());
 
-    // 资源站（Community File Hub）链接：镜像 src/util/GameUtil.js getMwrLevelFileUrl
-    // 的规则 —— 按「作者 / 文件名」拼到 /mario-worker/levels/ 下，不分中英文。
     const resource = mwrFileNames.length
       ? mwrFileNames.map(fileName => ({
         fileName,
-        url: `https://file.marioforever.net/mario-worker/levels/${encodeURIComponent(String(entry.author || ''))}/${encodeURIComponent(fileName)}`
+        url: buildMwrLevelFileUrl(entry.author, fileName)
       }))
       : [];
 
@@ -678,7 +510,7 @@ function buildAssets() {
   const list = loadYaml('list-assets.yaml');
   const imageDirectories = buildAssetImageIndex(join(dataDir, 'assets'), list);
   const imageFiles = existsSync(join(dataDir, 'assets'))
-    ? readdirSync(join(dataDir, 'assets')).filter(f => IMAGE_EXTS.includes(extOf(f)))
+    ? readdirSync(join(dataDir, 'assets')).filter(f => IMAGE_EXTENSIONS.includes(extOf(f)))
     : [];
 
   return list.map(entry => {
@@ -781,158 +613,14 @@ function extOf(filename) {
   return i === -1 ? '' : filename.slice(i).toLowerCase();
 }
 
-// ---------------------------------------------------------------------------
-// Softendo（镜像 src/util/SoftendoUtil.js）
-// ---------------------------------------------------------------------------
-
-const SOFTENDO_BASE_EN = {
-  mario: {
-    installer: 'https://file.marioforever.net/mario-forever/games/softendo/installer/',
-    portable: 'https://file.marioforever.net/mario-forever/games/softendo/portable/'
-  },
-  mff: {
-    installer: 'https://file.marioforever.net/mario-forever/games/softendo/flash/exe-installer/',
-    portable_swf: 'https://file.marioforever.net/mario-forever/games/softendo/flash/swf/mario-forever-flash/',
-    portable_exe: 'https://file.marioforever.net/mario-forever/games/softendo/flash/exe/'
-  },
-  flash: {
-    installer: 'https://file.marioforever.net/mario-forever/games/softendo/flash/exe-installer/',
-    portable_swf: 'https://file.marioforever.net/mario-forever/games/softendo/flash/swf/other/',
-    portable_exe: 'https://file.marioforever.net/mario-forever/games/softendo/flash/exe/',
-    portable_zip: 'https://file.marioforever.net/mario-forever/games/softendo/flash/zip/'
-  },
-  'non-mario': {
-    installer: 'https://file.marioforever.net/mario-forever/games/softendo/non-mario/installer/',
-    portable: 'https://file.marioforever.net/mario-forever/games/softendo/non-mario/portable/',
-    kliktopia: 'https://file.marioforever.net/mario-forever/games/softendo/non-mario/portable/kliktopia-repackage/'
-  },
-  banesoft: {
-    installer: 'https://file.marioforever.net/mario-forever/games/banesoft/installer/',
-    portable: 'https://file.marioforever.net/mario-forever/games/banesoft/portable/'
-  }
-};
-const SOFTENDO_BASE_ZH = {
-  mario: {
-    installer: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/安装版/',
-    portable: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/绿色版/'
-  },
-  mff: {
-    installer: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe-installer/',
-    portable_swf: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/swf/mario-forever-flash/',
-    portable_exe: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe/'
-  },
-  flash: {
-    installer: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe-installer/',
-    portable_swf: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/swf/other/',
-    portable_exe: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/exe/',
-    portable_zip: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/flash/zip/'
-  },
-  'non-mario': {
-    installer: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/installer/',
-    portable: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/portable/',
-    kliktopia: 'https://file.marioforever.net/Mario Forever/Softendo 其他游戏下载/non-mario/portable/kliktopia-repackage/'
-  },
-  banesoft: {
-    installer: 'https://file.marioforever.net/Mario Forever/Banesoft 相关游戏下载/安装版/',
-    portable: 'https://file.marioforever.net/Mario Forever/Banesoft 相关游戏下载/绿色版/'
-  }
-};
-const NSMF_ZH = {
-  installer: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/',
-  portable: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/绿色版/'
-};
-function softendoBaseUrl(type, lan, nsmf, gameName) {
-  const workerBase = getSoftendoWorkerBase(gameName, lan);
-  if (workerBase) return workerBase;
-  if (nsmf && lan === 'zh') return NSMF_ZH;
-  return lan === 'zh' ? SOFTENDO_BASE_ZH[type] : SOFTENDO_BASE_EN[type];
-}
-
-function isKliktopiaRepackage(verKey) {
-  return verKey && verKey.toLowerCase().includes('kliktopia repackage');
-}
-
-/**
- * 解析 portable / selfextract 字段，返回每个文件的分类与文件名
- * 不直接生成 URL，由调用方按 zh/en 分别构建
- * @returns {Array<{kind: string, fileName: string}>}
- */
-function portableEntries(type, portable, nsmf, verKey, gameName) {
-  if (!portable) return [];
-  const urls = softendoBaseUrl(type, 'en', nsmf, gameName);
-  if (!urls) return [];
-
-  const processItem = (value, kind) => {
-    if (Array.isArray(value)) {
-      return value.filter(item => typeof item === 'string').map(item => ({ kind, fileName: item }));
-    }
-    if (typeof value === 'string') {
-      return [{ kind, fileName: value }];
-    }
-    return [];
-  };
-
-  if (typeof portable === 'string') {
-    const useKliktopia = type === 'non-mario' && isKliktopiaRepackage(verKey);
-    const baseUrl = useKliktopia ? (urls.kliktopia || urls.portable) : (urls.portable || urls.portable_zip || urls.portable_exe);
-    if (!baseUrl) return [];
-    return [{ kind: 'portable', fileName: portable }];
-  }
-
-  const result = [];
-  const useKliktopia = type === 'non-mario' && isKliktopiaRepackage(verKey);
-  const defaultBaseUrl = useKliktopia ? urls.kliktopia : urls.portable;
-  if (portable.exe) {
-    const exeBase = urls.portable_exe || defaultBaseUrl;
-    if (exeBase) result.push(...processItem(portable.exe, 'exe'));
-  }
-  if (portable.swf) {
-    const swfBase = type === 'mff' ? urls.portable_swf : (urls.portable_swf || defaultBaseUrl);
-    if (swfBase) result.push(...processItem(portable.swf, 'swf'));
-  }
-  if (portable.zip) {
-    const zipBase = urls.portable_zip || defaultBaseUrl;
-    if (zipBase) result.push(...processItem(portable.zip, 'zip'));
-  }
-  if (result.length === 0 && typeof portable === 'object') {
-    const baseUrl = defaultBaseUrl || urls.portable_zip || urls.portable_exe;
-    if (baseUrl) {
-      for (const key of Object.keys(portable)) {
-        const value = portable[key];
-        if (typeof value === 'string' || Array.isArray(value)) result.push(...processItem(value, key));
-      }
-    }
-  }
-  return result;
-}
-
-/**
- * 按分类（kind）为单个 portable / selfextract 文件构建指定语言的下载链接
- */
 function portableUrlFor(type, kind, fileName, lan, nsmf, verKey, gameName) {
-  const urls = softendoBaseUrl(type, lan, nsmf, gameName);
-  if (!urls) return null;
-  const useKliktopia = type === 'non-mario' && isKliktopiaRepackage(verKey);
-  const defaultBaseUrl = useKliktopia ? (urls.kliktopia || urls.portable) : urls.portable;
-  let baseUrl;
-  if (kind === 'exe') {
-    baseUrl = urls.portable_exe || defaultBaseUrl;
-  } else if (kind === 'swf') {
-    baseUrl = type === 'mff' ? urls.portable_swf : (urls.portable_swf || defaultBaseUrl);
-  } else if (kind === 'zip') {
-    baseUrl = urls.portable_zip || defaultBaseUrl;
-  } else {
-    baseUrl = defaultBaseUrl || urls.portable_zip || urls.portable_exe;
-  }
-  if (!baseUrl) return null;
-  return encodeResourceUrl(baseUrl + fileName);
+  const raw = buildSoftendoPortableUrl(type, kind, fileName, lan, nsmf, verKey, gameName);
+  return raw ? encodeResourceUrl(raw) : null;
 }
 
 function installerUrl(type, fileName, lan, nsmf, gameName) {
-  if (!fileName) return null;
-  const urls = softendoBaseUrl(type, lan, nsmf, gameName);
-  if (!urls || !urls.installer) return null;
-  return encodeResourceUrl(urls.installer + fileName);
+  const raw = buildSoftendoInstallerUrl(type, fileName, lan, nsmf, gameName);
+  return raw ? encodeResourceUrl(raw) : null;
 }
 
 /**
@@ -1034,7 +722,7 @@ function buildSoftendo() {
         }]
         : [];
 
-      const buildPortable = (field) => portableEntries(entry.type, field, out.isNsmf, verKey, out.name).map(item => ({
+      const buildPortable = (field) => softendoPortableItems(entry.type, field, out.isNsmf, verKey, out.name).map(item => ({
         fileName: item.fileName,
         // kind 表示文件形态：portable / exe / swf / zip 等
         kind: item.kind,
@@ -1098,24 +786,6 @@ function buildSoftendo() {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Original MF（list-original-mf.yaml）
-// 链接规则镜像 src/components/OriginalMfTable.vue 的 baseUrls
-// ---------------------------------------------------------------------------
-
-const ORIGINAL_MF_BASE = {
-  zh: {
-    installer: 'https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/安装版/',
-    portable: 'https://file.marioforever.net/Mario Forever/Mario Forever 全版本下载/绿色版/',
-    nsmfInstaller: 'https://file.marioforever.net/Mario Forever/New Super Mario Forever 下载/安装版/'
-  },
-  en: {
-    installer: 'https://file.marioforever.net/mario-forever/games/original-mf/installer/',
-    portable: 'https://file.marioforever.net/mario-forever/games/original-mf/portable/',
-    nsmfInstaller: 'https://file.marioforever.net/mario-forever/games/softendo/installer/'
-  }
-};
-
 /**
  * 将星级字符串转换为 1~10 的数字评分
  * ★ 记 2 分，☆（半星）记 1 分
@@ -1143,12 +813,11 @@ function buildOriginalMf() {
       if (!fileName) return null;
       const result = {};
       for (const lan of ['zh', 'en']) {
-        const paths = ORIGINAL_MF_BASE[lan];
-        // NSMF 版本的安装版使用 New Super Mario Forever / Softendo 路径
-        const base = kind === 'installer'
-          ? (isNsmf ? paths.nsmfInstaller : paths.installer)
-          : paths.portable;
-        result[lan] = encodeResourceUrl(`${base}${fileName}`);
+        const raw = buildOriginalMfDownloadUrl({
+          [kind]: fileName,
+          nsmf: isNsmf,
+        }, kind, lan);
+        result[lan] = encodeResourceUrl(raw);
       }
       return result;
     };

@@ -1,5 +1,6 @@
 import { getMfEngine, detectPlatform } from "../src/util/Misc.js";
 import { normalizedIncludes, fuzzyMatch, searchWithFuzzyFallback } from "../src/util/SearchUtil.js";
+import { INACTIVE_TAG, isInactiveMfVersions } from "../src/util/MfTagRules.js";
 
 export const facets = { tags: "tag", types: "type", versions: "version", platforms: "platform", software: "software", engines: "engine", years: "year", authors: "author", languages: "language", genres: "genre" };
 const list = (...values) => [...new Set(values.flat(Infinity).filter(value => value != null && value !== "").map(String))];
@@ -46,21 +47,9 @@ export function prepare(record, category, index) {
   return { record, category, id, name, dates, values, flags, image, titles, creators };
 }
 
-// MF 的「不活跃」自动标签（与前端 useMfList.js 规则一致）：最新版本日期早于 24 个月前。
-const INACTIVE_MONTHS = 24;
-const INACTIVE_TAG = "Inactive";
 function isInactiveMf(row, now) {
   if (!row || row.category !== "mf") return false;
-  const versions = Array.isArray(row.record?.versions) ? row.record.versions : [];
-  let latest = null;
-  for (const version of versions) {
-    const date = typeof version?.date === "string" ? version.date : "";
-    if (!/^\d{4}-\d\d-\d\d$/.test(date)) continue;
-    if (!latest || date > latest) latest = date;
-  }
-  if (!latest) return false;
-  const cutoff = new Date(now.getFullYear(), now.getMonth() - INACTIVE_MONTHS, now.getDate());
-  return latest < localDateString(cutoff);
+  return isInactiveMfVersions(row.record?.versions, { now });
 }
 
 // 动态计算记录的有效标签（在静态标签基础上补充前端同款自动标签）。

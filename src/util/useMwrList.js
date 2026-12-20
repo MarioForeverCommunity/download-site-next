@@ -1,4 +1,4 @@
-import { normalizeDate, readList } from "./ReadList.js";
+import { createCachedResource, normalizeDate, readList } from "./ReadList.js";
 
 // Mario Worker Remake (MWR) catalog.
 //
@@ -17,8 +17,6 @@ import { normalizeDate, readList } from "./ReadList.js";
 
 const MWR_SOURCES = ["list-mwr-db.yaml", "list-mwr-other.yaml"];
 
-let mwrListPromise = null;
-
 const normalizeMwrEntry = (raw, source) => {
   const entry = { ...raw };
   entry.category = "mwr";
@@ -29,16 +27,23 @@ const normalizeMwrEntry = (raw, source) => {
   return entry;
 };
 
-export const ensureMwrList = async () => {
-  if (mwrListPromise) return mwrListPromise;
-  mwrListPromise = Promise.all(MWR_SOURCES.map((name) => readList(name).catch(() => [])))
-    .then((lists) => {
-      const merged = [];
-      lists.forEach((list, index) => {
-        // `readList` returns undefined for a file that holds only comments.
-        for (const raw of list || []) merged.push(normalizeMwrEntry(raw, MWR_SOURCES[index]));
-      });
-      return merged;
-    });
-  return mwrListPromise;
-};
+const mwrListCache = createCachedResource(async () => {
+  let failed = false;
+  const lists = await Promise.all(MWR_SOURCES.map(async (name) => {
+    try {
+      return await readList(name);
+    } catch (_error) {
+      failed = true;
+      return [];
+    }
+  }));
+  const merged = [];
+  lists.forEach((list, index) => {
+    // `readList` returns undefined for a file that holds only comments.
+    for (const raw of list || []) merged.push(normalizeMwrEntry(raw, MWR_SOURCES[index]));
+  });
+  if (failed) mwrListCache.reset();
+  return merged;
+});
+
+export const ensureMwrList = () => mwrListCache.load();

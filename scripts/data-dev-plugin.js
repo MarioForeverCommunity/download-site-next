@@ -1,8 +1,7 @@
 import { mkdir, readFile, realpath, rm, stat } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateImageIndex } from "./generate-image-index.js";
-import { generateApi } from "./generate-api.js";
+import { generateCatalogArtifacts } from "./catalog-artifacts.js";
 import { resolveDataDir } from "./data-paths.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -96,8 +95,7 @@ export default function dataDevPlugin() {
         const imageIndexPath = join(candidate, "image-index.json");
         await mkdir(apiDir, { recursive: true });
         try {
-          await generateImageIndex({ dataDir, outputFile: imageIndexPath });
-          await generateApi({ dataDir, apiDir, imageIndexPath });
+          await generateCatalogArtifacts({ dataDir, apiDir, imageIndexPath });
           const previous = activeCacheDir;
           activeCacheDir = candidate;
           if (previous && previous !== candidate) {

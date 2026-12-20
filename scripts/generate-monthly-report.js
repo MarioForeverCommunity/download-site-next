@@ -2,8 +2,9 @@ import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { load, YAML11_SCHEMA } from 'js-yaml';
-import { usesMw44Folder } from '../src/util/SmwpCatalog.js';
 import { isMobilePlatform } from '../src/util/Misc.js';
+import { buildMfFileUrl, buildMwLevelFileUrl, unwrapInvalidUrl } from '../src/util/DownloadRules.js';
+import { resolveImageMetadata } from '../src/util/CatalogImageRules.js';
 import { projectRoot, resolveDataDir } from './data-paths.js';
 
 const rootDir = projectRoot;
@@ -52,11 +53,6 @@ const getAuthorList = (entry) => {
 
 const formatAuthor = (entry) => getAuthorList(entry).join('、');
 
-const getAuthorKey = (entry) => {
-  const authors = getAuthorList(entry);
-  return [...authors].sort().join(',');
-};
-
 // src/config.js 直接 import 会因 package.json 缺少 JSON import attribute 报错，
 // 这里从源码文本中提取 sourceName 数组求值，保证与站点配置保持同步。
 const loadSourceName = () => {
@@ -84,47 +80,7 @@ const getSourceDesc = (link) => {
 
 const stripInvalidPrefix = (link) => {
   if (typeof link !== 'string') return null;
-  if (link.startsWith('~')) return link.substring(1);
-  return link || null;
-};
-
-// ---------- 资源站链接规则（与 src/util/GameUtil.js 镜像） ----------
-
-const MF_FILE_BASE_PATHS_ZH = {
-  android: 'https://file.marioforever.net/Mario Forever/手机游戏/',
-  repackaged: 'https://file.marioforever.net/Mario Forever/重打包作品/',
-  chinese: 'https://file.marioforever.net/Mario Forever/国内作品/',
-  international: 'https://file.marioforever.net/Mario Forever/国外作品/'
-};
-
-const getMfFileUrl = (fileName, ver, entry, verKey = '') => {
-  if (!fileName) return null;
-  const paths = MF_FILE_BASE_PATHS_ZH;
-  if (isMobilePlatform(verKey, fileName, ver.platform)) {
-    return `${paths.android}${entry.first_author}/${fileName}`;
-  }
-  if (ver.repacker) {
-    return `${paths.repackaged}${fileName}`;
-  }
-  if (entry.type === 'chinese') {
-    const year = ver.date instanceof Date ? ver.date.toISOString().split('-')[0] : '';
-    return `${paths.chinese}${year}/${fileName}`;
-  }
-  if (entry.type === 'international') {
-    return `${paths.international}${entry.first_author}/${fileName}`;
-  }
-  return null;
-};
-
-const MW_LEVEL_BASE_PATH = 'https://file.marioforever.net/Mario Worker/';
-
-const getMwLevelFileUrl = (entry, fileName) => {
-  const author = Array.isArray(entry.author) ? '合作作品' : entry.author;
-  if (usesMw44Folder(entry.smwp_ver)) {
-    return `${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fileName}`;
-  }
-  const folder = author === '合作作品' ? '合作作品' : `吧友作品/${author}`;
-  return `${MW_LEVEL_BASE_PATH}${folder}/${fileName}`;
+  return unwrapInvalidUrl(link).url || null;
 };
 
 // ---------- 文件名显示（与 src/util/GameUtil.js 镜像） ----------
@@ -288,7 +244,7 @@ const getBadge = (entry, year, month) => {
 
 const getMfResourceUrl = (entry, verObj, verStr) => {
   if (verObj.file_url) return verObj.file_url;
-  if (verObj.file_name) return getMfFileUrl(verObj.file_name, verObj, entry, verStr);
+  if (verObj.file_name) return buildMfFileUrl(verObj.file_name, verObj, entry, 'zh', false, verStr);
   return null;
 };
 
@@ -306,51 +262,19 @@ const loadImageIndex = () => {
   imageIndex = JSON.parse(readFileSync(imageIndexPath, 'utf8'));
 };
 
-const findGameInfo = (entry, category) => {
-  const gameName = entry.game;
-  if (!gameName) return null;
-  const mapping = imageIndex?.[category];
-  if (!mapping) return null;
-  const info = mapping[gameName];
-  if (!info) return null;
-  if (!Array.isArray(info)) return info;
-  const authorKey = getAuthorKey(entry);
-  return info.find((item) => item.authorKey === authorKey) || null;
-};
-
 const getImagePath = (entry, category, verStr) => {
   if (entry.currentVer && entry.currentVer.image) {
     return `/data/${category}/${entry.currentVer.image}`;
   }
-  const info = findGameInfo(entry, category);
-  if (!info || !info.images || info.images.length === 0) return null;
-
-  const images = info.images;
-  const dirName = info.dirName;
-  let imageName = null;
-
-  if (category === 'mf-games' && verStr) {
-    const titleImages = images.filter((img) => /^title_.+\.[^.]+$/i.test(img));
-    for (const img of titleImages) {
-      const match = img.match(/^title_(.+)\.[^.]+$/i);
-      if (match && verStr.includes(match[1])) {
-        imageName = img;
-        break;
-      }
-    }
-  }
-
-  if (!imageName) {
-    if (category === 'mf-games') {
-      imageName = images.find((img) => /^title\.[a-z]+$/i.test(img.toLowerCase())) || images[0];
-    } else {
-      imageName = images[0];
-    }
-  }
-
-  if (!imageName) return null;
-  const base = dirName ? `/data/${category}/${dirName}/` : `/data/${category}/`;
-  return base + imageName;
+  const metadata = resolveImageMetadata(
+    imageIndex,
+    category,
+    { ...entry, currentVerStr: verStr },
+    { titleForAll: false },
+  );
+  if (!metadata.cover) return null;
+  const base = metadata.dir ? `/data/${category}/${metadata.dir}/` : `/data/${category}/`;
+  return base + metadata.cover;
 };
 
 // ---------- 条目组装 ----------
@@ -369,15 +293,15 @@ const getImageUrl = (entry, category, verStr) => {
 // 分版本图片：仅当存在 title_<版本关键字> 命名的图片时才返回
 const getVersionImageUrl = (entry, verStr) => {
   if (!verStr) return null;
-  const info = findGameInfo(entry, 'mf-games');
-  if (!info || !Array.isArray(info.images)) return null;
-  for (const img of info.images) {
-    const match = img.match(/^title_(.+)\.[^.]+$/i);
-    if (!match || !verStr.includes(match[1])) continue;
-    const base = info.dirName ? `/data/mf-games/${info.dirName}/` : '/data/mf-games/';
-    return encodeUrlPath(siteBaseUrl + base + img);
-  }
-  return null;
+  const metadata = resolveImageMetadata(
+    imageIndex,
+    'mf-games',
+    { ...entry, currentVerStr: verStr },
+    { titleForAll: false },
+  );
+  if (!metadata.versionTitle) return null;
+  const base = metadata.dir ? `/data/mf-games/${metadata.dir}/` : '/data/mf-games/';
+  return encodeUrlPath(siteBaseUrl + base + metadata.versionTitle);
 };
 
 const sourceLink = (sourceUrl) => {
@@ -465,10 +389,10 @@ const buildMwBlock = (entry) => {
     const displayNames = processFileNamesWithVolumes(entry.file_name);
     entry.file_name.forEach((fn, idx) => {
       if (fn == null) return;
-      resources.push({ name: displayNames[idx], url: getMwLevelFileUrl(entry, fn) });
+      resources.push({ name: displayNames[idx], url: buildMwLevelFileUrl(entry, fn) });
     });
   } else if (entry.file_name) {
-    resources = [{ name: null, url: getMwLevelFileUrl(entry, entry.file_name) }];
+    resources = [{ name: null, url: buildMwLevelFileUrl(entry, entry.file_name) }];
   }
   links.push(...resourceLinks(resources, '社区资源站'));
 

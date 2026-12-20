@@ -4,28 +4,17 @@ import { fileURLToPath } from 'url';
 import { load } from 'js-yaml';
 import { buildAssetImageIndex } from './asset-image-index.js';
 import { projectRoot, resolveDataDir } from './data-paths.js';
+import {
+  DESCRIPTION_FILENAMES,
+  IMAGE_EXTENSIONS,
+  escapeUrlName,
+  getAuthorKey,
+  mwCupImageBaseName,
+  sanitizeName,
+  unescapeUrlName,
+} from '../src/util/CatalogImageRules.js';
 
-const imageExtensions = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif', '.svg'];
 const defaultCacheDir = join(projectRoot, 'node_modules', '.cache', 'mfdownload-data');
-
-function sanitizeName(name) {
-  if (!name) return '';
-  let sanitized = name.replace(/[:/\\]/g, '');
-  // 移除 Windows 非法目录字符，使目录名可与实际文件夹匹配（如 "Mario Forever - ?" -> "Mario Forever -"）
-  sanitized = sanitized.replace(/[*?"<>|]/g, '');
-  sanitized = sanitized.replace(/\.+$/g, '');
-  return sanitized.trim();
-}
-
-// 目录名 / 图片名会直接拼进 URL，'#' 会被浏览器当作片段起始符导致请求 404，需转义为 %23
-function escapeUrlName(name) {
-  return name.replace(/#/g, '%23');
-}
-
-// 诊断输出需要与磁盘上的真实目录名比较，先把转义还原
-function unescapeUrlName(name) {
-  return name.replace(/%23/gi, '#');
-}
 
 function getImageFiles(dir) {
   if (!existsSync(dir)) {
@@ -38,7 +27,7 @@ function getImageFiles(dir) {
     .filter(entry => {
       const fullPath = join(dir, entry);
       const stat = statSync(fullPath);
-      return stat.isFile() && imageExtensions.includes(extname(entry).toLowerCase());
+      return stat.isFile() && IMAGE_EXTENSIONS.includes(extname(entry).toLowerCase());
     })
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
@@ -49,8 +38,7 @@ function readDescriptionFiles(dir) {
   }
 
   const descriptions = [];
-  const descFiles = ['description.md', 'description.txt', 'description_zh.md', 'description_zh.txt', 'description_en.md', 'description_en.txt'];
-  for (const file of descFiles) {
+  for (const file of DESCRIPTION_FILENAMES) {
     const filePath = join(dir, file);
     if (existsSync(filePath)) {
       descriptions.push(file);
@@ -91,13 +79,6 @@ function loadYamlList(dataDir, filename) {
 
   const content = readFileSync(filePath, 'utf8');
   return load(content) || [];
-}
-
-function getAuthorKey(entry) {
-  const authors = entry.author;
-  if (!authors) return '';
-  const authorArray = Array.isArray(authors) ? authors : [authors];
-  return authorArray.sort().join(',');
 }
 
 function buildGameImageMapping(list, subdirs, baseDir) {
@@ -151,7 +132,7 @@ function buildSoftendoImageMapping(list, subdirs, directImages) {
 
     // Check for direct image files (gameName.webp, etc.)
     const images = [];
-    for (const ext of imageExtensions) {
+    for (const ext of IMAGE_EXTENSIONS) {
       const expectedFile = `${sanitizedName}${ext}`;
       if (directImages.includes(expectedFile)) {
         images.push(expectedFile);
@@ -169,19 +150,6 @@ function buildSoftendoImageMapping(list, subdirs, directImages) {
   return mapping;
 }
 
-// MW 杯关卡的截图是 mwcup-levels/ 下的单张图片（无子目录）。单文件条目以
-// file_name 去扩展名命名；多文件条目（file_name 为数组）以所在目录名命名。
-// 索引仍按 game 名建，与 ImageUtil.findGameInfo 的查找键一致；同名作品用
-// authorKey 区分，结构与 buildGameImageMapping 相同。
-function mwCupImageBaseName(entry) {
-  const fileName = entry.file_name;
-  if (Array.isArray(fileName)) {
-    const firstPath = Array.isArray(entry.path) ? entry.path[0] : entry.path;
-    return String(firstPath || '').split('/').slice(-2)[0] || '';
-  }
-  return String(fileName || '').replace(/\.[^.]+$/, '');
-}
-
 function buildMwCupImageMapping(list, directImages) {
   const mapping = {};
   const nameCount = {};
@@ -192,7 +160,7 @@ function buildMwCupImageMapping(list, directImages) {
     if (!gameName || !fileNameBase) continue;
 
     let imageFile = null;
-    for (const ext of imageExtensions) {
+    for (const ext of IMAGE_EXTENSIONS) {
       const expectedFile = `${fileNameBase}${ext}`;
       if (directImages.includes(expectedFile)) {
         imageFile = expectedFile;

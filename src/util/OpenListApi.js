@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getShowFileSize } from './GlobalSettingsUtil.js';
+import { extractFileHubPath } from './DownloadRules.js';
 
 // OpenList API configuration
 const OPENLIST_BASE_URL = 'https://file.marioforever.net';
@@ -23,7 +24,7 @@ const CACHE_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
  * @param {number} bytes - File size in bytes
  * @returns {string} - Formatted size string
  */
-export function formatFileSize(bytes) {
+function formatFileSize(bytes) {
   if (!bytes || bytes === 0) return '';
 
   const units = [
@@ -51,23 +52,7 @@ export function formatFileSize(bytes) {
  * @returns {string|null} - Path like /path/to/file.zip
  */
 export function extractPathFromUrl(url) {
-  if (!url) return null;
-
-  // Check if it's a file.marioforever.net URL
-  if (!url.includes('file.marioforever.net')) return null;
-
-  try {
-    const urlObj = new URL(url);
-    // Decode the pathname to handle encoded Chinese characters
-    let path = decodeURIComponent(urlObj.pathname);
-    // 资源站直链（/d/ 前缀）的路径需去掉前缀后才是资源站上的实际路径
-    if (path.startsWith('/d/')) {
-      path = path.slice(3);
-    }
-    return path;
-  } catch (_e) {
-    return null;
-  }
+  return extractFileHubPath(url);
 }
 
 /**
@@ -173,7 +158,7 @@ async function fetchFileInfoFromOpenList(path) {
  * @param {string} url - 资源站 URL
  * @returns {Promise<number|null>} - File size in bytes
  */
-export async function getFileSizeFromUrl(url) {
+async function getFileSizeFromUrl(url) {
   if (!url) return null;
 
   // 资源站 URLs: 使用 OpenList API

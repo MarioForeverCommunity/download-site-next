@@ -1,91 +1,38 @@
 import axios from 'axios';
-import { resolveAssetImages } from './AssetImages.js';
+import {
+  getAuthorKey,
+  findGameInfo as findGameInfoInIndex,
+  resolveAssetImages,
+  resolveImageMetadata,
+} from './CatalogImageRules.js';
+import { createCachedResource } from './ReadList.js';
 
 let imageIndex = null;
-let indexLoading = false;
-let indexPromise = null;
+let indexFallback = false;
 
 const pathCache = new Map();
 const showcaseCache = new Map();
 
-const REGEX = {
-  titleVersion: /^title_(.+)\.[^.]+$/i,
-  titleImage: /^title_.+\.[^.]+$/i,
-  titleSimple: /^title\.[a-z]+$/i,
-  logoImage: /^logo\.[a-z]+$/i,
-  showcase: /^showcase_.+\.[^.]+$/i
-};
-
-function getAuthorKey(game) {
-  const authors = game.author;
-  if (!authors) return '';
-  const authorArray = Array.isArray(authors) ? authors : [authors];
-  return [...authorArray].sort().join(',');
-}
+const imageIndexResource = createCachedResource(async () => {
+  const response = await axios.get('/data/image-index.json');
+  imageIndex = response.data;
+  indexFallback = false;
+  pathCache.clear();
+  showcaseCache.clear();
+  return imageIndex;
+});
 
 async function loadImageIndex() {
-  if (imageIndex) {
+  if (imageIndex && !indexFallback) {
     return imageIndex;
   }
-
-  if (indexLoading && indexPromise) {
-    return indexPromise;
+  try {
+    return await imageIndexResource.load();
+  } catch (_e) {
+    imageIndex = { 'mf-games': {}, 'mw-levels': {} };
+    indexFallback = true;
+    return imageIndex;
   }
-
-  indexLoading = true;
-  indexPromise = axios.get('/data/image-index.json')
-    .then(response => {
-      imageIndex = response.data;
-      indexLoading = false;
-      return imageIndex;
-    })
-    .catch(() => {
-      imageIndex = { 'mf-games': {}, 'mw-levels': {} };
-      indexLoading = false;
-      return imageIndex;
-    });
-
-  return indexPromise;
-}
-
-function parseTitleVersion(filename) {
-  const match = filename.match(REGEX.titleVersion);
-  return match ? match[1] : null;
-}
-
-function findTitleImageForVersion(images, currentVerStr) {
-  if (!images || images.length === 0 || !currentVerStr) return null;
-
-  const titleImages = images.filter(img => REGEX.titleImage.test(img));
-  if (titleImages.length === 0) return null;
-
-  for (const img of titleImages) {
-    const titleVer = parseTitleVersion(img);
-    if (titleVer && currentVerStr.includes(titleVer)) {
-      return img;
-    }
-  }
-
-  return null;
-}
-
-function findTitleImage(images) {
-  if (!images || images.length === 0) return null;
-
-  const titleImage = images.find(img => REGEX.titleSimple.test(img.toLowerCase()));
-  return titleImage || null;
-}
-
-function findLogoImage(images) {
-  if (!images || images.length === 0) return null;
-
-  const logoImage = images.find(img => REGEX.logoImage.test(img.toLowerCase()));
-  return logoImage || null;
-}
-
-function getFirstImageByAlpha(images) {
-  if (!images || images.length === 0) return null;
-  return images[0];
 }
 
 function getCacheKey(gameName, authorKey, category, currentVerStr) {
@@ -97,60 +44,7 @@ function getShowcaseCacheKey(gameName, authorKey, category) {
 }
 
 function findGameInfo(game, category) {
-  const gameName = game.game;
-  if (!gameName) return null;
-
-  const gameMapping = imageIndex?.[category];
-  if (!gameMapping) return null;
-
-  const gameInfoOrArray = gameMapping[gameName];
-  if (!gameInfoOrArray) return null;
-
-  // Handle softendo's simple mapping structure (object with dirName and images)
-  if (category === 'softendo' && !Array.isArray(gameInfoOrArray)) {
-    return gameInfoOrArray;
-  }
-
-  if (Array.isArray(gameInfoOrArray)) {
-    // MW 杯关卡的图片按 file_name 去扩展名命名：同名同作者的两关（如两轮各
-    // 有一张 No Marks Level）只有它能分开。多文件条目（file_name 为数组）的
-    // 图片按所在目录名命名，不参与此项消歧。其它目录的条目没有这个字段。
-    const rawFileName = game.file_name;
-    const fileNameBase = typeof rawFileName === 'string' && rawFileName
-      ? rawFileName.replace(/\.[^.]+$/, '')
-      : '';
-    if (fileNameBase) {
-      const byFileName = gameInfoOrArray.find(info => info.fileNameBase === fileNameBase);
-      if (byFileName) return byFileName;
-    }
-    const authorKey = getAuthorKey(game);
-    return gameInfoOrArray.find(info => info.authorKey === authorKey) || null;
-  }
-
-  return gameInfoOrArray;
-}
-
-function naturalSort(a, b) {
-  const regex = /(\d+)|(\D+)/g;
-  const aParts = a.match(regex) || [];
-  const bParts = b.match(regex) || [];
-
-  for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
-    const aPart = aParts[i] || '';
-    const bPart = bParts[i] || '';
-
-    const aNum = parseInt(aPart, 10);
-    const bNum = parseInt(bPart, 10);
-
-    if (!isNaN(aNum) && !isNaN(bNum)) {
-      if (aNum !== bNum) return aNum - bNum;
-    } else {
-      const cmp = aPart.localeCompare(bPart);
-      if (cmp !== 0) return cmp;
-    }
-  }
-
-  return 0;
+  return findGameInfoInIndex(imageIndex, category, game);
 }
 
 function getShowcaseImagesInternal(game, category) {
@@ -165,23 +59,14 @@ function getShowcaseImagesInternal(game, category) {
     return showcaseCache.get(cacheKey);
   }
 
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return [];
-
-  const images = gameInfo.images;
-  const dirName = gameInfo.dirName;
-
-  const showcaseImages = images.filter(img => REGEX.showcase.test(img));
-
-  if (showcaseImages.length === 0) {
+  const metadata = resolveImageMetadata(imageIndex, category, game, { titleForAll: false });
+  if (metadata.showcase.length === 0) {
     showcaseCache.set(cacheKey, []);
     return [];
   }
 
-  showcaseImages.sort(naturalSort);
-
-  const result = showcaseImages.map(img => ({
-    url: `/data/${category}/${dirName}/${img}`,
+  const result = metadata.showcase.map(img => ({
+    url: `/data/${category}/${metadata.dir}/${img}`,
     name: img
   }));
 
@@ -210,29 +95,13 @@ function getGameImagePath(game, category) {
     return result;
   }
 
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return null;
-
-  const images = gameInfo.images;
-  const dirName = gameInfo.dirName;
-
-  let imagePath = null;
-
-  if (category === 'mf-games' && currentVerStr) {
-    imagePath = findTitleImageForVersion(images, currentVerStr);
-  }
-
-  if (!imagePath) {
-    imagePath = category === 'mf-games'
-      ? findTitleImage(images) || getFirstImageByAlpha(images)
-      : getFirstImageByAlpha(images);
-  }
-
+  const metadata = resolveImageMetadata(imageIndex, category, game, { titleForAll: false });
+  const imagePath = metadata.cover;
   if (!imagePath) return null;
 
   // For softendo, dirName is empty string, so path is /data/softendo/imagePath
-  const result = dirName
-    ? `/data/${category}/${dirName}/${imagePath}`
+  const result = metadata.dir
+    ? `/data/${category}/${metadata.dir}/${imagePath}`
     : `/data/${category}/${imagePath}`;
 
   pathCache.set(cacheKey, result);
@@ -251,11 +120,6 @@ export function getGameImageSync(game, category = 'mf-games') {
   return getGameImagePath(game, category);
 }
 
-export async function getShowcaseImages(game, category = 'mf-games') {
-  await loadImageIndex();
-  return getShowcaseImagesInternal(game, category);
-}
-
 export function getShowcaseImagesSync(game, category = 'mf-games') {
   if (!imageIndex) {
     return [];
@@ -266,25 +130,12 @@ export function getShowcaseImagesSync(game, category = 'mf-games') {
 function getModalImagePath(game, category) {
   if (!game) return null;
 
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return null;
-
-  const images = gameInfo.images;
-  const dirName = gameInfo.dirName;
-
-  let imagePath = findLogoImage(images);
-
-  if (!imagePath) {
-    imagePath = findTitleImage(images);
-  }
-
-  if (!imagePath) {
-    imagePath = getFirstImageByAlpha(images);
-  }
+  const metadata = resolveImageMetadata(imageIndex, category, game, { titleForAll: false });
+  const imagePath = metadata.logo || metadata.title || metadata.images[0] || null;
 
   if (!imagePath) return null;
 
-  return `/data/${category}/${dirName}/${imagePath}`;
+  return `/data/${category}/${metadata.dir}/${imagePath}`;
 }
 
 export function getModalImageSync(game, category = 'mf-games') {
@@ -297,16 +148,11 @@ export function getModalImageSync(game, category = 'mf-games') {
 function getTitleImagePath(game, category) {
   if (!game) return null;
 
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return null;
-
-  const images = gameInfo.images;
-  const dirName = gameInfo.dirName;
-
-  const titlePath = findTitleImage(images);
+  const metadata = resolveImageMetadata(imageIndex, category, game, { titleForAll: false });
+  const titlePath = metadata.title;
   if (!titlePath) return null;
 
-  return `/data/${category}/${dirName}/${titlePath}`;
+  return `/data/${category}/${metadata.dir}/${titlePath}`;
 }
 
 export function getTitleImageSync(game, category = 'mf-games') {
@@ -321,16 +167,11 @@ export function getTitleImageSync(game, category = 'mf-games') {
 function getLogoImagePath(game, category) {
   if (!game) return null;
 
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return null;
-
-  const images = gameInfo.images;
-  const dirName = gameInfo.dirName;
-
-  const logoPath = findLogoImage(images);
+  const metadata = resolveImageMetadata(imageIndex, category, game);
+  const logoPath = metadata.logo;
   if (!logoPath) return null;
 
-  return `/data/${category}/${dirName}/${logoPath}`;
+  return `/data/${category}/${metadata.dir}/${logoPath}`;
 }
 
 export function getLogoImageSync(game, category = 'mf-games') {
@@ -342,12 +183,7 @@ export function getLogoImageSync(game, category = 'mf-games') {
 
 function hasLogoImage(game, category) {
   if (!game) return false;
-
-  const gameInfo = findGameInfo(game, category);
-  if (!gameInfo || !gameInfo.images || gameInfo.images.length === 0) return false;
-
-  const images = gameInfo.images;
-  return !!findLogoImage(images);
+  return Boolean(resolveImageMetadata(imageIndex, category, game, { titleForAll: false }).logo);
 }
 
 export function hasLogoImageSync(game, category = 'mf-games') {

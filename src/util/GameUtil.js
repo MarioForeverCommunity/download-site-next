@@ -2,8 +2,28 @@ import { sourceName, downloadName, videoName } from "../config.js"
 import { encodeResourceUrl } from "./ResourceUrl.js"
 import { normalizedIncludes } from "./SearchUtil.js"
 import { SMWP_MW44_URL, normalizeSmwpVersions, usesMw44Folder } from "./SmwpCatalog.js"
-import { localizedField } from "../i18n/index.js"
+import { dataLangOf, localizedField } from "../i18n/index.js"
 import { detectPlatform, isMobilePlatform } from "./Misc.js"
+import {
+  buildMfFileUrl,
+  buildMwLevelFileUrl,
+  buildMwLevelFileUrlEn,
+  buildMwrLevelFileUrl,
+  buildMwCupLevelFileUrl,
+  buildMwrAuthorFolderUrl,
+  buildOriginalMfDownloadUrl,
+  MW_LEVEL_BASE_PATH,
+  MW_LEVEL_EN_BASE_PATH,
+} from "./DownloadRules.js"
+
+export function mfRatingScore(rating = "") {
+  return [...rating].filter((mark) => mark === "★").length + (rating.includes("☆") ? 0.5 : 0);
+}
+
+export function getOriginalMfDownloadUrl(version, type, locale) {
+  const raw = buildOriginalMfDownloadUrl(version, type, dataLangOf(locale));
+  return raw ? encodeResourceUrl(raw) : null;
+}
 
 export function getSourceLink(item, lan) {
   if (lan == "en" && item.currentVer.source_url_alt) {
@@ -196,51 +216,6 @@ export function getDownloadEntries(item, lan) {
   return result;
 }
 
-export function getDownloadLink(item, lan) {
-  const entries = getDownloadEntries(item, lan);
-  if (entries.length == 0) {
-    return null;
-  }
-  if (lan == "en" && item.currentVer && item.currentVer.download_url_alt) {
-    for (let i = 0; i < entries.length; i++) {
-      if (entries[i].url == item.currentVer.download_url_alt) {
-        return entries[i].url;
-      }
-    }
-  }
-  return entries[0].url;
-}
-
-export function getDownloadLinkValidity(item, lan) {
-  const link = getDownloadLink(item, lan);
-  if (!link) {
-    return false;
-  }
-  return !getDownloadInvalidFlag(item, link);
-}
-
-export function getDownloadDesc(item, lan) {
-  const link = getDownloadLink(item, lan);
-  if (!link) {
-    return null;
-  }
-  const info = getDownloadInfo(item, link, lan);
-  if (!info) {
-    return null;
-  }
-  return info.desc;
-}
-
-export function getDownloadCode(item, lan) {
-  const entries = getDownloadEntries(item, lan);
-  for (let i = 0; i < entries.length; i++) {
-    if (entries[i].code) {
-      return entries[i].code;
-    }
-  }
-  return null;
-}
-
 export function getVideoDesc(link, lan) {
   if (!link) {
     return null;
@@ -327,21 +302,6 @@ export function getAuthorFolderURL(item, author, lan) {
   return `https://file.marioforever.net/Mario Forever/国外作品/${encodeURIComponent(folder)}/`;
 }
 
-// MF 游戏资源站基础路径
-const MF_FILE_BASE_PATHS_ZH = {
-  android: "https://file.marioforever.net/Mario Forever/手机游戏/",
-  repackaged: "https://file.marioforever.net/Mario Forever/重打包作品/",
-  chinese: "https://file.marioforever.net/Mario Forever/国内作品/",
-  international: "https://file.marioforever.net/Mario Forever/国外作品/"
-}
-
-const MF_FILE_BASE_PATHS_EN = {
-  android: "https://file.marioforever.net/mario-forever/games/mobile-fangames/",
-  repackaged: "https://file.marioforever.net/mario-forever/games/repackaged-fangames/",
-  chinese: "https://file.marioforever.net/mario-forever/games/chinese-fangames/",
-  international: "https://file.marioforever.net/mario-forever/games/international-fangames/"
-}
-
 /**
  * 构建 MF 游戏下载链接
  * @param {string} fileName - 文件名
@@ -353,35 +313,9 @@ const MF_FILE_BASE_PATHS_EN = {
  * @returns {string|null} 下载 URL
  */
 export function getMfFileUrl(fileName, ver, entry, lan, isDataFile = false, verKey = "") {
-  if (!fileName) return null
-  // 按平台识别手机游戏（Android / iOS / J2ME），数据文件跟随主文件平台
-  const platformFile = isDataFile ? (ver.file_name || fileName) : fileName
-  const isMobile = isMobilePlatform(verKey, platformFile, ver.platform)
-
-  // 手机游戏走 手机游戏 / mobile-fangames 目录，不分国内外；
-  // 前端与 scripts/generate-api.js 必须同步修改，否则网页与 API 会给出不同链接。
-  const paths = lan === "zh" ? MF_FILE_BASE_PATHS_ZH : MF_FILE_BASE_PATHS_EN
-
-  if (isMobile) {
-    return encodeResourceUrl(`${paths.android}${entry.first_author}/${fileName}`)
-  }
-  if (ver.repacker) {
-    return encodeResourceUrl(`${paths.repackaged}${fileName}`)
-  }
-  if (entry.type === "chinese") {
-    const year = ver.date instanceof Date ? ver.date.toISOString().split("-")[0] : ""
-    return encodeResourceUrl(`${paths.chinese}${year}/${fileName}`)
-  }
-  if (entry.type === "international") {
-    return encodeResourceUrl(`${paths.international}${entry.first_author}/${fileName}`)
-  }
-  return null
+  const raw = buildMfFileUrl(fileName, ver, entry, lan, isDataFile, verKey)
+  return raw ? encodeResourceUrl(raw) : null
 }
-
-// MW 关卡资源站基础路径
-// MWR 作品在资源站上的目录：https://file.marioforever.net/mario-worker/levels/<作者>/<文件名>
-// 不分中英文（资源站同一套路径），也没有 MW 的「吧友作品 / 合作作品」分层。
-const MWR_LEVEL_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
 
 /**
  * 构建 MWR 关卡在资源站中的下载链接
@@ -390,9 +324,7 @@ const MWR_LEVEL_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
  * @returns {string} 资源站 URL
  */
 export function getMwrLevelFileUrl(author, fname) {
-  const folder = String(author || "").trim()
-  if (!folder || !fname) return null
-  return `${MWR_LEVEL_BASE_PATH}${encodeURIComponent(folder)}/${encodeURIComponent(fname)}`
+  return buildMwrLevelFileUrl(author, fname)
 }
 
 /**
@@ -401,24 +333,7 @@ export function getMwrLevelFileUrl(author, fname) {
  * @returns {string} 资源站目录 URL
  */
 export function getMwrAuthorFolderUrl(author) {
-  const folder = String(author || "").trim()
-  if (!folder) return null
-  return `${MWR_LEVEL_BASE_PATH}${encodeURIComponent(folder)}/`
-}
-
-const MW_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario Worker/"
-// English File Hub path for the same levels: one flat folder per author, no
-// 吧友作品 / Mario Worker 4.4 作品 tiers. Collaborations keep the 合作作品 folder name
-// because that is the literal directory on the hub.
-const MW_LEVEL_EN_BASE_PATH = "https://file.marioforever.net/mario-worker/levels/"
-// MW 杯关卡单独托管在 Mario Worker 杯目录下，中英文资源站各有一个镜像路径。
-const MWCUP_LEVEL_BASE_PATH = "https://file.marioforever.net/Mario%20Worker/Mario%20Worker%20%E6%9D%AF/"
-const MWCUP_LEVEL_BASE_PATH_EN = "https://file.marioforever.net/mario-worker/levels/Mario%20Worker%20Cup/"
-
-// Encode one path without escaping its separators: `file_name` may point into a
-// sub-folder ("116的小作/xxx.smwl").
-function encodePath(value) {
-  return String(value).split("/").map(encodeURIComponent).join("/")
+  return buildMwrAuthorFolderUrl(author)
 }
 
 /**
@@ -428,9 +343,8 @@ function encodePath(value) {
  * @returns {string|null} 下载 URL
  */
 export function getMwLevelFileUrlEn(entry, fname) {
-  const author = Array.isArray(entry.author) ? "合作作品" : entry.author
-  if (!author || !fname) return null
-  return encodeResourceUrl(`${MW_LEVEL_EN_BASE_PATH}${encodeURIComponent(author)}/${fname}`)
+  const raw = buildMwLevelFileUrlEn(entry, fname)
+  return raw ? encodeResourceUrl(raw) : null
 }
 
 /**
@@ -440,12 +354,8 @@ export function getMwLevelFileUrlEn(entry, fname) {
  * @returns {string} 下载 URL
  */
 export function getMwLevelFileUrl(entry, fname) {
-  const author = Array.isArray(entry.author) ? "合作作品" : entry.author
-  if (usesMw44Folder(entry.smwp_ver)) {
-    return encodeResourceUrl(`${MW_LEVEL_BASE_PATH}Mario Worker 4.4 作品/${author}/${fname}`)
-  }
-  const folder = author === "合作作品" ? "合作作品" : `吧友作品/${author}`
-  return encodeResourceUrl(`${MW_LEVEL_BASE_PATH}${folder}/${fname}`)
+  const raw = buildMwLevelFileUrl(entry, fname)
+  return raw ? encodeResourceUrl(raw) : null
 }
 
 /**
@@ -455,9 +365,7 @@ export function getMwLevelFileUrl(entry, fname) {
  * @returns {string|null} 下载 URL
  */
 export function getMwCupLevelFileUrl(relativePath, en = false) {
-  if (!relativePath) return null
-  const base = en ? MWCUP_LEVEL_BASE_PATH_EN : MWCUP_LEVEL_BASE_PATH
-  return `${base}${encodePath(relativePath)}`
+  return buildMwCupLevelFileUrl(relativePath, en)
 }
 
 /**

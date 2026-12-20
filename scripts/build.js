@@ -6,8 +6,7 @@ import { pipeline } from "node:stream/promises";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as viteBuild } from "vite";
-import { generateImageIndex } from "./generate-image-index.js";
-import { generateApi } from "./generate-api.js";
+import { generateCatalogArtifacts } from "./catalog-artifacts.js";
 import { compressDataFiles } from "./compress-data.js";
 import { resolveDataDir } from "./data-paths.js";
 
@@ -156,8 +155,7 @@ export async function buildRelease(options = {}) {
   });
 
   const imageIndexPath = join(distData, "image-index.json");
-  await generateImageIndex({ dataDir: distData, outputFile: imageIndexPath });
-  await generateApi({
+  await generateCatalogArtifacts({
     dataDir: distData,
     apiDir: distApi,
     imageIndexPath,

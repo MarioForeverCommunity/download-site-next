@@ -34,3 +34,66 @@ export function buildNameIndex(entries, nameField, alternateNameField) {
   }
   return index;
 }
+
+/**
+ * Small promise cache for read-only async resources.
+ *
+ * Concurrent callers share one in-flight request. Successful values stay
+ * cached until reset/refresh; failures are cleared immediately so a later call
+ * can retry instead of reusing a rejected promise forever.
+ */
+export function createCachedResource(loader, { onReset } = {}) {
+  let state = "idle";
+  let value;
+  let pending = null;
+  let generation = 0;
+
+  function reset() {
+    generation += 1;
+    state = "idle";
+    value = undefined;
+    pending = null;
+    onReset?.();
+  }
+
+  function load() {
+    if (state === "loaded") return Promise.resolve(value);
+    if (state === "loading" && pending) return pending;
+
+    const currentGeneration = generation + 1;
+    generation = currentGeneration;
+    state = "loading";
+    pending = Promise.resolve()
+      .then(loader)
+      .then((result) => {
+        if (currentGeneration === generation) {
+          state = "loaded";
+          value = result;
+          pending = null;
+        }
+        return result;
+      })
+      .catch((error) => {
+        if (currentGeneration === generation) {
+          state = "idle";
+          value = undefined;
+          pending = null;
+        }
+        throw error;
+      });
+    return pending;
+  }
+
+  function refresh() {
+    reset();
+    return load();
+  }
+
+  return {
+    load,
+    refresh,
+    reset,
+    peek: () => (state === "loaded" ? value : undefined),
+    isLoaded: () => state === "loaded",
+  };
+}

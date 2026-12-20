@@ -1,109 +1,12 @@
-import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
+import { buildNameIndex, createCachedResource, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { parseVer, isMobilePlatform } from "./Misc.js"
 import { getMfFileUrl } from "./GameUtil.js"
+import { unwrapInvalidUrl } from "./DownloadRules.js"
+import { withMfAutoTags } from "./MfTagRules.js"
 
-let mfListPromise = null
 let mfNameIndex = null
 
-// 前端自动派生的标签（见下方 `withAutoTags`）在读取 YAML 后追加，不写回数据文件，
-// 也不进入 JSON API（scripts/generate-api.js 直接读源数据，不经过这里的归一化）。
-const INACTIVE_TAG = "Inactive"
-const INACTIVE_MONTHS = 24
-
-const isInactiveEntry = (entry) => {
-  let latest = 0
-  const versions = Array.isArray(entry.ver) ? entry.ver : []
-  for (const verRaw of versions) {
-    const verObj = parseVer(verRaw)
-    const date = verObj ? normalizeDate(verObj.date) : null
-    if (date && date.getTime() > latest) latest = date.getTime()
-  }
-  // 单版本写法在归一化前把日期放在作品级。
-  if (!latest && !versions.length) {
-    const date = normalizeDate(entry.date)
-    if (date) latest = date.getTime()
-  }
-  // 没有日期就无法判断活跃度，不贴标签。
-  if (!latest) return false
-  const now = new Date()
-  const cutoff = new Date(now.getFullYear(), now.getMonth() - INACTIVE_MONTHS, now.getDate())
-  return latest < cutoff.getTime()
-}
-
-/**
- * 按最后更新时间给作品追加自动标签「不活跃」（就地修改 `entry.tag`）。
- *
- * @param {object} entry - YAML 条目或归一化后的条目（`ver` 需已转为数组）
- */
-const withInactiveTag = (entry) => {
-  if (!isInactiveEntry(entry)) return
-  const tags = entry.tag == null
-    ? []
-    : (Array.isArray(entry.tag) ? entry.tag.slice() : [entry.tag])
-  if (!tags.includes(INACTIVE_TAG)) tags.push(INACTIVE_TAG)
-  entry.tag = tags
-}
-
-// 「Demo」也是自动标签：标题（game / game_alt）或最新版本号里带 Demo 及类似字样
-// （试玩 / 预览 / Trial / Preview）的作品补上该标签。YAML 里已手动写了 Demo 的作品
-// 不会重复添加；判定同样按作品进行，与版本展开无关。
-const DEMO_TAG = "Demo"
-const DEMO_PATTERN = /(^|[^a-z])(demo|preview|trial)([^a-z]|$)|试玩|試玩|预览|預覽/i
-
-// 列表里展示的「最新版本」：有 current: true 时取第一个，否则取日期最新的那个。
-const latestVersionOf = (entry) => {
-  const versions = Array.isArray(entry.ver) ? entry.ver : []
-  let best = null
-  let bestTime = -Infinity
-  for (const verRaw of versions) {
-    const key = Object.keys(verRaw)[0]
-    const verObj = verRaw[key]
-    if (!verObj) continue
-    if (verObj.current === true) return { key, verObj }
-    const date = normalizeDate(verObj.date)
-    const time = date ? date.getTime() : -Infinity
-    if (!best || time > bestTime) {
-      best = { key, verObj }
-      bestTime = time
-    }
-  }
-  return best
-}
-
-const looksLikeDemo = (entry) => {
-  if (DEMO_PATTERN.test(entry.game || "") || DEMO_PATTERN.test(entry.game_alt || "")) return true
-  const latest = latestVersionOf(entry)
-  if (!latest) return false
-  // 最新版本的检测范围：版本名（含 ver_alt）与实际文件名（分卷时为数组）。
-  if (DEMO_PATTERN.test(latest.key) || DEMO_PATTERN.test(latest.verObj.ver_alt || "")) return true
-  const files = Array.isArray(latest.verObj.file_name)
-    ? latest.verObj.file_name
-    : (latest.verObj.file_name ? [latest.verObj.file_name] : [])
-  return files.some((name) => DEMO_PATTERN.test(String(name || "")))
-}
-
-const withDemoTag = (entry) => {
-  if (!looksLikeDemo(entry)) return
-  const tags = entry.tag == null
-    ? []
-    : (Array.isArray(entry.tag) ? entry.tag.slice() : [entry.tag])
-  // 已手动指定的 Demo 不再重复添加（大小写不敏感，避免写出两个同名标签）。
-  if (!tags.some((tag) => String(tag).toLowerCase() === DEMO_TAG.toLowerCase())) tags.push(DEMO_TAG)
-  entry.tag = tags
-}
-
-/**
- * 追加所有前端自动派生的标签（不活跃 / Demo），就地修改 `entry.tag`。
- *
- * 派生结果不写回 YAML，也不进入 JSON API；新版经 `normalizeMfEntry()` 调用，
- * 旧版页面（MfGames.vue）直接读 YAML，所以在版本数据校验完后调用它，两个设计保持一致。
- *
- * @param {object} entry - YAML 条目或归一化后的条目（`ver` 需已转为数组）
- */
-export const withAutoTags = (entry) => {
-  withInactiveTag(entry)
-  withDemoTag(entry)
-}
+export const withAutoTags = withMfAutoTags
 
 const normalizeMfEntry = (raw) => {
   const entry = { ...raw }
@@ -243,30 +146,34 @@ const normalizeMfEntry = (raw) => {
       verObj.data_file_url_en = getMfFileUrl(verObj.data_file_name, verObj, entry, "en", true, verKey)
     }
 
-    if (verObj.source_url != null && verObj.source_url[0] === "~") {
-      verObj.source_url = verObj.source_url.substring(1)
-      verObj.source_url_invalid = true
+    if (verObj.source_url != null) {
+      const invalidUrl = unwrapInvalidUrl(verObj.source_url)
+      verObj.source_url = invalidUrl.url
+      verObj.source_url_invalid = invalidUrl.invalid
     } else {
       verObj.source_url_invalid = false
     }
 
-    if (verObj.source_url_alt != null && verObj.source_url_alt[0] === "~") {
-      verObj.source_url_alt = verObj.source_url_alt.substring(1)
-      verObj.source_url_invalid_alt = true
+    if (verObj.source_url_alt != null) {
+      const invalidUrl = unwrapInvalidUrl(verObj.source_url_alt)
+      verObj.source_url_alt = invalidUrl.url
+      verObj.source_url_invalid_alt = invalidUrl.invalid
     } else {
       verObj.source_url_invalid_alt = false
     }
 
-    if (verObj.download_url != null && verObj.download_url[0] === "~") {
-      verObj.download_url = verObj.download_url.substring(1)
-      verObj.download_url_invalid = true
+    if (verObj.download_url != null) {
+      const invalidUrl = unwrapInvalidUrl(verObj.download_url)
+      verObj.download_url = invalidUrl.url
+      verObj.download_url_invalid = invalidUrl.invalid
     } else {
       verObj.download_url_invalid = false
     }
 
-    if (verObj.download_url_alt != null && verObj.download_url_alt[0] === "~") {
-      verObj.download_url_alt = verObj.download_url_alt.substring(1)
-      verObj.download_url_invalid_alt = true
+    if (verObj.download_url_alt != null) {
+      const invalidUrl = unwrapInvalidUrl(verObj.download_url_alt)
+      verObj.download_url_alt = invalidUrl.url
+      verObj.download_url_invalid_alt = invalidUrl.invalid
     } else {
       verObj.download_url_invalid_alt = false
     }
@@ -282,15 +189,14 @@ const normalizeMfEntry = (raw) => {
   return entry
 }
 
-export const ensureMfList = async () => {
-  if (mfListPromise) return mfListPromise
-  mfListPromise = readList("list-mf.yaml").then((list) => {
-    const entries = list.map((entry) => normalizeMfEntry(entry))
-    mfNameIndex = buildNameIndex(entries, "game", "game_alt")
-    return entries
-  })
-  return mfListPromise
-}
+const mfListCache = createCachedResource(async () => {
+  const list = await readList("list-mf.yaml")
+  const entries = list.map((entry) => normalizeMfEntry(entry))
+  mfNameIndex = buildNameIndex(entries, "game", "game_alt")
+  return entries
+}, { onReset: () => { mfNameIndex = null } })
+
+export const ensureMfList = () => mfListCache.load()
 
 export const findMfByName = (name) => {
   const target = normalizeKey(name)

@@ -1,8 +1,7 @@
-import { buildNameIndex, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
+import { buildNameIndex, createCachedResource, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
 import { parseVer } from "./Misc.js"
 import { loadImageIndex } from "./ImageUtil.js"
 
-let assetsListPromise = null
 let assetsNameIndex = null
 
 const normalizeAssetEntry = (raw) => {
@@ -48,16 +47,15 @@ const normalizeAssetEntry = (raw) => {
   return entry
 }
 
-export const ensureAssetsList = async () => {
-  if (assetsListPromise) return assetsListPromise
-  assetsListPromise = readList("list-assets.yaml").then(async (list) => {
-    if (list.some(entry => entry.image?.endsWith("/"))) await loadImageIndex()
-    const entries = list.map((entry) => normalizeAssetEntry(entry))
-    assetsNameIndex = buildNameIndex(entries, "name", "name_alt")
-    return entries
-  })
-  return assetsListPromise
-}
+const assetsListCache = createCachedResource(async () => {
+  const list = await readList("list-assets.yaml")
+  if (list.some(entry => entry.image?.endsWith("/"))) await loadImageIndex()
+  const entries = list.map((entry) => normalizeAssetEntry(entry))
+  assetsNameIndex = buildNameIndex(entries, "name", "name_alt")
+  return entries
+}, { onReset: () => { assetsNameIndex = null } })
+
+export const ensureAssetsList = () => assetsListCache.load()
 
 export const findAssetsByName = (name) => {
   const target = normalizeKey(name)
