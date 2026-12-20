@@ -226,6 +226,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           class="nx-dot"
           :class="`nx-type-${record.softendoType}`"
           :data-nx-tip="record.seriesFullLabel"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="record.displayAuthor || record.author"
         ><NxHighlight
           :text="record.displayAuthor || record.author"
           :query="authorQuery"
@@ -248,6 +250,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           class="nx-dot"
           :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
           :data-nx-tip="regionTip"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="regionLabel"
         >{{ regionLabel }}</span>
       </div>
       <div
@@ -265,6 +269,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           v-if="showLatestBadge"
           class="nx-dot nx-dot-cur nx-card-latest"
           :data-nx-tip="t('badge.latestHint')"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="t('badge.latest')"
         >{{ t("badge.latest") }}</span>
         <!-- Runtime badges lead the extension pills in every level catalog,
              matching the list row. -->
@@ -298,6 +304,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           class="nx-dot"
           :class="`nx-type-${record.assetType}`"
           :data-nx-tip="assetTypeTip"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="record.assetTypeLabel"
         >{{ record.assetTypeLabel }}</span>
         <span
           v-for="soft in softwareTags"
@@ -305,6 +313,8 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           class="nx-tag"
           :class="`nx-tag-soft-${soft.key}`"
           :data-nx-tip="soft.fullLabel"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="soft.label"
         >{{ soft.label }}</span>
         <span
           v-for="tag in tagPills"

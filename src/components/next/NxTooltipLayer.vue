@@ -3,12 +3,16 @@
 // 带 data-nx-tip 属性的元素在鼠标悬停时显示自定义样式的提示气泡。
 import { ref, nextTick, onMounted, onBeforeUnmount } from "vue";
 import { useFloating, offset, flip, shift, autoUpdate } from "@floating-ui/vue";
+import { getLocale, tFor } from "../../i18n/index.js";
+import InfoModal from "../InfoModal.vue";
 
 const tip = ref(null);
+const modal = ref(null);
 const reference = ref(null);
 const floating = ref(null);
 const ready = ref(false);
 let showSeq = 0;
+let lastPointerType = "";
 
 const { floatingStyles, update } = useFloating(reference, floating, {
   placement: "top",
@@ -62,10 +66,51 @@ function onKeydown(event) {
   if (event.key === "Escape") hide();
 }
 
+function onPointerDown(event) {
+  lastPointerType = event.pointerType || "";
+  hide();
+}
+
+// Read the badge's current theme colors so the modal pill matches the tapped
+// label (region dot, asset type, software tag, NEW/UPD badge, …).
+function readElementColors(element) {
+  if (typeof window === "undefined" || !window.getComputedStyle) return null;
+  const style = window.getComputedStyle(element);
+  if (!style) return null;
+  const colors = {};
+  if (style.color) colors.text = style.color;
+  if (style.borderColor) colors.border = style.borderColor;
+  if (style.backgroundColor && !/transparent|rgba\(0, 0, 0, 0\)/.test(style.backgroundColor)) {
+    colors.bg = style.backgroundColor;
+  }
+  return Object.keys(colors).length ? colors : null;
+}
+
+// 移动端点击带 data-nx-tip-tap 的标识（NEW / UPD 及各信息标签）弹出居中说明弹窗，并阻止触发所在列表行。
+function onClick(event) {
+  if (lastPointerType !== "touch" && lastPointerType !== "pen") return;
+  const target = event.target;
+  const element = target && target.closest ? target.closest("[data-nx-tip-tap]") : null;
+  lastPointerType = "";
+  if (!element) return;
+  const text = element.getAttribute("data-nx-tip");
+  if (!text) return;
+  event.preventDefault();
+  event.stopPropagation();
+  modal.value = {
+    label: element.getAttribute("data-nx-tip-label") || text,
+    description: text,
+    tone: element.getAttribute("data-nx-tip-tone") || "",
+    colors: readElementColors(element),
+    closeLabel: tFor(getLocale(), "common.close"),
+  };
+}
+
 onMounted(() => {
   document.addEventListener("pointerover", onPointerOver, true);
   document.addEventListener("pointerout", onPointerOut, true);
-  document.addEventListener("pointerdown", hide, true);
+  document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("click", onClick, true);
   document.addEventListener("scroll", hide, true);
   document.addEventListener("keydown", onKeydown);
   window.addEventListener("resize", hide);
@@ -74,7 +119,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener("pointerover", onPointerOver, true);
   document.removeEventListener("pointerout", onPointerOut, true);
-  document.removeEventListener("pointerdown", hide, true);
+  document.removeEventListener("pointerdown", onPointerDown, true);
+  document.removeEventListener("click", onClick, true);
   document.removeEventListener("scroll", hide, true);
   document.removeEventListener("keydown", onKeydown);
   window.removeEventListener("resize", hide);
@@ -97,6 +143,15 @@ onBeforeUnmount(() => {
       ]"
     >{{ tip.text }}</div>
   </Teleport>
+  <InfoModal
+    :show="!!modal"
+    :label="modal?.label || ''"
+    :description="modal?.description || ''"
+    :tone="modal?.tone || ''"
+    :colors="modal?.colors || null"
+    :close-label="modal?.closeLabel || ''"
+    @close="modal = null"
+  />
 </template>
 
 <style scoped>

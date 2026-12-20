@@ -27,12 +27,18 @@ const isUpdated = computed(() => props.kind === "mf"
     {{ " " }}<span
       class="nx-new-badge"
       :data-nx-tip="t('badge.newReleaseHint')"
+      :data-nx-tip-tap="true"
+      :data-nx-tip-label="t('badge.newRelease')"
+      data-nx-tip-tone="new"
     >{{ t("badge.newRelease") }}</span>
   </template>
   <template v-if="isUpdated">
     {{ " " }}<span
       class="nx-updated-badge"
       :data-nx-tip="t('badge.updatedHint')"
+      :data-nx-tip-tap="true"
+      :data-nx-tip-label="t('badge.updated')"
+      data-nx-tip-tone="updated"
     >{{ t("badge.updated") }}</span>
   </template>
 </template>

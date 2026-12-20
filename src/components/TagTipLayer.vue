@@ -2,9 +2,11 @@
 // 标签说明悬停提示层：新旧两版设计共用。
 // 任何带 data-tag-tip（标签键）与可选 data-tag-label（当前显示名）的元素都会在
 // 鼠标悬停时弹出对应说明；没有说明的标签（如 MW / MWR 标签）不会触发。
-import { ref, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
+import { computed, ref, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
 import { useFloating, offset, flip, shift, autoUpdate } from "@floating-ui/vue";
 import { getTagDescription, getTagPillColor } from "../util/TagUtil.js";
+import { tFor } from "../i18n/index.js";
+import InfoModal from "./InfoModal.vue";
 
 const props = defineProps({
   // 新版界面语言代码（zh-Hans / en / pl …）或旧版 lan（zh / en）。
@@ -25,10 +27,13 @@ const props = defineProps({
 });
 
 const tip = ref(null);
+const modal = ref(null);
 const reference = ref(null);
 const floating = ref(null);
 const ready = ref(false);
 let showSeq = 0;
+let lastPointerType = "";
+const closeLabel = computed(() => tFor(props.locale, "common.close"));
 
 const { floatingStyles, update } = useFloating(reference, floating, {
   placement: "top",
@@ -48,21 +53,35 @@ function anchorOf(target) {
   return target && target.closest ? target.closest("[data-tag-tip]") : null;
 }
 
-function showFor(element) {
+function resolveTip(element) {
   const tag = element.getAttribute("data-tag-tip");
-  if (!tag) return;
+  if (!tag) return null;
   // 自带说明文本优先（例如 MW / MWR 的运行时标签），否则查标签词典。
   const explicitDescription = element.getAttribute("data-tag-tip-desc");
   const description = explicitDescription || getTagDescription(tag, props.locale);
-  if (!description) return;
+  if (!description) return null;
   const label = element.getAttribute("data-tag-label") || tag;
   const tone = element.getAttribute("data-tag-tone") || undefined;
   const isDark = document.body.classList.contains("dark");
   const colors = getTagPillColor({ key: tag, tone }, isDark);
+  return { tag, label, description, colors, anchorEl: element, explicitDescription };
+}
+
+function allowedFor(element, explicitDescription) {
+  // 关闭标签说明时仅保留带显式说明的运行时标签（如 MW / MWR 的 BGM、自带 MW）；
+  // 目录根节点标记了 is-no-tag-guide（MWR / 合并 MW）时，同样跳过词典说明。
+  if (!props.enabled && !explicitDescription) return false;
+  if (!explicitDescription && element.closest && element.closest(".is-no-tag-guide")) return false;
+  return true;
+}
+
+function showFor(element) {
+  const info = resolveTip(element);
+  if (!info) return;
   const seq = ++showSeq;
   ready.value = false;
   reference.value = element;
-  tip.value = { tag, label, description, colors, anchorEl: element };
+  tip.value = info;
   nextTick(async () => {
     if (seq !== showSeq || !tip.value || !floating.value || !element.isConnected) return;
     await update();
@@ -75,12 +94,34 @@ function onPointerOver(event) {
   const element = anchorOf(event.target);
   if (!element) return;
   const explicitDescription = element.getAttribute("data-tag-tip-desc");
-  // 关闭标签说明时仅保留带显式说明的运行时标签（如 MW / MWR 的 BGM、自带 MW）；
-  // 目录根节点标记了 is-no-tag-guide（MWR / 合并 MW）时，同样跳过词典说明。
-  if (!props.enabled && !explicitDescription) return;
-  if (!explicitDescription && element.closest && element.closest(".is-no-tag-guide")) return;
+  if (!allowedFor(element, explicitDescription)) return;
   if (tip.value && tip.value.anchorEl === element) return;
   showFor(element);
+}
+
+function isInteractive(element) {
+  // 只检查标签元素自身是否为交互控件（如筛选按钮）；卡片根节点也带
+  // role="button"，所以不能用 closest，否则卡片里的标签会被误判并直接打开卡片。
+  return !!(element.matches
+    && element.matches("button, a, input, textarea, select, [role='button']"));
+}
+
+// 移动端点击标签弹出居中说明弹窗，同时阻止触发其所在的列表行或卡片。
+function onClick(event) {
+  if (lastPointerType !== "touch" && lastPointerType !== "pen") return;
+  const element = anchorOf(event.target);
+  lastPointerType = "";
+  if (!element || isInteractive(element)) return;
+  const info = resolveTip(element);
+  if (!info || !allowedFor(element, info.explicitDescription)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  hide();
+  modal.value = {
+    label: info.label,
+    description: info.description,
+    colors: info.colors,
+  };
 }
 
 function onPointerOut(event) {
@@ -95,7 +136,15 @@ function onKeydown(event) {
   if (event.key === "Escape") hide();
 }
 
-watch(() => props.locale, hide);
+function onPointerDown(event) {
+  lastPointerType = event.pointerType || "";
+  hide();
+}
+
+watch(() => props.locale, () => {
+  hide();
+  modal.value = null;
+});
 watch(() => props.enabled, (enabled) => {
   if (!enabled) hide();
 });
@@ -103,7 +152,8 @@ watch(() => props.enabled, (enabled) => {
 onMounted(() => {
   document.addEventListener("pointerover", onPointerOver, true);
   document.addEventListener("pointerout", onPointerOut, true);
-  document.addEventListener("pointerdown", hide, true);
+  document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("click", onClick, true);
   document.addEventListener("scroll", hide, true);
   document.addEventListener("keydown", onKeydown);
   window.addEventListener("resize", hide);
@@ -112,7 +162,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener("pointerover", onPointerOver, true);
   document.removeEventListener("pointerout", onPointerOut, true);
-  document.removeEventListener("pointerdown", hide, true);
+  document.removeEventListener("pointerdown", onPointerDown, true);
+  document.removeEventListener("click", onClick, true);
   document.removeEventListener("scroll", hide, true);
   document.removeEventListener("keydown", onKeydown);
   window.removeEventListener("resize", hide);
@@ -146,6 +197,14 @@ onBeforeUnmount(() => {
       <p class="tag-tip-desc">{{ tip.description }}</p>
     </div>
   </Teleport>
+  <InfoModal
+    :show="!!modal"
+    :label="modal?.label || ''"
+    :description="modal?.description || ''"
+    :colors="modal?.colors || null"
+    :close-label="closeLabel"
+    @close="modal = null"
+  />
 </template>
 
 <style scoped>

@@ -372,6 +372,8 @@ function openLinks(event) {
         class="nx-dot"
         :class="`nx-type-${record.softendoType}`"
         :data-nx-tip="record.seriesFullLabel"
+        :data-nx-tip-tap="true"
+        :data-nx-tip-label="displayAuthors[0]"
       ><NxHighlight
         :text="displayAuthors[0]"
         :query="authorQuery"
@@ -402,6 +404,8 @@ function openLinks(event) {
           v-if="hiddenVersions"
           class="nx-cell-line nx-cell-more"
           :data-nx-tip="currentVersions.join(' / ')"
+          :data-nx-tip-tap="true"
+          :data-nx-tip-label="t('unit.moreVersions', { n: hiddenVersions })"
         >{{ t("unit.moreVersions", { n: hiddenVersions }) }}</span>
       </template>
       <template v-else>{{ versionText || "—" }}</template>
@@ -425,6 +429,8 @@ function openLinks(event) {
         class="nx-tag"
         :class="`nx-tag-soft-${soft.key}`"
         :data-nx-tip="soft.fullLabel"
+        :data-nx-tip-tap="true"
+        :data-nx-tip-label="soft.label"
       >{{ soft.label }}</span>
       <!-- Asset catalogs fill this column with the record's type, marked the way
            the legacy design did it: a tinted dot carrying the type name. MW
@@ -435,17 +441,23 @@ function openLinks(event) {
         class="nx-dot"
         :class="`nx-type-${record.assetType}`"
         :data-nx-tip="assetTypeTip"
+        :data-nx-tip-tap="true"
+        :data-nx-tip-label="record.assetTypeLabel"
       >{{ record.assetTypeLabel }}</span>
       <span
         v-if="isLatest"
         class="nx-dot nx-dot-cur"
         :data-nx-tip="t('badge.latestHint')"
+        :data-nx-tip-tap="true"
+        :data-nx-tip-label="t('badge.latest')"
       >{{ t("badge.latest") }}</span>
       <span
         v-if="regionLabel"
         class="nx-dot"
         :class="record.region === 'chinese' ? 'nx-dot-cn' : 'nx-dot-intl'"
         :data-nx-tip="regionTip"
+        :data-nx-tip-tap="true"
+        :data-nx-tip-label="regionLabel"
       >{{ regionLabel }}</span>
       <!-- MW and MWR runtime flags lead the extension and content tags. -->
       <span
