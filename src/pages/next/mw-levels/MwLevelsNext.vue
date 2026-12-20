@@ -101,6 +101,9 @@ const facets = computed(() => {
     makeFacet({
       key: "levelType",
       label: t("facet.mwLevelType"),
+      as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: (record) => record.levelTypes || [],
       options: {
         records: list,

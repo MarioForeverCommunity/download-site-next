@@ -65,6 +65,7 @@ const facets = computed(() => [
   makeFacet({
     key: "type",
     label: t("facet.type"),
+    as: "chips",
     getter: (record) => record.assetType,
     options: {
       records: rawRecords.value,

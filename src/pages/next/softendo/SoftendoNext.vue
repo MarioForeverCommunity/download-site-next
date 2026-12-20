@@ -46,6 +46,7 @@ const facets = computed(() => {
     makeFacet({
       key: "series",
       label: t("facet.series"),
+      as: "chips",
       getter: (record) => record.softendoType,
       options: {
         records: list,

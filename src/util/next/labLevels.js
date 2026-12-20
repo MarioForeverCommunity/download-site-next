@@ -211,6 +211,9 @@ export function buildLabLevelFacets(records, locale, t) {
     makeFacet({
       key: "type",
       label: t("facet.mwrType"),
+      as: "chips",
+      excludeable: true,
+      hint: t("filter.excludeHint"),
       getter: labTypeFacetValue,
       options: {
         records,
