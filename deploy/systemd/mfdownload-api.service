@@ -1,0 +1,19 @@
+[Unit]
+Description=Download Portal Runtime API v2
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/mfdownload/current
+ExecStart=/root/.bun/bin/bun /data/mfdownload/current/server/api.js
+Environment=API_HOST=127.0.0.1
+Environment=API_PORT=8787
+Environment=MFD_API_DIR=/data/mfdownload/current/api
+Restart=always
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

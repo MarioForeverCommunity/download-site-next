@@ -1,0 +1,10 @@
+/root/deploy_mfdownload.log {
+    daily
+    rotate 8
+    maxsize 10M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
