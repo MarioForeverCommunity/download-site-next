@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 数据问题或作品提交 / Data issue or submission
+    url: https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose
+    about: 目录数据、下载链接、作品图片或信息补全请前往数据仓库。 / Report catalog data, download links, images, or missing entries in the data repository.

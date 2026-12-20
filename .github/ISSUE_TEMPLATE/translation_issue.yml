@@ -1,0 +1,92 @@
+name: "翻译问题 / Translation Issue"
+description: "报告网站界面、文档或更新履历中的翻译错误 / Report a translation issue in the interface, documentation, or changelog"
+title: "[Translation] <位置或原文简述 / Location or source text>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供准确的页面位置、当前文本和建议译法，便于定位和修正。
+
+        Please include the exact page location, current text, and suggested translation so we can find and fix it quickly. If the issue concerns a catalog entry's name or description, use the data repository's [Data Issue Report](https://github.com/MarioForeverCommunity/download-site-data/issues/new?template=data_error.yml) instead.
+  - type: checkboxes
+    id: affected_languages
+    attributes:
+      label: "涉及语言 / Affected languages"
+      description: "可多选 / Select all that apply"
+      options:
+        - label: "简体中文"
+        - label: "繁體中文"
+        - label: "English"
+        - label: "Polski"
+        - label: "日本語"
+        - label: "한국어"
+        - label: "其他 / Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: content_area
+    attributes:
+      label: "问题区域 / Area"
+      options:
+        - "网站界面 / Website interface"
+        - "筛选、排序或设置文案 / Filters, sorting, or settings"
+        - "作品详情或字段标签 / Record details or field labels"
+        - "文档页面 / Documentation page"
+        - "更新履历 / Changelog"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: input
+    id: page_url
+    attributes:
+      label: "相关页面 URL / Page URL"
+      description: "如问题出现在某个目录、详情或文档页面，请粘贴链接 / Paste a link when the issue appears on a specific catalog, detail, or document page."
+      placeholder: "https://download.marioforever.net/..."
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "具体位置 / Location"
+      description: "例如按钮、菜单、表头、段落或提示文字 / E.g. button, menu, table heading, paragraph, or tooltip."
+      placeholder: "示例 Example: 筛选抽屉中的“类型”筛选项 / Type filter in the filter drawer"
+    validations:
+      required: true
+  - type: textarea
+    id: current_text
+    attributes:
+      label: "当前文本 / Current text"
+      description: "请原样粘贴出现问题的文本 / Paste the problematic text exactly as displayed."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected_translation
+    attributes:
+      label: "（可选）建议译法 / (Optional) Suggested translation"
+      description: "如有确定的译法或术语，请提供；没有可留空 / Provide a preferred translation or terminology if you have one; otherwise leave this blank."
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: issue_types
+    attributes:
+      label: "问题类别 / Issue type"
+      description: "可多选 / Select all that apply"
+      options:
+        - label: "误译或语义错误 / Mistranslation or wrong meaning"
+        - label: "拼写、语法或文字错误 / Spelling, grammar, or typo"
+        - label: "术语前后不一致 / Inconsistent terminology"
+        - label: "表达生硬或不自然 / Awkward or unnatural wording"
+        - label: "缺失翻译或错误回退 / Missing translation or wrong fallback"
+        - label: "标点、格式或换行问题 / Punctuation, formatting, or line-breaking issue"
+        - label: "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: "（可选）补充信息 / (Optional) Additional context"
+      description: "可附上截图、术语参考或问题原因 / Screenshots, terminology references, or further explanation."
+    validations:
+      required: false
