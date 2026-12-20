@@ -10,6 +10,7 @@ import NxRow from "./NxRow.vue";
 import NxCard from "./NxCard.vue";
 import NxDetail from "./NxDetail.vue";
 import NxIcon from "./NxIcon.vue";
+import NxPagination from "./NxPagination.vue";
 import { setViewDensity } from "../../util/Theme.js";
 import { getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
 import { lockScroll } from "../../util/next/scrollLock.js";
@@ -478,55 +479,12 @@ function randomRecord() {
   emit("random", record);
 }
 
-// Page buttons: first and last are always reachable, with a window around the
-// current page and an ellipsis where the sequence skips.
-const pageItems = computed(() => {
-  const total = props.catalog.pageCount.value;
-  const current = props.catalog.page.value;
-  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
-  const start = Math.max(2, Math.min(current - 1, total - 4));
-  const end = Math.min(total - 1, Math.max(current + 1, 5));
-  const items = [1];
-  if (start > 2) items.push("…");
-  for (let value = start; value <= end; value++) items.push(value);
-  if (end < total - 1) items.push("…");
-  items.push(total);
-  return items;
-});
-
 function goPage(value) {
   if (!Number.isFinite(value)) return;
   props.catalog.setPage(value);
   // The controls sit under the list, so a new page would otherwise open below
   // the fold with the previous page's last rows in view.
   if (typeof window !== "undefined") window.scrollTo({ top: 0 });
-}
-
-// "Jump to page": the field mirrors the current page and only a deliberate Enter
-// moves the reader. A number outside the range is corrected rather than ignored,
-// so a typo never looks like a dead control; leaving the field changes nothing —
-// neither the page nor the typed digits.
-const pageJump = ref("");
-watch(() => props.catalog.page.value, (value) => { pageJump.value = String(value); }, { immediate: true });
-
-// The field only ever holds up to three digits: digits are kept, everything else
-// (letters, signs, pasted punctuation) is dropped, and the bound value is written
-// back so the visible text always matches what will be committed.
-function onPageJumpInput(event) {
-  const digits = String(event.target.value).replace(/\D/g, "").slice(0, 3);
-  pageJump.value = digits;
-  if (event.target.value !== digits) event.target.value = digits;
-}
-
-function submitPageJump() {
-  const value = Math.round(Number(pageJump.value));
-  if (!Number.isFinite(value) || !pageJump.value) {
-    pageJump.value = String(props.catalog.page.value);
-    return;
-  }
-  const clamped = Math.min(Math.max(1, value), props.catalog.pageCount.value || 1);
-  pageJump.value = String(clamped);
-  if (clamped !== props.catalog.page.value) goPage(clamped);
 }
 
 defineExpose({ randomRecord, open });
@@ -796,72 +754,13 @@ defineExpose({ randomRecord, open });
 
         <!-- Pagination sits under the results, so the first rows stay on screen
              while paging. Hidden when everything fits on one page. -->
-        <nav
+        <NxPagination
           v-if="catalog.pageCount.value > 1"
-          class="nx-pages"
-          :aria-label="text.pages"
-        >
-          <button
-            type="button"
-            class="nx-page-btn"
-            :disabled="catalog.page.value === 1"
-            :aria-label="text.prevPage"
-            @click="goPage(catalog.page.value - 1)"
-          >
-            <NxIcon
-              name="chevronLeft"
-              :size="13"
-            />
-          </button>
-
-          <template
-            v-for="(item, index) in pageItems"
-            :key="`page-${index}-${item}`"
-          >
-            <span
-              v-if="item === '…'"
-              class="nx-page-gap"
-              aria-hidden="true"
-            >…</span>
-            <button
-              v-else
-              type="button"
-              class="nx-page-btn nx-num"
-              :class="{ on: item === catalog.page.value }"
-              :aria-current="item === catalog.page.value ? 'page' : undefined"
-              @click="goPage(item)"
-            >{{ item }}</button>
-          </template>
-
-          <button
-            type="button"
-            class="nx-page-btn"
-            :disabled="catalog.page.value === catalog.pageCount.value"
-            :aria-label="text.nextPage"
-            @click="goPage(catalog.page.value + 1)"
-          >
-            <NxIcon
-              name="chevronRight"
-              :size="13"
-            />
-          </button>
-
-          <label class="nx-page-jump">
-            <span>{{ text.pageJump }}</span>
-            <input
-              :value="pageJump"
-              class="nx-page-input nx-num"
-              type="text"
-              inputmode="numeric"
-              maxlength="3"
-              pattern="[0-9]*"
-              :aria-label="text.pageJump"
-              @input="onPageJumpInput"
-              @keydown.enter.prevent="submitPageJump"
-            >
-            <span>{{ text.pageTotal(catalog.pageCount.value) }}</span>
-          </label>
-        </nav>
+          :page="catalog.page.value"
+          :page-count="catalog.pageCount.value"
+          :labels="text"
+          @change="goPage"
+        />
       </div>
 
       <NxDetail

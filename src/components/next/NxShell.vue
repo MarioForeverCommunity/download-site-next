@@ -29,10 +29,17 @@ import {
   normalizeLocale,
   tFor
 } from "../../i18n/index.js";
-import { entryForPage, localeForEntry, localizedNavLabel, nextNavEntry } from "../../util/next/pageLocale.js";
-import { isEntryVisible } from "../../util/next/entryVisibility.js";
+import {
+  entryForPage,
+  isEntryVisible,
+  localeForEntry,
+  localizedNavLabel,
+  nextNavEntry,
+} from "../../util/next/pageLocale.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 import { getDataPublishedAt } from "../../util/next/releaseInfo.js";
+import { formatLocalDateTime } from "../../util/DateUtil.js";
+import { readStoredString, writeStoredString } from "../../util/StorageUtil.js";
 
 import ChangelogDrawer from "./ChangelogDrawer.vue";
 import NxDocDrawer from "./NxDocDrawer.vue";
@@ -97,9 +104,7 @@ const emit = defineEmits(["changeLocale", "random"]);
 // alongside the version so the rail carries the same provenance as before.
 const buildTimeText = (() => {
   try {
-    const date = new Date(BUILD_TIME);
-    const pad = (v) => String(v).padStart(2, "0");
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    return formatLocalDateTime(BUILD_TIME);
   } catch (_e) {
     return "";
   }
@@ -148,7 +153,7 @@ const brandLogoSrc = computed(() => (isSimplifiedUi.value
   : "./images/logo2_hd.png"));
 
 // `show_new` / `show_zh_hant` / `show_zh` / `show_en` are resolved in one place
-// (util/next/entryVisibility.js); only the language used for the check differs.
+// (util/next/pageLocale.js); only the language used for the check differs.
 //
 // The rail's own catalog links follow English/Polish on a Traditional Chinese
 // interface: the English-only engines page is shown, and the Chinese-only
@@ -284,22 +289,13 @@ watch(labMergedLevels, (enabled) => {
 const RAIL_COLLAPSED_KEY = "railCollapsed";
 
 function readRailCollapsed() {
-  try {
-    return localStorage.getItem(RAIL_COLLAPSED_KEY) === "1";
-  } catch (_e) {
-    // Private mode / disabled storage: start expanded.
-    return false;
-  }
+  return readStoredString(RAIL_COLLAPSED_KEY) === "1";
 }
 
 const railCollapsed = ref(readRailCollapsed());
 
 watch(railCollapsed, (value) => {
-  try {
-    localStorage.setItem(RAIL_COLLAPSED_KEY, value ? "1" : "0");
-  } catch (_e) {
-    // Ignore: the collapse still applies for this page view.
-  }
+  writeStoredString(RAIL_COLLAPSED_KEY, value ? "1" : "0");
 });
 
 // The catalog's results bar sticks directly beneath the topbar. On a phone the

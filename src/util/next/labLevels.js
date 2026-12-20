@@ -5,12 +5,14 @@ import {
   sourceFacetOptions,
   sourceFacetValue,
 } from "./records.js";
+import {
+  MWR_TYPE_OPTIONS,
+  MWR_TYPE_UNKNOWN_NAMESPACED,
+  compareNamespacedMwrVersions,
+  mwrTypeValues,
+} from "./mwrFacets.js";
 
 const MW_TYPE_OPTIONS = ["mfl", "smwl", "mfs", "smws", "smwp"];
-const MWR_TYPE_OPTIONS = ["mfel", "mfes", "mlws", "mfs", "cml", "mfsc", "mwws", "mfem"];
-const MWR_TYPE_UNKNOWN = "mwr:__unspecified__";
-const MWR_VERSION_ORDER = ["3.0", "2.5", "2.1", "2.0", "1.7", "1.2"];
-const MWR_NAMED_VERSION_ORDER = ["Android", "MCM"];
 const MW_VERSION_ORDER = ["4.4", "4.0", "1.1"];
 
 const MW_TYPE_LABEL_KEYS = {
@@ -25,14 +27,14 @@ const MW_TYPE_LABEL_KEYS = {
  * Collapse SMWP's patch/beta releases to the major.minor value used by the
  * unified lab filter. Record-level version labels keep their original detail.
  */
-export function smwpMinorVersion(value) {
+function smwpMinorVersion(value) {
   const text = String(value || "").trim();
   if (!text) return "";
   const match = /^v?(\d+)\.(\d+)/i.exec(text);
   return match ? `${match[1]}.${match[2]}` : text;
 }
 
-export function labVersionFacetValue(record, locale) {
+function labVersionFacetValue(record, locale) {
   if (!record) return null;
   if (record.kind === "mwr") {
     const version = String(record.mwrVer || "").trim();
@@ -93,26 +95,7 @@ function compareNumericVersionsDescending(left, right) {
   return String(right).localeCompare(String(left), undefined, { numeric: true });
 }
 
-function mwrVersionSortRank(version) {
-  const numericIndex = MWR_VERSION_ORDER.indexOf(version);
-  if (numericIndex !== -1) return numericIndex;
-  if (/^\d+(?:\.\d+)*$/.test(version)) return MWR_VERSION_ORDER.length;
-  const namedIndex = MWR_NAMED_VERSION_ORDER.indexOf(version);
-  return MWR_VERSION_ORDER.length + 1
-    + (namedIndex === -1 ? MWR_NAMED_VERSION_ORDER.length : namedIndex);
-}
-
-function compareMwrVersions(left, right) {
-  const leftRank = mwrVersionSortRank(left);
-  const rightRank = mwrVersionSortRank(right);
-  if (leftRank !== rightRank) return leftRank - rightRank;
-  if (/^\d+(?:\.\d+)*$/.test(left) && /^\d+(?:\.\d+)*$/.test(right)) {
-    return compareNumericVersionsDescending(left, right);
-  }
-  return left.localeCompare(right);
-}
-
-export function compareLabVersions(left, right, locale = "zh-Hans") {
+function compareLabVersions(left, right, locale = "zh-Hans") {
   const leftGroup = labVersionGroupOrder(left, locale);
   const rightGroup = labVersionGroupOrder(right, locale);
   if (leftGroup !== rightGroup) return leftGroup - rightGroup;
@@ -142,7 +125,7 @@ export function compareLabVersions(left, right, locale = "zh-Hans") {
   }
 
   if (leftFamily === "mwr") {
-    return compareMwrVersions(
+    return compareNamespacedMwrVersions(
       left.slice(left.indexOf(":") + 1),
       right.slice(right.indexOf(":") + 1),
     );
@@ -170,10 +153,7 @@ function labVersionLabel(key) {
 function labTypeFacetValue(record) {
   if (!record) return null;
   if (record.kind === "mwr") {
-    const types = (record.mwrType || [])
-      .filter(Boolean)
-      .map((type) => `mwr:${String(type).toLowerCase()}`);
-    return types.length ? types : [MWR_TYPE_UNKNOWN];
+    return mwrTypeValues(record, { namespaced: true });
   }
   return (record.levelTypes || [])
     .filter(Boolean)
@@ -195,7 +175,7 @@ function labTypeOptions(t) {
         : t(`mwrType.${type}`),
     })),
     {
-      value: MWR_TYPE_UNKNOWN,
+      value: MWR_TYPE_UNKNOWN_NAMESPACED,
       label: t("facet.mwrTypeUnknown"),
     },
   ];

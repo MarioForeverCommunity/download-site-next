@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { mfRatingScore } from "../../util/OriginalMfUtil.js";
+import { mfRatingScore } from "../../util/GameUtil.js";
 
 const props = defineProps({
   rating: { type: String, default: "" },

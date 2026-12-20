@@ -29,7 +29,7 @@ const props = defineProps({
     type: String,
     default: "cover"
   },
-  // Softendo titles that are Mario Worker games (see SoftendoWorkerUrl.js)
+  // Softendo titles that are Mario Worker games (see DownloadRules.js)
   // use the MW mark instead of the Mario Forever one.
   worker: {
     type: Boolean,

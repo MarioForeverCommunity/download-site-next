@@ -9,7 +9,7 @@ import NxNewBadge from "./NxNewBadge.vue";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import { formatIsoDate, mwEditorVersionDisplay, sourceServiceName } from "../../util/next/records.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
-import { getSourceIcon } from "../../util/SourceUtil.js";
+import { getSourceIcon } from "../../config.js";
 import { getTheme } from "../../util/Theme.js";
 import { dataLangOf, prefersAltLinks, useI18n } from "../../i18n/index.js";
 

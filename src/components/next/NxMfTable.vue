@@ -1,5 +1,5 @@
 <script setup>
-import { getOriginalMfDownloadUrl, mfRatingScore } from "../../util/OriginalMfUtil.js";
+import { getOriginalMfDownloadUrl, mfRatingScore, toResourceDirectUrl } from "../../util/GameUtil.js";
 // Original Mario Forever version table, redesigned.
 //
 // Behaviour preserved from OriginalMfTable.vue: the toolbar-adware confirmation
@@ -15,9 +15,9 @@ import NxMfRating from "./NxMfRating.vue";
 import { readList } from "../../util/ReadList.js";
 import { normalizeOriginalMfSoftendoEntry } from "../../util/SoftendoUtil.js";
 import { buildSoftendoRecords } from "../../util/next/records.js";
-import { toResourceDirectUrl } from "../../util/GameUtil.js";
 import { getDataSaver, getDisplayModeState, getUseDirectLink, isImageRevealed, revealImage, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
 import { useI18n } from "../../i18n/index.js";
+import { formatIsoDate as formatDate } from "../../util/DateUtil.js";
 
 const props = defineProps({
   // Interface locale (see src/i18n/locales/*).
@@ -104,16 +104,6 @@ const sortedRows = computed(() => {
     return direction * ratingOrder || dateOrder;
   });
 });
-
-function formatDate(value) {
-  if (!value) return "";
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
 
 function urlFor(version, type) {
   return getOriginalMfDownloadUrl(version, type, props.locale);

@@ -13,11 +13,11 @@ import NxNewBadge from "./NxNewBadge.vue";
 import NxMfRating from "./NxMfRating.vue";
 import NxGallery from "./NxGallery.vue";
 import NxImagePlaceholder from "./NxImagePlaceholder.vue";
-import { withRelativeDate } from "../../util/DateUtil.js";
+import { withRelativeDate } from "../../util/RelativeDate.js";
 import { formatIsoDate, softwareLabel, softendoSoftwareLabel, sourceServiceName, tiebaArchiveUrl, mwEditorVersionDisplay, mwVersionDisplayText } from "../../util/next/records.js";
 import { formatMfEngines } from "../../util/MfEngineLabels.js";
 import { getMwCupTagPillColor, getTagPillColor } from "../../util/TagUtil.js";
-import { getSourceIcon } from "../../util/SourceUtil.js";
+import { getSourceIcon } from "../../config.js";
 import { getFullTypeLabel } from "../../util/SoftendoUtil.js";
 import { getMfPlayNoteType, isPhoneDevice } from "../../util/Misc.js";
 import { getAuthorFolderURL, getMwrAuthorFolderUrl } from "../../util/GameUtil.js";
@@ -26,8 +26,7 @@ import { batchFetchFileSizes } from "../../util/OpenListApi.js";
 import { getDataSaver, getShowFileSize, downloadOptions, isImageRevealed, revealImage, showDownloadLink } from "../../util/GlobalSettingsUtil.js";
 import { getLabMergedLevels } from "../../util/Lab.js";
 import { groupSmwpDataDownloads, smwpRuntimesOf } from "../../util/SmwpCatalog.js";
-import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { pushBackGuard } from "../../util/backGuard.js";
+import { useNxOverlay } from "../../util/next/useNxOverlay.js";
 import { buildPageUrl } from "../../util/next/router.js";
 import { dataLangOf, localeNeedsConversion, localizeText, prefersAltLinks, useI18n } from "../../i18n/index.js";
 import { prepareConversion } from "../../i18n/convert.js";
@@ -2425,30 +2424,23 @@ function onKeydown(event) {
   event.preventDefault();
 }
 
-// The Android back button closes the drawer — or the image lightbox first, when
-// one is open, so it behaves like Escape does here.
-let releaseBack = null;
-
 // One back press closes the lightbox first. That press consumed the drawer's
 // sentinel, so a fresh one is armed straight away: without it the next press would
 // navigate away from the page instead of closing the drawer underneath.
 function onGuardBack() {
   if (lightbox.value) {
     closeLightbox();
-    releaseBack = pushBackGuard(onGuardBack);
+    overlay.armBackGuard();
     return;
   }
   emit("close");
 }
 
-watch(isOpen, (open) => {
-  lockScroll(open);
-  if (open) {
-    releaseBack = pushBackGuard(onGuardBack);
-  } else if (releaseBack) {
-    releaseBack();
-    releaseBack = null;
-  }
+const overlay = useNxOverlay({
+  open: isOpen,
+  onClose: () => emit("close"),
+  onBack: onGuardBack,
+  closeOnEscape: false,
 });
 
 // Theme changes must recolour the tag chips while the drawer is open.
@@ -2471,8 +2463,6 @@ onBeforeUnmount(() => {
   resetSwipeStrip();
   clearPointerState();
   resetZoom();
-  if (releaseBack) releaseBack();
-  releaseScroll();
   if (themeObserver) {
     themeObserver.disconnect();
     themeObserver = null;

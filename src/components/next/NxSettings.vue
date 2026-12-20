@@ -1,12 +1,11 @@
 <script setup>
-import { computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed } from "vue";
 import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";
 import NxIcon from "./NxIcon.vue";
-import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { pushBackGuard } from "../../util/backGuard.js";
+import { useNxOverlay } from "../../util/next/useNxOverlay.js";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -84,30 +83,9 @@ const dataSaverPreference = getDataSaverPreference();
 const filterDrawer = getFilterDrawer();
 const labMergedLevels = getLabMergedLevels();
 
-// The Android back button closes the drawer instead of leaving the page.
-let releaseBack = null;
-
-watch(() => props.show, (open) => {
-  lockScroll(open);
-  if (open) {
-    releaseBack = pushBackGuard(() => emit("close"));
-  } else if (releaseBack) {
-    releaseBack();
-    releaseBack = null;
-  }
-});
-
-function onKeydown(event) {
-  if (event.key === "Escape" && props.show) emit("close");
-}
-
-onMounted(() => {
-  document.addEventListener("keydown", onKeydown);
-});
-
-onBeforeUnmount(() => {
-  document.removeEventListener("keydown", onKeydown);
-  releaseScroll();
+useNxOverlay({
+  open: () => props.show,
+  onClose: () => emit("close"),
 });
 </script>
 

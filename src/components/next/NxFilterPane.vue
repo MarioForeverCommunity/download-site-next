@@ -14,6 +14,7 @@ import NxTagGlossary from "./NxTagGlossary.vue";
 import { useI18n } from "../../i18n/index.js";
 import { normalizedIncludes } from "../../util/SearchUtil.js";
 import { hasTagDescription, triStateMark } from "../../util/TagUtil.js";
+import { formatLocalDate } from "../../util/DateUtil.js";
 
 const props = defineProps({
   catalog: {
@@ -381,8 +382,7 @@ const quickRanges = computed(() => [
 ]);
 
 function isoDate(date) {
-  const pad = (value) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return formatLocalDate(date);
 }
 
 function isoDaysAgo(days) {

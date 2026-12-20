@@ -2,12 +2,11 @@
 // Changelog as a side drawer rather than a modal, matching how details and the
 // version history are presented everywhere else in the redesigned UI: the page
 // behind stays visible and the visitor keeps their place in the catalog.
-import { computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed } from "vue";
 import { changelog } from "../../data/changelog.js";
 import { siteVersion } from "../../config.js";
 import NxIcon from "./NxIcon.vue";
-import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { pushBackGuard } from "../../util/backGuard.js";
+import { useNxOverlay } from "../../util/next/useNxOverlay.js";
 import { dataLangOf, localeNeedsConversion, localizeText, useI18n } from "../../i18n/index.js";
 import { prepareConversion } from "../../i18n/convert.js";
 
@@ -57,33 +56,12 @@ function isCurrentVersion(version) {
   return siteVersion === `v${version}`;
 }
 
-function onKeydown(event) {
-  if (event.key === "Escape" && props.show) emit("close");
-}
-
-onMounted(() => {
-  document.addEventListener("keydown", onKeydown);
-});
-
-onBeforeUnmount(() => {
-  document.removeEventListener("keydown", onKeydown);
-  releaseScroll();
-});
-
-// The Android back button closes the drawer instead of leaving the page.
-let releaseBack = null;
-
-watch(() => props.show, (open) => {
-  lockScroll(open);
-  if (open) {
-    // The changelog has no Traditional source file; load the ~1 MB dictionary
-    // on first open only (and only for a converting locale).
+useNxOverlay({
+  open: () => props.show,
+  onClose: () => emit("close"),
+  onOpen: () => {
     if (localeNeedsConversion(props.locale)) prepareConversion(true);
-    releaseBack = pushBackGuard(() => emit("close"));
-  } else if (releaseBack) {
-    releaseBack();
-    releaseBack = null;
-  }
+  },
 });
 </script>
 

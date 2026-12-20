@@ -1,10 +1,9 @@
 <script setup>
 // 新版设计的标签说明抽屉：列出所有已定义说明的标签，并以各自固定的配色与边框展示。
-import { computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { computed } from "vue";
 import NxIcon from "./NxIcon.vue";
 import { getTheme } from "../../util/Theme.js";
-import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { pushBackGuard } from "../../util/backGuard.js";
+import { useNxOverlay } from "../../util/next/useNxOverlay.js";
 import { dataLangOf, useI18n } from "../../i18n/index.js";
 import { getTagColor, getTagDescription, getTagLabel, listTagGuideEntries } from "../../util/TagUtil.js";
 
@@ -58,30 +57,9 @@ function pillStyle(tag) {
   return { color: colors.text, borderColor: colors.border, background: colors.bg };
 }
 
-let releaseBack = null;
-
-watch(() => props.show, (open) => {
-  lockScroll(open);
-  if (open) {
-    releaseBack = pushBackGuard(() => emit("close"));
-  } else if (releaseBack) {
-    releaseBack();
-    releaseBack = null;
-  }
-});
-
-function onKeydown(event) {
-  if (event.key === "Escape" && props.show) emit("close");
-}
-
-onMounted(() => {
-  document.addEventListener("keydown", onKeydown);
-});
-
-onBeforeUnmount(() => {
-  document.removeEventListener("keydown", onKeydown);
-  if (releaseBack) releaseBack();
-  releaseScroll();
+useNxOverlay({
+  open: () => props.show,
+  onClose: () => emit("close"),
 });
 </script>
 

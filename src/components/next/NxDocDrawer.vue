@@ -5,10 +5,10 @@
 // that the legacy design printed above the table. On the redesigned pages it is
 // opened from an icon in the topbar instead, so the catalog itself starts at the
 // first row and a long introduction never pushes the table down.
-import { ref, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, nextTick } from "vue";
 import NxIcon from "./NxIcon.vue";
-import { lockScroll, releaseScroll } from "../../util/next/scrollLock.js";
-import { abandonBackGuard, pushBackGuard } from "../../util/backGuard.js";
+import { abandonBackGuard } from "../../util/backGuard.js";
+import { useNxOverlay } from "../../util/next/useNxOverlay.js";
 import { currentPageId, getNavigationLink } from "../../util/next/router.js";
 import { useI18n } from "../../i18n/index.js";
 
@@ -109,32 +109,9 @@ watch(() => props.show, (open) => {
   if (!open) panels.value = [];
 });
 
-function onKeydown(event) {
-  if (event.key === "Escape" && props.show) emit("close");
-}
-
-// The Android back button closes the drawer instead of leaving the page.
-let releaseBack = null;
-
-watch(() => props.show, (open) => {
-  if (typeof document === "undefined") return;
-  lockScroll(open);
-  if (open) {
-    releaseBack = pushBackGuard(() => emit("close"));
-  } else if (releaseBack) {
-    releaseBack();
-    releaseBack = null;
-  }
-});
-
-onMounted(() => {
-  document.addEventListener("keydown", onKeydown);
-});
-
-onBeforeUnmount(() => {
-  document.removeEventListener("keydown", onKeydown);
-  if (releaseBack) releaseBack();
-  releaseScroll();
+useNxOverlay({
+  open: () => props.show,
+  onClose: () => emit("close"),
 });
 </script>
 

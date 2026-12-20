@@ -20,7 +20,8 @@ import { navTop, setPageTitle } from "../../../config.js";
 import { ensureMwrList } from "../../../util/useMwrList.js";
 import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
-import { buildMwrRecords, makeFacet, distinctValues, runtimeFacetValue, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
+import { buildMwrRecords } from "../../../util/next/records.js";
+import { buildMwrFacets } from "../../../util/next/mwrFacets.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -55,97 +56,7 @@ const SORT_MAP = {
 
 const initialSort = SORT_MAP[getDefaultSort().value] || { field: "date", asc: false };
 
-// Facets: the engine version, content kind and runtime requirements. The 25
-// theme/difficulty/style tags go through the shared tri-state tag filter instead
-// (see `tags:` below), which supports or/and/not like MF and Softendo.
-//
-// Versions sort newest-first: the current editor is what visitors look for.
-// Values are bare version numbers — the YAML stores `mwr_ver: 3.0`.
-const VERSION_ORDER = ["3.0", "2.5", "2.1", "2.0", "1.7", "1.2"];
-// Level-file extensions: the YAML stores the raw extension names (mfel, mfsc,
-// mfem, …) produced by the package scan, the same approach as MW levels' Type
-// field. Order follows the scan's output: Level group first, then Scenario, then Map.
-const MWR_TYPE_OPTIONS = ["mfel", "mfes", "mlws", "mfs", "cml", "mfsc", "mwws", "mfem"];
-const TYPE_UNKNOWN = "__mwr_type_unspecified__";
-const typeValue = (record) => (record.mwrType && record.mwrType.length)
-  ? record.mwrType : [TYPE_UNKNOWN];
-
-const facets = computed(() => {
-  const list = rawRecords.value;
-  const versions = distinctValues(list, (record) => record.mwrVer)
-    .sort((a, b) => {
-      const ia = VERSION_ORDER.indexOf(a);
-      const ib = VERSION_ORDER.indexOf(b);
-      if (ia !== -1 || ib !== -1) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-      return String(b).localeCompare(String(a), undefined, { numeric: true });
-    });
-
-  return [
-    makeFacet({
-      key: "mwrVer",
-      label: t("facet.mwrVer"),
-      as: "chips",
-      // Every entry carries a version, so there is no "unspecified" chip.
-      getter: (record) => record.mwrVer,
-      options: {
-        records: list,
-        // Numeric versions read "v3.0"; named builds (Android / MCM) keep
-        // their own name and get no prefix.
-        list: versions.map((value) => ({
-          value,
-          label: /^[\d.]+$/.test(String(value)) ? `v${value}` : String(value),
-        })),
-      },
-    }),
-    makeFacet({
-      key: "mwrType",
-      label: t("facet.mwrType"),
-      getter: typeValue,
-      options: {
-        records: list,
-        // Level-file extensions, same approach as MW levels' Type filter:
-        // the YAML stores the raw extension names from the package scan.
-        // Options with zero matching records are hidden from the panel (but
-        // kept in MWR_TYPE_OPTIONS so they reappear when data gains them).
-        list: [
-          ...MWR_TYPE_OPTIONS.filter((value) => list.some((r) => (r.mwrType || []).includes(value)))
-            .map((value) => ({
-              value,
-              label: t(`mwrType.${value.toLowerCase()}`),
-            })),
-          ...(list.some((r) => !(r.mwrType && r.mwrType.length))
-            ? [{ value: TYPE_UNKNOWN, label: t("facet.mwrTypeUnknown") }]
-            : []),
-        ],
-      },
-    }),
-    makeFacet({
-      key: "runtime",
-      label: t("facet.runtime"),
-      getter: runtimeFacetValue,
-      options: {
-        records: list,
-        list: [
-          { value: "bundled", label: t("facet.runtimeBundled") },
-          { value: "download", label: t("facet.runtimeDownload") },
-          { value: "bgm", label: t("facet.runtimeBgmIncluded") },
-        ],
-      },
-    }),
-    makeFacet({
-      key: "source",
-      label: t("facet.source"),
-      // Release posts are the ones mirrored from MWDB's own `file.php` pages plus
-      // the few hosted elsewhere; hand-added entries usually have none and fall
-      // into the shared "no release post" bucket.
-      getter: sourceFacetValue,
-      options: {
-        records: list,
-        list: sourceFacetOptions(list, locale.value),
-      },
-    }),
-  ];
-});
+const facets = computed(() => buildMwrFacets(rawRecords.value, locale.value, t));
 
 const sorters = [
   { field: "name", compare: (a, b) => String(a.name).localeCompare(String(b.name)) },
