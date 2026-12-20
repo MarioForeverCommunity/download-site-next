@@ -2,7 +2,7 @@ import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVid
 import { getMfEngine, getMfSoftware, detectPlatform, isMobilePlatform } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
-import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
+import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getFullTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
 import { isSoftendoWorkerGame } from "../SoftendoWorkerUrl.js";
 import { getTagLabel } from "../TagUtil.js";
 import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
@@ -1508,7 +1508,12 @@ export function buildSoftendoRecords(entries, lan) {
       // A Flash-series game already says "Flash" in the series column, so that
       // one pill is dropped there; other tools it shipped with (MMF) remain.
       .filter((code) => SOFTENDO_SOFTWARE_TAGS[code] && !(code === "flash" && entry.type === "flash"))
-      .map((code) => ({ key: code, label: SOFTENDO_SOFTWARE_TAGS[code] }));
+      .map((code) => ({
+        key: code,
+        label: SOFTENDO_SOFTWARE_TAGS[code],
+        // The pill stays short (MMF); its tooltip spells the tool's full name.
+        fullLabel: softendoSoftwareLabel(code, lan),
+      }));
     // "Mario" / "Non-Mario" follow the interface language (マリオ / マリオ以外,
     // 마리오 / 마리오 외); the other series names (MFF, Flash, Banesoft) keep
     // their existing labels.
@@ -1517,6 +1522,13 @@ export function buildSoftendoRecords(entries, lan) {
       : entry.type === "non-mario"
         ? tr(lan, "facet.nonMario")
         : getTypeLabel(entry.type);
+    // The pill keeps the abbreviation (MFF); its tooltip states the series' full
+    // name, matching the legacy card.
+    const seriesFullLabel = entry.type === "mario"
+      ? tr(lan, "facet.mario")
+      : entry.type === "non-mario"
+        ? tr(lan, "facet.nonMario")
+        : getFullTypeLabel(entry.type);
 
     return {
       id: `softendo::${getSoftendoGameName(entry)}`,
@@ -1540,6 +1552,7 @@ export function buildSoftendoRecords(entries, lan) {
       platform: null,
       software: entry.software || null,
       softendoType: entry.type,
+      seriesFullLabel,
       isMwGame: isSoftendoWorkerGame(entry.game),
       softwareTags,
       tags: genres.map((genre) => ({ key: genre, label: tagLabel(genre, lan) })),

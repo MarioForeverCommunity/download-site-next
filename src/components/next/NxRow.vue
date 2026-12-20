@@ -371,6 +371,7 @@ function openLinks(event) {
         v-if="record.kind === 'softendo' && record.softendoType"
         class="nx-dot"
         :class="`nx-type-${record.softendoType}`"
+        :data-nx-tip="record.seriesFullLabel"
       ><NxHighlight
         :text="displayAuthors[0]"
         :query="authorQuery"
@@ -423,6 +424,7 @@ function openLinks(event) {
         :key="`soft-${soft.key}`"
         class="nx-tag"
         :class="`nx-tag-soft-${soft.key}`"
+        :data-nx-tip="soft.fullLabel"
       >{{ soft.label }}</span>
       <!-- Asset catalogs fill this column with the record's type, marked the way
            the legacy design did it: a tinted dot carrying the type name. MW

@@ -225,6 +225,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           v-if="record.kind === 'softendo' && record.softendoType"
           class="nx-dot"
           :class="`nx-type-${record.softendoType}`"
+          :data-nx-tip="record.seriesFullLabel"
         ><NxHighlight
           :text="record.displayAuthor || record.author"
           :query="authorQuery"
@@ -303,6 +304,7 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           :key="`soft-${soft.key}`"
           class="nx-tag"
           :class="`nx-tag-soft-${soft.key}`"
+          :data-nx-tip="soft.fullLabel"
         >{{ soft.label }}</span>
         <span
           v-for="tag in tagPills"
