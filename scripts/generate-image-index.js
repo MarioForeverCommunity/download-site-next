@@ -1,20 +1,12 @@
 import { readdirSync, statSync, writeFileSync, existsSync, mkdirSync, readFileSync } from 'fs';
-import { join, extname } from 'path';
+import { dirname, join, extname, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 import { load } from 'js-yaml';
 import { buildAssetImageIndex } from './asset-image-index.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const publicDir = join(__dirname, '..', 'public');
-const imagesDir = join(publicDir, 'data');
-const listsDir = join(publicDir, 'data');
-const outputDir = join(publicDir, 'data');
-const outputFile = join(outputDir, 'image-index.json');
+import { projectRoot, resolveDataDir } from './data-paths.js';
 
 const imageExtensions = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif', '.svg'];
+const defaultCacheDir = join(projectRoot, 'node_modules', '.cache', 'mfdownload-data');
 
 function sanitizeName(name) {
   if (!name) return '';
@@ -91,8 +83,8 @@ function getSubdirectoriesWithImages(baseDir) {
   return result;
 }
 
-function loadYamlList(filename) {
-  const filePath = join(listsDir, filename);
+function loadYamlList(dataDir, filename) {
+  const filePath = join(dataDir, filename);
   if (!existsSync(filePath)) {
     return [];
   }
@@ -230,11 +222,16 @@ function buildMwCupImageMapping(list, directImages) {
   return mapping;
 }
 
-function generateImageIndex() {
-  const mfList = loadYamlList('list-mf.yaml');
-  const mwList = loadYamlList('list-mw.yaml');
-  const softendoList = loadYamlList('list-softendo.yaml');
-  const mwCupList = loadYamlList('list-mwcup.yaml');
+export function generateImageIndex(options = {}) {
+  const dataDir = resolveDataDir({ dataDir: options.dataDir });
+  const imagesDir = dataDir;
+  const outputFile = resolve(options.outputFile || join(defaultCacheDir, 'image-index.json'));
+  const outputDir = dirname(outputFile);
+
+  const mfList = loadYamlList(dataDir, 'list-mf.yaml');
+  const mwList = loadYamlList(dataDir, 'list-mw.yaml');
+  const softendoList = loadYamlList(dataDir, 'list-softendo.yaml');
+  const mwCupList = loadYamlList(dataDir, 'list-mwcup.yaml');
 
   const mfGamesDir = join(imagesDir, 'mf-games');
   const mfSubdirs = getSubdirectoriesWithImages(mfGamesDir);
@@ -251,8 +248,8 @@ function generateImageIndex() {
   // MWR 由两个文件组成：MWDB 镜像与其它来源。图片索引只关心「作品名 + 作者」，
   // 因此按同一顺序合并即可，与页面的合并顺序保持一致。
   const mwrList = [
-    ...loadYamlList('list-mwr-db.yaml'),
-    ...loadYamlList('list-mwr-other.yaml'),
+    ...loadYamlList(dataDir, 'list-mwr-db.yaml'),
+    ...loadYamlList(dataDir, 'list-mwr-other.yaml'),
   ];
   const mwrLevelsDir = join(imagesDir, 'mwr-levels');
   const mwrSubdirs = getSubdirectoriesWithImages(mwrLevelsDir);
@@ -273,7 +270,7 @@ function generateImageIndex() {
     'mwr-levels': mwrMapping,
     'softendo': softendoMapping,
     'mwcup-levels': mwCupMapping,
-    assets: buildAssetImageIndex(join(imagesDir, 'assets'), loadYamlList('list-assets.yaml'))
+    assets: buildAssetImageIndex(join(imagesDir, 'assets'), loadYamlList(dataDir, 'list-assets.yaml'))
   };
 
   if (!existsSync(outputDir)) {
@@ -354,6 +351,49 @@ function generateImageIndex() {
     console.log(`\nmwcup-levels unmapped images (${mwCupUnusedImages.length}):`);
     mwCupUnusedImages.forEach(img => console.log(`  - ${img}`));
   }
+
+  return { dataDir, outputFile, index };
 }
 
-generateImageIndex();
+const valueFlags = new Map([
+  ['--data-dir', 'dataDir'],
+  ['--output', 'outputFile'],
+]);
+
+function parseCliOptions(argv) {
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === '--help' || argument === '-h') {
+      return { help: true };
+    }
+    const [flag, inlineValue] = argument.includes('=')
+      ? [argument.slice(0, argument.indexOf('=')), argument.slice(argument.indexOf('=') + 1)]
+      : [argument, undefined];
+    const optionName = valueFlags.get(flag);
+    if (!optionName) {
+      throw new Error(`未知参数：${argument}`);
+    }
+    const value = inlineValue ?? argv[index += 1];
+    if (!value || value.startsWith('-')) {
+      throw new Error(`参数 ${flag} 缺少值`);
+    }
+    options[optionName] = value;
+  }
+  return options;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const options = parseCliOptions(process.argv.slice(2));
+    if (options.help) {
+      console.log('用法：node scripts/generate-image-index.js [--data-dir <数据目录>] [--output <输出文件>]');
+      console.log(`未指定 --output 时写入：${join(defaultCacheDir, 'image-index.json')}`);
+    } else {
+      generateImageIndex(options);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

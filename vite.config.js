@@ -7,6 +7,7 @@ import { resolve } from 'path'
 import { execSync } from 'node:child_process'
 import viteCompression from 'vite-plugin-compression'
 import { constants } from 'zlib'
+import dataDevPlugin from './scripts/data-dev-plugin.js'
 
 // Full commit hash of the build, so the deployed site can link to exactly the
 // source it was built from. Falls back to an empty string when the build runs
@@ -121,6 +122,7 @@ export default defineConfig({
   },
   plugins: [
     themeBoot(),
+    dataDevPlugin(),
     vue({
       include: [/\.vue$/, /\.md$/]
     }),

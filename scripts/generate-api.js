@@ -1,16 +1,15 @@
 // generate-api.js
 //
 // 为 download.marioforever.net 生成静态 JSON API。
-// 读取 public/data 下的 YAML 数据、image-index.json 与各作品 data 文件夹，
+// 读取可配置数据目录中的 YAML、image-index.json 与各作品资源目录，
 // 预聚合成可直接 fetch 的静态 JSON（参数 / 资源站链接 / 图片 / description）。
-// 输出到 public/api/。URL 构建逻辑与 src/util 下的 GameUtil.js / SoftendoUtil.js / AssetUtil.js 保持一致。
+// 输出目录由调用方指定。URL 构建逻辑与 src/util 下的 GameUtil.js / SoftendoUtil.js / AssetUtil.js 保持一致。
 //
 // 运行：node scripts/generate-api.js
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
 import { detectPlatform, getMfEngine, getMfSoftware, isMobilePlatform } from '../src/util/Misc.js';
@@ -19,12 +18,14 @@ import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions, usesMw44
 import { getSoftendoWorkerBase } from '../src/util/SoftendoWorkerUrl.js';
 import { resolveAssetImages } from '../src/util/AssetImages.js';
 import { buildAssetImageIndex } from './asset-image-index.js';
+import { projectRoot, resolveDataDir } from './data-paths.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const defaultCacheDir = join(projectRoot, 'node_modules', '.cache', 'mfdownload-data');
 
-const dataDir = join(__dirname, '..', 'public', 'data');
-const apiDir = join(__dirname, '..', 'public', 'api');
+let dataDir = '';
+let apiDir = '';
+let imageIndexPath = null;
+let siteOrigin = 'https://download.marioforever.net';
 
 const IMAGE_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif', '.svg'];
 
@@ -40,7 +41,9 @@ function loadYaml(filename) {
 }
 
 function loadJson(filename) {
-  const filePath = join(dataDir, filename);
+  const filePath = filename === 'image-index.json' && imageIndexPath
+    ? imageIndexPath
+    : join(dataDir, filename);
   if (!existsSync(filePath)) return null;
   return JSON.parse(readFileSync(filePath, 'utf8'));
 }
@@ -125,7 +128,7 @@ function findGameInfo(imageIndex, category, entry) {
 function imagePath(category, dirName, img) {
   const parts = [category, dirName, img].filter(Boolean);
   const path = parts.map(part => encodeURIComponent(part.replace(/%23/gi, '#'))).join('/');
-  return `https://download.marioforever.net/data/${path}`;
+  return `${siteOrigin}/data/${path}`;
 }
 
 // 版本专属标题图：title_<版本片段>.<ext>，版本名包含该片段即命中。
@@ -659,7 +662,7 @@ function buildMwr() {
     };
     out.resource = resource;
 
-    // 截图与简介走与 MW 关卡相同的「作品名文件夹」约定（public/data/mwr-levels/<game>/）
+    // 截图与简介走与 MW 关卡相同的「作品名文件夹」约定（data/mwr-levels/<game>/）
     out.images = resolveImages(imageIndex, 'mwr-levels', entry);
     out.description = readDescriptionFiles('mwr-levels', out.images.dir);
 
@@ -761,7 +764,7 @@ function buildAssets() {
     const imgName = entry.image || null;
     if (imgName) {
       const images = resolveAssetImages(imgName, imageDirectories)
-        .map(path => `https://download.marioforever.net${path}`);
+        .map(path => `${siteOrigin}${path}`);
       out.image = images[0] || null;
       if (imgName.endsWith('/')) out.images = images;
     } else {
@@ -1176,7 +1179,20 @@ function buildOriginalMf() {
 // 主流程
 // ---------------------------------------------------------------------------
 
-function main() {
+export function generateApi(options = {}) {
+  dataDir = resolveDataDir({ dataDir: options.dataDir });
+  apiDir = resolve(options.apiDir || join(defaultCacheDir, 'api'));
+  imageIndexPath = resolve(options.imageIndexPath || join(defaultCacheDir, 'image-index.json'));
+  if (!existsSync(imageIndexPath)) {
+    throw new Error(
+      `缺少图片索引：${imageIndexPath}。请先运行 node scripts/generate-image-index.js，` +
+      '或通过 --image-index 指定已有索引。'
+    );
+  }
+  siteOrigin = String(
+    options.siteOrigin || process.env.MFD_SITE_ORIGIN || 'https://download.marioforever.net'
+  ).replace(/\/+$/, '');
+
   if (!existsSync(apiDir)) mkdirSync(apiDir, { recursive: true });
 
   const mf = buildMf();
@@ -1224,6 +1240,55 @@ function main() {
     console.log(`  /api/${file}  ${data.length} entries`);
   }
   console.log(`  /api/index.json  (manifest)`);
+
+  return { dataDir, apiDir, imageIndexPath, siteOrigin, files, manifest };
 }
 
-main();
+const valueFlags = new Map([
+  ['--data-dir', 'dataDir'],
+  ['--api-dir', 'apiDir'],
+  ['--image-index', 'imageIndexPath'],
+  ['--site-origin', 'siteOrigin'],
+]);
+
+function parseCliOptions(argv) {
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === '--help' || argument === '-h') {
+      return { help: true };
+    }
+    const separator = argument.indexOf('=');
+    const flag = separator === -1 ? argument : argument.slice(0, separator);
+    const inlineValue = separator === -1 ? undefined : argument.slice(separator + 1);
+    const optionName = valueFlags.get(flag);
+    if (!optionName) {
+      throw new Error(`未知参数：${argument}`);
+    }
+    const value = inlineValue ?? argv[index += 1];
+    if (!value || value.startsWith('-')) {
+      throw new Error(`参数 ${flag} 缺少值`);
+    }
+    options[optionName] = value;
+  }
+  return options;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const options = parseCliOptions(process.argv.slice(2));
+    if (options.help) {
+      console.log(
+        '用法：node scripts/generate-api.js [--data-dir <目录>] [--image-index <文件>] ' +
+        '[--api-dir <目录>] [--site-origin <URL>]'
+      );
+      console.log(`默认图片索引：${join(defaultCacheDir, 'image-index.json')}`);
+      console.log(`默认 API 目录：${join(defaultCacheDir, 'api')}`);
+    } else {
+      generateApi(options);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

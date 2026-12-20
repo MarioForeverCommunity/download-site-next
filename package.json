@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-image-index.js && node scripts/generate-api.js && vite build && node scripts/compress-data.js",
+    "build": "node scripts/build.js",
     "preview": "vite preview",
     "lint": "eslint . --fix",
     "deploy": "bash deploy.sh",
     "generate-images": "node scripts/generate-image-index.js",
     "generate-api": "node scripts/generate-api.js",
     "api": "bun server/api.js",
-    "monthly-report": "node scripts/generate-monthly-report.js"
+    "monthly-report": "node scripts/generate-monthly-report.js",
+    "data:status": "node scripts/data-git.js status",
+    "data:pull": "node scripts/data-git.js pull"
   },
   "dependencies": {
     "@floating-ui/vue": "^2.0.1",

@@ -1,19 +1,17 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { usesMw44Folder } from '../src/util/SmwpCatalog.js';
 import { isMobilePlatform } from '../src/util/Misc.js';
+import { projectRoot, resolveDataDir } from './data-paths.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const rootDir = projectRoot;
+const defaultCacheDir = join(projectRoot, 'node_modules', '.cache', 'mfdownload-data');
+let dataDir = '';
+let imageIndexPath = '';
 
-const rootDir = join(__dirname, '..');
-const dataDir = join(rootDir, 'public', 'data');
-const imageIndexPath = join(dataDir, 'image-index.json');
-
-const SITE_BASE_URL = 'https://download.marioforever.net';
+let siteBaseUrl = 'https://download.marioforever.net';
 
 // ---------- 通用工具 ----------
 
@@ -300,7 +298,10 @@ let imageIndex = null;
 
 const loadImageIndex = () => {
   if (!existsSync(imageIndexPath)) {
-    throw new Error(`缺少 ${imageIndexPath}，请先运行 bun run generate-images`);
+    throw new Error(
+      `缺少 ${imageIndexPath}，请先运行 node scripts/generate-image-index.js，` +
+      '或通过 --image-index 指定已有索引。'
+    );
   }
   imageIndex = JSON.parse(readFileSync(imageIndexPath, 'utf8'));
 };
@@ -362,7 +363,7 @@ const getImageUrl = (entry, category, verStr) => {
     missingImages.push(`${category} / ${entry.game}`);
     return null;
   }
-  return encodeUrlPath(SITE_BASE_URL + path);
+  return encodeUrlPath(siteBaseUrl + path);
 };
 
 // 分版本图片：仅当存在 title_<版本关键字> 命名的图片时才返回
@@ -374,7 +375,7 @@ const getVersionImageUrl = (entry, verStr) => {
     const match = img.match(/^title_(.+)\.[^.]+$/i);
     if (!match || !verStr.includes(match[1])) continue;
     const base = info.dirName ? `/data/mf-games/${info.dirName}/` : '/data/mf-games/';
-    return encodeUrlPath(SITE_BASE_URL + base + img);
+    return encodeUrlPath(siteBaseUrl + base + img);
   }
   return null;
 };
@@ -579,88 +580,149 @@ const renderSections = (sections, renderers, separator) => {
 
 // ---------- 主流程 ----------
 
-const now = new Date();
-let targetYear = now.getFullYear();
-let targetMonth = now.getMonth();
-if (now.getDate() < 20) {
-  targetMonth -= 1;
-  if (targetMonth < 0) {
-    targetMonth = 11;
-    targetYear -= 1;
+export function generateMonthlyReport(options = {}) {
+  dataDir = resolveDataDir({ dataDir: options.dataDir });
+  imageIndexPath = resolve(options.imageIndexPath || join(defaultCacheDir, 'image-index.json'));
+  siteBaseUrl = String(
+    options.siteOrigin || process.env.MFD_SITE_ORIGIN || 'https://download.marioforever.net'
+  ).replace(/\/+$/, '');
+  const outputDir = resolve(options.outputDir || rootDir);
+  imageIndex = null;
+  missingImages.length = 0;
+
+  const now = new Date();
+  let targetYear = now.getFullYear();
+  let targetMonth = now.getMonth();
+  if (now.getDate() < 20) {
+    targetMonth -= 1;
+    if (targetMonth < 0) {
+      targetMonth = 11;
+      targetYear -= 1;
+    }
   }
-}
 
-const monthLabel = `${targetYear}年${targetMonth + 1}月`;
-const sectionMonth = `${targetMonth + 1}月`;
+  const monthLabel = `${targetYear}年${targetMonth + 1}月`;
+  const sectionMonth = `${targetMonth + 1}月`;
 
-loadImageIndex();
+  loadImageIndex();
 
-const mfList = load(readFileSync(join(dataDir, 'list-mf.yaml'), 'utf8'), { schema: YAML11_SCHEMA }) || [];
-const mwList = load(readFileSync(join(dataDir, 'list-mw.yaml'), 'utf8'), { schema: YAML11_SCHEMA }) || [];
+  const mfList = load(readFileSync(join(dataDir, 'list-mf.yaml'), 'utf8'), { schema: YAML11_SCHEMA }) || [];
+  const mwList = load(readFileSync(join(dataDir, 'list-mw.yaml'), 'utf8'), { schema: YAML11_SCHEMA }) || [];
 
-const mfEntries = mfList.map(normalizeMfEntry);
+  const mfEntries = mfList.map(normalizeMfEntry);
 
-const mfInMonth = mfEntries
-  .map((entry) => ({ entry, versions: pickVersionsInMonth(entry, targetYear, targetMonth) }))
-  .filter((item) => item.versions)
-  .sort((a, b) => (a.versions[0].verObj.date?.getTime() ?? 0) - (b.versions[0].verObj.date?.getTime() ?? 0));
+  const mfInMonth = mfEntries
+    .map((entry) => ({ entry, versions: pickVersionsInMonth(entry, targetYear, targetMonth) }))
+    .filter((item) => item.versions)
+    .sort((a, b) => (a.versions[0].verObj.date?.getTime() ?? 0) - (b.versions[0].verObj.date?.getTime() ?? 0));
 
-const domestic = mfInMonth.filter((item) => item.entry.type !== 'international');
-const international = mfInMonth.filter((item) => item.entry.type === 'international');
+  const domestic = mfInMonth.filter((item) => item.entry.type !== 'international');
+  const international = mfInMonth.filter((item) => item.entry.type === 'international');
 
-const mwInMonth = mwList
-  .map((entry) => ({ ...entry, date: normalizeDate(entry.date) }))
-  .filter((entry) => sameMonth(entry.date, targetYear, targetMonth))
-  .sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
+  const mwInMonth = mwList
+    .map((entry) => ({ ...entry, date: normalizeDate(entry.date) }))
+    .filter((entry) => sameMonth(entry.date, targetYear, targetMonth))
+    .sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
 
-const sections = [
-  {
-    title: `【${sectionMonth}国内Mario Forever作品】`,
-    blocks: domestic.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
-  },
-  {
-    title: `【${sectionMonth}国外Mario Forever作品】`,
-    note: '由于后续版本更新变化，本月报列出的国外作品社区资源站下载链接可能会在未来出现失效的情况，请访问作品目录：https://download.marioforever.net/mf-games.html 获取最新链接。',
-    blocks: international.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
-  },
-  {
-    title: `【${sectionMonth}Super Mario Worker Project作品】`,
-    blocks: mwInMonth.map((entry) => buildMwBlock(entry))
-  }
-];
-
-const baseName = `monthly-report-${targetYear}-${String(targetMonth + 1).padStart(2, '0')}`;
-const markdownFile = join(rootDir, `${baseName}.md`);
-const bbcodeFile = join(rootDir, `${baseName}.bbcode`);
-
-writeFileSync(
-  markdownFile,
-  renderSections(
-    sections,
-    { block: renderMarkdownBlock, title: (title) => `## ${title}`, note: renderMarkdownNote },
-    '\n\n'
-  ),
-  'utf8'
-);
-writeFileSync(
-  bbcodeFile,
-  `[align=center][size=5][b]本月新作[/b][/size][/align]\n` + renderSections(
-    sections,
+  const sections = [
     {
-      block: renderBbcodeBlock,
-      title: (title) => `[align=center][size=4][b]${title}[/b][/size][/align]`,
-      note: renderBbcodeNote
+      title: `【${sectionMonth}国内Mario Forever作品】`,
+      blocks: domestic.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
     },
-    '\n'
-  ),
-  'utf8'
-);
+    {
+      title: `【${sectionMonth}国外Mario Forever作品】`,
+      note: '由于后续版本更新变化，本月报列出的国外作品社区资源站下载链接可能会在未来出现失效的情况，请访问作品目录：https://download.marioforever.net/mf-games.html 获取最新链接。',
+      blocks: international.map((item) => buildMfBlock(item.entry, item.versions, targetYear, targetMonth))
+    },
+    {
+      title: `【${sectionMonth}Super Mario Worker Project作品】`,
+      blocks: mwInMonth.map((entry) => buildMwBlock(entry))
+    }
+  ];
 
-console.log(`目标月份：${monthLabel}（今天 ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}）`);
-console.log(`国内作品：${domestic.length}，国外作品：${international.length}，SMWP 作品：${mwInMonth.length}`);
-if (missingImages.length > 0) {
-  console.log(`\n以下作品缺少图片，未输出图片行（共 ${missingImages.length} 个）：`);
-  missingImages.forEach((item) => console.log(`  - ${item}`));
+  const baseName = `monthly-report-${targetYear}-${String(targetMonth + 1).padStart(2, '0')}`;
+  const markdownFile = join(outputDir, `${baseName}.md`);
+  const bbcodeFile = join(outputDir, `${baseName}.bbcode`);
+
+  writeFileSync(
+    markdownFile,
+    renderSections(
+      sections,
+      { block: renderMarkdownBlock, title: (title) => `## ${title}`, note: renderMarkdownNote },
+      '\n\n'
+    ),
+    'utf8'
+  );
+  writeFileSync(
+    bbcodeFile,
+  `[align=center][size=5][b]本月新作[/b][/size][/align]\n` + renderSections(
+      sections,
+      {
+        block: renderBbcodeBlock,
+        title: (title) => `[align=center][size=4][b]${title}[/b][/size][/align]`,
+        note: renderBbcodeNote
+      },
+      '\n'
+    ),
+  'utf8'
+  );
+
+  console.log(`目标月份：${monthLabel}（今天 ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}）`);
+  console.log(`国内作品：${domestic.length}，国外作品：${international.length}，SMWP 作品：${mwInMonth.length}`);
+  if (missingImages.length > 0) {
+    console.log(`\n以下作品缺少图片，未输出图片行（共 ${missingImages.length} 个）：`);
+    missingImages.forEach((item) => console.log(`  - ${item}`));
+  }
+  console.log(`\n已写入：${markdownFile}`);
+  console.log(`已写入：${bbcodeFile}`);
+
+  return { dataDir, imageIndexPath, outputDir, markdownFile, bbcodeFile };
 }
-console.log(`\n已写入：${markdownFile}`);
-console.log(`已写入：${bbcodeFile}`);
+
+const valueFlags = new Map([
+  ['--data-dir', 'dataDir'],
+  ['--image-index', 'imageIndexPath'],
+  ['--site-origin', 'siteOrigin'],
+  ['--output-dir', 'outputDir'],
+]);
+
+function parseCliOptions(argv) {
+  const options = {};
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === '--help' || argument === '-h') {
+      return { help: true };
+    }
+    const separator = argument.indexOf('=');
+    const flag = separator === -1 ? argument : argument.slice(0, separator);
+    const inlineValue = separator === -1 ? undefined : argument.slice(separator + 1);
+    const optionName = valueFlags.get(flag);
+    if (!optionName) {
+      throw new Error(`未知参数：${argument}`);
+    }
+    const value = inlineValue ?? argv[index += 1];
+    if (!value || value.startsWith('-')) {
+      throw new Error(`参数 ${flag} 缺少值`);
+    }
+    options[optionName] = value;
+  }
+  return options;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const options = parseCliOptions(process.argv.slice(2));
+    if (options.help) {
+      console.log(
+        '用法：node scripts/generate-monthly-report.js [--data-dir <目录>] ' +
+        '[--image-index <文件>] [--site-origin <URL>] [--output-dir <目录>]'
+      );
+      console.log(`默认图片索引：${join(defaultCacheDir, 'image-index.json')}`);
+    } else {
+      generateMonthlyReport(options);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

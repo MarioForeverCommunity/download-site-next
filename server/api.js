@@ -1,12 +1,17 @@
 import { serve, env } from "bun";
-import { stat, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { existsSync } from "node:fs";
+import { realpath, stat, readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import { prepare, query, project, facets, InvalidQuery, check, split, boolean, effectiveTags } from "./catalog.js";
 
 const catalogs = ["mf", "mw", "mwr", "assets", "softendo", "original"];
 const endpoints = ["search", "record", "random", ...Object.keys(facets)];
 const cache = new Map();
 const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const legacyApiDir = join(import.meta.dir, "../public/api");
+const bundledApiDir = join(import.meta.dir, "../api");
+const defaultApiDir = existsSync(legacyApiDir) ? legacyApiDir : bundledApiDir;
+const catalogApiDir = resolve(env.MFD_API_DIR || env.API_DIR || defaultApiDir);
 
 // 文件大小查询：生产站（download.marioforever.net）由同源后端转发到本机 OpenList，
 // 5244 端口不暴露公网，浏览器无法直连。地址可用 OPENLIST_URL 覆盖。
@@ -159,12 +164,14 @@ async function withFileSizes(value) {
 
 async function load(category) {
   const file = category === "original" ? "original-mf" : category;
-  const path = join(import.meta.dir, "../public/api", `${file}.json`);
-  const { mtimeMs } = await stat(path);
+  const path = join(catalogApiDir, `${file}.json`);
+  const resolvedPath = await realpath(path);
+  const { mtimeMs, size } = await stat(resolvedPath);
+  const versionKey = `${resolvedPath}:${mtimeMs}:${size}`;
   const cached = cache.get(category);
-  if (cached?.mtimeMs === mtimeMs) return cached.pending;
-  const pending = readFile(path, "utf8").then(raw => JSON.parse(raw).map((record, index) => prepare(record, category, index)));
-  cache.set(category, { mtimeMs, pending });
+  if (cached?.versionKey === versionKey) return cached.pending;
+  const pending = readFile(resolvedPath, "utf8").then(raw => JSON.parse(raw).map((record, index) => prepare(record, category, index)));
+  cache.set(category, { versionKey, pending });
   try {
     return await pending;
   } catch (error) {

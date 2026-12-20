@@ -1,49 +1,39 @@
 import { createReadStream, createWriteStream, existsSync, readdirSync, statSync } from 'fs'
-import { join } from 'path'
+import { rm } from 'fs/promises'
+import { join, resolve } from 'path'
+import { pipeline } from 'stream/promises'
 import { createGzip, createBrotliCompress, constants as zlibConstants } from 'zlib'
 import { fileURLToPath } from 'url'
-import { dirname } from 'path'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const DATA_DIR = join(__dirname, '../public/data')
-const DIST_DATA_DIR = join(__dirname, '../dist/data')
 const THRESHOLD = 5120
 
 async function compressFile(filePath, outputPath, algorithm) {
-  return new Promise((resolve, reject) => {
-    const readStream = createReadStream(filePath)
-    let writeStream
+  const readStream = createReadStream(filePath)
+  let transform
 
-    if (algorithm === 'gzip') {
-      writeStream = createGzip({ level: 9 })
-    } else if (algorithm === 'brotli') {
-      writeStream = createBrotliCompress({
-        params: {
-          [zlibConstants.BROTLI_PARAM_QUALITY]: 11
-        }
-      })
-    }
+  if (algorithm === 'gzip') {
+    transform = createGzip({ level: 9 })
+  } else {
+    transform = createBrotliCompress({
+      params: {
+        [zlibConstants.BROTLI_PARAM_QUALITY]: 11
+      }
+    })
+  }
 
-    const compressedStream = createWriteStream(outputPath)
-
-    readStream
-      .pipe(writeStream)
-      .pipe(compressedStream)
-      .on('finish', resolve)
-      .on('error', reject)
-  })
+  await pipeline(readStream, transform, createWriteStream(outputPath))
 }
 
-async function compressDataFiles() {
+export async function compressDataFiles(options = {}) {
   console.log('Compressing YAML files...')
 
-  const dataDir = existsSync(DIST_DATA_DIR) ? DIST_DATA_DIR : DATA_DIR
+  if (!options.dataDir) {
+    throw new Error('compressDataFiles 需要显式传入 dataDir，拒绝写入源数据目录')
+  }
+  const dataDir = resolve(options.dataDir)
 
   if (!existsSync(dataDir)) {
-    console.log('Data directory not found, skipping compression')
-    return
+    throw new Error(`待压缩的数据目录不存在：${dataDir}`)
   }
 
   const files = readdirSync(dataDir)
@@ -67,11 +57,31 @@ async function compressDataFiles() {
       ])
       console.log(`✓ Compressed ${file}`)
     } catch (error) {
-      console.error(`✗ Failed to compress ${file}:`, error.message)
+      await Promise.allSettled([
+        rm(`${filePath}.gz`, { force: true }),
+        rm(`${filePath}.br`, { force: true }),
+      ])
+      throw new Error(`压缩 ${file} 失败：${error.message}`, { cause: error })
     }
   }
 
   console.log('YAML file compression completed')
+  return { dataDir, compressed: yamlFiles.filter(file => statSync(join(dataDir, file)).size >= THRESHOLD) }
 }
 
-compressDataFiles()
+function parseDataDirArg(argv) {
+  const index = argv.indexOf('--data-dir')
+  if (index !== -1) return argv[index + 1]
+  const inline = argv.find(arg => arg.startsWith('--data-dir='))
+  return inline ? inline.slice('--data-dir='.length) : process.env.MFD_COMPRESS_DATA_DIR
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const dataDir = parseDataDirArg(process.argv.slice(2))
+  if (!dataDir) {
+    console.error('用法：node scripts/compress-data.js --data-dir <发布数据目录>')
+    process.exitCode = 1
+  } else {
+    await compressDataFiles({ dataDir })
+  }
+}
