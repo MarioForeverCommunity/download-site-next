@@ -17,7 +17,7 @@ Jeśli zachodzi którykolwiek z poniższych przypadków:
 - Jesteś twórcą gry fanowskiej i z dowolnego powodu chcesz usunąć swoją grę lub jej konkretną wersję z katalogu.
 - Masz inne istotne uwagi lub zastrzeżenia.
 
-Prosimy o [utworzenie zgłoszenia w serwisie GitHub](https://github.com/MarioForeverCommunity/download-site-next/issues/new/choose) lub [skontaktowanie się z administratorem (Newlife2017) przez prywatną wiadomość na Discordzie](discord://-/users/406048815460646912). Wszelkie niezbędne usunięcia, uzupełnienia i poprawki zostaną wprowadzone tak szybko, jak to możliwe.
+Prosimy o [utworzenie zgłoszenia w repozytorium danych](https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose) lub [skontaktowanie się z administratorem (Newlife2017) przez prywatną wiadomość na Discordzie](discord://-/users/406048815460646912). Wszelkie niezbędne usunięcia, uzupełnienia i poprawki zostaną wprowadzone tak szybko, jak to możliwe.
 
 Gry fanowskie można filtrować według następujących kategorii:
 

@@ -1749,7 +1749,7 @@ export function buildMwrRecords(entries, lan) {
     }, lan, { kind: "mwr", runtimeName: mwrRuntimeDisplayName(entry.mwr_ver) || "MW" });
 
     // Screenshots and the write-up follow the same folder convention as the MW
-    // catalog (`public/data/mwr-levels/<game>/`), so the shared image index and
+    // catalog (`data/mwr-levels/<game>/` in download-site-data), so the shared image index and
     // `getDescriptionSync()` resolve them by game name — no per-record paths.
     const imageProbe = { game: entry.game, author: primaryAuthor };
     const { image, images, logoImage } = collectImages(imageProbe, "mwr-levels");

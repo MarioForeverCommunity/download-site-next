@@ -17,7 +17,7 @@
 - 제작자가 본인의 작품이나 특정 버전을 삭제하고자 하는 경우.
 - 그 밖의 중요한 문제가 있는 경우.
 
-[사이트 GitHub에 이슈를 등록](https://github.com/MarioForeverCommunity/download-site-next/issues/new/choose)하거나 [Discord DM으로 관리자(Newlife2017)에게 제보](discord://-/users/406048815460646912)해 주세요. 필요한 삭제, 추가, 수정은 가능한 한 빨리 처리하겠습니다.
+[데이터 저장소 GitHub에 이슈를 등록](https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose)하거나 [Discord DM으로 관리자(Newlife2017)에게 제보](discord://-/users/406048815460646912)해 주세요. 필요한 삭제, 추가, 수정은 가능한 한 빨리 처리하겠습니다.
 
 팬 게임은 다음 기준으로 구분할 수 있습니다.
 - 지역(중국 또는 해외 작품)

@@ -11,7 +11,8 @@
 // build. Fetching at runtime keeps the line honest, matching the legacy design.
 import axios from "axios";
 
-const COMMITS_API = "https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits";
+const SITE_COMMITS_API = "https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits";
+const DATA_COMMITS_API = "https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits";
 
 // One page visit can ask for several files (the home page tracks five), and an
 // unauthenticated GitHub client only gets 60 requests an hour. Cache the answers
@@ -49,20 +50,26 @@ function formatDate(value) {
 }
 
 // Commit date of the newest commit touching `path`, or null on failure.
-function fetchCommitDate(path) {
-  const cached = readCache(path);
+function fetchCommitDate(path, repository = "site") {
+  const cacheKey = `${repository}:${path}`;
+  const cached = readCache(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);
+  const commitsApi = repository === "data" ? DATA_COMMITS_API : SITE_COMMITS_API;
   return axios
-    .get(`${COMMITS_API}?path=${encodeURIComponent(path)}&page=1&per_page=1`)
+    .get(`${commitsApi}?path=${encodeURIComponent(path)}&page=1&per_page=1`)
     .then((response) => {
       const value = response.data[0] ? response.data[0].commit.committer.date : null;
-      writeCache(path, value);
+      writeCache(cacheKey, value);
       return value;
     })
     .catch(() => {
-      writeCache(path, null);
+      writeCache(cacheKey, null);
       return null;
     });
+}
+
+function fetchDataCommitDate(path) {
+  return fetchCommitDate(path, "data");
 }
 
 // Newest of several ISO stamps, formatted for display.
@@ -75,8 +82,8 @@ function newest(dates) {
   return formatDate(new Date(Math.max(...valid)));
 }
 
-async function newestOf(paths) {
-  return newest(await Promise.all(paths.map(fetchCommitDate)));
+async function newestDataOf(paths) {
+  return newest(await Promise.all(paths.map(fetchDataCommitDate)));
 }
 
 // The original-MF index reports per language/document, because each write-up is
@@ -84,7 +91,7 @@ async function newestOf(paths) {
 // right stamp straight to the document it has chosen.
 export async function getMfDocLastUpdated() {
   const [data, zh, zhHant, en, pl, ja, ko] = await Promise.all([
-    fetchCommitDate("public/data/list-original-mf.yaml"),
+    fetchDataCommitDate("data/list-original-mf.yaml"),
     fetchCommitDate("src/markdown/zh-hans/mf-index.md"),
     fetchCommitDate("src/markdown/zh-hant/mf-index.md"),
     fetchCommitDate("src/markdown/en/mf-index.md"),
@@ -132,21 +139,21 @@ export async function getEngineDocLastUpdated() {
 // Catalog pages: the newest of the catalog's YAML data and its write-up, so the
 // stamp reflects "when did the content behind this table last change".
 const CATALOG_FILES = {
-  mfGames: ["public/data/list-mf.yaml"],
-  mwLevels: ["public/data/list-mw.yaml", "public/data/list-mwcup.yaml"],
+  mfGames: ["data/list-mf.yaml"],
+  mwLevels: ["data/list-mw.yaml", "data/list-mwcup.yaml"],
   mwLevelsLab: [
-    "public/data/list-mw.yaml",
-    "public/data/list-mwcup.yaml",
-    "public/data/list-mwr-db.yaml",
-    "public/data/list-mwr-other.yaml",
+    "data/list-mw.yaml",
+    "data/list-mwcup.yaml",
+    "data/list-mwr-db.yaml",
+    "data/list-mwr-other.yaml",
   ],
-  mwrLevels: ["public/data/list-mwr-db.yaml", "public/data/list-mwr-other.yaml"],
-  assets: ["public/data/list-assets.yaml"],
-  softendo: ["public/data/list-softendo.yaml"],
+  mwrLevels: ["data/list-mwr-db.yaml", "data/list-mwr-other.yaml"],
+  assets: ["data/list-assets.yaml"],
+  softendo: ["data/list-softendo.yaml"],
 };
 
 export async function getCatalogLastUpdated(key) {
   const files = CATALOG_FILES[key];
   if (!files) return null;
-  return newestOf(files);
+  return newestDataOf(files);
 }

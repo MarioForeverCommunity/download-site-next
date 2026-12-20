@@ -17,7 +17,7 @@
 - 作者として、ご自身の作品または特定のバージョンの掲載削除を希望する。
 - その他、重要な問題がある。
 
-[サイトのGitHubでissueを作成](https://github.com/MarioForeverCommunity/download-site-next/issues/new/choose)するか、[DiscordのDMで管理者（Newlife2017）に報告](discord://-/users/406048815460646912)してください。必要な削除、追加、修正はできる限り速やかに対応します。
+[データリポジトリでissueを作成](https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose)するか、[DiscordのDMで管理者（Newlife2017）に報告](discord://-/users/406048815460646912)してください。必要な削除、追加、修正はできる限り速やかに対応します。
 
 ファンゲームは以下の項目で分類できます。
 - 地域（中国の作品または海外の作品）

@@ -17,7 +17,7 @@ If any of the following apply:
 - You are a fangame creator and would like to have your fangame or a specific version of it removed from the list for any reason.
 - Or you have other important concerns.
 
-Please [open an issue on the site's GitHub](https://github.com/MarioForeverCommunity/download-site-next/issues/new/choose) or [report to the maintainer (Newlife2017) via DM on Discord](discord://-/users/406048815460646912). Any necessary removal, addition or correction will be done as soon as possible.
+Please [open an issue in the data repository](https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose) or [report to the maintainer (Newlife2017) via DM on Discord](discord://-/users/406048815460646912). Any necessary removal, addition or correction will be done as soon as possible.
 
 The fangames are distinguished by:
 - Region (filters fangames made in China or internationally)

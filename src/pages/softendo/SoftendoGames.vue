@@ -254,7 +254,7 @@ const formatDate = (date) => {
 
 const fetchYamlUpdate = () => {
   return axios
-    .get("https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits?path=public%2Fdata%2Flist-softendo.yaml&page=1&per_page=1")
+    .get("https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits?path=data%2Flist-softendo.yaml&page=1&per_page=1")
     .then((response) => {
       yamlUpdateDate.value = response.data[0].commit.committer.date;
       lastUpdate.value = formatDate(new Date(yamlUpdateDate.value));

@@ -19,7 +19,7 @@
 - 你是同人遊戲作者，並基於任何原因希望將自己的作品或其中某個特定版本從目錄中移除。
 - 或者你有其他重要的疑慮。
 
-請[在網站的 GitHub 儲存庫中提交 Issue](https://github.com/MarioForeverCommunity/download-site-next/issues/new/choose)，或[透過 Discord 私訊聯絡維護者](discord://-/users/406048815460646912)。我們會盡快完成任何必要的移除、新增或修正。
+請[在資料儲存庫中提交 Issue](https://github.com/MarioForeverCommunity/download-site-data/issues/new/choose)，或[透過 Discord 私訊聯絡維護者](discord://-/users/406048815460646912)。我們會盡快完成任何必要的移除、新增或修正。
 
 同人遊戲可依照以下條件區分：
 
