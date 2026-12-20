@@ -39,7 +39,6 @@ export const pageRevision = ref(0);
 const currentComponent = shallowRef(null);
 
 let booting = true;
-let defaultPageId = "index";
 
 function labRedirectPageId(pageId) {
   return getLabMergedLevels().value && pageId === "mwr-levels"
@@ -56,10 +55,6 @@ function pageIdFromPath(pathname) {
     return routeFile === file;
   });
   return match ? match[0] : null;
-}
-
-export function pageIdForCurrentUrl() {
-  return labRedirectPageId(pageIdFromPath(window.location.pathname) || defaultPageId);
 }
 
 /**
@@ -231,7 +226,6 @@ function onPopState() {
  * @param {string} options.pageId - the page this entry normally shows
  */
 export async function startRouter({ pageId }) {
-  defaultPageId = pageId;
   booting = true;
   document.addEventListener("click", onClick);
   window.addEventListener("popstate", onPopState);

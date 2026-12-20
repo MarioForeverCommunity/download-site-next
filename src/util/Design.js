@@ -3,6 +3,7 @@ import packageJson from "../../package.json";
 import { navTop } from "../config.js";
 import { getLocale, legacyLangOf } from "../i18n/index.js";
 import { clearImplicitParams } from "./UrlParams.js";
+import { readStoredString, writeStoredString } from "./StorageUtil.js";
 
 // Design variants of this site.
 //
@@ -71,20 +72,11 @@ function readUrlDesign() {
 const STORAGE_KEY = "design";
 
 function readStoredDesign() {
-  try {
-    return normalizeDesign(localStorage.getItem(STORAGE_KEY));
-  } catch (_e) {
-    // Private mode / disabled storage: fall back to the default design.
-    return null;
-  }
+  return normalizeDesign(readStoredString(STORAGE_KEY));
 }
 
 function storeDesign(value) {
-  try {
-    localStorage.setItem(STORAGE_KEY, value);
-  } catch (_e) {
-    // Ignore: the choice still applies for this page view.
-  }
+  writeStoredString(STORAGE_KEY, value);
 }
 
 function readInitialDesign() {
@@ -104,10 +96,6 @@ function readInitialDesign() {
 
 const design = ref(readInitialDesign());
 
-export function getDesign() {
-  return design.value;
-}
-
 export function isNextDesign() {
   return design.value === NEXT_DESIGN;
 }
@@ -123,10 +111,6 @@ export function setDesign(value) {
     window.dispatchEvent(new CustomEvent("design-changed", { detail: { design: resolved } }));
   }
   return resolved;
-}
-
-export function toggleDesign() {
-  return setDesign(design.value === NEXT_DESIGN ? LEGACY_DESIGN : NEXT_DESIGN);
 }
 
 // Reactive handle for components that need to re-render on switch.

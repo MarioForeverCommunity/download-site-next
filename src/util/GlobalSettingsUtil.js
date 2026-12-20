@@ -1,29 +1,22 @@
 import { computed, reactive, ref, watch } from "vue";
 import { getLocale, legacyLangOf, setLocale } from "../i18n/index.js";
+import {
+  readStoredJson,
+  readStoredString,
+  writeStoredJson,
+  writeStoredString,
+} from "./StorageUtil.js";
+import {
+  hasInvalidUrlMarker,
+  isFileHubLink as pointsToFileHub,
+} from "./DownloadRules.js";
 
 // Global settings outlive the browser session, like the theme and the design
 // choice (see Theme.js / Design.js): a cookie written without `expires` is
 // dropped when the browser closes, so these choices live in localStorage and
 // keep applying after later site releases change the built-in defaults.
-function readSetting(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch (_e) {
-    // Private mode / disabled storage: behave as if nothing was saved.
-    return null;
-  }
-}
-
-function writeSetting(key, value) {
-  try {
-    localStorage.setItem(key, String(value));
-  } catch (_e) {
-    // Ignore: the choice still applies for this page view.
-  }
-}
-
 export function getLanguage() {
-  const saved = readSetting("language");
+  const saved = readStoredString("language");
   if (saved == "zh") {
     return "zh";
   }
@@ -50,7 +43,7 @@ function syncLocaleForLegacyLanguage(language) {
 }
 
 export function setLanguageZh() {
-  writeSetting("language", "zh");
+  writeStoredString("language", "zh");
   syncLocaleForLegacyLanguage("zh");
   // 派发语言切换事件
   if (typeof window !== 'undefined') {
@@ -61,7 +54,7 @@ export function setLanguageZh() {
 }
 
 export function setLanguageEn() {
-  writeSetting("language", "en");
+  writeStoredString("language", "en");
   syncLocaleForLegacyLanguage("en");
   // 派发语言切换事件
   if (typeof window !== 'undefined') {
@@ -71,17 +64,9 @@ export function setLanguageEn() {
   return "en";
 }
 
-/**
- * 当前界面语言（新版多语言代码）。旧版页面请继续使用 `getLanguage()`，
- * 它只返回 `zh` / `en`。
- */
-export function getLocaleCode() {
-  return getLocale();
-}
-
 // 展示模式（列表 / 卡片）是全局共享状态：新版文档里同一页面的多个目录组件
 // 必须同步切换，因此用响应式 ref 保存，同时继续写回设置供刷新后沿用。
-const displayMode = ref(readSetting("displayMode") === "card" ? "card" : "line");
+const displayMode = ref(readStoredString("displayMode") === "card" ? "card" : "line");
 
 export function getDisplayMode() {
   return displayMode.value;
@@ -94,21 +79,21 @@ export function getDisplayModeState() {
 
 export function setDisplayModeLine() {
   displayMode.value = "line";
-  writeSetting("displayMode", "line");
+  writeStoredString("displayMode", "line");
   return "line";
 }
 
 export function setDisplayModeCard() {
   displayMode.value = "card";
-  writeSetting("displayMode", "card");
+  writeStoredString("displayMode", "card");
   return "card";
 }
 
 // 资源站直链开关（全局共享状态，localStorage 持久化）
-const useDirectLink = ref(readSetting("useDirectLink") === "true");
+const useDirectLink = ref(readStoredString("useDirectLink") === "true");
 
 watch(useDirectLink, (value) => {
-  writeSetting("useDirectLink", value);
+  writeStoredString("useDirectLink", value);
 });
 
 export function getUseDirectLink() {
@@ -117,10 +102,10 @@ export function getUseDirectLink() {
 
 // 文件大小提示开关（全局共享状态，新旧版共用，localStorage 持久化）。
 // 默认开启；关闭后不再请求文件大小，也不显示「获取中……」与大小提示。
-const showFileSize = ref(readSetting("showFileSize") !== "false");
+const showFileSize = ref(readStoredString("showFileSize") !== "false");
 
 watch(showFileSize, (value) => {
-  writeSetting("showFileSize", value);
+  writeStoredString("showFileSize", value);
 });
 
 export function getShowFileSize() {
@@ -129,10 +114,10 @@ export function getShowFileSize() {
 
 // MF 目录「展开所有版本 / 每个版本单独列出」开关（全局共享状态，新旧版共用，
 // localStorage 持久化）。两套设计读写同一个键，切换设计或刷新后都沿用。
-const expandAllVersions = ref(readSetting("expandAllVersions") === "true");
+const expandAllVersions = ref(readStoredString("expandAllVersions") === "true");
 
 watch(expandAllVersions, (value) => {
-  writeSetting("expandAllVersions", value);
+  writeStoredString("expandAllVersions", value);
 });
 
 export function getExpandAllVersions() {
@@ -141,11 +126,11 @@ export function getExpandAllVersions() {
 
 // 全局默认排序（全局共享状态，localStorage 持久化），缺省值为日期倒序
 const DEFAULT_SORT_VALUES = ["name_asc", "name_desc", "author_asc", "author_desc", "date_asc", "date_desc"];
-const savedDefaultSort = readSetting("defaultSort");
+const savedDefaultSort = readStoredString("defaultSort");
 const defaultSort = ref(DEFAULT_SORT_VALUES.includes(savedDefaultSort) ? savedDefaultSort : "date_desc");
 
 watch(defaultSort, (value) => {
-  writeSetting("defaultSort", value);
+  writeStoredString("defaultSort", value);
 });
 
 export function getDefaultSort() {
@@ -188,7 +173,7 @@ export function setDefaultSort(value) {
 
 // 作品目录每页显示的记录数（0 表示全部显示），新版设计的目录页共用，缺省 50 条
 const PAGE_SIZE_VALUES = [25, 50, 100, 200, 0];
-const savedPageSize = readSetting("pageSize");
+const savedPageSize = readStoredString("pageSize");
 const pageSize = ref(
   savedPageSize != null && PAGE_SIZE_VALUES.includes(Number(savedPageSize))
     ? Number(savedPageSize)
@@ -196,7 +181,7 @@ const pageSize = ref(
 );
 
 watch(pageSize, (value) => {
-  writeSetting("pageSize", value);
+  writeStoredString("pageSize", value);
 });
 
 export function getPageSize() {
@@ -211,10 +196,10 @@ export function setPageSize(value) {
 // 桌面端筛选面板抽屉化（全局共享状态，新版读取，localStorage 持久化）。
 // 默认关闭：桌面端在结果旁内联显示筛选栏；开启后收进右侧抽屉，为列表与
 // 卡片留出整行宽度。
-const filterDrawer = ref(readSetting("filterDrawer") === "true");
+const filterDrawer = ref(readStoredString("filterDrawer") === "true");
 
 watch(filterDrawer, (value) => {
-  writeSetting("filterDrawer", value);
+  writeStoredString("filterDrawer", value);
 });
 
 export function getFilterDrawer() {
@@ -223,7 +208,7 @@ export function getFilterDrawer() {
 
 // 图集自动播放的切换间隔（毫秒，0 表示不自动切换、停在第一张），新版图集共用，缺省 3 秒
 const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
-const savedGalleryAutoplay = readSetting("galleryAutoplay");
+const savedGalleryAutoplay = readStoredString("galleryAutoplay");
 const galleryAutoplay = ref(
   savedGalleryAutoplay != null && GALLERY_AUTOPLAY_VALUES.includes(Number(savedGalleryAutoplay))
     ? Number(savedGalleryAutoplay)
@@ -231,7 +216,7 @@ const galleryAutoplay = ref(
 );
 
 watch(galleryAutoplay, (value) => {
-  writeSetting("galleryAutoplay", value);
+  writeStoredString("galleryAutoplay", value);
 });
 
 export function getGalleryAutoplay() {
@@ -247,12 +232,12 @@ export function setGalleryAutoplay(value) {
 // 列表隐藏缩略图，卡片、详情截图与文档作品卡片显示占位符，点击图片位后才加载。
 // 设置变更写入 localStorage：开启留到下次加载页面时生效，避免当前页面突然
 // 收起图片；关闭则立即生效。
-const savedDataSaver = readSetting("dataSaver") === "true";
+const savedDataSaver = readStoredString("dataSaver") === "true";
 const dataSaver = ref(savedDataSaver);
 const dataSaverPreference = ref(savedDataSaver);
 
 watch(dataSaverPreference, (value) => {
-  writeSetting("dataSaver", value);
+  writeStoredString("dataSaver", value);
   if (!value) dataSaver.value = false;
 });
 
@@ -289,12 +274,7 @@ export function revealImage(key) {
 const DOWNLOAD_OPTIONS_KEY = "nextDownloadOptions";
 
 function readDownloadOptions() {
-  try {
-    return JSON.parse(localStorage.getItem(DOWNLOAD_OPTIONS_KEY));
-  } catch (_e) {
-    // 存储不可用或内容损坏：按未保存处理。
-    return null;
-  }
+  return readStoredJson(DOWNLOAD_OPTIONS_KEY);
 }
 
 const savedDownloadOptions = readDownloadOptions();
@@ -306,26 +286,17 @@ export const downloadOptions = reactive({
 });
 
 watch(downloadOptions, (value) => {
-  try {
-    localStorage.setItem(DOWNLOAD_OPTIONS_KEY, JSON.stringify(value));
-  } catch (_e) {
-    // 存储不可用时保留内存中的选择，本次访问仍然生效。
-  }
+  writeStoredJson(DOWNLOAD_OPTIONS_KEY, value);
 });
 
 /** 链接是否已失效：显式 `invalid` 标记，或 URL 以 `~` 前缀标记失效。 */
 export function isInvalidLink(url, invalid) {
-  return invalid === true || String(url || "").startsWith("~");
+  return hasInvalidUrlMarker(url, invalid);
 }
 
 /** 链接是否指向社区资源站。直链（`/d/`）与目录链接同属该域名。 */
 export function isFileHubLink(url) {
-  if (!url) return false;
-  try {
-    return new URL(String(url).replace(/^~/, "")).hostname === "file.marioforever.net";
-  } catch (_e) {
-    return false;
-  }
+  return pointsToFileHub(url);
 }
 
 /**

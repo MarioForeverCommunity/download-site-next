@@ -34,7 +34,7 @@ export function entryForPage(pageId) {
  *
  * @returns {string[]} e.g. `["zh", "en"]`, `["zh"]`, `["en"]`
  */
-export function pageLanguages(entry) {
+function pageLanguages(entry) {
   if (!entry) return ["zh", "en"];
   const languages = [];
   if (entry.show_zh !== false) languages.push("zh");
@@ -169,4 +169,13 @@ export function pickDoc(code, docs) {
   if (docs[info.code]) return docs[info.code];
   if (info.data === "en") return docs.en || null;
   return docs["zh-Hans"] || null;
+}
+
+export function isEntryVisible(item, { contentLang, traditionalUi }) {
+  if (!item) return false;
+  if (item.show_new === false) return false;
+  if (item.show_zh_hant === false && traditionalUi) return false;
+  if (item.show_zh === false && contentLang === "zh") return false;
+  if (item.show_en === false && contentLang !== "zh") return false;
+  return true;
 }

@@ -3,11 +3,12 @@ import { getPageSize } from "./GlobalSettingsUtil.js";
 import { readPageParam, writePageParam } from "./UrlParams.js";
 
 /** Shared page state. Each catalog registers its watchers in catalog order. */
-export function usePaginationState(list) {
+export function usePaginationState(list, options = {}) {
   const pageSize = getPageSize();
+  const syncUrl = options.syncUrl !== false;
   // The list is filled asynchronously after the page mounts, so the page named
   // by the URL is held here until the first non-empty result arrives.
-  const requestedPage = readPageParam();
+  const requestedPage = syncUrl ? readPageParam() : 1;
   const page = ref(requestedPage);
   let pageFromUrlPending = requestedPage > 1;
 
@@ -49,11 +50,11 @@ export function usePaginationState(list) {
 }
 
 /** Client-side pagination for the classic catalog pages. */
-export function usePagination(list) {
-  const { page, pageSize, pageCount, paged, setPage, resetForList, clampPage } = usePaginationState(list);
+export function usePagination(list, options = {}) {
+  const { page, pageSize, pageCount, paged, setPage, resetForList, clampPage } = usePaginationState(list, options);
   watch(list, resetForList);
   watch(pageSize, clampPage);
-  watch(page, writePageParam);
+  if (options.syncUrl !== false) watch(page, writePageParam);
 
   return { page, pageCount, paged, setPage };
 }

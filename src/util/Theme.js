@@ -1,4 +1,5 @@
 import { ref, watch } from "vue";
+import { readStoredString, writeStoredString } from "./StorageUtil.js";
 
 // Theme is intentionally separate from the legacy `body.dark` class so the two
 // designs cannot fight over the page, but it shares the localStorage key so a
@@ -16,13 +17,9 @@ function systemPrefersDark() {
 }
 
 function readTheme() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "1") return THEME_DARK;
-    if (saved === "0") return THEME_LIGHT;
-  } catch (_e) {
-    // Private mode / disabled storage: fall through to the system preference.
-  }
+  const saved = readStoredString(STORAGE_KEY);
+  if (saved === "1") return THEME_DARK;
+  if (saved === "0") return THEME_LIGHT;
   return systemPrefersDark() ? THEME_DARK : THEME_LIGHT;
 }
 
@@ -52,23 +49,15 @@ export function getTheme() {
   return theme;
 }
 
-export function setTheme(value) {
+function setTheme(value) {
   const next = value === THEME_DARK ? THEME_DARK : THEME_LIGHT;
   applyTheme(next);
-  try {
-    localStorage.setItem(STORAGE_KEY, next === THEME_DARK ? "1" : "0");
-  } catch (_e) {
-    // Ignore: the theme still applies for this page view.
-  }
+  writeStoredString(STORAGE_KEY, next === THEME_DARK ? "1" : "0");
   window.dispatchEvent(new CustomEvent("theme-changed", { detail: { theme: next } }));
 }
 
 export function toggleTheme() {
   setTheme(theme.value === THEME_DARK ? THEME_LIGHT : THEME_DARK);
-}
-
-export function isDarkTheme() {
-  return theme.value === THEME_DARK;
 }
 
 // Density is fixed per view rather than user-toggled: a record list is for

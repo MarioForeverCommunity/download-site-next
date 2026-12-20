@@ -1,4 +1,4 @@
-import packageJson from '../package.json';
+import packageJson from '../package.json' with { type: 'json' };
 import { tFor } from './i18n/index.js';
 
 // version - Version of the website.
@@ -278,6 +278,8 @@ export const navTop = [
 // `desc_zh` value is converted by opencc on a Traditional interface
 // (src/util/next/records.js); provide it when the converted wording is off.
 // `desc_en` is the name in English.
+// `icon` optionally names the Font Awesome brand glyph; `icon_domains` lists
+// extra hosts that should share it without changing source-name matching.
 
 export const sourceName = [
   {
@@ -311,6 +313,8 @@ export const sourceName = [
   },
   {
     "domain" : "youtube.com",
+    "icon" : "youtube",
+    "icon_domains" : ["youtu.be"],
     "desc_en" : "YouTube"
   },
   {
@@ -332,16 +336,20 @@ export const sourceName = [
   },
   {
     "domain" : "twitter.com",
+    "icon" : "x",
     "desc_zh" : "X / Twitter",
     "desc_en" : "X / Twitter"
   },
   {
     "domain" : "x.com",
+    "icon" : "x",
     "desc_zh" : "X / Twitter",
     "desc_en" : "X / Twitter"
   },
   {
     "domain" : "bilibili.com",
+    "icon" : "bilibili",
+    "icon_domains" : ["b23.tv"],
     "desc_zh" : "哔哩哔哩",
     "desc_zh_abbr" : "B 站",
     "desc_zh_hant" : "嗶哩嗶哩",
@@ -356,6 +364,29 @@ export const sourceName = [
     "desc_en" : "GitHub"
   }
 ];
+
+function sourceHost(url) {
+  const value = String(url || "");
+  try {
+    return new URL(value).hostname.toLowerCase();
+  } catch (_e) {
+    return value.toLowerCase();
+  }
+}
+
+// Icon name for a release-post URL, or null when the host has no brand glyph.
+export function getSourceIcon(url) {
+  const host = sourceHost(url);
+  if (!host) return null;
+  for (const entry of sourceName) {
+    if (!entry.icon) continue;
+    const domains = [entry.domain, ...(entry.icon_domains || [])]
+      .filter((domain) => typeof domain === "string")
+      .map((domain) => domain.toLowerCase());
+    if (domains.some((domain) => host === domain || host.endsWith(`.${domain}`))) return entry.icon;
+  }
+  return null;
+}
 
 // downloadName - Website name parser of the download button.
 // `domain` is the domain to match url.

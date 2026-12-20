@@ -21,7 +21,7 @@ export const FUZZY_FALLBACK_THRESHOLD = 1;
  * @param {string|*} str
  * @returns {string}
  */
-export function normalizeForSearch(str) {
+function normalizeForSearch(str) {
   if (str == null) return "";
   return String(str).toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
 }

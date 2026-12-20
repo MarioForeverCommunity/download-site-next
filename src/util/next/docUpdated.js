@@ -10,9 +10,37 @@
 // without rebuilding the site, so a build-time stamp went stale until the next
 // build. Fetching at runtime keeps the line honest, matching the legacy design.
 import axios from "axios";
+import { formatLocalDateTime } from "../DateUtil.js";
 
-const SITE_COMMITS_API = "https://api.github.com/repos/MarioForeverCommunity/download-site-next/commits";
-const DATA_COMMITS_API = "https://api.github.com/repos/MarioForeverCommunity/download-site-data/commits";
+const REPOSITORIES = {
+  data: "MarioForeverCommunity/download-site-data",
+  site: "MarioForeverCommunity/download-site-next",
+};
+
+export function fetchCommitDate(repository, path) {
+  const repo = REPOSITORIES[repository];
+  if (!repo) return Promise.resolve(null);
+  return axios
+    .get(`https://api.github.com/repos/${repo}/commits`, {
+      params: { path, page: 1, per_page: 1 },
+    })
+    .then((response) => response.data?.[0]?.commit?.committer?.date || null)
+    .catch(() => null);
+}
+
+export function formatCommitDate(value) {
+  if (!value) return null;
+  return formatLocalDateTime(value, { seconds: true }) || null;
+}
+
+export function formatLatestCommitDate(values) {
+  const dates = values
+    .filter(Boolean)
+    .map((value) => (value instanceof Date ? value : new Date(value)))
+    .filter((date) => !Number.isNaN(date.getTime()));
+  if (dates.length === 0) return null;
+  return formatCommitDate(new Date(Math.max(...dates)));
+}
 
 // One page visit can ask for several files (the home page tracks five), and an
 // unauthenticated GitHub client only gets 60 requests an hour. Cache the answers
@@ -41,45 +69,24 @@ function writeCache(path, value) {
   }
 }
 
-function formatDate(value) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  const pad = (v) => String(v).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-}
-
 // Commit date of the newest commit touching `path`, or null on failure.
-function fetchCommitDate(path, repository = "site") {
+function fetchCachedCommitDate(path, repository = "site") {
   const cacheKey = `${repository}:${path}`;
   const cached = readCache(cacheKey);
   if (cached !== undefined) return Promise.resolve(cached);
-  const commitsApi = repository === "data" ? DATA_COMMITS_API : SITE_COMMITS_API;
-  return axios
-    .get(`${commitsApi}?path=${encodeURIComponent(path)}&page=1&per_page=1`)
-    .then((response) => {
-      const value = response.data[0] ? response.data[0].commit.committer.date : null;
-      writeCache(cacheKey, value);
-      return value;
-    })
-    .catch(() => {
-      writeCache(cacheKey, null);
-      return null;
-    });
+  return fetchCommitDate(repository, path).then((value) => {
+    writeCache(cacheKey, value);
+    return value;
+  });
 }
 
 function fetchDataCommitDate(path) {
-  return fetchCommitDate(path, "data");
+  return fetchCachedCommitDate(path, "data");
 }
 
 // Newest of several ISO stamps, formatted for display.
 function newest(dates) {
-  const valid = dates
-    .filter(Boolean)
-    .map((value) => new Date(value))
-    .filter((date) => !Number.isNaN(date.getTime()));
-  if (valid.length === 0) return null;
-  return formatDate(new Date(Math.max(...valid)));
+  return formatLatestCommitDate(dates);
 }
 
 async function newestDataOf(paths) {
@@ -92,12 +99,12 @@ async function newestDataOf(paths) {
 export async function getMfDocLastUpdated() {
   const [data, zh, zhHant, en, pl, ja, ko] = await Promise.all([
     fetchDataCommitDate("data/list-original-mf.yaml"),
-    fetchCommitDate("src/markdown/zh-hans/mf-index.md"),
-    fetchCommitDate("src/markdown/zh-hant/mf-index.md"),
-    fetchCommitDate("src/markdown/en/mf-index.md"),
-    fetchCommitDate("src/markdown/pl/mf-index.md"),
-    fetchCommitDate("src/markdown/ja/mf-index.md"),
-    fetchCommitDate("src/markdown/ko/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/zh-hans/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/zh-hant/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/en/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/pl/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/ja/mf-index.md"),
+    fetchCachedCommitDate("src/markdown/ko/mf-index.md"),
   ]);
   return {
     zh: newest([data, zh]),
@@ -114,12 +121,12 @@ export async function getMfDocLastUpdated() {
 // document). No cross-language fallback: a missing stamp hides the line.
 export async function getMwDocLastUpdated() {
   const [zh, en, pl, zhHant, ja, ko] = await Promise.all([
-    fetchCommitDate("src/markdown/zh-hans/mw-index.md"),
-    fetchCommitDate("src/markdown/en/mw-index.md"),
-    fetchCommitDate("src/markdown/pl/mw-index.md"),
-    fetchCommitDate("src/markdown/zh-hant/mw-index.md"),
-    fetchCommitDate("src/markdown/ja/mw-index.md"),
-    fetchCommitDate("src/markdown/ko/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/zh-hans/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/en/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/pl/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/zh-hant/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/ja/mw-index.md"),
+    fetchCachedCommitDate("src/markdown/ko/mw-index.md"),
   ]);
   return { zh: newest([zh]), en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]), ja: newest([ja]), ko: newest([ko]) };
 }
@@ -127,11 +134,11 @@ export async function getMwDocLastUpdated() {
 // Same for the engines write-ups. The legacy design only uses `en`.
 export async function getEngineDocLastUpdated() {
   const [en, pl, zhHant, ja, ko] = await Promise.all([
-    fetchCommitDate("src/markdown/en/engines.md"),
-    fetchCommitDate("src/markdown/pl/engines.md"),
-    fetchCommitDate("src/markdown/zh-hant/engines.md"),
-    fetchCommitDate("src/markdown/ja/engines.md"),
-    fetchCommitDate("src/markdown/ko/engines.md"),
+    fetchCachedCommitDate("src/markdown/en/engines.md"),
+    fetchCachedCommitDate("src/markdown/pl/engines.md"),
+    fetchCachedCommitDate("src/markdown/zh-hant/engines.md"),
+    fetchCachedCommitDate("src/markdown/ja/engines.md"),
+    fetchCachedCommitDate("src/markdown/ko/engines.md"),
   ]);
   return { en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]), ja: newest([ja]), ko: newest([ko]) };
 }

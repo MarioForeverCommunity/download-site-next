@@ -64,7 +64,7 @@ export const ICONS = {
   video: faVideo,
   home: faHouse,
   github: faGithub,
-  // brand marks for release posts (src/util/SourceUtil.js)
+  // brand marks for release posts (config.js sourceName metadata)
   youtube: faYoutube,
   bilibili: faBilibili,
   x: faXTwitter,

@@ -25,6 +25,7 @@
 import { ref } from "vue";
 import { convertText } from "./convert.js";
 import { clearImplicitParams } from "../util/UrlParams.js";
+import { readStoredString, writeStoredString } from "../util/StorageUtil.js";
 import en from "./locales/en.js";
 import pl from "./locales/pl.js";
 import zhHans from "./locales/zh-hans.js";
@@ -305,22 +306,6 @@ export function labelFrom(dictionary, code) {
 }
 
 // ── current locale ──────────────────────────────────────────
-function readSetting(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch (_e) {
-    return null;
-  }
-}
-
-function writeSetting(key, value) {
-  try {
-    localStorage.setItem(key, String(value));
-  } catch (_e) {
-    // Private mode / disabled storage: the choice still applies for this view.
-  }
-}
-
 function readUrlLocale() {
   if (typeof window === "undefined") return null;
   try {
@@ -348,7 +333,7 @@ function detectLocale() {
 // A returning legacy visitor has only the `language` key (`zh` / `en`). Map it
 // to the canonical locale of that language so their old choice still applies.
 function localeFromLegacySetting() {
-  const legacy = readSetting(LEGACY_STORAGE_KEY);
+  const legacy = readStoredString(LEGACY_STORAGE_KEY);
   if (legacy === "zh") return normalizeLocale("zh");
   if (legacy === "en") return normalizeLocale("en");
   return null;
@@ -360,13 +345,13 @@ function readInitialLocale() {
   // and removed from the address bar, keeping every other query parameter.
   clearImplicitParams(["lang", "locale"]);
   if (fromUrl) {
-    writeSetting(STORAGE_KEY, fromUrl);
-    writeSetting(LEGACY_STORAGE_KEY, legacyLangOf(fromUrl));
+    writeStoredString(STORAGE_KEY, fromUrl);
+    writeStoredString(LEGACY_STORAGE_KEY, legacyLangOf(fromUrl));
     return fromUrl;
   }
 
-  const stored = normalizeLocale(readSetting(STORAGE_KEY));
-  const legacy = readSetting(LEGACY_STORAGE_KEY);
+  const stored = normalizeLocale(readStoredString(STORAGE_KEY));
+  const legacy = readStoredString(LEGACY_STORAGE_KEY);
   if (stored) {
     // The legacy design writes only `language`. When it no longer agrees with
     // the hand-off of the stored locale, the visitor re-picked a language inside
@@ -408,10 +393,10 @@ export function setLocale(next, options = {}) {
   currentLocale.value = code;
 
   if (options.persist !== false) {
-    writeSetting(STORAGE_KEY, code);
+    writeStoredString(STORAGE_KEY, code);
     // Keep the legacy design in step: it only understands `zh` / `en`, and a
     // Traditional Chinese visitor must land on the Simplified legacy site.
-    writeSetting(LEGACY_STORAGE_KEY, legacyLangOf(code));
+    writeStoredString(LEGACY_STORAGE_KEY, legacyLangOf(code));
   }
   applyHtmlLang(code);
   return code;

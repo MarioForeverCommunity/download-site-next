@@ -3,11 +3,12 @@ import { getMfEngine, getMfSoftware, detectPlatform, isMobilePlatform } from "..
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getFullTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
-import { isSoftendoWorkerGame } from "../SoftendoWorkerUrl.js";
-import { getTagLabel } from "../TagUtil.js";
+import { isSoftendoWorkerGame, unwrapInvalidUrl } from "../DownloadRules.js";
+import { resolveTag } from "../TagUtil.js";
 import { getAssetImagesSync, getGameImageSync, getLogoImageSync, getShowcaseImagesSync } from "../ImageUtil.js";
 import { getUseDirectLink } from "../GlobalSettingsUtil.js";
-import { toDate } from "../DateUtil.js";
+import { formatIsoDate, toDate } from "../DateUtil.js";
+export { formatIsoDate };
 import { downloadName, sourceName } from "../../config.js";
 import { dataLangOf, localizedField, localizeText, prefersAltLinks, tFor } from "../../i18n/index.js";
 
@@ -51,19 +52,11 @@ function searchValues(values, locale) {
   return result;
 }
 
-// Tags are data (`Single Level`, `Horror`, …) with a translation entry per
-// locale (`tag.single_level`). An unknown tag keeps the legacy dictionary and
-// finally the raw value, so a new YAML tag never renders as a message key.
+// Tags are data (`Single Level`, `Horror`, …) with labels and descriptions kept
+// together in tagMetadata. Unknown tags fall back to their raw value, so a new
+// YAML tag never renders as a message key.
 function tagLabel(tag, locale) {
-  const slug = String(tag || "").toLowerCase()
-    .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-  if (slug) {
-    const key = `tag.${slug}`;
-    const label = tr(locale, key);
-    if (label !== key) return label;
-  }
-  return getTagLabel(tag, contentLangOf(locale));
+  return resolveTag(tag, locale).label;
 }
 
 // MW 杯的路径标签（届次 / 比赛阶段 / 轮次）映射到 `mwcupTag.*` 词条；
@@ -172,16 +165,6 @@ export function assetTypeLabel(type, locale) {
 function direct(url) {
   const useDirect = getUseDirectLink();
   return useDirect.value ? toResourceDirectUrl(url) : url;
-}
-
-export function formatIsoDate(date) {
-  if (!date) return "";
-  const d = toDate(date);
-  if (!d) return "";
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
 }
 
 function slugify(value) {
@@ -299,7 +282,7 @@ function sourceSites(urls) {
   return keys;
 }
 
-export function sourceSiteLabel(key, lan) {
+function sourceSiteLabel(key, lan) {
   if (!key) return "";
   if (key === OTHER_SOURCE_KEY) return tr(lan, "facet.other");
   const entry = sourceName.find((item) => (item.desc_en || item.desc_zh) === key);
@@ -310,7 +293,7 @@ export function sourceSiteLabel(key, lan) {
 // Records with no release post at all share one bucket instead of vanishing
 // from the facet: every catalog has entries whose link is not known, and a
 // filter that silently hides them cannot answer "how much is uncovered?".
-export const SOURCE_NONE_KEY = "__source_none__";
+const SOURCE_NONE_KEY = "__source_none__";
 
 // Facet getter for `sources`: a record without a post reads as the bucket.
 export function sourceFacetValue(record) {
@@ -353,9 +336,9 @@ const TIEBA_ARCHIVE_MAX_POST_ID = 6856592056;
 // the flag is exposed for the drawer to annotate the button.
 function releasePost(rawUrl, invalidFlag = false) {
   if (!rawUrl) return { url: null, backup: null, invalid: false };
-  const prefixed = String(rawUrl).startsWith("~");
-  const invalid = prefixed || invalidFlag === true;
-  const url = prefixed ? String(rawUrl).substring(1) : String(rawUrl);
+  const unwrapped = unwrapInvalidUrl(rawUrl);
+  const url = unwrapped.url;
+  const invalid = unwrapped.invalid || invalidFlag === true;
   return { url, backup: tiebaArchiveUrl(url), invalid };
 }
 
@@ -874,14 +857,14 @@ export function expandMfRecord(record) {
 // Runtime flags (bundled editor / replacement BGM) are deliberately separate
 // from content tags: they drive the runtime facet and badges, while MWR's
 // tri-state tag filter and "Untagged" bucket must only see content tags.
-export function buildRuntimeTags(flags, locale, options = {}) {
+function buildRuntimeTags(flags, locale, options = {}) {
   const kind = options.kind || "mw";
   const runtimeName = options.runtimeName || "MW";
   const tags = [];
   if (flags && flags.bundled) {
     tags.push({
       key: "mw",
-      label: tr(locale, "tag.bundled_mw"),
+      label: resolveTag("bundled_mw", locale).label,
       description: `${tr(locale, "detail.bundled")} ${runtimeName}`,
       tone: "mw",
     });
@@ -987,8 +970,7 @@ export function buildMwRecords(entries, locale = "zh-Hans") {
     const netdisk = [];
     if (entry.download_url) {
       const code = entry.code || null;
-      const invalid = String(entry.download_url).startsWith("~");
-      const url = invalid ? entry.download_url.slice(1) : entry.download_url;
+      const { url, invalid } = unwrapInvalidUrl(entry.download_url);
       const service = netdiskServiceName(url, lan);
       const label = service || tr2("download.netdisk");
       netdisk.push({
@@ -1797,8 +1779,7 @@ export function buildMwrRecords(entries, lan) {
       // `~` prefix marks a dead link (deleted netdisk file, denied access, or an
       // empty folder). Strip it and flag the button instead of handing the
       // browser a URL starting with `~` — same convention as every other list.
-      const dlInvalid = String(entry.download_url).startsWith("~");
-      const dlUrl = dlInvalid ? entry.download_url.slice(1) : entry.download_url;
+      const { url: dlUrl, invalid: dlInvalid } = unwrapInvalidUrl(entry.download_url);
       // The hosting service is derived from the URL through config.js, exactly
       // like every other catalog: a netdisk link names its host, a plain link
       // names MWDB (where the download actually happens).

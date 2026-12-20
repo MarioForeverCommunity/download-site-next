@@ -4,6 +4,7 @@ import { readSearchParam, writePageParam, writeSearchParam } from "./UrlParams.j
 import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
 import { cycleTriState, matchTagStates, matchTriStates } from "./TagUtil.js";
+import { formatLocalDate } from "./DateUtil.js";
 
 /**
  * Catalog state for the redesigned list pages.
@@ -172,11 +173,7 @@ export function useCatalog({
       if (!min || date < min) min = date;
       if (!max || date > max) max = date;
     }
-    const iso = (date) => {
-      if (!date) return "";
-      const pad = (value) => String(value).padStart(2, "0");
-      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-    };
+    const iso = (date) => (date ? formatLocalDate(date) : "");
     return { min: iso(min), max: iso(max) };
   });
 
@@ -188,8 +185,7 @@ export function useCatalog({
     if (!record.date) return false;
     // Compare calendar days, not instants: a record released at 23:00 on the
     // "to" date must still match.
-    const pad = (value) => String(value).padStart(2, "0");
-    const day = `${record.date.getFullYear()}-${pad(record.date.getMonth() + 1)}-${pad(record.date.getDate())}`;
+    const day = formatLocalDate(record.date);
     if (rangeFrom.value && day < rangeFrom.value) return false;
     if (rangeTo.value && day > rangeTo.value) return false;
     return true;
