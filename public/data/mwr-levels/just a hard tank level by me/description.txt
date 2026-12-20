@@ -1,1 +1,0 @@
-Tanks autoscroll speed: "3"

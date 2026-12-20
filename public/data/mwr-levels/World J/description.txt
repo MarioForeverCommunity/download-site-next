@@ -1,1 +1,0 @@
-a grass level with 5 levels Normal,Spiked,Autoscroll,Enemyautoscrool,Castle

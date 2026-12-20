@@ -1,1 +1,0 @@
-link in a text document do not forget to drag 1 folder and a file to the levels folder

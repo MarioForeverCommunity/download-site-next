@@ -1,7 +1,0 @@
-Music is same
-
-Bug fixes :
-
-- Bowser can't run away now
-
-- Blocker marks placed

@@ -1,7 +1,0 @@
-NOTE:This level is not a cave!
-
- -Maze level
-
-custom music
-
-background
