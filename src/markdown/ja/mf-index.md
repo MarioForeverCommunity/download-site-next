@@ -56,7 +56,7 @@ const imagesOriginal = [
 ## New Super Mario Foreverのダウンロード
 New Super Mario Forever（一般にNew Super Mario Forever 2012とも呼ばれます）は、Softendoが開発し2012年に公開したマリオのファンゲームです。Mario Foreverの公式続編にあたり、原作と大きく異なるグラフィックや、新たな敵、パワーアップ、ワールドを収録しています。おすすめは**2013-03-04**公開版です。
 
-難しい要素の一部を取り除き、さまざまな調整を加えたMOD版もあります。
+不快感を与える要素や不具合の一部を取り除き、さまざまな調整を加えたMOD版もあります。
 
 <SoftendoEntry name="New Super Mario Forever" ver="2013-03-04" download="portable" /><MfGamesEntry name="New Super Mario Forever 2012: Slightly-Fixed Plus Edition" />
 
