@@ -277,6 +277,7 @@ const text = computed(() => ({
   firstReleased: t("detail.firstReleased"),
   type: t("detail.type"),
   series: t("detail.series"),
+  mario: t("facet.mario"),
   nonMario: t("facet.nonMario"),
   language: t("detail.language"),
   years: t("detail.years"),
@@ -1824,7 +1825,11 @@ const facts = computed(() => {
     // formal name, matching the filter labels and card tooltip. "Non-Mario" is a
     // category rather than a name, so it follows the interface language.
     const series = record.softendoType || (record.raw && record.raw.type);
-    const seriesLabel = series === "non-mario" ? t.nonMario : getFullTypeLabel(series);
+    const seriesLabel = series === "non-mario"
+      ? t.nonMario
+      : series === "mario"
+        ? t.mario
+        : getFullTypeLabel(series);
     rows.push({ label: t.series, value: series ? seriesLabel : "" });
     // A game can list several makers (e.g. flash + mmf); each is shown by its
     // full name rather than the YAML slug.
@@ -2078,11 +2083,13 @@ const MFR_BUNDLE_VERSION = { "2.5": "3.7", "2.1": "3.1", "2.0": "3.1" };
 
 function mwrDownloadLabel(value) {
   const v = String(value || "").trim();
+  const fullName = props.locale === "ja" || props.locale === "ko";
   if (v === "MCM") return "Mario Constructor Master";
-  if (v === "Android") return "MW Android";
+  if (v === "Android") return fullName ? "Mario Worker Android" : "MW Android";
+  const name = fullName ? "Mario Worker Remake" : "MWR";
   const mfr = MFR_BUNDLE_VERSION[v];
-  if (mfr) return `MWR v${v}${t("download.mwrBundled", { app: t("download.mwrBundledMfr", { ver: mfr }) })}`;
-  return /^[\d.]+$/.test(v) ? `MWR v${v}` : v;
+  if (mfr) return `${name} v${v}${t("download.mwrBundled", { app: t("download.mwrBundledMfr", { ver: mfr }) })}`;
+  return /^[\d.]+$/.test(v) ? `${name} v${v}` : v;
 }
 
 const hasLinks = computed(() => {

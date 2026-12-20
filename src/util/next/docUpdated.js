@@ -83,18 +83,22 @@ async function newestOf(paths) {
 // edited independently. The key is the interface locale so the page can pass the
 // right stamp straight to the document it has chosen.
 export async function getMfDocLastUpdated() {
-  const [data, zh, zhHant, en, pl] = await Promise.all([
+  const [data, zh, zhHant, en, pl, ja, ko] = await Promise.all([
     fetchCommitDate("public/data/list-original-mf.yaml"),
     fetchCommitDate("src/markdown/zh-hans/mf-index.md"),
     fetchCommitDate("src/markdown/zh-hant/mf-index.md"),
     fetchCommitDate("src/markdown/en/mf-index.md"),
     fetchCommitDate("src/markdown/pl/mf-index.md"),
+    fetchCommitDate("src/markdown/ja/mf-index.md"),
+    fetchCommitDate("src/markdown/ko/mf-index.md"),
   ]);
   return {
     zh: newest([data, zh]),
     "zh-Hant": newest([data, zhHant]),
     en: newest([data, en]),
     pl: newest([data, pl]),
+    ja: newest([data, ja]),
+    ko: newest([data, ko]),
   };
 }
 
@@ -102,23 +106,27 @@ export async function getMfDocLastUpdated() {
 // own stamp (the key is the interface locale, including the dedicated zh-Hant
 // document). No cross-language fallback: a missing stamp hides the line.
 export async function getMwDocLastUpdated() {
-  const [zh, en, pl, zhHant] = await Promise.all([
+  const [zh, en, pl, zhHant, ja, ko] = await Promise.all([
     fetchCommitDate("src/markdown/zh-hans/mw-index.md"),
     fetchCommitDate("src/markdown/en/mw-index.md"),
     fetchCommitDate("src/markdown/pl/mw-index.md"),
     fetchCommitDate("src/markdown/zh-hant/mw-index.md"),
+    fetchCommitDate("src/markdown/ja/mw-index.md"),
+    fetchCommitDate("src/markdown/ko/mw-index.md"),
   ]);
-  return { zh: newest([zh]), en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]) };
+  return { zh: newest([zh]), en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]), ja: newest([ja]), ko: newest([ko]) };
 }
 
 // Same for the engines write-ups. The legacy design only uses `en`.
 export async function getEngineDocLastUpdated() {
-  const [en, pl, zhHant] = await Promise.all([
+  const [en, pl, zhHant, ja, ko] = await Promise.all([
     fetchCommitDate("src/markdown/en/engines.md"),
     fetchCommitDate("src/markdown/pl/engines.md"),
     fetchCommitDate("src/markdown/zh-hant/engines.md"),
+    fetchCommitDate("src/markdown/ja/engines.md"),
+    fetchCommitDate("src/markdown/ko/engines.md"),
   ]);
-  return { en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]) };
+  return { en: newest([en]), pl: newest([pl]), "zh-Hant": newest([zhHant]), ja: newest([ja]), ko: newest([ko]) };
 }
 
 // Catalog pages: the newest of the catalog's YAML data and its write-up, so the

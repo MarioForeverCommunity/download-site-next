@@ -100,12 +100,12 @@ Poziomy do innych wariantów Mario Worker nie są obecnie udostępniane w naszyc
 
 ## Indeks formatów plików Mario Worker
 
-- `mfs` - Mario Worker 1.0, Mario Worker 1.1 (scenariusz), Super Mario Worker Project v0.x (scenariusz), Mario Worker Remake v1.2~v2.1.0.5
+- `mfs` - Mario Worker 1.0 (poziom), Mario Worker 1.1 (scenariusz), Super Mario Worker Project v0.x (scenariusz), Mario Worker Remake v1.2~v2.1.0.5 (poziom)
 - `mfl` - Mario Worker 1.1 (poziom), Super Mario Worker Project v0.x (poziom)
-- `mfes` - Mario Worker Remake v2.5
-- `mfel` - Mario Worker Remake v3.0
-- `mfsc` - Mario Worker Remake (scenariusz)
-- `mfem` - Mario Worker Remake (mapa)
+- `mfes` - Mario Worker Remake v2.5 (poziom)
+- `mfel` - Mario Worker Remake v3.0 (poziom)
+- `mfsc` - Mario Worker Remake v2.5+ (scenariusz)
+- `mfem` - Mario Worker Remake v2.5+ (mapa)
 - `smwl` - Super Mario Worker Project v1.x (poziom)
 - `smws` - Super Mario Worker Project v1.x (scenariusz)
 - `smwp` - Super Mario Worker Project v1.4+ (zabezpieczony scenariusz)

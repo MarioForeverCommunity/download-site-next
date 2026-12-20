@@ -44,6 +44,8 @@ const docProps = computed(() => {
   switch (locale.value) {
     case "zh-Hant": return { lastUpdateZh: lastUpdate.value["zh-Hant"] };
     case "pl": return { lastUpdateEn: lastUpdate.value.pl };
+    case "ja": return { lastUpdateEn: lastUpdate.value.ja };
+    case "ko": return { lastUpdateEn: lastUpdate.value.ko };
     case "en": return { lastUpdateEn: lastUpdate.value.en };
     default: return { lastUpdateZh: lastUpdate.value.zh };
   }

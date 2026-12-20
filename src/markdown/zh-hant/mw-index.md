@@ -96,12 +96,12 @@ Mario Worker Remake 目錄收錄了來自 [Mario Worker Database](https://mariow
 
 ## Mario Worker 關卡格式索引
 
-- `mfs` - Mario Worker 1.0, Mario Worker 1.1 (Scenario), Super Mario Worker Project v0.x (Scenario), Mario Worker Remake v1.2~v2.1.0.5
+- `mfs` - Mario Worker 1.0 (Level), Mario Worker 1.1 (Scenario), Super Mario Worker Project v0.x (Scenario), Mario Worker Remake v1.2~v2.1.0.5 (Level)
 - `mfl` - Mario Worker 1.1 (Level), Super Mario Worker Project v0.x (Level)
-- `mfes` - Mario Worker Remake v2.5
-- `mfel` - Mario Worker Remake v3.0
-- `mfsc` - Mario Worker Remake (Scenario)
-- `mfem` - Mario Worker Remake (Map) 
+- `mfes` - Mario Worker Remake v2.5 (Level)
+- `mfel` - Mario Worker Remake v3.0 (Level)
+- `mfsc` - Mario Worker Remake v2.5+ (Scenario)
+- `mfem` - Mario Worker Remake v2.5+ (Map) 
 - `smwl` - Super Mario Worker Project v1.x (Level)
 - `smws` - Super Mario Worker Project v1.x (Scenario)
 - `smwp` - Super Mario Worker Project v1.4+ (Protected Scenario)

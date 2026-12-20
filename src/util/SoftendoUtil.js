@@ -490,8 +490,8 @@ export function getGenreLabel(genre, lan) {
 // its own wording. `pl` must be listed explicitly: with only `en` as fallback a
 // Polish interface would print the English name under the Polish "Język" label.
 const LANGUAGE_LABELS = {
-  en: { zh: "英语", "zh-Hant": "英文", en: "English", pl: "Angielski" },
-  pl: { zh: "波兰语", "zh-Hant": "波蘭文", en: "Polish", pl: "Polski" }
+  en: { zh: "英语", "zh-Hant": "英文", en: "English", pl: "Angielski", ja: "英語", ko: "영어" },
+  pl: { zh: "波兰语", "zh-Hant": "波蘭文", en: "Polish", pl: "Polski", ja: "ポーランド語", ko: "폴란드어" }
 };
 
 export function getLanguageLabel(language, lan) {

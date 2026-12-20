@@ -1509,12 +1509,14 @@ export function buildSoftendoRecords(entries, lan) {
       // one pill is dropped there; other tools it shipped with (MMF) remain.
       .filter((code) => SOFTENDO_SOFTWARE_TAGS[code] && !(code === "flash" && entry.type === "flash"))
       .map((code) => ({ key: code, label: SOFTENDO_SOFTWARE_TAGS[code] }));
-    // "Non-Mario" describes a category, so it follows the interface language;
-    // the other series names (Mario, MFF, Flash, Banesoft) are proper nouns and
-    // stay as they are.
-    const typeLabel = entry.type === "non-mario"
-      ? tr(lan, "facet.nonMario")
-      : getTypeLabel(entry.type);
+    // "Mario" / "Non-Mario" follow the interface language (マリオ / マリオ以外,
+    // 마리오 / 마리오 외); the other series names (MFF, Flash, Banesoft) keep
+    // their existing labels.
+    const typeLabel = entry.type === "mario"
+      ? tr(lan, "facet.mario")
+      : entry.type === "non-mario"
+        ? tr(lan, "facet.nonMario")
+        : getTypeLabel(entry.type);
 
     return {
       id: `softendo::${getSoftendoGameName(entry)}`,

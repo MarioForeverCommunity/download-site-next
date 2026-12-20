@@ -29,7 +29,7 @@ import {
   normalizeLocale,
   tFor
 } from "../../i18n/index.js";
-import { entryForPage, localeForEntry, nextNavEntry } from "../../util/next/pageLocale.js";
+import { entryForPage, localeForEntry, localizedNavLabel, nextNavEntry } from "../../util/next/pageLocale.js";
 import { isEntryVisible } from "../../util/next/entryVisibility.js";
 import { shellConfig } from "../../util/next/shellStore.js";
 
@@ -170,7 +170,7 @@ const externalLinks = computed(() => topBar.filter((item) => entryVisible(item))
 // `name_alt` (external links) are resolved with the locale's own field chain, so
 // a locale can add `option_ru` later without touching this file.
 function label(item, key) {
-  return localizedField(item, key, displayLocale.value) || item[key] || "";
+  return localizedNavLabel(item, key, displayLocale.value) || localizedField(item, key, displayLocale.value) || item[key] || "";
 }
 
 // Redesigned-only names follow the field this locale already reads for the same
@@ -199,15 +199,37 @@ function newField(item, base, code) {
 // reads the same Simplified data, so it must not pick up `option_zh_new` through
 // the content-language fallback; it keeps its own authored label.
 function optionLabel(item) {
+  const translated = localizedNavLabel(item, "option", displayLocale.value);
   const redesigned = isTraditionalUi.value ? "" : newField(item, "option", displayLocale.value);
-  return redesigned || label(item, "option");
+  return translated || redesigned || label(item, "option");
 }
 
 // Rail-only wording. `name_*_new` describes the same destination more fully, so
 // it takes precedence over the shared `name` in the redesigned UI. The legacy
 // design ignores these fields entirely.
+const externalLabels = {
+  ja: {
+    "https://www.marioforever.net/": "中国のMario Foreverコミュニティ",
+    "https://discord.com/invite/pfnbfwRhUH": "Mario Forever CaféのDiscordサーバー",
+    "https://discord.gg/VwgV6GmwXv": "Cloud LoungeのDiscordサーバー",
+    "https://file.marioforever.net/": "Mario Foreverコミュニティファイルハブ",
+  },
+  ko: {
+    "https://www.marioforever.net/": "중국 Mario Forever 커뮤니티",
+    "https://discord.com/invite/pfnbfwRhUH": "Mario Forever Café Discord 서버",
+    "https://discord.gg/VwgV6GmwXv": "Cloud Lounge Discord 서버",
+    "https://file.marioforever.net/": "Mario Forever 커뮤니티 파일 허브",
+  },
+  pl: {
+    "https://www.marioforever.net/": "Chińskie forum Mario Forever",
+    "https://discord.com/invite/pfnbfwRhUH": "Serwer Discord Mario Forever Café",
+    "https://discord.gg/VwgV6GmwXv": "Serwer Discord Cloud Lounge",
+  },
+};
+
 function newLabel(item) {
-  return newField(item, "name", displayLocale.value) || label(item, "name");
+  return externalLabels[displayLocale.value]?.[item.link]
+    || newField(item, "name", displayLocale.value) || label(item, "name");
 }
 
 const NAV_ICONS = {

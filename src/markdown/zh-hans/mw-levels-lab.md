@@ -14,6 +14,26 @@
 
 欢迎加入 Mario Worker QQ 群，群号：140130677
 
+## Mario Worker 关卡格式索引
+
+- `mfs` - Mario Worker 1.0 (Level), Mario Worker 1.1 (Scenario), Super Mario Worker Project v0.x (Scenario), Mario Worker Remake v1.2~v2.1.0.5 (Level)
+- `mfl` - Mario Worker 1.1 (Level), Super Mario Worker Project v0.x (Level)
+- `mfes` - Mario Worker Remake v2.5 (Level)
+- `mfel` - Mario Worker Remake v3.0 (Level)
+- `mfsc` - Mario Worker Remake v2.5+ (Scenario)
+- `mfem` - Mario Worker Remake v2.5+ (Map) 
+- `smwl` - Super Mario Worker Project v1.x (Level)
+- `smws` - Super Mario Worker Project v1.x (Scenario)
+- `smwp` - Super Mario Worker Project v1.4+ (Protected Scenario)
+- `scn` / `tscn` - Mario Worker: Community Edition (Level)
+- `mwl` - Mario Worker 2 (Level)
+- `mws` - Mario Worker 2 (Scenario)
+- `mlws` - Mario Worker Android (Level)
+- `mwws` - Mario Worker Android (Scenario)
+- `cml` - Mario Constructor Master (Level)
+- `cms` - Mario Constructor Master (Scenario/Suite)
+- `cmw` - Mario Constructor Master (Map/World)
+
 <div id="smwp-data-placement" style="display:none">
   <h3>SMWP 音乐包放置说明</h3>
   <p>下载音乐包，将其解压缩并把其中的 Data 文件夹存放至 SMWP 主程序（如 SuperMarioWorkerProject_v1.x.x.exe）所在的目录（默认为 Super Mario Worker Project 目录）。如已有音乐包，请确保 Data 文件夹存放在 SMWP 主程序所在的目录。</p>

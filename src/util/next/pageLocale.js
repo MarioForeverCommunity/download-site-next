@@ -100,10 +100,45 @@ export function localeForLocales(code, codes) {
   return list[0];
 }
 
+// Navigation labels are interface text, not YAML data. Keep these separate from
+// the English data-field chain used by Japanese and Korean records.
+const NAV_LABELS = {
+  ja: {
+    index: ["Mario Forever原作", "Mario Foreverオリジナル版とリメイクのダウンロード"],
+    "mf-games": ["Mario Foreverファンゲーム", "Mario Foreverファンゲームカタログ"],
+    engines: ["Mario Foreverエンジン", "Mario Foreverエンジンのダウンロード"],
+    "mario-worker": ["レベルエディター", "Mario Foreverレベルエディターのダウンロード"],
+    "mw-levels": ["Mario Worker作品", "Mario Worker 1.1・Super Mario Worker Project作品カタログ"],
+    "mwr-levels": ["Mario Worker Remake作品", "Mario Worker Remake作品カタログ"],
+    assets: ["制作素材", "Mario Forever制作素材カタログ"],
+    softendo: ["Softendoゲーム", "Softendo（Buziol Games）ゲームカタログ"],
+  },
+  ko: {
+    index: ["Mario Forever 원작", "Mario Forever 오리지널 및 리메이크 다운로드"],
+    "mf-games": ["Mario Forever 팬 게임", "Mario Forever 팬 게임 카탈로그"],
+    engines: ["Mario Forever 엔진", "Mario Forever 엔진 다운로드"],
+    "mario-worker": ["레벨 에디터", "Mario Forever 레벨 에디터 다운로드"],
+    "mw-levels": ["Mario Worker 레벨", "Mario Worker 1.1 및 Super Mario Worker Project 레벨 카탈로그"],
+    "mwr-levels": ["Mario Worker Remake 레벨", "Mario Worker Remake 레벨 카탈로그"],
+    assets: ["제작 자료", "Mario Forever 제작 자료 카탈로그"],
+    softendo: ["Softendo 게임", "Softendo(Buziol Games) 게임 카탈로그"],
+  },
+};
+
+export function localizedNavLabel(entry, key, code) {
+  const locale = normalizeLocale(code);
+  if (entry?.id === "mw-levels" && getLabMergedLevels().value) {
+    if (locale === "ja") return key === "option" ? "Mario Worker作品" : "Mario Worker作品カタログ";
+    if (locale === "ko") return key === "option" ? "Mario Worker 레벨" : "Mario Worker 레벨 카탈로그";
+  }
+  const labels = NAV_LABELS[locale]?.[entry?.id];
+  return labels ? labels[key === "option" ? 0 : 1] : "";
+}
+
 /** Page title in a locale, via the entry's `title` / `title_alt` fields. */
 export function pageTitleFor(entry, code) {
   if (!entry) return "";
-  return localizedField(entry, "title", code) || entry.title || "";
+  return localizedNavLabel(entry, "title", code) || localizedField(entry, "title", code) || entry.title || "";
 }
 
 /** Convert a page's eager Markdown glob to a map keyed by canonical locale. */

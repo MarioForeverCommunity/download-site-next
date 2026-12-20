@@ -29,9 +29,11 @@ import en from "./locales/en.js";
 import pl from "./locales/pl.js";
 import zhHans from "./locales/zh-hans.js";
 import zhHant from "./locales/zh-hant.js";
+import ja from "./locales/ja.js";
+import ko from "./locales/ko.js";
 
 // Order of this list is the order of the language menu.
-const LOCALES = [zhHans, zhHant, en, pl];
+const LOCALES = [zhHans, zhHant, en, pl, ja, ko];
 
 // Used when nothing else matches (no URL parameter, no stored choice, no
 // recognisable browser language).
