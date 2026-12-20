@@ -10,6 +10,9 @@
 ├── current -> releases/<site12>-<data12>     在线版本
 ├── tmp/                                      暂存构建
 └── state/                                    失败发布冷却时间戳
+
+/data/wwwroot/download.marioforever.net
+└── -> ../mfdownload/releases/<site12>-<data12> 稳定 Nginx 网站入口（单层链接）
 ```
 
 每个 release 同时包含 Vite 站点产物、`data/`、`api/`、`server/api.js` 和 `manifest.json`。Bun API 进程读取 `current/api`；站点文件、原始数据、图片和静态 API 均来自同一份快照，避免跨版本混用。
@@ -29,7 +32,7 @@
 3. 与当前 `manifest.json` 比较；相同则退出。失败版本进入 15 分钟冷却，避免每 3 分钟重复切换故障版本。
 4. 网站代码变化时，在临时 worktree 检出对应 SHA 并安装依赖；数据通过 `git archive` 从精确数据 SHA 导出，不读取工作树中的未提交文件。
 5. 生成完整 release，并验证所需文件、manifest SHA、打包后的 Bun API、静态 API 与页面健康状态。
-6. 将 release 原子移入 `releases/`，再以临时符号链接配合 `mv -Tf` 原子替换 `current`。
+6. 将 release 原子移入 `releases/`，预先生成两个临时链接后，分别以 `mv -Tf` 替换 `current` 和 `/data/wwwroot/download.marioforever.net`。两个链接都直接指向同一个真实 release 目录，webroot 不经过 `current` 形成二级链接。
 7. 失败时恢复原 `current`；成功时只保留最近 3 份 release，当前版本永不清理。
 
 ## 首次切换
@@ -39,14 +42,14 @@
 1. 备份原 crontab、`/root/deploy_mfdownload.sh`、Nginx 配置和 `mfdownload-api.service`。
 2. 暂停本项目的 3 分钟 cron，仅暂停该行，不影响服务器上的其他项目。
 3. 将网站仓库和公开数据仓库分别放在 `/data/mfdownload/mfdownload-next` 与 `/data/mfdownload/mfdownload-data`，确保二者使用预期的 `main` 提交。
-4. 创建部署根目录及 `releases/`、`tmp/`、`state/`；把 `current` 临时指向旧目录 `/data/wwwroot/download.marioforever.net`。
-5. 将 Nginx 的 `root` 改为 `/data/mfdownload/current`。运行 `nginx -t` 后 reload，确认旧站内容仍可访问。
+4. 创建部署根目录及 `releases/`、`tmp/`、`state/`；先将旧 webroot 归档为 `legacy-webroot-<siteSha>`，再创建 `/data/wwwroot/download.marioforever.net -> /data/mfdownload/current`。初始化时让 `current` 指向 legacy release，确认内容不变后再切换新 release。
+5. Nginx 的 `root` 保持为 `/data/wwwroot/download.marioforever.net`。切换网站入口前执行 `nginx -t` 并 reload，确认旧站内容仍可访问。
 6. 安装新的 `mfdownload-api.service`，使 `WorkingDirectory`、`ExecStart` 和 `MFD_API_DIR` 指向部署根目录的 `current`；执行 `systemctl daemon-reload`，此时不要重启，旧服务继续运行。
 7. 先在 `tmp/` 中构建并验证候选 release；确认页面、图片、静态 API 与 `/api/v2/` 一致后再运行发布脚本。发布脚本会切换 `current`、重启新 unit 并执行健康检查。
 8. 安装 `/root/deploy_mfdownload.sh`、logrotate 配置并恢复每 3 分钟任务。
-9. 至少观察一个完整运行周期，再决定何时归档旧 webroot。
+9. 至少观察一个完整运行周期，再决定何时清理 legacy webroot 归档。
 
-旧目录 `/data/wwwroot/download.marioforever.net` 在观察期内保持不变。回滚时只需把 `current` 切回上一份完整 release 并重启 API；必要时也可把 Nginx `root` 恢复为旧目录。
+`/data/wwwroot/download.marioforever.net` 与 `/data/mfdownload/current` 都直接指向同一个真实 release。发布时脚本会同时更新两个链接，因此 Nginx 配置无需修改，WinSCP 也能把 webroot 作为单层链接目录直接打开。回滚时脚本同样会把两个链接切回上一份完整 release 并重启 API。
 
 ## 回滚
 

@@ -8,6 +8,7 @@ DATA_REPO="${MFD_DATA_REPO:-/data/mfdownload/mfdownload-data}"
 DEPLOY_ROOT="${MFD_DEPLOY_ROOT:-/data/mfdownload}"
 RELEASES="${DEPLOY_ROOT}/releases"
 CURRENT="${DEPLOY_ROOT}/current"
+WEBROOT="${MFD_WEBROOT:-/data/wwwroot/download.marioforever.net}"
 TMP="${DEPLOY_ROOT}/tmp"
 STATE_DIR="${DEPLOY_ROOT}/state"
 KEEP_RELEASES="${MFD_KEEP_RELEASES:-3}"
@@ -71,9 +72,25 @@ manifest_value() {
 
 activate_current() {
   local target="$1"
+  local release_dir
+  if [[ "$target" = /* ]]; then
+    release_dir="$target"
+  else
+    release_dir="${DEPLOY_ROOT}/${target}"
+  fi
+  [[ -d "$release_dir" ]] || {
+    log "Release directory does not exist: ${release_dir}"
+    return 1
+  }
+
   local next_link="${DEPLOY_ROOT}/.current-next-$$"
+  local next_webroot="$(dirname "$WEBROOT")/.$(basename "$WEBROOT")-next-$$"
+  local webroot_target
+  webroot_target="$(realpath --relative-to="$(dirname "$WEBROOT")" "$release_dir")"
   ln -s "$target" "$next_link"
+  ln -s "$webroot_target" "$next_webroot"
   mv -Tf "$next_link" "$CURRENT"
+  mv -Tf "$next_webroot" "$WEBROOT"
 }
 
 wait_for_api() {
@@ -169,8 +186,8 @@ DATA_TREE_SHA="$(git -C "$DATA_REPO" rev-parse "${DATA_SHA}:data")"
 RELEASE_ID="${SITE_SHA:0:12}-${DATA_SHA:0:12}"
 FAILED_FILE="${STATE_DIR}/failed-${RELEASE_ID}.timestamp"
 
-if [[ ! -L "$CURRENT" ]]; then
-  log "Current release pointer is missing or is not a symlink: $CURRENT"
+if [[ ! -L "$CURRENT" || ! -L "$WEBROOT" ]]; then
+  log "Release pointers are missing or not symlinks: $CURRENT / $WEBROOT"
   exit 1
 fi
 
@@ -186,6 +203,12 @@ if [[ -f "$CURRENT/manifest.json" ]]; then
 fi
 
 if [[ "$CURRENT_SITE_SHA" == "$SITE_SHA" && "$CURRENT_DATA_SHA" == "$DATA_SHA" ]]; then
+  CURRENT_TARGET="$(readlink "$CURRENT")"
+  EXPECTED_WEBROOT_TARGET="$(realpath --relative-to="$(dirname "$WEBROOT")" "$(readlink -f "$CURRENT")")"
+  if [[ "$(readlink "$WEBROOT")" != "$EXPECTED_WEBROOT_TARGET" ]]; then
+    log "Repairing webroot symlink to ${EXPECTED_WEBROOT_TARGET}."
+    activate_current "$CURRENT_TARGET"
+  fi
   log "Already running site ${SITE_SHA:0:12} and data ${DATA_SHA:0:12}."
   exit 0
 fi
