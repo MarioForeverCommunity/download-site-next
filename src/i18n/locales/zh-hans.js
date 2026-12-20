@@ -44,6 +44,7 @@ export default {
       siteStatus: "网站状态",
       viewCommit: "查看对应提交",
       lastBuilt: "构建于",
+      dataUpdated: "数据更新于",
       backToTop: "回到顶部",
     },
     catalog: {

@@ -52,6 +52,7 @@ export default {
       siteStatus: "網站狀態",
       viewCommit: "查看對應提交",
       lastBuilt: "建置時間",
+      dataUpdated: "資料更新於",
       backToTop: "回到頂部",
     },
     catalog: {

@@ -50,6 +50,7 @@ export default {
       siteStatus: "Stan strony",
       viewCommit: "Zobacz powiązany commit",
       lastBuilt: "Ostatnie wygenerowanie",
+      dataUpdated: "Zaktualizowano dane",
       backToTop: "Wróć na górę",
     },
     catalog: {

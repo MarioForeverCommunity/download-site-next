@@ -53,6 +53,7 @@ export default {
       siteStatus: "サイトの稼働状況",
       viewCommit: "対応するコミットを見る",
       lastBuilt: "最終ビルド",
+      dataUpdated: "データ更新日",
       backToTop: "トップへ戻る",
     },
     catalog: {

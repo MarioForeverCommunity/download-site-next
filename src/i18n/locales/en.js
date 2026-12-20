@@ -58,6 +58,7 @@ export default {
       siteStatus: "Site status",
       viewCommit: "View the matching commit",
       lastBuilt: "Last built",
+      dataUpdated: "Data updated",
       backToTop: "Back to top",
     },
     catalog: {

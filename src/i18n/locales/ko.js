@@ -53,6 +53,7 @@ export default {
       siteStatus: "사이트 상태",
       viewCommit: "해당 커밋 보기",
       lastBuilt: "마지막 빌드",
+      dataUpdated: "데이터 업데이트",
       backToTop: "맨 위로",
     },
     catalog: {

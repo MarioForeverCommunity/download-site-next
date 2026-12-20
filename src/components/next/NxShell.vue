@@ -32,6 +32,7 @@ import {
 import { entryForPage, localeForEntry, localizedNavLabel, nextNavEntry } from "../../util/next/pageLocale.js";
 import { isEntryVisible } from "../../util/next/entryVisibility.js";
 import { shellConfig } from "../../util/next/shellStore.js";
+import { getDataPublishedAt } from "../../util/next/releaseInfo.js";
 
 import ChangelogDrawer from "./ChangelogDrawer.vue";
 import NxDocDrawer from "./NxDocDrawer.vue";
@@ -103,6 +104,7 @@ const buildTimeText = (() => {
     return "";
   }
 })();
+const dataUpdated = ref("");
 
 // Short commit hash of the build, linked to that exact commit on GitHub. The
 // full hash is injected at build time; the link needs the full one while the
@@ -787,6 +789,9 @@ function scrollToTop() {
 }
 
 onMounted(() => {
+  getDataPublishedAt().then((value) => {
+    dataUpdated.value = value || "";
+  });
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeydown);
   // The rail drag is tracked on the document: once the pointer leaves the panel
@@ -1000,6 +1005,10 @@ watch(showChangelog, (open) => {
               </template>
             </span>
             <span class="nx-rail-foot-meta">{{ t("shell.lastBuilt") }} {{ buildTimeText }}</span>
+            <span
+              v-if="dataUpdated"
+              class="nx-rail-foot-meta"
+            >{{ t("shell.dataUpdated") }} {{ dataUpdated }}</span>
           </div>
           <!-- The status page is a Simplified-Chinese service, so every other rail
              (Traditional Chinese included) omits the entry rather than linking
