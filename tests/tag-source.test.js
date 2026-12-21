@@ -44,7 +44,7 @@ test("resolveTag preserves colours, descriptions, and fallbacks", () => {
 
 test("legacy and redesigned Chinese use the same unified labels", () => {
   const locales = ["zh-Hans", "zh-Hant", "en", "pl", "ja", "ko"];
-  assert.equal(Object.keys(TAG_METADATA).length, 71);
+  assert.equal(Object.keys(TAG_METADATA).length, 73);
   for (const [key, entry] of Object.entries(TAG_METADATA)) {
     assert.ok(entry.slug, `${key} needs a slug`);
     for (const locale of locales) {

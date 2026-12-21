@@ -208,7 +208,7 @@ export const TAG_METADATA = {
   "Story": {
     slug: "story",
     labels: { "zh-Hans": "剧情", "zh-Hant": "劇情", "en": "Story", "pl": "Fabuła", "ja": "ストーリー", "ko": "스토리" },
-    descriptions: { "zh-Hans": "包含叙事元素或故事情节。", "zh-Hant": "包含敘事元素或故事情節。", "en": "Features narrative elements or a story.", "pl": "Zawiera elementy narracyjne lub fabułę.", "ja": "物語やストーリーの要素を含みます。", "ko": "서사 또는 이야기 요소가 포함됩니다." },
+    descriptions: { "zh-Hans": "包含剧情元素，例如章节、情节和故事线。", "zh-Hant": "包含敘事元素，例如章節、劇情及故事線。", "en": "Contains storytelling elements, such as chapters, plot points and arcs.", "pl": "Zawiera elementy narracji, takie jak rozdziały, punkty zwrotne i wątki fabularne.", "ja": "章やプロット、ストーリー展開など、物語の要素を含みます。", "ko": "챕터, 플롯, 스토리 전개 등 스토리텔링 요소가 포함됩니다." },
     colors: { light: { "bg": "#ece7f8", "border": "#8a6fc8", "text": "#6348a4" }, dark: { "bg": "#251d38", "border": "#a98ee8", "text": "#a98ee8" } },
   },
   "Arcade": {
@@ -295,6 +295,18 @@ export const TAG_METADATA = {
     slug: "skyland",
     labels: { "zh-Hans": "天空", "zh-Hant": "天空", "en": "Skyland", "pl": "Kraina nieba", "ja": "天空", "ko": "하늘" },
     colors: { light: { "bg": "#e4f0fc", "border": "#68a0d0", "text": "#3c74a8" } },
+  },
+  "Online": {
+    slug: "online",
+    labels: { "zh-Hans": "在线", "zh-Hant": "線上", "en": "Online", "pl": "Online", "ja": "オンライン", "ko": "온라인" },
+    descriptions: { "zh-Hans": "具备线上功能，或围绕线上功能展开，例如排行榜、关卡托管或多人游戏。", "zh-Hant": "具備線上功能，或以線上功能為核心，例如排行榜、關卡託管或多人遊玩。", "en": "Has online functionality, or revolves around it, such as leaderboards, level hosting or multiplayer.", "pl": "Posiada funkcje online lub jest na nich oparta, takie jak rankingi, hostowanie poziomów czy gra wieloosobowa.", "ja": "ランキング、レベルのホスティング、マルチプレイなど、オンライン機能を備えているか、それらを中心としています。", "ko": "순위표, 레벨 호스팅, 멀티플레이 등 온라인 기능이 있거나 이를 중심으로 합니다." },
+    colors: { light: { "bg": "#e0f4fc", "border": "#30a8e0", "text": "#1078b8" }, dark: { "bg": "#12283a", "border": "#4FC3F7", "text": "#4FC3F7" } },
+  },
+  "Casual": {
+    slug: "casual",
+    labels: { "zh-Hans": "休闲", "zh-Hant": "休閒", "en": "Casual", "pl": "Casual", "ja": "カジュアル", "ko": "캐주얼" },
+    descriptions: { "zh-Hans": "注重短小且易于通关的游戏体验，通常依靠大量的续关、生命或强化道具，或简单短小的关卡设计来实现。", "zh-Hant": "著重於短小且易於通關的遊戲體驗，通常是透過大量的接關次數、生命數或強化道具，亦或是簡短的關卡設計來實現。", "en": "Prioritises short and easy-to-complete sessions, often accomplished by an abundance of continues/lives/powerups or simple and short level design.", "pl": "Stawia na krótkie i łatwe do ukończenia sesje, często dzięki dużej liczbie kontynuacji, żyć i power-upów lub prostej i krótkiej konstrukcji poziomów.", "ja": "短くて簡単にクリアできる体験を重視し、豊富なコンティニューや残機、パワーアップ、またはシンプルで短いレベル設計で実現しています。", "ko": "짧고 쉽게 완료할 수 있는 플레이를 중시하며, 풍부한 이어하기, 목숨, 파워업이나 단순하고 짧은 레벨 설계로 구현됩니다." },
+    colors: { light: { "bg": "#fff3d8", "border": "#f0b03c", "text": "#c48410" }, dark: { "bg": "#382d14", "border": "#F5C24F", "text": "#F5C24F" } },
   },
   "Castle": {
     slug: "castle",
@@ -486,4 +498,6 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Platformer",
   "Puzzle",
   "Vertical-scroll",
+  "Online",
+  "Casual",
 ]);
