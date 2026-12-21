@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { watch } from "node:fs";
+import { lstatSync, readdirSync, watch } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,50 @@ function isIgnoredWatchPath(dataDir, filePath) {
   if (!rel || isAbsolute(rel) || rel === ".." || rel.startsWith(`..${sep}`)) return true;
   const name = basename(rel);
   return name.startsWith(".") || name === "image-index.json" || name.endsWith(".gz") || name.endsWith(".br");
+}
+
+function readWatchState(filePath) {
+  try {
+    const details = lstatSync(filePath, { bigint: true });
+    return {
+      kind: details.isDirectory() ? "dir" : details.isFile() ? "file" : details.isSymbolicLink() ? "symlink" : "other",
+      size: details.size,
+      mtimeNs: details.mtimeNs,
+      ctimeNs: details.ctimeNs,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function sameWatchState(left, right) {
+  if (!left || !right) return left === right;
+  return left.kind === right.kind
+    && left.size === right.size
+    && left.mtimeNs === right.mtimeNs
+    && left.ctimeNs === right.ctimeNs;
+}
+
+function snapshotDataTree(root) {
+  const states = new Map();
+  const pending = [root];
+  while (pending.length > 0) {
+    const directory = pending.pop();
+    let entries;
+    try {
+      entries = readdirSync(directory, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const entryPath = resolve(directory, entry.name);
+      const state = readWatchState(entryPath);
+      if (!state) continue;
+      states.set(entryPath, state);
+      if (state.kind === "dir") pending.push(entryPath);
+    }
+  }
+  return states;
 }
 
 async function serveFile(request, response, next, filePath, allowedRoot) {
@@ -254,19 +298,47 @@ export default function dataDevPlugin() {
         }, 400);
       };
 
-      const dataWatcher = watch(dataDir, { recursive: true }, (_event, filename) => {
+      const knownStates = new Map();
+      const queuedWatchPaths = [];
+      let watcherReady = false;
+      const handleWatchPath = (filename) => {
         if (!filename) {
           scheduleGeneration("changed data directory");
           return;
         }
         const filePath = resolve(dataDir, filename.toString());
         if (isIgnoredWatchPath(dataDir, filePath)) return;
+        const current = readWatchState(filePath);
+        const previous = knownStates.get(filePath);
+        if (sameWatchState(current, previous)) return;
+        if (current) knownStates.set(filePath, current);
+        else {
+          knownStates.delete(filePath);
+          if (previous?.kind === "dir") {
+            const prefix = `${filePath}${sep}`;
+            for (const knownPath of knownStates.keys()) {
+              if (knownPath.startsWith(prefix)) knownStates.delete(knownPath);
+            }
+          }
+        }
         scheduleGeneration(`changed ${relative(dataDir, filePath)}`);
+      };
+      const dataWatcher = watch(dataDir, { recursive: true }, (_event, filename) => {
+        if (!watcherReady) {
+          queuedWatchPaths.push(filename);
+          return;
+        }
+        handleWatchPath(filename);
       });
       dataWatcher.on("error", (error) => {
         console.error("[mf-data] Data directory watcher failed:", error);
       });
       dataWatcher.unref();
+      for (const [filePath, state] of snapshotDataTree(dataDir)) {
+        knownStates.set(filePath, state);
+      }
+      watcherReady = true;
+      for (const filename of queuedWatchPaths) handleWatchPath(filename);
       server.httpServer?.once("close", () => {
         dataWatcher.close();
         void (async () => {
