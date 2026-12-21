@@ -300,13 +300,19 @@ export const TAG_METADATA = {
     slug: "online",
     labels: { "zh-Hans": "在线", "zh-Hant": "線上", "en": "Online", "pl": "Online", "ja": "オンライン", "ko": "온라인" },
     descriptions: { "zh-Hans": "具备线上功能，或围绕线上功能展开，例如排行榜、关卡托管或多人游戏。", "zh-Hant": "具備線上功能，或以線上功能為核心，例如排行榜、關卡託管或多人遊玩。", "en": "Has online functionality, or revolves around it, such as leaderboards, level hosting or multiplayer.", "pl": "Posiada funkcje online lub jest na nich oparta, takie jak rankingi, hostowanie poziomów czy gra wieloosobowa.", "ja": "ランキング、レベルのホスティング、マルチプレイなど、オンライン機能を備えているか、それらを中心としています。", "ko": "순위표, 레벨 호스팅, 멀티플레이 등 온라인 기능이 있거나 이를 중심으로 합니다." },
-    colors: { light: { "bg": "#e0f4fc", "border": "#30a8e0", "text": "#1078b8" }, dark: { "bg": "#12283a", "border": "#4FC3F7", "text": "#4FC3F7" } },
+    colors: { light: { "bg": "#e3fce1", "border": "#45e035", "text": "#1e9e14" }, dark: { "bg": "#143016", "border": "#5BFE4B", "text": "#5BFE4B" } },
   },
   "Casual": {
     slug: "casual",
     labels: { "zh-Hans": "休闲", "zh-Hant": "休閒", "en": "Casual", "pl": "Casual", "ja": "カジュアル", "ko": "캐주얼" },
     descriptions: { "zh-Hans": "注重短小且易于通关的游戏体验，通常依靠大量的续关、生命或强化道具，或简单短小的关卡设计来实现。", "zh-Hant": "著重於短小且易於通關的遊戲體驗，通常是透過大量的接關次數、生命數或強化道具，亦或是簡短的關卡設計來實現。", "en": "Prioritises short and easy-to-complete sessions, often accomplished by an abundance of continues/lives/powerups or simple and short level design.", "pl": "Stawia na krótkie i łatwe do ukończenia sesje, często dzięki dużej liczbie kontynuacji, żyć i power-upów lub prostej i krótkiej konstrukcji poziomów.", "ja": "短くて簡単にクリアできる体験を重視し、豊富なコンティニューや残機、パワーアップ、またはシンプルで短いレベル設計で実現しています。", "ko": "짧고 쉽게 완료할 수 있는 플레이를 중시하며, 풍부한 이어하기, 목숨, 파워업이나 단순하고 짧은 레벨 설계로 구현됩니다." },
     colors: { light: { "bg": "#fff3d8", "border": "#f0b03c", "text": "#c48410" }, dark: { "bg": "#382d14", "border": "#F5C24F", "text": "#F5C24F" } },
+  },
+  "Troll": {
+    slug: "troll",
+    labels: { "zh-Hans": "整蛊", "zh-Hant": "整蠱", "en": "Troll", "pl": "Troll", "ja": "トロール", "ko": "트롤" },
+    descriptions: { "zh-Hans": "包含诱使玩家落入陷阱的机制，这些陷阱会让玩家死亡或卡死，例如隐形砖块或从屏幕外落下的危险物。", "zh-Hant": "包含誘使玩家落入陷阱的機制，這些陷阱會導致玩家死亡，或是陷入無法繼續進行遊戲的狀態（即「軟鎖」）；例如隱形磚塊，或是從畫面外掉落的危險物。", "en": "Involves mechanics that trick players into falling for traps that either kill or softlock the player, such as invisible blocks or hazards falling from offscreen.", "pl": "Zawiera mechaniki, które zwodzą graczy w pułapki powodujące śmierć lub zablokowanie rozgrywki, takie jak niewidzialne bloki czy przeszkody spadające spoza ekranu.", "ja": "見えないブロックや画面外から落ちてくる障害物など、プレイヤーを騙して死亡や進行不能を招く罠の仕組みを含みます。", "ko": "보이지 않는 블록이나 화면 밖에서 떨어지는 장애물 등 플레이어를 속여 죽거나 진행이 막히는 함정에 빠뜨리는 요소가 포함됩니다." },
+    colors: { light: { "bg": "#efe3f9", "border": "#9b5de5", "text": "#6a2fbf" }, dark: { "bg": "#291b3d", "border": "#B98CF2", "text": "#B98CF2" } },
   },
   "Castle": {
     slug: "castle",
@@ -500,4 +506,5 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Vertical-scroll",
   "Online",
   "Casual",
+  "Troll",
 ]);
