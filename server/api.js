@@ -13,6 +13,7 @@ const legacyApiDir = join(import.meta.dir, "../public/api");
 const bundledApiDir = join(import.meta.dir, "../api");
 const defaultApiDir = existsSync(legacyApiDir) ? legacyApiDir : bundledApiDir;
 const catalogApiDir = resolve(env.MFD_API_DIR || env.API_DIR || defaultApiDir);
+const catalogApiPointer = env.MFD_API_POINTER ? resolve(env.MFD_API_POINTER) : "";
 
 // 文件大小查询：生产站（download.marioforever.net）由同源后端转发到本机 OpenList，
 // 5244 端口不暴露公网，浏览器无法直连。地址可用 OPENLIST_URL 覆盖。
@@ -155,7 +156,13 @@ async function withFileSizes(value) {
 
 async function load(category) {
   const file = category === "original" ? "original-mf" : category;
-  const path = join(catalogApiDir, `${file}.json`);
+  let apiDir = catalogApiDir;
+  if (catalogApiPointer) {
+    const pointer = (await readFile(catalogApiPointer, "utf8")).trim();
+    if (!pointer) throw new Error("API cache pointer is empty");
+    apiDir = resolve(pointer);
+  }
+  const path = join(apiDir, `${file}.json`);
   const resolvedPath = await realpath(path);
   const { mtimeMs, size } = await stat(resolvedPath);
   const versionKey = `${resolvedPath}:${mtimeMs}:${size}`;

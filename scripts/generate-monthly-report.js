@@ -255,7 +255,7 @@ let imageIndex = null;
 const loadImageIndex = () => {
   if (!existsSync(imageIndexPath)) {
     throw new Error(
-      `缺少 ${imageIndexPath}，请先运行 node scripts/generate-image-index.js，` +
+      `缺少 ${imageIndexPath}，请先运行 bun scripts/generate-image-index.js，` +
       '或通过 --image-index 指定已有索引。'
     );
   }
@@ -638,7 +638,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const options = parseCliOptions(process.argv.slice(2));
     if (options.help) {
       console.log(
-        '用法：node scripts/generate-monthly-report.js [--data-dir <目录>] ' +
+        '用法：bun scripts/generate-monthly-report.js [--data-dir <目录>] ' +
         '[--image-index <文件>] [--site-origin <URL>] [--output-dir <目录>]'
       );
       console.log(`默认图片索引：${join(defaultCacheDir, 'image-index.json')}`);

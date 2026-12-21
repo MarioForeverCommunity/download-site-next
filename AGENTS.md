@@ -27,7 +27,7 @@ mfdownload-data/data/        ← 唯一数据源（download-site-data 的本地 
 dist/api/*.json              ← 静态 JSON API（发布产物）
 ```
 
-`mfdownload-data/data/` 只保存可编辑的数据与媒体，不包含 `image-index.json` 或静态 API。开发服务器将生成物写入 `node_modules/.cache/mfdownload-data/{image-index.json,api/}`；构建时由 `scripts/catalog-artifacts.js` 统一生成到候选或生产 release 的 `data/image-index.json` 与 `api/*.json`。
+`mfdownload-data/data/` 只保存可编辑的数据与媒体，不包含 `image-index.json` 或静态 API。开发服务器先在前台生成 `node_modules/.cache/mfdownload-data/generation-*/image-index.json`，完成后立即让页面可用；随后在独立子进程中把静态 API 写到同目录的 `api-staging/`，成功后才原子改名成 `api/`，并更新 `active-api.txt` 指针。`bun run dev:all` 的 API 服务通过 `MFD_API_POINTER` 读取该指针，因此不会重复生成。每次启动会清理旧的 `generation-*` 开发缓存，正常关闭时也会删除当前缓存。构建时始终由 `scripts/catalog-artifacts.js` 同步生成到候选或生产 release 的 `data/image-index.json` 与 `api/*.json`。
 
 `server/api.js` 在运行时读取 release 内的 `api/` 静态目录并提供 `/api/v2/` 查询，不直接读取 YAML；因此数据发布仍以完整 release 为单位。
 
@@ -62,15 +62,18 @@ dist/api/*.json              ← 静态 JSON API（发布产物）
 
 | 命令 | 作用 |
 | --- | --- |
-| `bun run dev` | 本地开发；从 `MFD_DATA_DIR`/`DATA_DIR` 或同级 `mfdownload-data/data` 读取数据并监听变更 |
+| `bun run dev` | 本地开发；从 `MFD_DATA_DIR`/`DATA_DIR` 或同级 `mfdownload-data/data` 读取数据并监听变更，图片索引完成后即可访问页面，静态 API 在后台生成 |
+| `bun run dev:all` | 同时启动前端开发服务器与运行时 API；Vite 插件只生成一次索引与 API JSON，API 服务通过活动缓存指针自动跟随更新 |
 | `bun run data:status` | 查看本地数据仓的分支、提交、上下游差距和未提交修改 |
 | `bun run data:pull` | 仅在工作树干净时对数据仓执行 `git pull --ff-only` |
 | `bun run build` | 生成完整候选发布：Vite 构建 → 复制数据 → 图片索引/API → 压缩 → API bundle → manifest |
-| `bun run test` | 用 Node 内置测试运行器执行 `tests/` 下的纯逻辑测试（日期、存储与缓存、标签元数据、下载 / FileHub 规则等） |
+| `bun run test` | 用 `bun test` 执行 `tests/` 下的纯逻辑测试（日期、存储与缓存、标签元数据、下载 / FileHub 规则等） |
 | `bun run preview` | 预览生产构建 |
 | `bun run lint`（可加 `-- <file>`） | ESLint 自动修复 |
 | `bun run generate-images` | 单独生成图片索引到 `node_modules/.cache/mfdownload-data/image-index.json`（或 `--output`）；不得写入数据仓库 |
 | `bun run generate-api` | 单独生成静态 JSON API 到 `node_modules/.cache/mfdownload-data/api/`（或 `--api-dir`）；不得写入数据仓库 |
+| `bun run api:dev` | 从当前数据重建默认开发缓存中的图片索引与 API JSON，然后启动 Bun 运行时 API v2；可用 `API_HOST` / `API_PORT` 覆盖监听地址 |
+| `bun run api` | 使用已有 `MFD_API_DIR` 启动 Bun 运行时 API v2；不自动生成 JSON |
 | `bun run deploy` | 在本地构建候选 `dist/`；不会覆盖生产 webroot |
 
 > 本地数据开发建议把远程 `download-site-data` 与网站仓并列克隆为 `mfdownload-data`，并设置 `MFD_DATA_DIR=../mfdownload-data/data`（同级目录存在时可省略）；未提交、已暂存和未跟踪的本地数据都会被 `dev` 使用。`dev` 监听数据变化、重新生成缓存并整页刷新；生产发布只导出网站仓与数据仓 `origin/main` 的精确提交，不读取本地工作树。
@@ -80,7 +83,7 @@ dist/api/*.json              ← 静态 JSON API（发布产物）
 - 站点代码和文档先在 `next` 开发、提交；上线时将 `main` 快进到 `next`（如 `git merge --ff-only next`）并把两个分支推送到远端。生产脚本只跟踪网站仓与数据仓的 `origin/main`；数据更新完全在数据仓库完成，不需要提交网站仓。
 - 生产统一根目录为 `/data/mfdownload/`，包含 `mfdownload-next/`、`mfdownload-data/`、`releases/`、`tmp/`、`state/` 与 `current`。`/root/deploy_mfdownload.sh` 每 3 分钟检查一次上游，日志在 `/root/deploy_mfdownload.log`；发布成功只保留最近 3 份 release，当前版本永不清理。
 - `/data/mfdownload/current` 和 `/data/wwwroot/download.marioforever.net` 都直接指向同一个真实 release，是两个独立的单层链接；Nginx 配置位于 `/etc/nginx/sites-available/download.marioforever.net.conf`，`sites-enabled` 中是指向它的符号链接。`mfdownload-api.service` 从 `current` 运行打包后的 Bun API。
-- 数据发生变更时，即使网站代码未改，也会重建完整 release 并重新生成图片索引和静态 JSON API。发布失败、构建失败或上游暂不可用时保留当前 release，不覆盖在线目录。
+- 数据变更而网站 SHA 未变时，部署脚本通过 `MFD_REUSE_SITE_FROM` 复用当前 release 的前端静态文件与 `server/api.js`，只重建数据、图片索引、静态 API 与 manifest；同时复用 `tooling/site` 中已安装的站点依赖，不再执行 `bun install` 或 Vite 构建。普通站点修改只切换工具目录的检出提交并完整构建，只有 `package.json` / `bun.lock` 指纹变化时才重新执行 `bun install`。此时页面的“构建于”保持原前端构建时间，“数据更新于”取自新的 `dataPublishedAt`。发布失败、构建失败或上游暂不可用时保留当前 release，不覆盖在线目录。
 - `next` 的 Cloudflare Pages 自动部署已禁用并计划下线；当前不依赖 Cloudflare Pages 提供生产站点或数据交付。可视化预览使用本地 `bun run dev` / `bun run preview` 或服务器受控影子目录。
 
 ## 5. 目录结构
@@ -104,7 +107,7 @@ scripts/
 ├── generate-mwcup-list.js     MW 杯关卡列表生成（本地维护工具，未随 Git 仓库分发）
 ├── generate-image-index.js   图片索引生成
 ├── asset-image-index.js      创作资源图片目录索引
-├── catalog-artifacts.js      统一生成图片索引与静态 JSON API（build 与 dev 共用）
+├── catalog-artifacts.js      统一生成图片索引与静态 JSON API（build 使用；dev 直接生成索引并后台调用 generate-api）
 ├── generate-monthly-report.js 社区目录月报生成
 ├── build.js                  完整 release 构建入口
 ├── data-dev-plugin.js        开发期外部数据、索引缓存与整页刷新
@@ -134,7 +137,7 @@ src/
 │   └── next/                 新版路由、外壳状态、记录模型、文档语言和滚动锁
 └── config.js                 站点配置（顶栏、导航、链接识别、页面标题）
 server/                       Bun 运行时查询服务（API v2），从可配置 API 目录读取静态目录
-tests/                        Node 内置测试运行器下的纯逻辑测试
+tests/                        Bun 测试运行器下的纯逻辑测试
 skills/mf-data-query/         查询目录数据的中英文使用指南
 .github/                      网站自身的 bug / 翻译问题模板与模板配置（目录数据模板在数据仓库）
 dist/                         本地候选 release；生产 release 位于部署根目录
@@ -143,7 +146,7 @@ DESIGN.md                     新版设计的布局、交互与交接说明（�
 
 入口 HTML：`index.html`、`mf-games.html`、`mw-levels.html`、`mwr-levels.html`、`assets.html`、`engines.html`、`mario-worker.html`、`softendo.html`；`about.html`（仅新版）。
 
-生成物位置：开发期为 `node_modules/.cache/mfdownload-data/{image-index.json,api/}`；候选构建为 `dist/data/image-index.json` 与 `dist/api/*.json`，生产 release 则位于 `/data/mfdownload/current` 指向目录的 `data/image-index.json` 与 `api/*.json`。
+生成物位置：开发期为 `node_modules/.cache/mfdownload-data/generation-*/`，其中 `image-index.json` 先就绪，后台 API 完成后发布到同目录 `api/`；候选构建为 `dist/data/image-index.json` 与 `dist/api/*.json`，生产 release 则位于 `/data/mfdownload/current` 指向目录的 `data/image-index.json` 与 `api/*.json`。
 
 ## 6. 新版设计（next design）
 
@@ -426,7 +429,7 @@ src/pages/<entry>/main.js
 ### 修改 API 结构
 
 - 静态 JSON API v1：修改 `scripts/generate-api.js` 后重新生成；**不要手改 `api/` 生成产物**
-- 运行时查询 API v2：修改 `server/api.js` / `server/catalog.js` 及对应 `API.md` / `API.zh-cn.md` 文档；`bun run api` 可本地启动，构建会打包到 release 的 `server/api.js`
+- 运行时查询 API v2：修改 `server/api.js` / `server/catalog.js` 及对应 `API.md` / `API.zh-cn.md` 文档；同时开发前端与 API 用 `bun run dev:all`，仅启动 API 用 `bun run api:dev`，已有 `MFD_API_DIR` 时可用 `bun run api`，构建会打包到 release 的 `server/api.js`
 - 字段命名与前端保持一致（camelCase），避免破坏现有消费者
 
 ### 发布新版本
@@ -469,4 +472,4 @@ src/pages/<entry>/main.js
 - commit message 使用英文（约定式格式，如 `feat(ui): ...`、`chore(data): ...`）
 - 站点代码和文档在 `next` 分支开发、提交；上线时将 `main` 快进到 `next` 并把两者推送到远端，生产脚本只跟踪网站仓与数据仓的 `origin/main`。数据更新完全在数据仓库进行
 - 版本号升级与 tag 由 `bun pm version patch` 完成（见第 7、10 节），不要手动改 package.json
-- 仓库已有基于 Node 内置测试运行器的纯逻辑测试（`bun run test`；站点仓库目前没有 GitHub Actions 自动执行），但没有浏览器端自动化测试；页面布局、组件交互、真实多语言入口与响应式仍需按第 6.8 节对受影响范围手动验证。纯规则改动优先由自动化测试覆盖，不要重复执行无关的浏览器回归
+- 仓库已有基于 `bun test` 的纯逻辑测试（`bun run test`；站点仓库目前没有 GitHub Actions 自动执行），但没有浏览器端自动化测试；页面布局、组件交互、真实多语言入口与响应式仍需按第 6.8 节对受影响范围手动验证。纯规则改动优先由自动化测试覆盖，不要重复执行无关的浏览器回归

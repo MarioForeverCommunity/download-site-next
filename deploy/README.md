@@ -30,10 +30,13 @@
 1. 使用 `/run/lock/mfdownload-deploy.lock` 防止重叠运行。
 2. 分别获取网站仓与数据仓 `origin/main` 的精确 SHA。
 3. 与当前 `manifest.json` 比较；相同则退出。失败版本进入 15 分钟冷却，避免每 3 分钟重复切换故障版本。
-4. 网站代码变化时，在临时 worktree 检出对应 SHA 并安装依赖；数据通过 `git archive` 从精确数据 SHA 导出，不读取工作树中的未提交文件。
-5. 生成完整 release，并验证所需文件、manifest SHA、打包后的 Bun API、静态 API 与页面健康状态。
-6. 将 release 原子移入 `releases/`，预先生成两个临时链接后，分别以 `mv -Tf` 替换 `current` 和 `/data/wwwroot/download.marioforever.net`。两个链接都直接指向同一个真实 release 目录，webroot 不经过 `current` 形成二级链接。
-7. 失败时恢复原 `current`；成功时只保留最近 3 份 release，当前版本永不清理。
+4. 在固定工具目录 `tooling/site` 检出对应网站 SHA；只有 `package.json` 或 `bun.lock` 的内容指纹变化时才执行 `bun install`，普通站点修改与纯数据发布都复用已有依赖。数据通过 `git archive` 从精确数据 SHA 导出，不读取工作树中的未提交文件。
+5. 网站 SHA 变化时由 Vite 完整构建前端，并重新打包 Bun API；只有数据 SHA 变化时传入 `MFD_REUSE_SITE_FROM=<当前 release>`，只复制上一 release 的前端静态文件与 `server/api.js`，重新生成数据、图片索引、静态 API 与 manifest，不执行 Vite 构建和服务端打包。
+6. 验证所需文件、manifest SHA、打包后的 Bun API、静态 API 与页面健康状态。
+7. 将 release 原子移入 `releases/`，预先生成两个临时链接后，分别以 `mv -Tf` 替换 `current` 和 `/data/wwwroot/download.marioforever.net`。两个链接都直接指向同一个真实 release 目录，webroot 不经过 `current` 形成二级链接。
+8. 失败时恢复原 `current`；成功时只保留最近 3 份 release，当前版本永不清理。
+
+仅数据变化时复用前端构建结果，因此页面的“构建于”保持上一次前端构建时间，“数据更新于”则取自新 manifest 的 `dataPublishedAt`。
 
 ## 首次切换
 

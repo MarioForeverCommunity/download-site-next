@@ -5,7 +5,7 @@
 // 预聚合成可直接 fetch 的静态 JSON（参数 / 资源站链接 / 图片 / description）。
 // 输出目录由调用方指定。URL 构建逻辑与 src/util 下的 GameUtil.js / SoftendoUtil.js / AssetUtil.js 保持一致。
 //
-// 运行：node scripts/generate-api.js
+// 运行：bun scripts/generate-api.js
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'fs';
 import { join, resolve } from 'path';
@@ -854,7 +854,7 @@ export function generateApi(options = {}) {
   imageIndexPath = resolve(options.imageIndexPath || join(defaultCacheDir, 'image-index.json'));
   if (!existsSync(imageIndexPath)) {
     throw new Error(
-      `缺少图片索引：${imageIndexPath}。请先运行 node scripts/generate-image-index.js，` +
+      `缺少图片索引：${imageIndexPath}。请先运行 bun scripts/generate-image-index.js，` +
       '或通过 --image-index 指定已有索引。'
     );
   }
@@ -948,7 +948,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const options = parseCliOptions(process.argv.slice(2));
     if (options.help) {
       console.log(
-        '用法：node scripts/generate-api.js [--data-dir <目录>] [--image-index <文件>] ' +
+        '用法：bun scripts/generate-api.js [--data-dir <目录>] [--image-index <文件>] ' +
         '[--api-dir <目录>] [--site-origin <URL>]'
       );
       console.log(`默认图片索引：${join(defaultCacheDir, 'image-index.json')}`);

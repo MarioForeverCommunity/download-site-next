@@ -68,7 +68,7 @@ console.log(data.total, data.results)
 
 Use a returned record `id` with `/record?id=...` to retrieve full details. Set `fields=name,author,date` to project selected fields, or omit `summary=1` when you need full records. File-size lookup is enabled by default for File Hub links; pass `filesize=0` to skip it. See the [API v2 reference](API.md#runtime-query-api-v2) for all filters, response details, and examples.
 
-For local development, run `bun run api`; by default the service listens on `http://127.0.0.1:8787`.
+Run `bun run dev:all` to start the frontend development server and runtime API together; the image index and API JSON are generated only once, and the API follows the active development cache automatically. Use `bun run dev` for the frontend only, or `bun run api:dev` to generate current data and start the API by itself. Use `bun run api` when you already have an `MFD_API_DIR`.
 
 ### Static JSON API v1 (full snapshots)
 

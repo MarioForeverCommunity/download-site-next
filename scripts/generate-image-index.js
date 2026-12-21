@@ -355,7 +355,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const options = parseCliOptions(process.argv.slice(2));
     if (options.help) {
-      console.log('用法：node scripts/generate-image-index.js [--data-dir <数据目录>] [--output <输出文件>]');
+      console.log('用法：bun scripts/generate-image-index.js [--data-dir <数据目录>] [--output <输出文件>]');
       console.log(`未指定 --output 时写入：${join(defaultCacheDir, 'image-index.json')}`);
     } else {
       generateImageIndex(options);

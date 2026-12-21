@@ -67,7 +67,7 @@ console.log(data.total, data.results)
 
 使用结果中的 `id` 调用 `/record?id=...` 获取完整详情。可用 `fields=name,author,date` 选择返回字段；需要完整记录时不传 `summary=1`。File Hub 链接默认查询文件大小；传 `filesize=0` 可跳过。所有筛选项、响应格式与更多示例见 [API v2 参考](API.zh-cn.md#运行时查询-api-v2)。
 
-本地开发可运行 `bun run api`，服务默认监听 `http://127.0.0.1:8787`。
+需要同时开发前端与运行时 API 时运行 `bun run dev:all`：图片索引与 API JSON 只生成一次，API 服务会自动跟随开发缓存更新。只启动前端用 `bun run dev`；只启动 API 用 `bun run api:dev`（先生成一次当前数据）。已有 `MFD_API_DIR` 时仍可用 `bun run api` 直接启动。
 
 ### 静态 JSON API v1（完整数据快照）
 

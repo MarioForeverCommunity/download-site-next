@@ -5,17 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test tests",
-    "build": "node scripts/build.js",
+    "dev:all": "bun scripts/dev-all.js",
+    "test": "bun test tests",
+    "build": "bun scripts/build.js",
     "preview": "vite preview",
     "lint": "eslint . --fix",
     "deploy": "bash deploy.sh",
-    "generate-images": "node scripts/generate-image-index.js",
-    "generate-api": "node scripts/generate-api.js",
+    "generate-images": "bun scripts/generate-image-index.js",
+    "generate-api": "bun scripts/generate-api.js",
     "api": "bun server/api.js",
-    "monthly-report": "node scripts/generate-monthly-report.js",
-    "data:status": "node scripts/data-git.js status",
-    "data:pull": "node scripts/data-git.js pull"
+    "api:dev": "bun scripts/dev-api.js",
+    "monthly-report": "bun scripts/generate-monthly-report.js",
+    "data:status": "bun scripts/data-git.js status",
+    "data:pull": "bun scripts/data-git.js pull"
   },
   "dependencies": {
     "@floating-ui/vue": "^2.0.2",

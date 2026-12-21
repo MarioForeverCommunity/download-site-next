@@ -11,6 +11,9 @@ CURRENT="${DEPLOY_ROOT}/current"
 WEBROOT="${MFD_WEBROOT:-/data/wwwroot/download.marioforever.net}"
 TMP="${DEPLOY_ROOT}/tmp"
 STATE_DIR="${DEPLOY_ROOT}/state"
+TOOLING_ROOT="${DEPLOY_ROOT}/tooling"
+SITE_TOOLING="${TOOLING_ROOT}/site"
+SITE_TOOLING_READY="${SITE_TOOLING}.ready"
 KEEP_RELEASES="${MFD_KEEP_RELEASES:-3}"
 FAILURE_COOLDOWN_SECONDS="${MFD_FAILURE_COOLDOWN_SECONDS:-900}"
 API_SERVICE="${MFD_API_SERVICE:-mfdownload-api.service}"
@@ -21,7 +24,7 @@ log() {
   printf '[%s] %s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$*"
 }
 
-mkdir -p "$RELEASES" "$TMP" "$STATE_DIR" "$(dirname "$LOCK_FILE")"
+mkdir -p "$RELEASES" "$TMP" "$STATE_DIR" "$TOOLING_ROOT" "$(dirname "$LOCK_FILE")"
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
   log "Another deployment is already running; skipping."
@@ -29,7 +32,6 @@ if ! flock -n 9; then
 fi
 
 RUN_DIR=""
-WORKTREE_ADDED=0
 SMOKE_API_PID=""
 DEPLOY_ATTEMPT=0
 FAILED_FILE=""
@@ -44,10 +46,6 @@ stop_smoke_api() {
 
 cleanup() {
   stop_smoke_api
-  if [[ "$WORKTREE_ADDED" -eq 1 ]]; then
-    git -C "$SITE_REPO" worktree remove --force "$RUN_DIR/site" >/dev/null 2>&1 || true
-    git -C "$SITE_REPO" worktree prune >/dev/null 2>&1 || true
-  fi
   if [[ -n "$RUN_DIR" && -d "$RUN_DIR" ]]; then
     rm -rf -- "$RUN_DIR"
   fi
@@ -195,6 +193,7 @@ CURRENT_SITE_SHA=""
 CURRENT_DATA_SHA=""
 CURRENT_DATA_TREE_SHA=""
 CURRENT_DATA_PUBLISHED_AT=""
+REUSE_SITE_FROM=""
 if [[ -f "$CURRENT/manifest.json" ]]; then
   CURRENT_SITE_SHA="$(manifest_value "$CURRENT/manifest.json" siteSha)"
   CURRENT_DATA_SHA="$(manifest_value "$CURRENT/manifest.json" dataSha)"
@@ -211,6 +210,15 @@ if [[ "$CURRENT_SITE_SHA" == "$SITE_SHA" && "$CURRENT_DATA_SHA" == "$DATA_SHA" ]
   fi
   log "Already running site ${SITE_SHA:0:12} and data ${DATA_SHA:0:12}."
   exit 0
+fi
+
+if [[
+  "$CURRENT_SITE_SHA" == "$SITE_SHA"
+  && -f "$CURRENT/index.html"
+  && -f "$CURRENT/server/api.js"
+]]; then
+  REUSE_SITE_FROM="$(readlink -f "$CURRENT")"
+  log "Site revision unchanged; reusing frontend assets and server bundle from ${REUSE_SITE_FROM}."
 fi
 
 if [[ -f "$FAILED_FILE" ]]; then
@@ -251,15 +259,36 @@ fi
 
 if [[ ! -d "$TARGET_RELEASE" ]]; then
   git -C "$SITE_REPO" worktree prune
-  git -C "$SITE_REPO" worktree add --detach "$RUN_DIR/site" "$SITE_SHA"
-  WORKTREE_ADDED=1
+  if [[ -d "$SITE_TOOLING" ]] \
+    && ! git -C "$SITE_TOOLING" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    git -C "$SITE_REPO" worktree remove --force "$SITE_TOOLING" >/dev/null 2>&1 || true
+    rm -rf -- "$SITE_TOOLING"
+    rm -f -- "$SITE_TOOLING_READY"
+    git -C "$SITE_REPO" worktree prune
+  fi
+  if [[ ! -d "$SITE_TOOLING" ]]; then
+    git -C "$SITE_REPO" worktree add --detach "$SITE_TOOLING" "$SITE_SHA"
+    rm -f -- "$SITE_TOOLING_READY"
+  else
+    git -C "$SITE_TOOLING" checkout --detach --force "$SITE_SHA"
+  fi
 
   mkdir -p "$RUN_DIR/data-root"
   git -C "$DATA_REPO" archive "$DATA_SHA" data | tar -x -C "$RUN_DIR/data-root"
 
   (
-    cd "$RUN_DIR/site"
-    bun install --frozen-lockfile
+    cd "$SITE_TOOLING"
+    dependency_fingerprint="$(sha256sum package.json bun.lock | sha256sum | cut -d' ' -f1)"
+    if [[
+      ! -d node_modules
+      || "$(cat "$SITE_TOOLING_READY" 2>/dev/null || true)" != "$dependency_fingerprint"
+    ]]; then
+      log "Dependency files changed; installing dependencies for site ${SITE_SHA:0:12}."
+      bun install --frozen-lockfile
+      printf '%s\n' "$dependency_fingerprint" > "$SITE_TOOLING_READY"
+    else
+      log "Reusing installed dependencies for site ${SITE_SHA:0:12}."
+    fi
     MFD_DATA_DIR="$RUN_DIR/data-root/data" \
     MFD_BUILD_OUT_DIR="$RUN_DIR/release" \
     MFD_SITE_SHA="$SITE_SHA" \
@@ -268,6 +297,7 @@ if [[ ! -d "$TARGET_RELEASE" ]]; then
     MFD_DATA_PUBLISHED_AT="$DATA_PUBLISHED_AT" \
     MFD_RELEASE_ID="$RELEASE_ID" \
     MFD_RELEASE_CREATED_AT="$RELEASE_CREATED_AT" \
+    MFD_REUSE_SITE_FROM="$REUSE_SITE_FROM" \
       bun run build
   )
 
@@ -301,6 +331,15 @@ for old_release in "${OLD_RELEASES[@]}"; do
   [[ "$(readlink -f "$old_release")" == "$CURRENT_REAL" ]] && continue
   log "Removing old release ${old_release}."
   rm -rf -- "$old_release"
+done
+
+for old_tooling in "$TOOLING_ROOT"/site-*; do
+  [[ -d "$old_tooling" ]] || continue
+  [[ "$old_tooling" == "$SITE_TOOLING" ]] && continue
+  log "Removing old site tooling ${old_tooling}."
+  git -C "$SITE_REPO" worktree remove --force "$old_tooling" >/dev/null 2>&1 || true
+  rm -rf -- "$old_tooling"
+  rm -f -- "${old_tooling}.ready"
 done
 
 DEPLOY_ATTEMPT=0

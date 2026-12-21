@@ -1,11 +1,16 @@
-import { mkdir, readFile, realpath, rm, stat } from "node:fs/promises";
+import { spawn } from "node:child_process";
+import { watch } from "node:fs";
+import { mkdir, readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateCatalogArtifacts } from "./catalog-artifacts.js";
+import { generateImageIndex } from "./generate-image-index.js";
 import { resolveDataDir } from "./data-paths.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const CACHE_ROOT = join(ROOT, "node_modules", ".cache", "mfdownload-data");
+const CACHE_ROOT = resolve(
+  process.env.MFD_DEV_CACHE_DIR || join(ROOT, "node_modules", ".cache", "mfdownload-data"),
+);
+const ACTIVE_API_FILE = join(CACHE_ROOT, "active-api.txt");
 
 const MIME_TYPES = {
   ".avif": "image/avif",
@@ -87,32 +92,129 @@ export default function dataDevPlugin() {
       dataDir = resolveDataDir();
       realDataDir = await realpath(dataDir);
       await mkdir(CACHE_ROOT, { recursive: true });
+      await rm(ACTIVE_API_FILE, { force: true });
+      const removeCacheDir = async (path) => {
+        if (!path) return;
+        try {
+          await rm(path, {
+            recursive: true,
+            force: true,
+            maxRetries: 5,
+            retryDelay: 200,
+          });
+        } catch (error) {
+          console.warn(`[mf-data] Failed to clean cache ${path}:`, error);
+        }
+      };
+      const staleGenerations = await readdir(CACHE_ROOT, { withFileTypes: true });
+      await Promise.all(
+        staleGenerations
+          .filter((entry) => entry.isDirectory() && entry.name.startsWith("generation-"))
+          .map((entry) => removeCacheDir(join(CACHE_ROOT, entry.name))),
+      );
       let generation = 0;
+      let dataRevision = 0;
+      let apiJob = null;
+      const ownedCacheDirs = new Set();
+
+      const cancelApiJob = async () => {
+        const job = apiJob;
+        apiJob = null;
+        if (!job || job.child.exitCode !== null) return;
+        await new Promise((resolveExit) => {
+          const done = () => {
+            clearTimeout(timer);
+            resolveExit();
+          };
+          job.child.once("close", done);
+          job.child.kill();
+          const timer = setTimeout(done, 2000);
+        });
+      };
+
+      const startApiJob = (candidate, imageIndexPath, reason, revision) => {
+        const stagingDir = join(candidate, "api-staging");
+        const child = spawn(
+          process.execPath,
+          [
+            join(ROOT, "scripts", "generate-api.js"),
+            "--data-dir", dataDir,
+            "--image-index", imageIndexPath,
+            "--api-dir", stagingDir,
+          ],
+          {
+            cwd: ROOT,
+            stdio: ["ignore", "ignore", "pipe"],
+            windowsHide: true,
+          },
+        );
+        const job = { child, candidate, stagingDir, revision };
+        apiJob = job;
+        let spawnError = null;
+        let stderr = "";
+        child.once("error", (error) => {
+          spawnError = error;
+        });
+        child.stderr?.on("data", (chunk) => {
+          if (stderr.length < 8192) stderr += chunk.toString();
+        });
+        child.once("close", async (code) => {
+          if (apiJob === job) apiJob = null;
+          const isCurrent = candidate === activeCacheDir && revision === dataRevision;
+          if (spawnError || code !== 0 || !isCurrent) {
+            await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+            if (isCurrent && (spawnError || code !== 0)) {
+              const detail = spawnError?.message || stderr.trim() || `exit code ${code}`;
+              console.warn(`[mf-data] Static API generation failed (${reason}): ${detail}`);
+            }
+            return;
+          }
+          try {
+            await rename(stagingDir, join(candidate, "api"));
+            if (candidate !== activeCacheDir || revision !== dataRevision) return;
+            const pointerTemp = join(CACHE_ROOT, `.active-api-next-${process.pid}-${Date.now()}`);
+            try {
+              await writeFile(pointerTemp, `${join(candidate, "api")}\n`, "utf8");
+              await rename(pointerTemp, ACTIVE_API_FILE);
+            } catch (error) {
+              await rm(pointerTemp, { force: true }).catch(() => {});
+              throw error;
+            }
+            console.log(`[mf-data] Static API ready (${reason})`);
+            for (const oldDir of [...ownedCacheDirs]) {
+              if (oldDir === candidate) continue;
+              ownedCacheDirs.delete(oldDir);
+              setTimeout(() => void removeCacheDir(oldDir), 1000);
+            }
+          } catch (error) {
+            await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+            console.warn(`[mf-data] Failed to publish static API (${reason}):`, error);
+          }
+        });
+      };
 
       const regenerate = async (reason) => {
+        const revision = dataRevision;
+        await cancelApiJob();
         const candidate = join(CACHE_ROOT, `generation-${Date.now()}-${++generation}`);
-        const apiDir = join(candidate, "api");
         const imageIndexPath = join(candidate, "image-index.json");
-        await mkdir(apiDir, { recursive: true });
         try {
-          await generateCatalogArtifacts({ dataDir, apiDir, imageIndexPath });
-          const previous = activeCacheDir;
+          await generateImageIndex({ dataDir, outputFile: imageIndexPath });
           activeCacheDir = candidate;
-          if (previous && previous !== candidate) {
-            setTimeout(() => rm(previous, { recursive: true, force: true }), 1000);
-          }
-          console.log(`[mf-data] Generated indexes (${reason}): ${relative(ROOT, dataDir)}`);
+          ownedCacheDirs.add(candidate);
+          console.log(`[mf-data] Generated image index (${reason}): ${relative(ROOT, dataDir)}`);
+          startApiJob(candidate, imageIndexPath, reason, revision);
         } catch (error) {
           await rm(candidate, { recursive: true, force: true });
           throw error;
         }
       };
 
-      await regenerate("startup");
-
       let timer;
       let running = false;
       let rerun = false;
+      let startupComplete = false;
+      let pendingReason = "";
       const runGeneration = async (reason) => {
         if (running) {
           rerun = true;
@@ -140,16 +242,47 @@ export default function dataDevPlugin() {
         }
       };
 
-      const scheduleGeneration = (filePath) => {
-        if (!filePath || isIgnoredWatchPath(dataDir, filePath)) return;
+      const scheduleGeneration = (reason) => {
+        dataRevision += 1;
+        if (!startupComplete) {
+          pendingReason = reason;
+          return;
+        }
         clearTimeout(timer);
         timer = setTimeout(() => {
-          void runGeneration(`changed ${relative(dataDir, filePath)}`);
+          void runGeneration(reason);
         }, 400);
       };
 
-      server.watcher.add(dataDir);
-      server.watcher.on("all", (_event, filePath) => scheduleGeneration(filePath));
+      const dataWatcher = watch(dataDir, { recursive: true }, (_event, filename) => {
+        if (!filename) {
+          scheduleGeneration("changed data directory");
+          return;
+        }
+        const filePath = resolve(dataDir, filename.toString());
+        if (isIgnoredWatchPath(dataDir, filePath)) return;
+        scheduleGeneration(`changed ${relative(dataDir, filePath)}`);
+      });
+      dataWatcher.on("error", (error) => {
+        console.error("[mf-data] Data directory watcher failed:", error);
+      });
+      dataWatcher.unref();
+      server.httpServer?.once("close", () => {
+        dataWatcher.close();
+        void (async () => {
+          const pointerTarget = (await readFile(ACTIVE_API_FILE, "utf8").catch(() => "")).trim();
+          const owned = [...ownedCacheDirs];
+          await cancelApiJob();
+          await Promise.all(owned.map(removeCacheDir));
+          if (pointerTarget && owned.some((dir) => pointerTarget === join(dir, "api"))) {
+            await rm(ACTIVE_API_FILE, { force: true }).catch(() => {});
+          }
+        })();
+      });
+
+      await regenerate("startup");
+      startupComplete = true;
+      if (pendingReason) scheduleGeneration(pendingReason);
 
       server.middlewares.use((request, response, next) => {
         if (!request.url) {

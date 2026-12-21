@@ -730,7 +730,7 @@ MF 的 `software`、`software_all` 和 `software_not` 按作品及所有版本�
 
 ## 本地生成
 
-服务从 `MFD_API_DIR` 指向的目录读取生成的 JSON。本地使用时把它指向开发缓存或构建产物中的 `api/`，生产环境指向当前 release 的 `api/`；随后可用 `bun run api` 启动，默认监听 `127.0.0.1:8787`，可通过 `API_HOST`、`API_PORT` 覆盖。反向代理 `/api/v2/`。请求时检测解析后的文件路径、修改时间与大小，业务代码变更后需重启服务。
+服务从 `MFD_API_DIR` 指向的目录读取生成的 JSON，生产环境指向当前 release 的 `api/`。本地同时开发前端与 API 时运行 `bun run dev:all`：前端开发插件只生成一次索引并后台生成 API，API 服务通过活动缓存指针自动跟随更新，默认监听 `127.0.0.1:8787`，可通过 `API_HOST`、`API_PORT` 覆盖。仅启动 API 时运行 `bun run api:dev`，它会重建默认开发缓存后再启动；已有生成目录时也可设置 `MFD_API_DIR` 后运行 `bun run api`。反向代理 `/api/v2/`；请求时会检测解析后的文件路径、修改时间与大小，业务代码变更后需重启服务。
 
 API 由 `scripts/generate-api.js` 生成到发布输出目录：
 

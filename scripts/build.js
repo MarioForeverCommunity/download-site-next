@@ -3,7 +3,7 @@ import { createReadStream, createWriteStream, existsSync, lstatSync, readdirSync
 import { createGzip, createBrotliCompress, constants as zlibConstants } from "node:zlib";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as viteBuild } from "vite";
 import { generateCatalogArtifacts } from "./catalog-artifacts.js";
@@ -132,17 +132,56 @@ export async function buildRelease(options = {}) {
   const dataPublishedAt = options.dataPublishedAt || process.env.MFD_DATA_PUBLISHED_AT || createdAt;
   const dataTreeSha = options.dataTreeSha || process.env.MFD_DATA_TREE_SHA || dataSha;
   const siteOrigin = options.siteOrigin || process.env.MFD_SITE_ORIGIN || undefined;
+  const reuseSiteFrom = options.reuseSiteFrom || process.env.MFD_REUSE_SITE_FROM || "";
+  let reuseSiteDir = "";
+  if (reuseSiteFrom) {
+    reuseSiteDir = resolve(reuseSiteFrom);
+    if (
+      outDir === reuseSiteDir
+      || outDir.startsWith(`${reuseSiteDir}${sep}`)
+      || reuseSiteDir.startsWith(`${outDir}${sep}`)
+    ) {
+      throw new Error("The reused release and the output directory must not overlap.");
+    }
+    const previousManifest = JSON.parse(await readFile(join(reuseSiteDir, "manifest.json"), "utf8"));
+    if (previousManifest.siteSha !== siteSha) {
+      throw new Error(
+        `Cannot reuse site assets: release siteSha ${previousManifest.siteSha} does not match ${siteSha}.`,
+      );
+    }
+    for (const required of ["index.html", "server/api.js"]) {
+      if (!existsSync(join(reuseSiteDir, required))) {
+        throw new Error(`Cannot reuse site assets: ${required} is missing from ${reuseSiteDir}.`);
+      }
+    }
+  }
 
   console.log(`Building release ${releaseId}`);
   console.log(`  site ${siteSha}`);
   console.log(`  data ${dataSha} (${dataDir})`);
+  if (reuseSiteDir) {
+    console.log(`  reusing frontend and server bundle from ${reuseSiteDir}`);
+  }
 
   await rm(outDir, { recursive: true, force: true });
-  await viteBuild({
-    root: ROOT,
-    mode: "production",
-    build: { outDir, emptyOutDir: true },
-  });
+  if (reuseSiteDir) {
+    await mkdir(outDir, { recursive: true });
+    const reusableEntries = (await readdir(reuseSiteDir))
+      .filter((name) => name !== "data" && name !== "api" && name !== "manifest.json");
+    await Promise.all(
+      reusableEntries.map((name) => cp(
+        join(reuseSiteDir, name),
+        join(outDir, name),
+        { recursive: true, force: true },
+      )),
+    );
+  } else {
+    await viteBuild({
+      root: ROOT,
+      mode: "production",
+      build: { outDir, emptyOutDir: true },
+    });
+  }
 
   const distData = join(outDir, "data");
   const distApi = join(outDir, "api");
@@ -169,7 +208,7 @@ export async function buildRelease(options = {}) {
       .map((name) => join(distApi, name)),
   ];
   await Promise.all(generatedJsonFiles.map(compressJson));
-  await bundleServer(outDir);
+  if (!reuseSiteDir) await bundleServer(outDir);
 
   const apiIndex = JSON.parse(await readFile(join(distApi, "index.json"), "utf8"));
   const imageIndex = JSON.parse(await readFile(imageIndexPath, "utf8"));
