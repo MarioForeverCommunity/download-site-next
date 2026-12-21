@@ -119,6 +119,8 @@ export default {
       noTagMatch: "No matching tags",
       searchOptions: "Search engines...",
       noOptionMatch: "No matching engines",
+      searchLanguages: "Search languages...",
+      noLanguageMatch: "No matching languages",
       excludedCount: "Results excluded by this tag with the other filters still applied",
       image: "Images",
       imageWith: "Only entries with images",

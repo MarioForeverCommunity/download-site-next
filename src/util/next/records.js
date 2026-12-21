@@ -1,5 +1,5 @@
 import { getName, getAuthorList, getDownloadEntries, toResourceDirectUrl, getVideoDesc, getMwLevelFileUrl, getMwLevelFileUrlEn, getMwCupLevelFileUrl, getMwrLevelFileUrl, processFileNamesWithVolumes, matchSourceEntry } from "../GameUtil.js";
-import { getMfEngine, getMfSoftware, detectPlatform, isMobilePlatform } from "../Misc.js";
+import { getMfEngine, getMfSoftware, detectPlatform, isMobilePlatform, getMfLanguageLabel, normalizeMfLanguageInfo } from "../Misc.js";
 import { getAssetResourceURLs } from "../AssetUtil.js";
 import { normalizeSmwpVersions, smwpRuntimesOf } from "../SmwpCatalog.js";
 import { getSoftendoGameName, getSoftendoYearRange, getSoftendoYears, getTypeLabel, getFullTypeLabel, getLanguageLabel, isKliktopiaRepackage } from "../SoftendoUtil.js";
@@ -635,6 +635,13 @@ function byDateDesc(a, b) {
 export function buildMfRecords(entries, lan) {
   return entries.map((entry) => {
     const versions = mfVersions(entry, lan);
+    const languageInfo = normalizeMfLanguageInfo(entry.language);
+    // `normalizeMfEntry()` replaces a missing source field with English while
+    // retaining whether the declaration existed; do not reinterpret that
+    // default as an explicit English declaration here.
+    if (typeof entry.languageSpecified === "boolean") {
+      languageInfo.specified = entry.languageSpecified;
+    }
     let releaseDate = null;
     let updatedDate = null;
     for (const { date } of versions) {
@@ -706,6 +713,9 @@ export function buildMfRecords(entries, lan) {
       // Release-source filter values also span every version, matching the
       // platform/software facets above.
       sources: Array.from(new Set(versions.flatMap((v) => v.sources || []))),
+      language: languageInfo.languages,
+      languageSpecified: languageInfo.specified,
+      languageLabel: getMfLanguageLabel(languageInfo.languages, lan),
       tags,
       image,
       images,
@@ -1569,7 +1579,7 @@ export function buildSoftendoRecords(entries, lan) {
  * one — otherwise a platform that only exists on a non-current version would
  * report 0 while the filter still matched it.
  */
-export function makeFacet({ key, label, options, getter, countFrom, as, single, searchable, excludeable, hint }) {
+export function makeFacet({ key, label, options, getter, countFrom, as, single, searchable, searchPlaceholder, noOptionMatch, excludeable, hint }) {
   const counts = new Map();
   const countGetter = countFrom || getter;
   for (const record of options.records) {
@@ -1587,6 +1597,8 @@ export function makeFacet({ key, label, options, getter, countFrom, as, single, 
     as,
     single,
     searchable,
+    searchPlaceholder,
+    noOptionMatch,
     excludeable,
     hint,
     options: options.list.map((option) => ({

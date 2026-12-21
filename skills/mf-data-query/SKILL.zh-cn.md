@@ -213,6 +213,7 @@ engine (仅 mf), smwpVersions (仅 mw)
   "type": "chinese | international",
   "software": "mmf",                        // 未指定时默认 "mmf"；字符串或数组，如 ["mmf", "godot"]
   "engine": "cloud-engine",                 // 计算后的有效引擎标识；字符串或数组
+  "language": ["en"],                       // 简短 locale 数组，如 ["zh", "fr"]；未指定时默认 ["en"]
   "tags": ["Horror", "Single Level"],       // 作品标签
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -251,6 +252,7 @@ engine (仅 mf), smwpVersions (仅 mw)
 ```
 
 **`mf` 关键规则：**
+- `language` 是去重后的短主语言 locale 数组（`en`、`pl`、`zh`、`fr`、`ru` 等）。字段缺失或为空时解析为 `["en"]`；显式只写非英语语言时不会补入英语。站点在所有 MF 作品都未显式提供该字段时隐藏语言筛选。
 - `current: true` 标记当前版本。当前版本集合由 API 计算（显式 `current` 标记优先；否则取日期最新的版本）。用户未指定版本时，使用 `current: true` 的版本；如果没有标记，或标记的当前版本名为空，则回退到 `versions[0]`。`version: ""` 表示没有版本名的单版本条目；当前版本无名称时，`currentVersion` 可为 `[]`。
 - 国外作品的非当前版本已在资源站链接中写入 `old-versions/`，直接使用 `resource.zh` / `resource.en`。
 - 重打包版本（存在 `repacker`）的链接已指向重打包目录。
@@ -603,6 +605,7 @@ GET /api/v2/mf/record?id=<returned-id>&filesize=0
 | 作者 | `author` + `authorAlt` | 作者；数组用「、」连接 |
 | 类型 | `type` | chinese / international / engine / editor / addon / mwtool / mario / mff / flash / non-mario / banesoft 等；MW 使用 `levelTypes` 数组，MWR 使用文件格式值 |
 | 引擎 (MF) | `engine` | 计算后的有效引擎标识，字符串或数组；无法识别时回退为 `other` |
+| 语言 | `language` | MF 与 Softendo 的简短 locale 数组；MF 仅在字段缺失或为空时默认 `["en"]`，支持 `_all` / `_not` 等筛选 |
 | 标签 | `tags` | 作品标签（MF、MWR；Softendo 使用 `genre`） |
 | 版本 | `versions[].version`（mf、softendo）/ `variants[].version`（assets）/ `smwpVer` 或 `smwpVersions`（mw）/ `mwrVer`（mwr）/ `version`（original） | `currentVersion` 非空时用它，否则取第一个版本 / 变体；`currentVersion` 可能为 `null` 或空 |
 | 发布日期 | `versions[].date`（mf）/ `variants[].date`（assets）/ `date`（mw、mwr、original）/ `versions[].year` 或 `years`（softendo） | `YYYY-MM-DD` 格式；Softendo 使用年份 |

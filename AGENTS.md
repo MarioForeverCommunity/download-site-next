@@ -35,6 +35,7 @@ dist/api/*.json              ← 静态 JSON API（发布产物）
 
 - 下载 URL、FileHub 解析与失效标记：`src/util/DownloadRules.js`
 - MF 自动标签：`src/util/MfTagRules.js`
+- MF 语言数组归一化、英语默认值与语言显示名：`src/util/Misc.js`（六种界面名称表在 `src/i18n/mfLanguageNames.js`）
 - 图片元数据、文件名与图集规则：`src/util/CatalogImageRules.js`
 - 平台 / 制作软件判定：`src/util/Misc.js`；资源 URL 编码：`src/util/ResourceUrl.js`；SMWP 运行环境：`src/util/SmwpCatalog.js`
 

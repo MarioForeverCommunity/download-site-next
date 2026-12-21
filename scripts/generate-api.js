@@ -12,7 +12,7 @@ import { join, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { load, YAML11_SCHEMA } from 'js-yaml';
 import { encodeResourceUrl } from '../src/util/ResourceUrl.js';
-import { detectPlatform, getMfEngine, getMfSoftware, isMobilePlatform } from '../src/util/Misc.js';
+import { detectPlatform, getMfEngine, getMfSoftware, isMobilePlatform, normalizeMfLanguages } from '../src/util/Misc.js';
 import { getAssetFileUrl } from '../src/util/AssetUtil.js';
 import { buildSmwpCatalog, getSmwpDownloadLinks, normalizeSmwpVersions } from '../src/util/SmwpCatalog.js';
 import { buildAssetImageIndex } from './asset-image-index.js';
@@ -157,6 +157,9 @@ function buildMf() {
     out.software = getMfSoftware(entry);
     out.engine = getMfEngine(entry);
     out.tags = toArray(entry.tag);
+    // 游戏语种（短 locale，如 en / fr / zh）；缺少字段时按英语处理，
+    // 显式只写非英语语言时不会补入英语。
+    out.language = normalizeMfLanguages(entry.language);
     out.wiki = { zh: entry.wiki_zh_url || null, en: entry.wiki_en_url || null };
     out.homepage = {
       zh: entry.homepage_zh || null,

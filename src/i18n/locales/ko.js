@@ -114,6 +114,8 @@ export default {
       noTagMatch: "일치하는 태그가 없습니다",
       searchOptions: "엔진 검색...",
       noOptionMatch: "일치하는 엔진이 없습니다",
+      searchLanguages: "언어 검색...",
+      noLanguageMatch: "일치하는 언어가 없습니다",
       excludedCount: "다른 필터를 유지한 상태에서 이 태그로 제외되는 결과 수",
       image: "이미지",
       imageWith: "이미지가 있는 항목만",

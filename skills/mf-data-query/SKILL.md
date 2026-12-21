@@ -211,6 +211,7 @@ Each entry represents one fangame.
   "type": "chinese | international",
   "software": "mmf",                        // defaults to "mmf" when unspecified; string or array, e.g. ["mmf", "godot"]
   "engine": "cloud-engine",                 // computed effective engine identifier(s); string or array
+  "language": ["en"],                       // short locale array, e.g. ["zh", "fr"]; defaults to ["en"] when unspecified
   "tags": ["Horror", "Single Level"],       // work tags
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -249,6 +250,7 @@ Each entry represents one fangame.
 ```
 
 **Key rules for `mf`:**
+- `language` is a de-duplicated array of short primary locale codes (`en`, `pl`, `zh`, `fr`, `ru`, …). A missing or empty field resolves to `["en"]`; an explicit non-English declaration is never expanded with English. The site hides the language filter while no MF work explicitly supplies the field.
 - `current: true` marks the current version. The current version set is computed by the API (explicit `current` markers win; otherwise the latest-dated version). When the user does not specify a version, use versions with `current: true`; if none is marked or the current entries have an empty `version`, fall back to `versions[0]`. `version: ""` denotes an unnamed single-version entry, and `currentVersion` can be `[]` when a current version has no name.
 - International non-current versions already have `old-versions/` baked into their resource links — just use `resource.zh` / `resource.en` as-is.
 - Repackaged versions (`repacker` set) already point to the repackage directory.
@@ -600,6 +602,7 @@ When responding, always include the game/level name as context so the user knows
 | 作者 | `author` + `authorAlt` | Author(s), join arrays with "、" |
 | 类型 | `type` | chinese / international / engine / editor / addon / mwtool / mario / mff / flash / non-mario / banesoft etc.; MW uses the `levelTypes` array, MWR uses file-format values |
 | 引擎 (MF) | `engine` | Computed effective engine identifier(s), string or array; falls back to `other` when unresolved |
+| 语言 | `language` | Short locale array for MF and Softendo; MF defaults to `["en"]` only when the field is absent, and supports OR / `_all` / `_not` filters |
 | 标签 | `tags` | Work tags (MF and MWR; Softendo uses `genre`) |
 | 版本 | `versions[].version` (mf, softendo) / `variants[].version` (assets) / `smwpVer` or `smwpVersions` (mw) / `mwrVer` (mwr) / `version` (original) | Use `currentVersion` when non-empty, otherwise the first version/variant; `currentVersion` may be null or empty |
 | 发布日期 | `versions[].date` (mf) / `variants[].date` (assets) / `date` (mw, mwr, original) / `versions[].year` or `years` (softendo) | YYYY-MM-DD format; Softendo uses years |

@@ -189,6 +189,7 @@ Top-level fields:
 | `type` | String | `chinese` (games made by Chinese community members) / `international` (international games) |
 | `software` | String \| string array | Software used to create the game, game-level: `mmf`/`godot`/`gamemaker`/`flash`/`other`. Accepts a single value or an array such as `["mmf", "godot"]`; duplicate array values are removed. Defaults to `"mmf"` when unspecified. |
 | `engine` | String \| string array | Game template identifiers, such as `"rainbow-engine"` or `["cauldron-engine", "mario-stg-engine"]`. Defaults to `"other"` when unspecified. |
+| `language` | String array | Languages supported by the game, using short locale codes such as `["en"]` or `["zh", "fr"]`. A work may list several languages. Defaults to `["en"]` when unspecified, but a non-English declaration is never expanded with English. Region/script suffixes collapse to the primary language (`zh-Hant` → `zh`). |
 | `tags` | String array | Tags such as `Single Level`, `Speedrun`, `Horror` |
 | `wiki` | Object | `{ zh, en }` Wiki links |
 | `homepage` | Object | `{ zh, en, repo }` homepage / source code repository links |
@@ -251,6 +252,7 @@ Entries without version data have an empty `currentVersion` array.
   "author": ["绿色的糖果"],
   "authorAlt": ["Green Sweet"],
   "type": "chinese",
+  "language": ["en"],
   "tags": ["Multiplayer"],
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -708,7 +710,7 @@ For MW records, `version`, `version_all`, and `version_not` match across every e
 
 For MF records, `software`, `software_all`, and `software_not` match the effective software values from the work and all its versions. Every value in a game-level or version-level `software` array participates in matching and counts.
 
-MF platforms use the site's detection rules; a known platform set manually by the version-level `platform` field takes precedence over extension detection. MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR. `language` and `genre` are for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
+MF platforms use the site's detection rules; a known platform set manually by the version-level `platform` field takes precedence over extension detection. `language` applies to both MF and Softendo; MF multi-language values support `language` (any), `language_all` (all), and `language_not` (exclude). MW types are extensions; `has_bgm` and `bundled` indicate custom music and a bundled editor for both MW and MWR; `genre` is for Softendo. Boolean values: `1/0` or `true/false`. `has_download` checks listed, non-invalid game or resource links, not live availability.
 
 Filters apply to the whole work across builds. Use `YYYY` for year and `YYYY-MM-DD` for dates. Positive ranges form a union; any excluded date removes the work. Year-only entries overlap any range touching that year. Undated works pass exclusions only. Date sort uses earliest ascending, latest descending, missing last.
 

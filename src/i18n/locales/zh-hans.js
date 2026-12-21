@@ -99,6 +99,8 @@ export default {
       noTagMatch: "无匹配标签",
       searchOptions: "搜索引擎...",
       noOptionMatch: "无匹配引擎",
+      searchLanguages: "搜索语言...",
+      noLanguageMatch: "无匹配语言",
       excludedCount: "保留其他筛选条件时，此标签排除的作品数",
       image: "图片",
       imageWith: "仅显示有图作品",

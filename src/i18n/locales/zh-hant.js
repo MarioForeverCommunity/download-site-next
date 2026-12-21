@@ -107,6 +107,8 @@ export default {
       noTagMatch: "無符合的標籤",
       searchOptions: "搜尋引擎...",
       noOptionMatch: "無符合的引擎",
+      searchLanguages: "搜尋語言...",
+      noLanguageMatch: "無符合的語言",
       excludedCount: "保留其他篩選條件時，此標籤排除的作品數",
       image: "圖片",
       imageWith: "僅顯示有圖片的遊戲",

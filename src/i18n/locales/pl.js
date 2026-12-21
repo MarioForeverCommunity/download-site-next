@@ -105,6 +105,8 @@ export default {
       noTagMatch: "Brak pasujących tagów",
       searchOptions: "Szukaj silników...",
       noOptionMatch: "Brak pasujących silników",
+      searchLanguages: "Szukaj języków...",
+      noLanguageMatch: "Brak pasujących języków",
       excludedCount: "Wyniki wykluczone przez ten tag przy pozostałych aktywnych filtrach",
       image: "Obrazki",
       imageWith: "Tylko pozycje z obrazkami",

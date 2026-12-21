@@ -114,6 +114,8 @@ export default {
       noTagMatch: "一致するタグがありません",
       searchOptions: "エンジンを検索...",
       noOptionMatch: "一致するエンジンがありません",
+      searchLanguages: "言語を検索...",
+      noLanguageMatch: "一致する言語がありません",
       excludedCount: "他の条件を適用したまま、このタグによって除外される件数",
       image: "画像",
       imageWith: "画像ありのみ",

@@ -16,6 +16,7 @@ import { loadImageIndex } from "../../../util/ImageUtil.js";
 import { useCatalog } from "../../../util/useCatalog.js";
 import { buildMfRecords, distinctValues, expandMfRecord, makeFacet, sourceFacetOptions, sourceFacetValue } from "../../../util/next/records.js";
 import { mfEngineLabel } from "../../../util/MfEngineLabels.js";
+import { getDeclaredMfLanguages, getMfLanguageLabel, hasAnyExplicitMfLanguage } from "../../../util/Misc.js";
 import { getCatalogLastUpdated } from "../../../util/next/docUpdated.js";
 import { publishShell, publishShellHandlers } from "../../../util/next/shellStore.js";
 import { discoverDocs, localeForLocales, pageTitleFor, pickDoc } from "../../../util/next/pageLocale.js";
@@ -81,6 +82,23 @@ const facets = computed(() => {
     .map((value) => ({ value, label: mfEngineLabel(value, locale.value) }))
     .sort((a, b) => a.label.localeCompare(b.label, locale.value));
   engineOptions.push({ value: "other", label: mfEngineLabel("other", locale.value) });
+  const languageOptions = getDeclaredMfLanguages(list)
+    .map((value) => ({ value, label: getMfLanguageLabel(value, locale.value) }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale.value) || a.value.localeCompare(b.value));
+  const languageFacets = hasAnyExplicitMfLanguage(list)
+    ? [makeFacet({
+      key: "language",
+      label: t("facet.language"),
+      as: "chips",
+      searchable: true,
+      searchPlaceholder: t("filter.searchLanguages"),
+      noOptionMatch: t("filter.noLanguageMatch"),
+      excludeable: true,
+      hint: t("filter.excludeHint"),
+      getter: (record) => record.language,
+      options: { records: list, list: languageOptions },
+    })]
+    : [];
   return [
     makeFacet({
       key: "region",
@@ -133,6 +151,7 @@ const facets = computed(() => {
       getter: enginesOf,
       options: { records: list, list: engineOptions },
     }),
+    ...languageFacets,
     makeFacet({
       key: "source",
       label: t("facet.source"),

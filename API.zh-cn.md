@@ -189,6 +189,7 @@ function getDescription(item, lan = 'zh') {
 | `type` | 字符串 | `chinese`（国内作品）/ `international`（国外作品） |
 | `software` | 字符串 \| 字符串数组 | 制作软件，游戏级别：`mmf`/`godot`/`gamemaker`/`flash`/`other`；支持单个值或数组（如 `["mmf", "godot"]`），数组会去重。未指定时默认 `"mmf"` |
 | `engine` | 字符串 \| 字符串数组 | 作品所用的制作模板标识，例如 `"rainbow-engine"` 或 `["cauldron-engine", "mario-stg-engine"]`。未指定时为 `"other"`。 |
+| `language` | 字符串数组 | 游戏支持的语种，使用简短 locale，如 `["en"]`、`["zh", "fr"]`；同一作品可含多种语言。未指定时默认 `["en"]`，只指定非英语语言时不会自动补入 `en`；区域/文字后缀会收敛到主语言（如 `zh-Hant` → `zh`） |
 | `tags` | 字符串数组 | 标签，如 `Single Level`、`Speedrun`、`Horror` |
 | `wiki` | 对象 | `{ zh, en }` Wiki 链接 |
 | `homepage` | 对象 | `{ zh, en, repo }` 主页 / 源码仓库链接 |
@@ -251,6 +252,7 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
   "author": ["绿色的糖果"],
   "authorAlt": ["Green Sweet"],
   "type": "chinese",
+  "language": ["en"],
   "tags": ["Multiplayer"],
   "wiki": { "zh": null, "en": null },
   "homepage": { "zh": null, "en": null, "repo": null },
@@ -697,7 +699,7 @@ for g in games:
 - `count`：随机结果数，默认 10，最多 100
 - `filesize`：默认开启，返回结果中的资源站链接对象附带 `size`；传 `filesize=0`（或 `false`）跳过文件大小查询，结果不含 `size` 字段
 
-MF 平台沿用站点判定；版本级 `platform` 手动指定的已知平台优先，覆盖扩展名检测。MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`language` 和 `genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
+MF 平台沿用站点判定；版本级 `platform` 手动指定的已知平台优先，覆盖扩展名检测。`language` 同时用于 MF 与 Softendo；MF 的多语言值支持 `language`（任一）、`language_all`（全部）与 `language_not`（排除）。MW 的类型用扩展名，`has_bgm` 和 `bundled` 分别表示含自定义音乐和自带编辑器，MW 与 MWR 均支持这两个标记；`genre` 用于 Softendo。标题和作者按归一化子串匹配，含别名及外文名。
 
 各条件以整部作品为单位，可匹配不同版本。年份用 `YYYY`，日期用 `YYYY-MM-DD`。正向区间取并集，任一日期落入排除区间则排除整条作品。只记录年份时按全年与区间有交集计算。无日期作品不匹配正向区间，也不受排除区间影响。日期升序取最早、降序取最晚，缺失值靠后。
 

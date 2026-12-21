@@ -1,11 +1,12 @@
 // Internationalisation core for the redesigned UI.
 //
-// Everything language-specific lives in `src/i18n/locales/*.js`: the interface
-// strings, the native name shown in the switcher, which legacy language to hand
-// over to, which written-content language the YAML data is in, and the data-field
-// suffixes used when picking a value out of a record. Adding a language is
-// therefore a matter of adding one file and registering it below — no component,
-// page or adapter has to change.
+// Everything interface-language-specific lives in `src/i18n/locales/*.js`: the
+// interface strings, the native name shown in the switcher, which legacy
+// language to hand over to, which written-content language the YAML data is in,
+// and the data-field suffixes used when picking a value out of a record. MF
+// `language` values use the separate six-locale table in `mfLanguageNames.js`.
+// Adding an interface language is therefore a matter of adding one locale file
+// and registering it below — no component, page or adapter has to change.
 //
 // Two independent axes are involved and must not be confused:
 //

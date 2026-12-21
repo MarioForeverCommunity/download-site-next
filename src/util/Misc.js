@@ -1,3 +1,5 @@
+import { MF_LANGUAGE_NAMES } from "../i18n/mfLanguageNames.js";
+
 export function parseVer(ver) {
   return ver[Object.keys(ver)[0]];
 }
@@ -131,4 +133,148 @@ export function isPhoneDevice() {
 // Markdown 说明里的外部链接（http / https / 协议相对地址）需要新窗口打开
 export function isExternalHref(href) {
   return typeof href === "string" && /^(?:https?:)?\/\//i.test(href.trim());
+}
+
+export const DEFAULT_MF_LANGUAGE = "en";
+
+const DISPLAY_LANGUAGE_FALLBACKS = {
+  de: "German",
+  en: "English",
+  es: "Spanish",
+  fr: "French",
+  it: "Italian",
+  ja: "Japanese",
+  ko: "Korean",
+  pl: "Polish",
+  pt: "Portuguese",
+  ru: "Russian",
+  zh: "Chinese",
+};
+
+/**
+ * Reduce a locale identifier to its short primary language code.
+ * Regional and script suffixes are deliberately ignored, so zh-Hans,
+ * zh-Hant and zh-CN all become zh.
+ *
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+export function normalizeMfLanguageCode(value) {
+  if (typeof value !== "string") return null;
+  const candidate = value.trim().replace(/_/g, "-");
+  if (!/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(candidate)) return null;
+  return candidate.split("-")[0].toLowerCase();
+}
+
+/**
+ * Resolve the effective language list for one MF work.
+ *
+ * An omitted language field means English, but `specified` remains false so
+ * the catalog can hide the whole language facet while no work has been
+ * classified yet. Any non-empty valid declaration is preserved verbatim
+ * (apart from normalization and de-duplication), without adding English.
+ *
+ * @param {unknown} value
+ * @returns {{ languages: string[], specified: boolean }}
+ */
+export function normalizeMfLanguageInfo(value) {
+  const rawValues = Array.isArray(value) ? value : value == null ? [] : [value];
+  const languages = [];
+  for (const rawValue of rawValues) {
+    const code = normalizeMfLanguageCode(rawValue);
+    if (code && !languages.includes(code)) languages.push(code);
+  }
+  if (languages.length) return { languages, specified: true };
+  return { languages: [DEFAULT_MF_LANGUAGE], specified: false };
+}
+
+/** Return the effective language array used by catalog records and API rows. */
+export function normalizeMfLanguages(value) {
+  return normalizeMfLanguageInfo(value).languages;
+}
+
+/**
+ * Whether at least one MF work explicitly supplied a valid language value.
+ * Normalized entries carry `languageSpecified` because their default English
+ * value can no longer reveal whether the source field existed.
+ */
+export function hasAnyExplicitMfLanguage(entries) {
+  return Array.isArray(entries) && entries.some((entry) => {
+    if (typeof entry?.languageSpecified === "boolean") return entry.languageSpecified;
+    return normalizeMfLanguageInfo(entry?.language).specified;
+  });
+}
+
+/**
+ * Distinct language values that were explicitly declared by the catalog data.
+ * Effective defaults are deliberately excluded, so English is not offered as a
+ * filter option unless at least one work actually lists it.
+ */
+export function getDeclaredMfLanguages(entries) {
+  const declared = [];
+  if (!Array.isArray(entries)) return declared;
+  for (const entry of entries) {
+    if (entry?.languageSpecified === false) continue;
+    const languageInfo = normalizeMfLanguageInfo(entry?.language);
+    if (!languageInfo.specified) continue;
+    for (const language of languageInfo.languages) {
+      if (!declared.includes(language)) declared.push(language);
+    }
+  }
+  return declared;
+}
+
+function capitalizeLabel(value) {
+  return String(value || "").replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
+}
+
+function normalizeMfDisplayLocale(locale) {
+  const code = String(locale || "en").trim().replace(/_/g, "-").toLowerCase();
+  if (code === "zh" || code.startsWith("zh-hans") || code.startsWith("zh-cn") || code.startsWith("zh-sg")) {
+    return "zh-Hans";
+  }
+  if (code.startsWith("zh-hant") || code.startsWith("zh-tw") || code.startsWith("zh-hk") || code.startsWith("zh-mo")) {
+    return "zh-Hant";
+  }
+  if (code.startsWith("pl")) return "pl";
+  if (code.startsWith("ja")) return "ja";
+  if (code.startsWith("ko")) return "ko";
+  return "en";
+}
+
+/**
+ * Friendly language name for facet options. ISO 639-1 codes use the explicit
+ * six-locale table in `src/i18n/mfLanguageNames.js`; longer codes and future
+ * additions fall back to Intl before showing the raw code.
+ *
+ * @param {string|string[]} language
+ * @param {string} locale
+ * @returns {string}
+ */
+export function getMfLanguageLabel(language, locale = "en") {
+  const values = Array.isArray(language) ? language : [language];
+  const displayLocale = normalizeMfDisplayLocale(locale);
+  let displayNames = null;
+  try {
+    displayNames = typeof Intl.DisplayNames === "function"
+      ? new Intl.DisplayNames([displayLocale], { type: "language", fallback: "code" })
+      : null;
+  } catch (_error) {
+    displayNames = null;
+  }
+  return values
+    .map((value) => normalizeMfLanguageCode(value) || String(value || "").trim())
+    .filter(Boolean)
+    .map((code) => {
+      const localized = MF_LANGUAGE_NAMES[code]?.[displayLocale];
+      if (localized) return localized;
+      try {
+        const label = displayNames?.of(code);
+        if (label && label.toLowerCase() !== code.toLowerCase()) return capitalizeLabel(label);
+      } catch (_error) {
+        // Fall through to the stable names / raw code below.
+      }
+      return DISPLAY_LANGUAGE_FALLBACKS[code] || code;
+    })
+    .join(", ");
 }

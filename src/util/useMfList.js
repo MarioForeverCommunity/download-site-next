@@ -1,5 +1,5 @@
 import { buildNameIndex, createCachedResource, normalizeDate, normalizeListKey as normalizeKey, readList } from "./ReadList.js"
-import { parseVer, isMobilePlatform } from "./Misc.js"
+import { parseVer, isMobilePlatform, normalizeMfLanguageInfo } from "./Misc.js"
 import { getMfFileUrl } from "./GameUtil.js"
 import { unwrapInvalidUrl } from "./DownloadRules.js"
 import { withMfAutoTags } from "./MfTagRules.js"
@@ -11,6 +11,9 @@ export const withAutoTags = withMfAutoTags
 const normalizeMfEntry = (raw) => {
   const entry = { ...raw }
   entry.category = "mf"
+  const languageInfo = normalizeMfLanguageInfo(entry.language)
+  entry.language = languageInfo.languages
+  entry.languageSpecified = languageInfo.specified
 
   if (entry.ver == null) {
     entry.ver = ""

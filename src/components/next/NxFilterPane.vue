@@ -518,8 +518,8 @@ function selectSingle(facet, value) {
               v-model="facetQueries[facet.key]"
               class="nx-tag-search-input"
               type="search"
-              :placeholder="text.searchOptions"
-              :aria-label="text.searchOptions"
+              :placeholder="facet.searchPlaceholder || text.searchOptions"
+              :aria-label="facet.searchPlaceholder || text.searchOptions"
             />
             <button
               v-if="facetQueries[facet.key]"
@@ -536,7 +536,7 @@ function selectSingle(facet, value) {
           <p
             v-if="!facetOptions(facet).length"
             class="nx-tag-empty"
-          >{{ text.noOptionMatch }}</p>
+          >{{ facet.noOptionMatch || text.noOptionMatch }}</p>
           <div
             v-else
             class="nx-chips"

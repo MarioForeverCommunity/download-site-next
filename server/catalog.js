@@ -1,4 +1,4 @@
-import { getMfEngine, detectPlatform } from "../src/util/Misc.js";
+import { getMfEngine, detectPlatform, normalizeMfLanguages } from "../src/util/Misc.js";
 import { normalizedIncludes, fuzzyMatch, searchWithFuzzyFallback } from "../src/util/SearchUtil.js";
 import { INACTIVE_TAG, isInactiveMfVersions } from "../src/util/MfTagRules.js";
 
@@ -15,6 +15,7 @@ export function prepare(record, category, index) {
   if (category === "mf") {
     record = {
       ...record,
+      language: normalizeMfLanguages(record.language),
       engine: getMfEngine(record),
       versions: (record.versions || []).map(build => ({ ...build, engine: getMfEngine(record, build) })),
     };

@@ -1927,6 +1927,9 @@ const facts = computed(() => {
   if (platforms.length) {
     rows.push({ label: t.platform(platforms.length), value: platforms.join(" / ") });
   }
+  if (isMf && record.languageLabel) {
+    rows.push({ label: t.language, value: record.languageLabel });
+  }
   const firstRelease = mfFirstReleaseDate.value;
   const recordDay = formatIsoDate(record.date);
   if (record.date) {

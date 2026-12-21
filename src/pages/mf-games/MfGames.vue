@@ -11,7 +11,7 @@ import GameLineHeader from '../../components/GameLineHeader.vue';
 import PageBar from '../../components/PageBar.vue';
 import { usePagination } from '../../util/usePagination.js';
 import { getAuthor, getName, getAuthorList, getVideoDesc, getResourceURL, filterList, getDataResourceURL, getStrFromList, getDownloadEntries, getDownloadInfo, getCodeLabel, getMfFileUrl, toResourceDirectUrl } from "../../util/GameUtil.js";
-import { getMfEngine, getMfSoftware, parseVer, getMfPlayNoteType, isPhoneDevice, isMobilePlatform, detectPlatform } from "../../util/Misc.js";
+import { getMfEngine, getMfSoftware, parseVer, getMfPlayNoteType, isPhoneDevice, isMobilePlatform, detectPlatform, getDeclaredMfLanguages, getMfLanguageLabel, hasAnyExplicitMfLanguage, normalizeMfLanguageInfo } from "../../util/Misc.js";
 import { mfEngineLabel } from "../../util/MfEngineLabels.js";
 import introZh from '../../markdown/zh-hans/mf-games.md';
 import introEn from '../../markdown/en/mf-games.md';
@@ -86,6 +86,9 @@ const imageResolver = createGameImageResolver('mf-games');
 Promise.all([readList("list-mf.yaml"), imageResolver.init()]).then(([list]) => {
   for (const entry of list) {
     entry.category = "mf";
+    const languageInfo = normalizeMfLanguageInfo(entry.language);
+    entry.language = languageInfo.languages;
+    entry.languageSpecified = languageInfo.specified;
     // Support single and multiple versions.
     if (entry.ver == null) {
       entry.ver = "";
@@ -438,6 +441,7 @@ const filter_option = ref({
   platform : "",
   software : "",
   engine : "",
+  language : "",
   tags : {},
   multiImage : false,
 });
@@ -455,6 +459,15 @@ const engineOptions = computed(() => {
   options.sort((a, b) => a.label.localeCompare(b.label, locale));
   options.push({ value: "other", label: mfEngineLabel("other", locale) });
   return options;
+});
+
+const showLanguageFilter = computed(() => hasAnyExplicitMfLanguage(games.value));
+
+const availableLanguages = computed(() => {
+  if (!showLanguageFilter.value) return [];
+  return getDeclaredMfLanguages(games.value)
+    .map(value => ({ value, label: getMfLanguageLabel(value, lan.value) }))
+    .sort((a, b) => a.label.localeCompare(b.label, lan.value) || a.value.localeCompare(b.value));
 });
 
 const availableTags = computed(() => {
@@ -507,6 +520,7 @@ function clearFilter() {
   filter_option.value.platform = "";
   filter_option.value.software = "";
   filter_option.value.engine = "";
+  filter_option.value.language = "";
   filter_option.value.tags = {};
   filter_option.value.multiImage = false;
 }
@@ -646,6 +660,7 @@ const filteredGames = computed(() => {
         }))
     )
       && (filter_option.value.type === "" || a.type == filter_option.value.type || filter_option.value.force)
+      && (filter_option.value.language === "" || (a.language || []).includes(filter_option.value.language))
       && (Object.keys(filter_option.value.tags).length === 0 || (() => {
         const aTags = a.tag ? (Array.isArray(a.tag) ? a.tag : [a.tag]) : [];
         if (filter_option.value.tags["Untagged"]) {
@@ -1141,6 +1156,13 @@ watch([() => filter_option.value.year, () => filter_option.value.platform], () =
             <option value="gamemaker">GameMaker</option>
             <option value="flash">Flash</option>
             <option value="other">{{ lan == "en" ? "Other" : "其他" }}</option>
+          </select>&nbsp;
+        </div>
+        <div class="inline-block" v-if="showLanguageFilter">
+          {{ lan == "en" ? "Language" : "语言" }}
+          <select v-model="filter_option.language" :aria-label="lan == 'en' ? 'Language' : '语言'">
+            <option value="">{{ lan == "en" ? "All" : "全部" }}</option>
+            <option v-for="option in availableLanguages" :key="option.value" :value="option.value">{{ option.label }}</option>
           </select>&nbsp;
         </div>
         <div class="inline-block">
