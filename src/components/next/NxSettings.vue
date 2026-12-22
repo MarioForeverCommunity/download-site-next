@@ -64,6 +64,7 @@ const text = computed(() => ({
   fileSizeText: t("settings.fileSizeText"),
   fileSizeHint: t("settings.fileSizeHint"),
   lab: t("lab.settings"),
+  labDescription: t("lab.description"),
   labToggle: t("lab.toggle"),
   labHint: t("lab.hint"),
   labSingleColumnToggle: t("lab.singleColumnToggle"),
@@ -279,37 +280,56 @@ useNxOverlay({
                 </span>
                 <span>{{ option.label }}</span>
               </button>
-              <button
-                type="button"
-                class="nx-check"
-                :class="{ on: useDirectLink }"
-                :aria-pressed="useDirectLink"
-                :data-nx-tip="text.directHint"
-                @click="useDirectLink = !useDirectLink"
-              >
-                <span class="nx-check-box">
-                  <NxIcon v-if="useDirectLink" name="check" :size="10" />
-                </span>
-                <span>{{ text.directText }}</span>
-              </button>
-              <button
-                type="button"
-                class="nx-check"
-                :class="{ on: showFileSize }"
-                :aria-pressed="showFileSize"
-                :data-nx-tip="text.fileSizeHint"
-                @click="showFileSize = !showFileSize"
-              >
-                <span class="nx-check-box">
-                  <NxIcon v-if="showFileSize" name="check" :size="10" />
-                </span>
-                <span>{{ text.fileSizeText }}</span>
-              </button>
+              <div>
+                <button
+                  type="button"
+                  class="nx-check"
+                  :class="{ on: useDirectLink }"
+                  :aria-pressed="useDirectLink"
+                  aria-describedby="nx-setting-direct-hint"
+                  @click="useDirectLink = !useDirectLink"
+                >
+                  <span class="nx-check-box">
+                    <NxIcon v-if="useDirectLink" name="check" :size="10" />
+                  </span>
+                  <span>{{ text.directText }}</span>
+                </button>
+                <p
+                  id="nx-setting-direct-hint"
+                  style="font-size:11.5px;color:var(--nx-muted);margin:6px 0 8px;line-height:1.5;"
+                >
+                  {{ text.directHint }}
+                </p>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="nx-check"
+                  :class="{ on: showFileSize }"
+                  :aria-pressed="showFileSize"
+                  aria-describedby="nx-setting-file-size-hint"
+                  @click="showFileSize = !showFileSize"
+                >
+                  <span class="nx-check-box">
+                    <NxIcon v-if="showFileSize" name="check" :size="10" />
+                  </span>
+                  <span>{{ text.fileSizeText }}</span>
+                </button>
+                <p
+                  id="nx-setting-file-size-hint"
+                  style="font-size:11.5px;color:var(--nx-muted);margin:6px 0 0;line-height:1.5;"
+                >
+                  {{ text.fileSizeHint }}
+                </p>
+              </div>
             </div>
           </section>
 
           <section class="nx-section">
             <div class="nx-section-label">{{ text.lab }}</div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin:0 0 10px;line-height:1.5;">
+              {{ text.labDescription }}
+            </p>
             <div class="nx-checks">
               <button
                 type="button"

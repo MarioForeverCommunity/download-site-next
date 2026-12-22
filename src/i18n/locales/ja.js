@@ -408,6 +408,7 @@ export default {
       typeMfsMw: "シナリオ(mfs)",
       typeMfsMwr: "レベル(mfs)",
       settings: "実験室",
+      description: "以下はすべて実験的な機能です。今後のバージョンでは、ユーザーからのフィードバックに基づいて調整されたり、正式な設定に統合されたり、デフォルトの設定として採用されたりする場合があります。また、削除される可能性もあります。",
       toggle: "Mario Worker作品の統合カタログ",
       hint: "有効にすると、Mario Worker 1.1、Super Mario Worker Project、Mario Worker Remakeの作品を一つのカタログにまとめ、Mario Worker Remakeのリンクもそこへ移動します。 従来のデザインには影響しません。",
       singleColumnToggle: "1列カードの配置を最適化",

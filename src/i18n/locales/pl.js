@@ -397,6 +397,7 @@ export default {
       typeMfsMw: "Scenariusz (mfs)",
       typeMfsMwr: "Poziom (mfs)",
       settings: "Laboratorium",
+      description: "Poniższe funkcje mają charakter eksperymentalny. W przyszłych wersjach mogą być dostosowywane na podstawie opinii użytkowników, zintegrowane z oficjalnymi ustawieniami lub ustawione jako opcje domyślne. Mogą również zostać usunięte.",
       toggle: "Połączony katalog poziomów Mario Worker",
       hint: "Po włączeniu tej opcji poziomy z MW 1.1, SMWP oraz MW Remake pojawiają się w jednym katalogu w sekcji „MW Levels”, a odnośnik do katalogu MW Remake prowadzi właśnie tam. Zmiana tego ustawienia powoduje przeładowanie strony; starszy wygląd pozostaje bez zmian.",
       singleColumnToggle: "Zoptymalizowane karty w jednej kolumnie",

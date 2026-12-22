@@ -408,6 +408,7 @@ export default {
       typeMfsMw: "시나리오 (mfs)",
       typeMfsMwr: "레벨 (mfs)",
       settings: "실험실",
+      description: "아래 기능은 모두 실험적 기능입니다. 향후 버전에서 사용자 피드백에 따라 조정되거나, 정식 설정에 통합되거나, 기본 옵션으로 설정되거나, 제거될 수도 있습니다.",
       toggle: "Mario Worker 레벨 통합 카탈로그",
       hint: "켜면 Mario Worker 1.1, Super Mario Worker Project, Mario Worker Remake 레벨이 하나의 카탈로그에 표시되며 Mario Worker Remake 링크도 해당 카탈로그로 이동합니다. 기존 디자인에는 영향을 주지 않습니다.",
       singleColumnToggle: "단일 열 카드 배치 최적화",
