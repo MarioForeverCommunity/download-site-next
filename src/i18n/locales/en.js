@@ -415,6 +415,8 @@ export default {
       settings: "Labs",
       toggle: "Merged Mario Worker Levels Catalog",
       hint: "When enabled, MW 1.1, SMWP, and MW Remake levels appear in one catalog under MW Levels, and the MW Remake catalog link redirects there. The page reloads after changing this setting; the legacy design is unaffected.",
+      singleColumnToggle: "Optimized single-column cards",
+      singleColumnHint: "When enabled, cards show the image on the left and details on the right whenever the card grid has one card per row. The same action buttons as row view appear below the details. Desktop layouts and rows with multiple cards are unaffected.",
     },
     doc: {
       title: "About this catalog",

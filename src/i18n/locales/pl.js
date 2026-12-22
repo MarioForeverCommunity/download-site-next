@@ -399,6 +399,8 @@ export default {
       settings: "Laboratorium",
       toggle: "Połączony katalog poziomów Mario Worker",
       hint: "Po włączeniu tej opcji poziomy z MW 1.1, SMWP oraz MW Remake pojawiają się w jednym katalogu w sekcji „MW Levels”, a odnośnik do katalogu MW Remake prowadzi właśnie tam. Zmiana tego ustawienia powoduje przeładowanie strony; starszy wygląd pozostaje bez zmian.",
+      singleColumnToggle: "Zoptymalizowane karty w jednej kolumnie",
+      singleColumnHint: "Po włączeniu, gdy siatka kart ma jedną kartę w wierszu, obrazek pojawia się po lewej, a informacje po prawej. Pod informacjami pojawiają się te same przyciski akcji co w widoku listy. Układ komputerowy i wiersze z wieloma kartami pozostają bez zmian.",
     },
     doc: {
       title: "O tym katalogu",

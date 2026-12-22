@@ -401,6 +401,8 @@ export default {
       settings: "实验室功能",
       toggle: "合并 Mario Worker 作品目录",
       hint: "开启后，现有的两个 Mario Worker 作品目录将合并。更改后页面会刷新；经典设计不受影响。",
+      singleColumnToggle: "优化单列卡片排布",
+      singleColumnHint: "开启后，当卡片列表每行只有一张卡片时，图片显示在左侧、信息显示在右侧，并在信息下方显示与 Row 模式相同的操作按钮。桌面端及每行有多张卡片时不受影响。",
     },
     doc: {
       title: "目录说明",

@@ -2034,11 +2034,21 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   min-width: 0;
 }
 
-.nx-row-actions {
+.nx-row-actions,
+.nx-card-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 2px;
+}
+
+.nx-row-actions {
+  justify-content: flex-end;
+}
+
+/* Card actions only appear in the opt-in single-column layout below. */
+.nx-card-actions {
+  display: none;
+  justify-content: flex-start;
 }
 
 .nx-row-actions-head {
@@ -2046,7 +2056,9 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 }
 
 .nx-row-actions a,
-.nx-row-actions button {
+.nx-row-actions button,
+.nx-card-actions a,
+.nx-card-actions button {
   width: 24px;
   height: 24px;
   border: 0;
@@ -2060,12 +2072,15 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 }
 
 .nx-row-actions a:hover,
-.nx-row-actions button:hover {
+.nx-row-actions button:hover,
+.nx-card-actions a:hover,
+.nx-card-actions button:hover {
   background: var(--nx-fill-2);
   color: var(--nx-accent);
 }
 
-.nx-row-actions svg {
+.nx-row-actions svg,
+.nx-card-actions svg {
   width: 14px;
   height: 14px;
 }
@@ -3448,12 +3463,14 @@ html .nx-doc td {
 
 /* Row action buttons (download, links) keep their UI colors even inside a
    document, where prose links are styled accent-colored. */
-.nx-doc .nx-row-actions a {
+.nx-doc .nx-row-actions a,
+.nx-doc .nx-card-actions a {
   color: var(--nx-muted);
   border-bottom: 0;
 }
 
-.nx-doc .nx-row-actions a:hover {
+.nx-doc .nx-row-actions a:hover,
+.nx-doc .nx-card-actions a:hover {
   color: var(--nx-accent);
   border-bottom: 0;
 }
@@ -4939,5 +4956,96 @@ html .nx-doc .carousel .carousel__next {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* Labs: relax the normal portrait card only when its grid is actually down to
+   one column. The breakpoint below is the exact width at which the default
+   212px minimum and 12px gap can fit a second card; the mobile rule also
+   covers the existing forced one-column layout between 436px and 560px. */
+.nx-root.lab-single-column-cards .nx-cards {
+  container-name: nx-card-grid;
+  container-type: inline-size;
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card {
+  flex-direction: var(--nx-lab-card-flow, column);
+  padding: var(--nx-lab-card-padding, 0);
+  column-gap: var(--nx-lab-card-column-gap, 0);
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card > .nx-card-shot {
+  flex: var(--nx-lab-card-shot-flex, 0 1 auto);
+  align-self: var(--nx-lab-card-shot-align, auto);
+  margin: var(--nx-lab-card-shot-margin, 0);
+  border: var(--nx-lab-card-shot-border, 0 solid transparent);
+  border-radius: var(--nx-lab-card-shot-radius, 0);
+  background: var(--nx-lab-card-shot-bg, var(--nx-fill));
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card > .nx-card-body {
+  flex: var(--nx-lab-card-body-flex, 0 1 auto);
+  justify-content: var(--nx-lab-card-body-justify, normal);
+  padding: var(--nx-lab-card-body-padding, 9px 10px 10px);
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card .nx-card-actions {
+  display: var(--nx-lab-card-actions-display, none);
+  justify-content: flex-start;
+  margin-left: -2px;
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card .nx-card-actions,
+.nx-root.lab-single-column-cards .nx-cards > .nx-card .nx-mf-actions {
+  margin-top: var(--nx-lab-card-actions-margin-top, 0);
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card .nx-mf-table-rating {
+  flex-basis: var(--nx-lab-card-mf-rating-basis, auto);
+}
+
+.nx-root.lab-single-column-cards .nx-cards > .nx-card .nx-card-meta:has(.nx-mf-table-rating) {
+  row-gap: var(--nx-lab-card-mf-rating-row-gap, 5px);
+}
+
+@container nx-card-grid (max-width: 435px) {
+  .nx-root.lab-single-column-cards .nx-cards > .nx-card {
+    --nx-lab-card-flow: row;
+    --nx-lab-card-padding: 8px;
+    --nx-lab-card-column-gap: 8px;
+    --nx-lab-card-shot-flex: 0 0 clamp(128px, 42%, 176px);
+    --nx-lab-card-shot-align: stretch;
+    --nx-lab-card-shot-margin: 0;
+    --nx-lab-card-shot-border: 1px solid var(--nx-line);
+    --nx-lab-card-shot-radius: 3px;
+    --nx-lab-card-shot-bg: var(--nx-fill-2);
+    --nx-lab-card-body-flex: 1 1 0%;
+    --nx-lab-card-body-justify: flex-start;
+    --nx-lab-card-body-padding: 2px 0 0;
+    --nx-lab-card-actions-display: flex;
+    --nx-lab-card-actions-margin-top: auto;
+    --nx-lab-card-mf-rating-basis: 100%;
+    --nx-lab-card-mf-rating-row-gap: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nx-root.lab-single-column-cards .nx-cards > .nx-card {
+    --nx-lab-card-flow: row;
+    --nx-lab-card-padding: 8px;
+    --nx-lab-card-column-gap: 8px;
+    --nx-lab-card-shot-flex: 0 0 clamp(128px, 42%, 176px);
+    --nx-lab-card-shot-align: stretch;
+    --nx-lab-card-shot-margin: 0;
+    --nx-lab-card-shot-border: 1px solid var(--nx-line);
+    --nx-lab-card-shot-radius: 3px;
+    --nx-lab-card-shot-bg: var(--nx-fill-2);
+    --nx-lab-card-body-flex: 1 1 0%;
+    --nx-lab-card-body-justify: flex-start;
+    --nx-lab-card-body-padding: 2px 0 0;
+    --nx-lab-card-actions-display: flex;
+    --nx-lab-card-actions-margin-top: auto;
+    --nx-lab-card-mf-rating-basis: 100%;
+    --nx-lab-card-mf-rating-row-gap: 4px;
   }
 }

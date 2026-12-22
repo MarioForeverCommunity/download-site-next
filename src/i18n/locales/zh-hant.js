@@ -396,6 +396,8 @@ export default {
       settings: "實驗功能",
       toggle: "合併 Mario Worker 作品目錄",
       hint: "啟用此功能後，MW 1.1、SMWP 和 MW Remake 的關卡將合併顯示在同一個「MW 作品目錄」中，MW Remake 目錄連結也會自動導向至該目錄。更改此設定後頁面會重新整理；經典設計則不受影響。",
+      singleColumnToggle: "最佳化單列卡片排列",
+      singleColumnHint: "啟用後，當卡片清單每一列只有一張卡片時，圖片會顯示在左側、資訊顯示在右側，並在資訊下方顯示與 Row 模式相同的操作按鈕。桌面端及每一列有多張卡片時不受影響。",
     },
     doc: {
       title: "目錄使用說明",

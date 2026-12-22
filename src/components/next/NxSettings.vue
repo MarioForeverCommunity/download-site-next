@@ -2,7 +2,12 @@
 import { computed } from "vue";
 import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
-import { getLabMergedLevels, setLabMergedLevels } from "../../util/Lab.js";
+import {
+  getLabMergedLevels,
+  setLabMergedLevels,
+  getLabSingleColumnCards,
+  setLabSingleColumnCards,
+} from "../../util/Lab.js";
 import DesignSwitch from "../DesignSwitch.vue";
 import NxIcon from "./NxIcon.vue";
 import { useNxOverlay } from "../../util/next/useNxOverlay.js";
@@ -61,6 +66,8 @@ const text = computed(() => ({
   lab: t("lab.settings"),
   labToggle: t("lab.toggle"),
   labHint: t("lab.hint"),
+  labSingleColumnToggle: t("lab.singleColumnToggle"),
+  labSingleColumnHint: t("lab.singleColumnHint"),
   design: t("settings.design"),
   legacy: t("settings.legacy"),
   close: t("settings.close"),
@@ -82,6 +89,7 @@ const galleryAutoplay = getGalleryAutoplay();
 const dataSaverPreference = getDataSaverPreference();
 const filterDrawer = getFilterDrawer();
 const labMergedLevels = getLabMergedLevels();
+const labSingleColumnCards = getLabSingleColumnCards();
 
 useNxOverlay({
   open: () => props.show,
@@ -318,6 +326,26 @@ useNxOverlay({
             </div>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.labHint }}
+            </p>
+            <div
+              class="nx-checks"
+              style="margin-top:10px;"
+            >
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: labSingleColumnCards }"
+                :aria-pressed="labSingleColumnCards"
+                @click="setLabSingleColumnCards(!labSingleColumnCards)"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="labSingleColumnCards" name="check" :size="10" />
+                </span>
+                <span>{{ text.labSingleColumnToggle }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.labSingleColumnHint }}
             </p>
           </section>
 

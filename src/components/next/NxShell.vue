@@ -19,7 +19,7 @@ import { navTop, topBar, siteVersion } from "../../config.js";
 
 import { getTheme, toggleTheme } from "../../util/Theme.js";
 import { isPhoneDevice } from "../../util/Misc.js";
-import { getLabMergedLevels } from "../../util/Lab.js";
+import { getLabMergedLevels, getLabSingleColumnCards } from "../../util/Lab.js";
 import {
   getLocale,
   dataLangOf,
@@ -122,6 +122,7 @@ const commitUrl = commitHash
 
 const pageEntry = computed(() => entryForPage(props.pageId));
 const labMergedLevels = getLabMergedLevels();
+const labSingleColumnCards = getLabSingleColumnCards();
 
 // The locale the whole shell renders in. The page resolves it against the
 // documents it actually has and publishes it; only if a page has not published
@@ -838,7 +839,7 @@ watch(showChangelog, (open) => {
   <div
     ref="rootRef"
     class="nx-root"
-    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging, 'rail-dragging': railDragging, 'compact-drawer': isCompactDrawer }"
+    :class="{ 'rail-open': railOpen, 'rail-collapsed': railCollapsed, 'rail-mode-changing': railModeChanging, 'rail-dragging': railDragging, 'compact-drawer': isCompactDrawer, 'lab-single-column-cards': labSingleColumnCards }"
     :style="railDragStyle"
   >
     <!-- Scrim for the narrow-screen rail drawer: dims the page behind it and

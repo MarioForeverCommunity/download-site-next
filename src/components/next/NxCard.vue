@@ -6,10 +6,12 @@ import { formatIsoDate, mwVersionDisplayText } from "../../util/next/records.js"
 import { getMwCupTagColor, getTagPillColor } from "../../util/TagUtil.js";
 import { getTheme } from "../../util/Theme.js";
 import { getDataSaver, isImageRevealed, revealImage } from "../../util/GlobalSettingsUtil.js";
+import { getLabSingleColumnCards } from "../../util/Lab.js";
 import NxLogoPlaceholder from "./NxLogoPlaceholder.vue";
 import NxImagePlaceholder from "./NxImagePlaceholder.vue";
 import NxHighlight from "./NxHighlight.vue";
 import NxNewBadge from "./NxNewBadge.vue";
+import NxRecordActions from "./NxRecordActions.vue";
 import { useI18n } from "../../i18n/index.js";
 
 const props = defineProps({
@@ -26,6 +28,10 @@ const props = defineProps({
   active: {
     type: Boolean,
     default: false
+  },
+  showActions: {
+    type: Boolean,
+    default: true
   },
   // Current search needles, used to highlight the printed name and author.
   // Fields the card never shows (aliases, file names) stay unmarked.
@@ -45,6 +51,7 @@ const { t } = useI18n(() => props.locale);
 
 const theme = getTheme();
 const dataSaver = getDataSaver();
+const labSingleColumnCards = getLabSingleColumnCards();
 
 const showImagePlaceholder = computed(() => !!props.record.image
   && dataSaver.value
@@ -330,6 +337,13 @@ const showLatestBadge = computed(() => !!props.record.expandedFrom
           :class="['nx-dot', `nx-dot-lang-${tag.key}`]"
         >{{ tag.label }}</span>
       </div>
+      <NxRecordActions
+        v-if="showActions && labSingleColumnCards"
+        class="nx-card-actions"
+        :record="record"
+        :locale="locale"
+        @open="emit('open', record)"
+      />
     </div>
   </div>
 </template>

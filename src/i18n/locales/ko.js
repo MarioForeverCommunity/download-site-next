@@ -410,6 +410,8 @@ export default {
       settings: "실험실",
       toggle: "Mario Worker 레벨 통합 카탈로그",
       hint: "켜면 Mario Worker 1.1, Super Mario Worker Project, Mario Worker Remake 레벨이 하나의 카탈로그에 표시되며 Mario Worker Remake 링크도 해당 카탈로그로 이동합니다. 기존 디자인에는 영향을 주지 않습니다.",
+      singleColumnToggle: "단일 열 카드 배치 최적화",
+      singleColumnHint: "켜면 카드 그리드의 한 행에 카드가 하나씩만 표시될 때 이미지는 왼쪽, 정보는 오른쪽에 배치됩니다. 정보 아래에는 목록 보기와 같은 작업 버튼이 표시됩니다. 데스크톱 레이아웃과 한 행에 카드가 여러 장인 경우에는 적용되지 않습니다.",
     },
     doc: {
       title: "카탈로그 안내",

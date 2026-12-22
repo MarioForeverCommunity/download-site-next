@@ -410,6 +410,8 @@ export default {
       settings: "実験室",
       toggle: "Mario Worker作品の統合カタログ",
       hint: "有効にすると、Mario Worker 1.1、Super Mario Worker Project、Mario Worker Remakeの作品を一つのカタログにまとめ、Mario Worker Remakeのリンクもそこへ移動します。 従来のデザインには影響しません。",
+      singleColumnToggle: "1列カードの配置を最適化",
+      singleColumnHint: "有効にすると、カードのグリッドが1行に1枚だけのとき、画像を左、情報を右に表示します。情報の下にはリスト表示と同じ操作ボタンが表示されます。デスクトップ表示と1行に複数のカードがある場合は変わりません。",
     },
     doc: {
       title: "このカタログについて",
