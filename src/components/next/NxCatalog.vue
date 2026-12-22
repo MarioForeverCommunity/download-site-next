@@ -530,6 +530,7 @@ defineExpose({ randomRecord, open });
           class="nx-filter-pill"
           :data-tag-tip="pill.type === 'tag' ? pill.key : null"
           :data-tag-label="pill.type === 'tag' ? activeTagLabel(pill.key) : null"
+          :data-tag-tip-hover-only="pill.type === 'tag' ? 'true' : null"
         >
           <span
             class="nx-filter-pill-label"

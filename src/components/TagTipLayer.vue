@@ -107,11 +107,13 @@ function isInteractive(element) {
 }
 
 // 移动端点击标签弹出居中说明弹窗，同时阻止触发其所在的列表行或卡片。
+// hover-only 标签只保留桌面端悬停提示，不拦截触控点击。
 function onClick(event) {
   if (lastPointerType !== "touch" && lastPointerType !== "pen") return;
   const element = anchorOf(event.target);
   lastPointerType = "";
-  if (!element || isInteractive(element)) return;
+  if (!element || isInteractive(element)
+    || element.getAttribute("data-tag-tip-hover-only") === "true") return;
   const info = resolveTip(element);
   if (!info || !allowedFor(element, info.explicitDescription)) return;
   event.preventDefault();
