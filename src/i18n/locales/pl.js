@@ -400,8 +400,8 @@ export default {
       description: "Poniższe funkcje mają charakter eksperymentalny. W przyszłych wersjach mogą być dostosowywane na podstawie opinii użytkowników, zintegrowane z oficjalnymi ustawieniami lub ustawione jako opcje domyślne. Mogą również zostać usunięte.",
       toggle: "Połączony katalog poziomów Mario Worker",
       hint: "Po włączeniu tej opcji poziomy z MW 1.1, SMWP oraz MW Remake pojawiają się w jednym katalogu w sekcji „MW Levels”, a odnośnik do katalogu MW Remake prowadzi właśnie tam. Zmiana tego ustawienia powoduje przeładowanie strony; starszy wygląd pozostaje bez zmian.",
-      singleColumnToggle: "Zoptymalizowane karty w jednej kolumnie",
-      singleColumnHint: "Po włączeniu, gdy siatka kart ma jedną kartę w wierszu, obrazek pojawia się po lewej, a informacje po prawej. Pod informacjami pojawiają się te same przyciski akcji co w widoku listy. Układ komputerowy i wiersze z wieloma kartami pozostają bez zmian.",
+      singleColumnToggle: "Optymalizacja układu jednokolumnowego i listy mobilnej",
+      singleColumnHint: "Po włączeniu tej opcji, w widokach kart jednokolumnowych obraz umieszczany jest po lewej stronie, szczegóły po prawej, a akcje poniżej; w widokach list na urządzeniach mobilnych (≤860px) stosowany jest układ bez obramowań, z liniami rozdzielającymi. Karty w układzie wielokolumnowym oraz listy w wersji na komputery stacjonarne pozostają bez zmian.",
     },
     doc: {
       title: "O tym katalogu",

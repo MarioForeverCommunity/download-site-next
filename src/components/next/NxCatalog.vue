@@ -13,6 +13,8 @@ import NxIcon from "./NxIcon.vue";
 import NxPagination from "./NxPagination.vue";
 import { setViewDensity } from "../../util/Theme.js";
 import { getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
+import { getLabSingleColumnCards } from "../../util/Lab.js";
+import { useMediaQuery } from "../../util/useMediaQuery.js";
 import { lockScroll } from "../../util/next/scrollLock.js";
 import { pushBackGuard } from "../../util/backGuard.js";
 import { useI18n } from "../../i18n/index.js";
@@ -102,6 +104,8 @@ const props = defineProps({
 const emit = defineEmits(["random"]);
 
 const { t } = useI18n(() => props.locale);
+const labSingleColumnCards = getLabSingleColumnCards();
+const mobileListLayout = useMediaQuery("(max-width: 860px)");
 
 const text = computed(() => ({
   count: (n, total, filtered) => t(filtered ? "catalog.countFiltered" : "catalog.count", { n, total }),
@@ -653,8 +657,9 @@ defineExpose({ randomRecord, open });
         </div>
 
         <div
-          v-else-if="catalog.view.value === 'cards' && showCards"
+          v-else-if="showCards && (catalog.view.value === 'cards' || (labSingleColumnCards && mobileListLayout))"
           class="nx-cards"
+          :class="{ 'nx-cards-row-view': catalog.view.value !== 'cards' }"
         >
           <NxCard
             v-for="record in catalog.pageRecords.value"

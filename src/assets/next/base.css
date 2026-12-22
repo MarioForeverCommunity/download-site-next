@@ -5049,3 +5049,39 @@ html .nx-doc .carousel .carousel__next {
     --nx-lab-card-mf-rating-row-gap: 4px;
   }
 }
+
+/* Labs Row style: the list view reuses the complete card presentation at every
+   viewport, but drops the card frame and grid spacing in favour of full-width
+   rows separated by the same hairline used elsewhere in a list. */
+.nx-root.lab-single-column-cards .nx-cards.nx-cards-row-view {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+}
+
+.nx-root.lab-single-column-cards .nx-cards.nx-cards-row-view > .nx-card {
+  --nx-lab-card-flow: row;
+  --nx-lab-card-padding: 8px;
+  --nx-lab-card-column-gap: 8px;
+  --nx-lab-card-shot-flex: 0 0 clamp(128px, 42%, 176px);
+  --nx-lab-card-shot-align: stretch;
+  --nx-lab-card-shot-margin: 0;
+  --nx-lab-card-shot-border: 1px solid var(--nx-line);
+  --nx-lab-card-shot-radius: 3px;
+  --nx-lab-card-shot-bg: var(--nx-fill-2);
+  --nx-lab-card-body-flex: 1 1 0%;
+  --nx-lab-card-body-justify: flex-start;
+  --nx-lab-card-body-padding: 2px 0 0;
+  --nx-lab-card-actions-display: flex;
+  --nx-lab-card-actions-margin-top: auto;
+  --nx-lab-card-mf-rating-basis: 100%;
+  --nx-lab-card-mf-rating-row-gap: 4px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--nx-line);
+  border-radius: 0;
+}
+
+.nx-root.lab-single-column-cards .nx-cards.nx-cards-row-view > .nx-card:last-child {
+  border-bottom: 0;
+}

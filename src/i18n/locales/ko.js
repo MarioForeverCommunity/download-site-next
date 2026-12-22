@@ -411,8 +411,8 @@ export default {
       description: "아래 기능은 모두 실험적 기능입니다. 향후 버전에서 사용자 피드백에 따라 조정되거나, 정식 설정에 통합되거나, 기본 옵션으로 설정되거나, 제거될 수도 있습니다.",
       toggle: "Mario Worker 레벨 통합 카탈로그",
       hint: "켜면 Mario Worker 1.1, Super Mario Worker Project, Mario Worker Remake 레벨이 하나의 카탈로그에 표시되며 Mario Worker Remake 링크도 해당 카탈로그로 이동합니다. 기존 디자인에는 영향을 주지 않습니다.",
-      singleColumnToggle: "단일 열 카드 배치 최적화",
-      singleColumnHint: "켜면 카드 그리드의 한 행에 카드가 하나씩만 표시될 때 이미지는 왼쪽, 정보는 오른쪽에 배치됩니다. 정보 아래에는 목록 보기와 같은 작업 버튼이 표시됩니다. 데스크톱 레이아웃과 한 행에 카드가 여러 장인 경우에는 적용되지 않습니다.",
+      singleColumnToggle: "단일 열 및 모바일 목록 배치 최적화",
+      singleColumnHint: "이 기능을 활성화하면 단일 열 카드 뷰에서는 이미지가 왼쪽에, 세부 정보가 오른쪽에, 작업 항목이 아래쪽에 배치됩니다. 모바일 리스트 뷰(860px 이하)에서는 테두리 없이 구분선만 사용하는 레이아웃이 적용됩니다. 다중 열 카드 뷰와 데스크톱 리스트 뷰는 변경되지 않습니다.",
     },
     doc: {
       title: "카탈로그 안내",

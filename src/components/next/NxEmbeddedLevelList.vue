@@ -11,6 +11,8 @@ import NxPagination from "./NxPagination.vue";
 import { useI18n } from "../../i18n/index.js";
 import { searchWithFuzzyFallback, fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js";
 import { getDefaultSort, getDisplayModeState, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
+import { getLabSingleColumnCards } from "../../util/Lab.js";
+import { useMediaQuery } from "../../util/useMediaQuery.js";
 import { usePagination } from "../../util/usePagination.js";
 import { navigateTo } from "../../util/next/router.js";
 import { abandonBackGuard } from "../../util/backGuard.js";
@@ -49,6 +51,9 @@ const props = defineProps({
     default: false
   }
 });
+
+const labSingleColumnCards = getLabSingleColumnCards();
+const mobileListLayout = useMediaQuery("(max-width: 860px)");
 
 const emit = defineEmits(["clear-external-filters"]);
 
@@ -294,8 +299,9 @@ const countTotal = computed(() => props.totalCount ?? props.records.length);
     </div>
 
     <div
-      v-else-if="view === 'cards'"
+      v-else-if="view === 'cards' || (labSingleColumnCards && mobileListLayout)"
       class="nx-cards"
+      :class="{ 'nx-cards-row-view': view !== 'cards' }"
     >
       <NxCard
         v-for="record in displayed"

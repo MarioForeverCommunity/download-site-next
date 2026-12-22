@@ -16,6 +16,8 @@ import { readList } from "../../util/ReadList.js";
 import { normalizeOriginalMfSoftendoEntry } from "../../util/SoftendoUtil.js";
 import { buildSoftendoRecords } from "../../util/next/records.js";
 import { getDataSaver, getDisplayModeState, getUseDirectLink, isImageRevealed, revealImage, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
+import { getLabSingleColumnCards } from "../../util/Lab.js";
+import { useMediaQuery } from "../../util/useMediaQuery.js";
 import { useI18n } from "../../i18n/index.js";
 import { formatIsoDate as formatDate } from "../../util/DateUtil.js";
 
@@ -34,6 +36,9 @@ const dataSaver = getDataSaver();
 const versions = ref([]);
 const selectedVersion = ref(null);
 const cardView = computed(() => getDisplayModeState().value === "card");
+const labSingleColumnCards = getLabSingleColumnCards();
+const mobileListLayout = useMediaQuery("(max-width: 860px)");
+const useCards = computed(() => cardView.value || (labSingleColumnCards.value && mobileListLayout.value));
 const viewLabel = computed(() => t(cardView.value ? "catalog.listView" : "catalog.cardView"));
 const sort = ref(null);
 const versionCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
@@ -136,9 +141,9 @@ onMounted(async () => {
 <template>
   <div
     class="nx-mf-table"
-    :class="{ 'is-no-thumb': dataSaver && !cardView }"
+    :class="{ 'is-no-thumb': dataSaver && !useCards }"
   >
-    <div class="nx-results-bar nx-mf-view" :class="{ 'nx-mf-card-view': cardView }">
+    <div class="nx-results-bar nx-mf-view" :class="{ 'nx-mf-card-view': useCards }">
       <p class="nx-mf-note">
         <NxIcon name="warning" :size="14" />
         <span>{{ t("mfTable.toolbarNote") }}</span>
@@ -172,8 +177,8 @@ onMounted(async () => {
         </div>
       </div>
     </div>
-    <div :class="cardView ? 'nx-cards' : 'nx-list'">
-      <div v-if="!cardView" class="nx-mf-row nx-row-head nx-mf-head">
+    <div :class="useCards ? ['nx-cards', { 'nx-cards-row-view': !cardView }] : 'nx-list'">
+      <div v-if="!useCards" class="nx-mf-row nx-row-head nx-mf-head">
         <button
           v-for="field in sortFields"
           :key="field.key"
@@ -190,7 +195,7 @@ onMounted(async () => {
       <div
         v-for="version in sortedRows"
         :key="version.ver"
-        :class="[cardView ? 'nx-card' : 'nx-row nx-mf-row', { 'is-active': selectedVersion?.ver === version.ver }]"
+        :class="[useCards ? 'nx-card' : 'nx-row nx-mf-row', { 'is-active': selectedVersion?.ver === version.ver }]"
         role="button"
         tabindex="0"
         aria-haspopup="dialog"
@@ -200,7 +205,7 @@ onMounted(async () => {
         @keydown.space.self.prevent="selectedVersion = version"
       >
         <div
-          v-if="cardView"
+          v-if="useCards"
           class="nx-card-shot"
         >
           <div
@@ -233,10 +238,10 @@ onMounted(async () => {
             decoding="async"
           />
         </div>
-        <div :class="cardView ? 'nx-card-body' : 'nx-mf-row-content'">
-          <span :class="cardView ? 'nx-card-name' : 'nx-row-name nx-mf-ver'">{{ version.ver }}</span>
-          <div :class="cardView ? 'nx-card-meta' : 'nx-mf-row-content'">
-            <span :class="cardView ? undefined : 'nx-cell nx-num nx-mf-date'">{{ formatDate(version.date) }}</span>
+        <div :class="useCards ? 'nx-card-body' : 'nx-mf-row-content'">
+          <span :class="useCards ? 'nx-card-name' : 'nx-row-name nx-mf-ver'">{{ version.ver }}</span>
+          <div :class="useCards ? 'nx-card-meta' : 'nx-mf-row-content'">
+            <span :class="useCards ? undefined : 'nx-cell nx-num nx-mf-date'">{{ formatDate(version.date) }}</span>
             <NxMfRating class="nx-mf-table-rating" :rating="version.rating" :label="t('mfTable.rating')" />
           </div>
           <span class="nx-mf-actions">
