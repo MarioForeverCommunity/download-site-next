@@ -837,7 +837,7 @@ const filteredGames = computed(() => {
           // 国际作品旧版file_name前缀处理
           let patchedVerRaw = { ...verRaw };
           if (typeVal === "international" && verObj.file_name && !latestIndexes.includes(idx) && !verObj.current) {
-            if (!verObj.file_name.startsWith("old-versions/") && !isMobilePlatform(verKey, verObj.file_name, verObj.platform)) {
+            if (!verObj.repacker && !verObj.file_name.startsWith("old-versions/") && !isMobilePlatform(verKey, verObj.file_name, verObj.platform)) {
             // 只patch file_name，不影响原数据
               const newVerObj = { ...verObj, file_name: "old-versions/" + verObj.file_name };
               patchedVerRaw = { [verKey]: newVerObj };

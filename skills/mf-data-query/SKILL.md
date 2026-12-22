@@ -253,7 +253,7 @@ Each entry represents one fangame.
 - `language` is a de-duplicated array of short primary locale codes (`en`, `pl`, `zh`, `fr`, `ru`, …). A missing or empty field resolves to `["en"]`; an explicit non-English declaration is never expanded with English. The site hides the language filter while no MF work explicitly supplies the field.
 - `current: true` marks the current version. The current version set is computed by the API (explicit `current` markers win; otherwise the latest-dated version). When the user does not specify a version, use versions with `current: true`; if none is marked or the current entries have an empty `version`, fall back to `versions[0]`. `version: ""` denotes an unnamed single-version entry, and `currentVersion` can be `[]` when a current version has no name.
 - International non-current versions already have `old-versions/` baked into their resource links — just use `resource.zh` / `resource.en` as-is.
-- Repackaged versions (`repacker` set) already point to the repackage directory.
+- Repackaged versions (`repacker` set) keep the existing repackage base directories (`重打包作品/` for `zh` and `repackaged-fangames/` for `en`) and use a subdirectory named after the work's `firstAuthor`. They do not receive the `old-versions/` archive prefix; use `resource.zh` / `resource.en` as provided.
 - `resource` / `dataResource` are single objects (not arrays).
 
 ### mw (MW Levels)

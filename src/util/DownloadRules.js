@@ -92,10 +92,11 @@ export function buildMfFileUrl(fileName, ver, entry, lan, isDataFile = false, ve
   const platformFile = isDataFile ? (ver.file_name || fileName) : fileName;
   const isMobile = isMobilePlatform(verKey, platformFile, ver.platform);
   const paths = lan === "zh" ? MF_FILE_BASE_PATHS_ZH : MF_FILE_BASE_PATHS_EN;
-  if (isMobile) return `${paths.android}${entry.first_author}/${fileName}`;
-  if (ver.repacker) return `${paths.repackaged}${fileName}`;
-  if (entry.type === "chinese") return `${paths.chinese}${isoYear(ver.date)}/${fileName}`;
-  if (entry.type === "international") return `${paths.international}${entry.first_author}/${fileName}`;
+  const linkedFileName = ver.repacker ? String(fileName).replace(/^old-versions\//, "") : fileName;
+  if (isMobile) return `${paths.android}${entry.first_author}/${linkedFileName}`;
+  if (ver.repacker) return `${paths.repackaged}${entry.first_author}/${linkedFileName}`;
+  if (entry.type === "chinese") return `${paths.chinese}${isoYear(ver.date)}/${linkedFileName}`;
+  if (entry.type === "international") return `${paths.international}${entry.first_author}/${linkedFileName}`;
   return null;
 }
 

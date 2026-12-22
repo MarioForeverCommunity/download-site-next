@@ -75,6 +75,36 @@ test("download URL rules cover catalog-specific paths", () => {
   );
 });
 
+test("repackaged MF downloads use the repackage base URL and work author folder without old-version paths", () => {
+  const chineseEntry = { type: "chinese", first_author: "gurcd" };
+  const chineseVer = {
+    date: new Date("2017-06-26T00:00:00Z"),
+    repacker: "戴维宁定理YST",
+  };
+  assert.equal(
+    buildMfFileUrl("old-versions/game.zip", chineseVer, chineseEntry, "zh"),
+    "https://file.marioforever.net/Mario Forever/重打包作品/gurcd/game.zip",
+  );
+  assert.equal(
+    buildMfFileUrl("game.zip", chineseVer, chineseEntry, "en"),
+    "https://file.marioforever.net/mario-forever/games/repackaged-fangames/gurcd/game.zip",
+  );
+
+  const internationalEntry = { type: "international", first_author: "Can't Sleep" };
+  const internationalVer = {
+    date: new Date("2018-12-01T00:00:00Z"),
+    repacker: "JUE13",
+  };
+  assert.equal(
+    buildMfFileUrl("old-versions/demo.zip", internationalVer, internationalEntry, "zh"),
+    "https://file.marioforever.net/Mario Forever/重打包作品/Can't Sleep/demo.zip",
+  );
+  assert.equal(
+    buildMfFileUrl("old-versions/demo.zip", internationalVer, internationalEntry, "en"),
+    "https://file.marioforever.net/mario-forever/games/repackaged-fangames/Can't Sleep/demo.zip",
+  );
+});
+
 test("Softendo workers and portable branches share one rule set", () => {
   assert.equal(
     buildSoftendoInstallerUrl("mario", "game.exe", "en", false, "Game"),

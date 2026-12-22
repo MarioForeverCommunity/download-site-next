@@ -255,7 +255,7 @@ engine (仅 mf), smwpVersions (仅 mw)
 - `language` 是去重后的短主语言 locale 数组（`en`、`pl`、`zh`、`fr`、`ru` 等）。字段缺失或为空时解析为 `["en"]`；显式只写非英语语言时不会补入英语。站点在所有 MF 作品都未显式提供该字段时隐藏语言筛选。
 - `current: true` 标记当前版本。当前版本集合由 API 计算（显式 `current` 标记优先；否则取日期最新的版本）。用户未指定版本时，使用 `current: true` 的版本；如果没有标记，或标记的当前版本名为空，则回退到 `versions[0]`。`version: ""` 表示没有版本名的单版本条目；当前版本无名称时，`currentVersion` 可为 `[]`。
 - 国外作品的非当前版本已在资源站链接中写入 `old-versions/`，直接使用 `resource.zh` / `resource.en`。
-- 重打包版本（存在 `repacker`）的链接已指向重打包目录。
+- 重打包版本（存在 `repacker`）仍使用当前的重打包目录（`zh` 为 `重打包作品/`，`en` 为 `repackaged-fangames/`），并在其下按作品作者 `firstAuthor` 分目录；这类版本不应用 `old-versions/` 归档前缀，直接使用 `resource.zh` / `resource.en`。
 - `resource` 与 `dataResource` 是单个对象，不是数组。
 
 ### mw（MW 关卡）

@@ -240,6 +240,8 @@ Entries without version data have an empty `currentVersion` array.
 
 **Old-version archiving for international games (`international`)**: the `resource` / `dataResource` links (`zh` / `en`) of non-current versions (resolved `current === false`) get an `old-versions/` prefix before the file name, pointing to archive paths (except repackaged versions and mobile platforms Android / iOS / J2ME); the `fileName` field keeps the original file name.
 
+**Repackaged version paths**: non-mobile repackaged versions keep the existing repackage base directories (`重打包作品/` for Chinese and `repackaged-fangames/` for English) and use a subdirectory named after the work's `firstAuthor`. Repackaged versions do not use the old-version archive rule.
+
 <details>
 <summary>Example entry</summary>
 

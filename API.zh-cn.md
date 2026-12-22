@@ -240,6 +240,8 @@ const primary = game.versions.find(v => v.current) || game.versions[0]
 
 **国外作品（`international`）旧版本归档**：非当前版本（解析后 `current === false`）的 `resource` / `dataResource` 链接（`zh` / `en`）会在文件名前加入 `old-versions/` 指向归档路径（重打包版本与手机游戏平台 Android / iOS / J2ME 除外）；`fileName` 字段保留原始文件名。
 
+**重打包版本路径**：带 `repacker` 的非手机版本仍使用当前的重打包根目录（中文 `重打包作品/`、英文 `repackaged-fangames/`），并在其下按作品作者（`firstAuthor`）分目录；重打包版本不应用旧版本归档规则。
+
 <details>
 <summary>示例条目</summary>
 
