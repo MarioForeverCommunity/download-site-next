@@ -5128,6 +5128,9 @@ html .nx-doc .carousel .carousel__next {
   border-radius: 0;
 }
 
-.nx-root.lab-single-column-cards .nx-cards.nx-cards-row-view > .nx-card:last-child {
+/* Keep the trailing hairline off embedded entry tables/lists; catalog pages
+   retain it after the last row on each page. */
+.nx-root.lab-single-column-cards .nx-mf-table .nx-cards.nx-cards-row-view > .nx-card:last-child,
+.nx-root.lab-single-column-cards .nx-doc-levels .nx-cards.nx-cards-row-view > .nx-card:last-child {
   border-bottom: 0;
 }
