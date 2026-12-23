@@ -1112,7 +1112,9 @@ body.nx-body .nx-rail-links-menu :focus-visible {
   border-bottom: 1px solid var(--nx-line);
 }
 
-.nx-pane-section:last-child {
+/* Match the last section even when non-section helpers (e.g. the offscreen chip
+   measurement host) sit after it inside .nx-pane. */
+.nx-pane-section:last-of-type {
   border-bottom: 0;
 }
 
@@ -1314,6 +1316,19 @@ body.nx-body .nx-rail-links-menu :focus-visible {
 
 .nx-chip-row > .nx-chip {
   flex: none;
+}
+
+/* Desktop fixed filter pane only (not the desktop filter drawer, nor narrow-screen
+   drawers): cap each chip panel at 300px and scroll vertically with the wheel.
+   Inner width changes from the scrollbar are picked up by ResizeObserver so
+   packed rows refit without horizontal overflow. Wheel scroll chains to the
+   outer pane once a panel reaches its top or bottom. */
+@media (min-width: 861px) {
+  .nx-content:not(.is-filter-drawer) .nx-chips {
+    max-height: 300px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }
 
 /* Offscreen host for widest-state chip measurement; never displayed or focusable. */

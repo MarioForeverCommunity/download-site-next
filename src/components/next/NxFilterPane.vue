@@ -417,6 +417,17 @@ function measureMaxChipWidths(specs) {
   return widths;
 }
 
+function sameChipRows(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i].length !== b[i].length) return false;
+    for (let j = 0; j < a[i].length; j++) {
+      if (a[i][j] !== b[i][j]) return false;
+    }
+  }
+  return true;
+}
+
 function updateChipRows() {
   const paneEl = paneRef.value;
   if (!chipMeasureRef.value || !paneEl) return;
@@ -424,15 +435,36 @@ function updateChipRows() {
   const innerWidth = paneEl.clientWidth
     - (parseFloat(cs.paddingLeft) || 0)
     - (parseFloat(cs.paddingRight) || 0);
+  // Measure each group's own inner width (excludes any vertical scrollbar in
+  // capped scrollable chip panels), and watch group width changes too: a
+  // scrollbar appearing or disappearing when search narrows a panel changes it.
+  const groupEls = new Map();
+  paneEl.querySelectorAll(".nx-chips[data-chip-group]").forEach((el) => {
+    groupEls.set(el.dataset.chipGroup, el);
+  });
+  if (chipResizeObserver) {
+    chipObservedGroups = new Set(Array.from(chipObservedGroups).filter((el) => el.isConnected && groupEls.get(el.dataset.chipGroup) === el));
+    for (const el of groupEls.values()) {
+      if (!chipObservedGroups.has(el)) {
+        chipObservedGroups.add(el);
+        chipResizeObserver.observe(el);
+      }
+    }
+  }
+  const groupWidth = (key) => {
+    const el = groupEls.get(key);
+    return el && el.clientWidth > 0 ? el.clientWidth : innerWidth;
+  };
+
   const yearOptions = catalog.value.yearOptions.value;
   const groups = [
     {
-      kind: "tags",
+      key: "tags",
       items: filteredTagList.value,
       specs: filteredTagList.value.map((item) => ({ label: item.label, count: item.count, showCount: true, triState: true })),
     },
     {
-      kind: "years",
+      key: "years",
       items: yearOptions,
       specs: yearOptions.map((year) => ({
         label: String(year),
@@ -444,8 +476,8 @@ function updateChipRows() {
     ...choiceFacets.value.filter((facet) => facet.as === "chips").map((facet) => {
       const options = facetOptions(facet);
       return {
-        kind: "facet",
-        key: facet.key,
+        key: `facet:${facet.key}`,
+        facetKey: facet.key,
         items: options,
         specs: options.map((option) => ({
           label: option.label,
@@ -462,15 +494,20 @@ function updateChipRows() {
   for (const group of groups) {
     const groupWidths = widths.slice(offset, offset + group.items.length);
     offset += group.items.length;
-    const rows = packChipRows(group.items, groupWidths, innerWidth);
-    if (group.kind === "tags") tagChipRows.value = rows;
-    else if (group.kind === "years") yearChipRows.value = rows;
-    else nextFacetRows[group.key] = rows;
+    const rows = packChipRows(group.items, groupWidths, groupWidth(group.key));
+    if (!group.facetKey) {
+      const target = group.key === "tags" ? tagChipRows : yearChipRows;
+      if (!sameChipRows(target.value, rows)) target.value = rows;
+    } else {
+      const prev = facetChipRows.value[group.facetKey];
+      nextFacetRows[group.facetKey] = prev && sameChipRows(prev, rows) ? prev : rows;
+    }
   }
   facetChipRows.value = nextFacetRows;
 }
 
 let chipResizeObserver = null;
+let chipObservedGroups = new Set();
 let chipRepackRaf = 0;
 function scheduleChipRepack() {
   if (chipRepackRaf) cancelAnimationFrame(chipRepackRaf);
@@ -671,6 +708,7 @@ function selectSingle(facet, value) {
           <div
             v-else
             class="nx-chips"
+            :data-chip-group="`facet:${facet.key}`"
           >
             <div
               v-for="(row, rowIndex) in (facetChipRows[facet.key] || [facetOptions(facet)])"
@@ -820,6 +858,7 @@ function selectSingle(facet, value) {
         <div
           v-if="!isRangeMode"
           class="nx-chips"
+          data-chip-group="years"
         >
           <div
             v-for="(row, rowIndex) in (yearChipRows.length ? yearChipRows : [catalog.yearOptions.value])"
@@ -963,6 +1002,7 @@ function selectSingle(facet, value) {
         <div
           v-else
           class="nx-chips"
+          data-chip-group="tags"
         >
           <div
             v-for="(row, rowIndex) in (tagChipRows.length ? tagChipRows : [filteredTagList])"
