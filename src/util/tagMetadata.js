@@ -314,6 +314,12 @@ export const TAG_METADATA = {
     descriptions: { "zh-Hans": "包含诱使玩家落入陷阱的机制，这些陷阱会让玩家死亡或卡死，例如隐形砖块或从屏幕外落下的危险物。", "zh-Hant": "包含誘使玩家落入陷阱的機制，這些陷阱會導致玩家死亡，或是陷入無法繼續進行遊戲的狀態（即「軟鎖」）；例如隱形磚塊，或是從畫面外掉落的危險物。", "en": "Involves mechanics that trick players into falling for traps that either kill or softlock the player, such as invisible blocks or hazards falling from offscreen.", "pl": "Zawiera mechaniki, które zwodzą graczy w pułapki powodujące śmierć lub zablokowanie rozgrywki, takie jak niewidzialne bloki czy przeszkody spadające spoza ekranu.", "ja": "見えないブロックや画面外から落ちてくる障害物など、プレイヤーを騙して死亡や進行不能を招く罠の仕組みを含みます。", "ko": "보이지 않는 블록이나 화면 밖에서 떨어지는 장애물 등 플레이어를 속여 죽거나 진행이 막히는 함정에 빠뜨리는 요소가 포함됩니다." },
     colors: { light: { "bg": "#efe3f9", "border": "#9b5de5", "text": "#6a2fbf" }, dark: { "bg": "#291b3d", "border": "#B98CF2", "text": "#B98CF2" } },
   },
+  "Custom Character": {
+    slug: "custom_character",
+    labels: { "zh-Hans": "自定义角色", "zh-Hant": "自訂角色", "en": "Custom Character", "pl": "Własna postać", "ja": "カスタムキャラクター", "ko": "커스텀 캐릭터" },
+    descriptions: { "zh-Hans": "本作有除了马里奥和路易吉以外的可供玩家游玩的角色。", "zh-Hant": "本作包含瑪利歐與路易吉以外的可遊玩角色。", "en": "Features playable characters other than Mario and Luigi.", "pl": "Zawiera grywalne postacie inne niż Mario i Luigi.", "ja": "マリオとルイージ以外のプレイアブルキャラクターがいます。", "ko": "마리오와 루이지 외에 플레이할 수 있는 캐릭터가 있습니다." },
+    colors: { light: { "bg": "#ffe8e0", "border": "#f08060", "text": "#c25334" }, dark: { "bg": "#3a211a", "border": "#FF9670", "text": "#FF9670" } },
+  },
   "Castle": {
     slug: "castle",
     labels: { "zh-Hans": "城堡", "zh-Hant": "城堡", "en": "Castle", "pl": "Zamek", "ja": "城", "ko": "성" },
@@ -507,4 +513,5 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Online",
   "Casual",
   "Troll",
+  "Custom Character",
 ]);
