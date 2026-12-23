@@ -206,6 +206,18 @@ export function getFilterDrawer() {
   return filterDrawer;
 }
 
+// 桌面固定筛选栏胶囊组限高（300px，滚轮滚动），默认开启；关闭后完整展开。
+// 仅新版非抽屉模式的桌面固定筛选栏读取，localStorage 持久化。
+const filterChipCap = ref(readStoredString("filterChipCap") !== "false");
+
+watch(filterChipCap, (value) => {
+  writeStoredString("filterChipCap", value);
+});
+
+export function getFilterChipCap() {
+  return filterChipCap;
+}
+
 // 图集自动播放的切换间隔（毫秒，0 表示不自动切换、停在第一张），新版图集共用，缺省 3 秒
 const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
 const savedGalleryAutoplay = readStoredString("galleryAutoplay");

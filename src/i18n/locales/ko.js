@@ -376,6 +376,8 @@ export default {
       filter: "필터 패널",
       filterDrawerText: "데스크톱에서 필터를 서랍으로 표시",
       filterDrawerHint: "켜면 필터가 오른쪽 서랍으로 이동하며 결과 표시줄에서 열 수 있습니다. 목록과 카드는 전체 너비로 표시됩니다.",
+      filterChipCapText: "필터 캡슐 그룹 높이 제한",
+      filterChipCapHint: "켜면 데스크톱 고정 필터 패널의 태그 등 캡슐 그룹 높이가 최대 300px로 제한되며, 초과 부분은 마우스 휠로 스크롤할 수 있습니다. 끄면 모두 펼쳐집니다. 서랍 모드에서는 적용되지 않습니다.",
       galleryAutoplay: "갤러리 자동 재생",
       galleryAutoplayHint: "이미지가 여러 장인 작품의 자동 전환 간격입니다. 끄면 직접 넘길 때까지 첫 번째 이미지가 표시됩니다.",
       galleryAutoplayOff: "끄기",

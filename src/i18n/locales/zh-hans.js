@@ -367,6 +367,8 @@ export default {
       filter: "筛选面板",
       filterDrawerText: "桌面端以抽屉显示筛选",
       filterDrawerHint: "开启后桌面端的筛选栏会收进右侧抽屉，点击结果栏的筛选按钮展开，为列表和卡片留出整行宽度",
+      filterChipCapText: "限制筛选标签组高度",
+      filterChipCapHint: "开启后，桌面固定筛选栏中的标签组限高 300px，超出时可用滚轮上下滚动；关闭后完整展开。抽屉模式下不生效",
       galleryAutoplay: "图集自动播放",
       galleryAutoplayHint: "多图作品的截图轮播自动切换的间隔；设为关闭后，所有图集都停在第一张，直到手动切换",
       galleryAutoplayOff: "关闭",

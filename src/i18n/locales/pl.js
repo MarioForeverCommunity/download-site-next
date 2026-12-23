@@ -365,6 +365,8 @@ export default {
       filter: "Panel filtrów",
       filterDrawerText: "Pokaż filtry w szufladzie na komputerze",
       filterDrawerHint: "Po włączeniu panel filtrów na komputerze przenosi się do szuflady po prawej stronie, otwieranej przyciskiem na pasku wyników, dzięki czemu lista i karty zajmują całą szerokość",
+      filterChipCapText: "Ogranicz wysokość grup filtrów",
+      filterChipCapHint: "Po włączeniu grupy filtrów (np. tagi) w przypiętym panelu filtrów na komputerze są ograniczone do 300px i przewijane rolką myszy; wyłącz, aby rozwinąć je w całości. Nie działa w trybie szuflady",
       galleryAutoplay: "Automatyczne przewijanie galerii",
       galleryAutoplayHint: "Jak szybko zrzuty ekranu wieloobrazowych gier przewijają się same; opcja Wyłączone zostawia każdą galerię na pierwszym obrazie do ręcznego przełączenia",
       galleryAutoplayOff: "Wyłączone",

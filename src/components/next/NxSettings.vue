@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer, getFilterChipCap } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import {
   getLabMergedLevels,
@@ -45,6 +45,8 @@ const text = computed(() => ({
   filter: t("settings.filter"),
   filterDrawerText: t("settings.filterDrawerText"),
   filterDrawerHint: t("settings.filterDrawerHint"),
+  filterChipCapText: t("settings.filterChipCapText"),
+  filterChipCapHint: t("settings.filterChipCapHint"),
   galleryAutoplay: t("settings.galleryAutoplay"),
   galleryAutoplayHint: t("settings.galleryAutoplayHint"),
   galleryAutoplays: GALLERY_AUTOPLAY_VALUES.map((value) => ({
@@ -89,6 +91,7 @@ const pageSize = getPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 const dataSaverPreference = getDataSaverPreference();
 const filterDrawer = getFilterDrawer();
+const filterChipCap = getFilterChipCap();
 const labMergedLevels = getLabMergedLevels();
 const labSingleColumnCards = getLabSingleColumnCards();
 
@@ -210,6 +213,26 @@ useNxOverlay({
             </div>
             <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
               {{ text.filterDrawerHint }}
+            </p>
+            <div
+              class="nx-checks"
+              style="margin-top:8px;"
+            >
+              <button
+                type="button"
+                class="nx-check"
+                :class="{ on: filterChipCap }"
+                :aria-pressed="filterChipCap"
+                @click="filterChipCap = !filterChipCap"
+              >
+                <span class="nx-check-box">
+                  <NxIcon v-if="filterChipCap" name="check" :size="10" />
+                </span>
+                <span>{{ text.filterChipCapText }}</span>
+              </button>
+            </div>
+            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+              {{ text.filterChipCapHint }}
             </p>
           </section>
 

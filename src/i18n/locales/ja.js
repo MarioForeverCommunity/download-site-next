@@ -376,6 +376,8 @@ export default {
       filter: "フィルター欄",
       filterDrawerText: "デスクトップでフィルターをドロワーに表示",
       filterDrawerHint: "有効にするとフィルター欄が右側のドロワーに移動し、結果バーから開けます。リストやカードは全幅で表示されます。",
+      filterChipCapText: "フィルターの表示高さを制限",
+      filterChipCapHint: "有効にすると、デスクトップの固定フィルター欄にあるタグなどのカプセルグループの高さが300pxに制限され、超過分はマウスホイールでスクロールできます。オフにするとすべて展開されます。ドロワーモードでは適用されません。",
       galleryAutoplay: "ギャラリーの自動再生",
       galleryAutoplayHint: "複数の画像を持つ作品の切り替え間隔です。オフにすると、手動で切り替えるまで最初の画像を表示します。",
       galleryAutoplayOff: "オフ",

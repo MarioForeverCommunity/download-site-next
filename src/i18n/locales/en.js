@@ -381,6 +381,8 @@ export default {
       filter: "Filter pane",
       filterDrawerText: "Show filters in a drawer on desktop",
       filterDrawerHint: "When on, the desktop filter pane moves into a right-hand drawer opened from the results bar, giving the list and cards the full width",
+      filterChipCapText: "Limit filter pill group height",
+      filterChipCapHint: "When on, pill groups such as tags in the desktop fixed filter pane are capped at 300px and scroll with the mouse wheel; turn off to expand them fully. Does not apply in drawer mode",
       galleryAutoplay: "Gallery autoplay",
       galleryAutoplayHint: "How fast a multi-image game's screenshots advance on their own; set to Off to keep every gallery on its first picture until you page manually",
       galleryAutoplayOff: "Off",

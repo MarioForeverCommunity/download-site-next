@@ -362,6 +362,8 @@ export default {
       filter: "篩選面板",
       filterDrawerText: "在桌面版上，以側邊抽屜顯示篩選器",
       filterDrawerHint: "啟用後，桌面版篩選面板會移至從結果列開啟的右側抽屜中，讓清單與卡片能佔滿整個寬度。",
+      filterChipCapText: "限制篩選標籤群組高度",
+      filterChipCapHint: "啟用此功能後，桌面版固定篩選面板中的標籤群組高度將限制為 300px，並可透過滑鼠滾輪捲動；若關閉此功能，則會完整展開顯示。此設定不適用於抽屜式篩選器。",
       galleryAutoplay: "圖集自動播放",
       galleryAutoplayHint: "多圖遊戲的圖片輪播切換間隔；關閉後，圖集將停留在第一張圖片，直到手動切換",
       galleryAutoplayOff: "關閉",

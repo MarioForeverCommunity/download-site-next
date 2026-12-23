@@ -12,7 +12,7 @@ import NxDetail from "./NxDetail.vue";
 import NxIcon from "./NxIcon.vue";
 import NxPagination from "./NxPagination.vue";
 import { setViewDensity } from "../../util/Theme.js";
-import { getFilterDrawer } from "../../util/GlobalSettingsUtil.js";
+import { getFilterDrawer, getFilterChipCap } from "../../util/GlobalSettingsUtil.js";
 import { getLabSingleColumnCards } from "../../util/Lab.js";
 import { useMediaQuery } from "../../util/useMediaQuery.js";
 import { lockScroll } from "../../util/next/scrollLock.js";
@@ -389,6 +389,7 @@ const allPills = computed(() => [...searchPills.value, ...props.catalog.activeFa
 const filtersOpen = ref(false);
 const filterPaneRef = ref(null);
 const filterDrawer = getFilterDrawer();
+const filterChipCap = getFilterChipCap();
 // The tag column only has room for every tag once the row is at its wide
 // desktop width; in the 861–1240px drawer layout the per-record cap stays.
 const WIDE_TAG_QUERY = "(min-width: 1241px)";
@@ -497,7 +498,7 @@ defineExpose({ randomRecord, open });
 <template>
   <div
     class="nx-content"
-    :class="{ 'is-no-tag-guide': !showTagGuide, 'is-filter-drawer': filterDrawer, 'is-filter-switching': filterModeSwitching }"
+    :class="{ 'is-no-tag-guide': !showTagGuide, 'is-filter-drawer': filterDrawer, 'is-chip-capped': filterChipCap, 'is-filter-switching': filterModeSwitching }"
   >
     <!-- results bar: count, sorting, last updated, active filters, view + random -->
     <div class="nx-results-bar">
