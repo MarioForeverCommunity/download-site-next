@@ -40,6 +40,10 @@ const title = computed(() => pageTitleFor(pageEntry, locale.value));
 
 const rawRecords = ref([]);
 const loading = ref(true);
+// Only the initial load swaps in the loading placeholder; later reloads (such
+// as locale switches) update records in place so the filter pane DOM and its
+// scroll positions are not recreated.
+const loadedOnce = ref(false);
 // Remembered across visits and shared with the legacy catalog's checkbox.
 const expandVersions = getExpandAllVersions();
 
@@ -223,6 +227,7 @@ async function load(language) {
     console.error("Failed to load MF catalog:", error);
     rawRecords.value = [];
   } finally {
+    loadedOnce.value = true;
     loading.value = false;
   }
 }
@@ -290,7 +295,7 @@ publishShellHandlers({
 
   <NxCatalog
     ref="catalogRef"
-    v-if="!loading"
+    v-if="!loading || loadedOnce"
     :catalog="catalog"
     :facets="facets"
     :sorters="sorters"

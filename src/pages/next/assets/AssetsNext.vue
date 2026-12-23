@@ -42,6 +42,10 @@ const imageLabels = computed(() => ({
 
 const rawRecords = ref([]);
 const loading = ref(true);
+// Only the initial load swaps in the loading placeholder; later reloads (such
+// as locale switches) update records in place so the filter pane DOM and its
+// scroll positions are not recreated.
+const loadedOnce = ref(false);
 
 const SORT_MAP = {
   date_desc: { field: "date", asc: false },
@@ -113,6 +117,7 @@ async function load() {
     console.error("Failed to load assets catalog:", error);
     rawRecords.value = [];
   } finally {
+    loadedOnce.value = true;
     loading.value = false;
   }
 }
@@ -162,7 +167,7 @@ publishShellHandlers({ changeLocale });
 <template>
 
   <NxCatalog
-    v-if="!loading"
+    v-if="!loading || loadedOnce"
     :catalog="catalog"
     :facets="facets"
     :sorters="sorters"
