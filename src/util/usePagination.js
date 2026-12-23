@@ -4,7 +4,7 @@ import { readPageParam, writePageParam } from "./UrlParams.js";
 
 /** Shared page state. Each catalog registers its watchers in catalog order. */
 export function usePaginationState(list, options = {}) {
-  const pageSize = getPageSize();
+  const pageSize = options.pageSize || getPageSize();
   const syncUrl = options.syncUrl !== false;
   // The list is filled asynchronously after the page mounts, so the page named
   // by the URL is held here until the first non-empty result arrives.

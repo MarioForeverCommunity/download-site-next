@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer, getFilterChipCap } from "../../util/GlobalSettingsUtil.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getNextPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer, getFilterChipCap, NEXT_PAGE_SIZE_VALUES } from "../../util/GlobalSettingsUtil.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import {
   getLabMergedLevels,
@@ -29,7 +29,6 @@ const emit = defineEmits(["close"]);
 
 const { t } = useI18n(() => props.locale);
 
-const PAGE_SIZE_VALUES = [25, 50, 100, 200, 0];
 const GALLERY_AUTOPLAY_VALUES = [0, 3000, 5000, 8000];
 
 const text = computed(() => ({
@@ -38,9 +37,9 @@ const text = computed(() => ({
   sort: t("settings.sort"),
   pageSize: t("settings.pageSize"),
   pageSizeHint: t("settings.pageSizeHint"),
-  pageSizes: PAGE_SIZE_VALUES.map((value) => ({
+  pageSizes: NEXT_PAGE_SIZE_VALUES.map((value) => ({
     value,
-    label: value === 0 ? t("settings.pageSizeAll") : t("settings.pageSizeUnit", { n: value }),
+    label: t("settings.pageSizeUnit", { n: value }),
   })),
   filter: t("settings.filter"),
   filterDrawerText: t("settings.filterDrawerText"),
@@ -87,7 +86,7 @@ const text = computed(() => ({
 const defaultSort = getDefaultSort();
 const useDirectLink = getUseDirectLink();
 const showFileSize = getShowFileSize();
-const pageSize = getPageSize();
+const pageSize = getNextPageSize();
 const galleryAutoplay = getGalleryAutoplay();
 const dataSaverPreference = getDataSaverPreference();
 const filterDrawer = getFilterDrawer();

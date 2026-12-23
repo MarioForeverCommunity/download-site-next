@@ -1,5 +1,5 @@
 import { ref, computed, watch, onScopeDispose } from "vue";
-import { getDefaultSort, getDisplayMode, getNextCatalogSort, setDisplayModeCard, setDisplayModeLine } from "./GlobalSettingsUtil.js";
+import { getDefaultSort, getDisplayMode, getNextCatalogSort, getNextPageSize, setDisplayModeCard, setDisplayModeLine } from "./GlobalSettingsUtil.js";
 import { readSearchParam, writePageParam, writeSearchParam } from "./UrlParams.js";
 import { usePaginationState } from "./usePagination.js";
 import { fuzzyMatch, normalizedIncludes, searchWithFuzzyFallback } from "./SearchUtil.js";
@@ -549,7 +549,7 @@ export function useCatalog({
   const total = computed(() => records.value.length);
 
   // ── pagination ─────────────────────────────────────────────
-  const { page, pageSize, pageCount, paged: pageRecords, setPage, resetForList, clampPage } = usePaginationState(filtered);
+  const { page, pageSize, pageCount, paged: pageRecords, setPage, resetForList, clampPage } = usePaginationState(filtered, { pageSize: getNextPageSize() });
 
   // The page a record sits on, so an opened record can be kept in view.
   function pageOfRecord(list, id) {

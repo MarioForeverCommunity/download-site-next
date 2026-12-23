@@ -10,7 +10,7 @@ import NxIcon from "./NxIcon.vue";
 import NxPagination from "./NxPagination.vue";
 import { useI18n } from "../../i18n/index.js";
 import { searchWithFuzzyFallback, fuzzyMatch, normalizedIncludes } from "../../util/SearchUtil.js";
-import { getDefaultSort, getDisplayModeState, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
+import { getDefaultSort, getDisplayModeState, getNextPageSize, setDisplayModeCard, setDisplayModeLine } from "../../util/GlobalSettingsUtil.js";
 import { getLabSingleColumnCards } from "../../util/Lab.js";
 import { useMediaQuery } from "../../util/useMediaQuery.js";
 import { usePagination } from "../../util/usePagination.js";
@@ -148,7 +148,7 @@ function clearSearch() {
   if (props.externalFilterActive) emit("clear-external-filters");
 }
 
-const { page, pageCount, paged, setPage } = usePagination(filtered, { syncUrl: props.paginate });
+const { page, pageCount, paged, setPage } = usePagination(filtered, { syncUrl: props.paginate, pageSize: getNextPageSize() });
 const displayed = computed(() => (props.paginate ? paged.value : filtered.value));
 
 function goPage(value) {
