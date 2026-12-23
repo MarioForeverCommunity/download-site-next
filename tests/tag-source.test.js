@@ -7,6 +7,7 @@ import {
   getTagColor,
   getTagDescription,
   getTagLabel,
+  packChipRows,
   resolveTag,
 } from "../src/util/TagUtil.js";
 import { getSourceIcon } from "../src/config.js";
@@ -76,4 +77,23 @@ test("source icons come from sourceName metadata and retain aliases", () => {
   assert.equal(getSourceIcon("https://mobile.twitter.com/user"), "x");
   assert.equal(getSourceIcon("https://example.com/post"), null);
   assert.equal(getSourceIcon(""), null);
+});
+
+test("packChipRows packs greedily and keeps item order", () => {
+  const items = ["a", "b", "c", "d", "e"];
+  // budget = 100 - 2 = 98; gap = 4
+  // a(40) + b(40): 40 + 4 + 40 = 84 <= 98; + c(30) = 118 > 98 -> new row
+  // c(30) + d(30): 64 <= 98; + e(50) = 118 > 98 -> new row
+  const rows = packChipRows(items, [40, 40, 30, 30, 50], 100);
+  assert.deepEqual(rows, [["a", "b"], ["c", "d"], ["e"]]);
+});
+
+test("packChipRows keeps an oversized item on its own row", () => {
+  assert.deepEqual(packChipRows(["wide", "a"], [150, 20], 100), [["wide"], ["a"]]);
+});
+
+test("packChipRows handles empty input and exact fit", () => {
+  assert.deepEqual(packChipRows([], [], 100), []);
+  // budget = 98: 48 + 4 + 46 = 98 fits exactly
+  assert.deepEqual(packChipRows(["x", "y"], [48, 46], 100), [["x", "y"]]);
 });

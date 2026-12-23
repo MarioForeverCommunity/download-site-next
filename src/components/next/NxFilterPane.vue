@@ -13,7 +13,7 @@ import NxIcon from "./NxIcon.vue";
 import NxTagGlossary from "./NxTagGlossary.vue";
 import { useI18n } from "../../i18n/index.js";
 import { normalizedIncludes } from "../../util/SearchUtil.js";
-import { hasTagDescription, triStateMark } from "../../util/TagUtil.js";
+import { hasTagDescription, packChipRows, triStateMark } from "../../util/TagUtil.js";
 import { formatLocalDate } from "../../util/DateUtil.js";
 
 const props = defineProps({
@@ -371,6 +371,137 @@ const filteredTagList = computed(() => {
   return tagList.value.filter((item) => normalizedIncludes(item.label, query) || normalizedIncludes(item.tag, query));
 });
 
+// Fixed-membership chip rows. Row assignment is measured once from each chip's
+// widest state (always has "+" and the max digit count of its total). Rows are
+// rendered with `flex-wrap: nowrap` and a fixed 22px height, while each chip
+// inside keeps its natural dynamic width and normal 4px gaps: clicking a chip
+// can only nudge later chips on the same row sideways, never change any chip's
+// row or vertical position, and never push the widest combination out of view.
+const chipMeasureRef = ref(null);
+const tagChipRows = ref([]);
+const yearChipRows = ref([]);
+const facetChipRows = ref({});
+
+function maxCountText(count) {
+  const digits = String(Math.max(0, Number(count) || 0)).length;
+  return "8".repeat(Math.max(1, digits));
+}
+
+function measureMaxChipWidths(specs) {
+  const host = chipMeasureRef.value;
+  if (!host || !specs.length) return [];
+  const nodes = specs.map((spec) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.tabIndex = -1;
+    btn.className = "nx-chip";
+    if (spec.triState) {
+      const mark = document.createElement("span");
+      mark.className = "nx-chip-mark";
+      mark.textContent = triStateMark("and");
+      btn.appendChild(mark);
+    }
+    btn.appendChild(document.createTextNode(spec.label));
+    if (spec.showCount) {
+      const n = document.createElement("span");
+      n.className = "nx-chip-n";
+      n.textContent = maxCountText(spec.count);
+      btn.appendChild(n);
+    }
+    host.appendChild(btn);
+    return btn;
+  });
+  // Read all rects back-to-back without interleaved DOM writes (one layout pass).
+  const widths = nodes.map((node) => node.getBoundingClientRect().width);
+  host.textContent = "";
+  return widths;
+}
+
+function updateChipRows() {
+  const paneEl = paneRef.value;
+  if (!chipMeasureRef.value || !paneEl) return;
+  const cs = getComputedStyle(paneEl);
+  const innerWidth = paneEl.clientWidth
+    - (parseFloat(cs.paddingLeft) || 0)
+    - (parseFloat(cs.paddingRight) || 0);
+  const yearOptions = catalog.value.yearOptions.value;
+  const groups = [
+    {
+      kind: "tags",
+      items: filteredTagList.value,
+      specs: filteredTagList.value.map((item) => ({ label: item.label, count: item.count, showCount: true, triState: true })),
+    },
+    {
+      kind: "years",
+      items: yearOptions,
+      specs: yearOptions.map((year) => ({
+        label: String(year),
+        count: catalog.value.yearCounts.value.get(year),
+        showCount: true,
+        triState: false,
+      })),
+    },
+    ...choiceFacets.value.filter((facet) => facet.as === "chips").map((facet) => {
+      const options = facetOptions(facet);
+      return {
+        kind: "facet",
+        key: facet.key,
+        items: options,
+        specs: options.map((option) => ({
+          label: option.label,
+          count: option.count,
+          showCount: option.count != null,
+          triState: !!facet.excludeable,
+        })),
+      };
+    }),
+  ];
+  const widths = measureMaxChipWidths(groups.flatMap((group) => group.specs));
+  const nextFacetRows = {};
+  let offset = 0;
+  for (const group of groups) {
+    const groupWidths = widths.slice(offset, offset + group.items.length);
+    offset += group.items.length;
+    const rows = packChipRows(group.items, groupWidths, innerWidth);
+    if (group.kind === "tags") tagChipRows.value = rows;
+    else if (group.kind === "years") yearChipRows.value = rows;
+    else nextFacetRows[group.key] = rows;
+  }
+  facetChipRows.value = nextFacetRows;
+}
+
+let chipResizeObserver = null;
+let chipRepackRaf = 0;
+function scheduleChipRepack() {
+  if (chipRepackRaf) cancelAnimationFrame(chipRepackRaf);
+  chipRepackRaf = requestAnimationFrame(() => {
+    chipRepackRaf = 0;
+    updateChipRows();
+  });
+}
+
+watch(
+  [filteredTagList, choiceFacets, facetQueries, () => catalog.value.yearOptions.value, () => props.locale],
+  scheduleChipRepack,
+  { deep: true }
+);
+
+onMounted(() => {
+  updateChipRows();
+  if (typeof ResizeObserver !== "undefined" && paneRef.value) {
+    chipResizeObserver = new ResizeObserver(scheduleChipRepack);
+    chipResizeObserver.observe(paneRef.value);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(scheduleChipRepack).catch(() => {});
+  }
+});
+
+onBeforeUnmount(() => {
+  if (chipResizeObserver) chipResizeObserver.disconnect();
+  if (chipRepackRaf) cancelAnimationFrame(chipRepackRaf);
+});
+
 const isRangeMode = computed(() => catalog.value.dateMode.value === "range");
 
 const quickRanges = computed(() => [
@@ -541,25 +672,31 @@ function selectSingle(facet, value) {
             v-else
             class="nx-chips"
           >
-            <button
-              v-for="option in facetOptions(facet)"
-              :key="option.value"
-              type="button"
-              class="nx-chip"
-              :class="facetChipState(facet.key, option.value) ? `on-${facetChipState(facet.key, option.value)}` : ''"
-              :aria-pressed="!!facetChipState(facet.key, option.value)"
-              @click="catalog.toggleFacet(facet.key, option.value)"
+            <div
+              v-for="(row, rowIndex) in (facetChipRows[facet.key] || [facetOptions(facet)])"
+              :key="rowIndex"
+              class="nx-chip-row"
             >
-              <span
-                v-if="triStateMark(facetChipState(facet.key, option.value))"
-                class="nx-chip-mark"
-              >{{ triStateMark(facetChipState(facet.key, option.value)) }}</span>
-              {{ option.label }}
-              <span
-                v-if="option.count != null"
-                class="nx-chip-n"
-              >{{ chipCount(option.count, filteredFacetCounts.get(facet.key)?.get(option.value)) }}</span>
-            </button>
+              <button
+                v-for="option in row"
+                :key="option.value"
+                type="button"
+                class="nx-chip"
+                :class="facetChipState(facet.key, option.value) ? `on-${facetChipState(facet.key, option.value)}` : ''"
+                :aria-pressed="!!facetChipState(facet.key, option.value)"
+                @click="catalog.toggleFacet(facet.key, option.value)"
+              >
+                <span
+                  v-if="triStateMark(facetChipState(facet.key, option.value))"
+                  class="nx-chip-mark"
+                >{{ triStateMark(facetChipState(facet.key, option.value)) }}</span>
+                {{ option.label }}
+                <span
+                  v-if="option.count != null"
+                  class="nx-chip-n"
+                >{{ chipCount(option.count, filteredFacetCounts.get(facet.key)?.get(option.value)) }}</span>
+              </button>
+            </div>
           </div>
         </template>
 
@@ -684,18 +821,24 @@ function selectSingle(facet, value) {
           v-if="!isRangeMode"
           class="nx-chips"
         >
-          <button
-            v-for="year in catalog.yearOptions.value"
-            :key="year"
-            type="button"
-            class="nx-chip"
-            :class="{ 'on-or': (catalog.filterYears.value || []).includes(year) }"
-            :aria-pressed="(catalog.filterYears.value || []).includes(year)"
-            @click="catalog.toggleYear(year)"
+          <div
+            v-for="(row, rowIndex) in (yearChipRows.length ? yearChipRows : [catalog.yearOptions.value])"
+            :key="rowIndex"
+            class="nx-chip-row"
           >
-            {{ year }}
-            <span class="nx-chip-n">{{ chipCount(catalog.yearCounts.value.get(year), catalog.filteredYearCounts.value.get(year)) }}</span>
-          </button>
+            <button
+              v-for="year in row"
+              :key="year"
+              type="button"
+              class="nx-chip"
+              :class="{ 'on-or': (catalog.filterYears.value || []).includes(year) }"
+              :aria-pressed="(catalog.filterYears.value || []).includes(year)"
+              @click="catalog.toggleYear(year)"
+            >
+              {{ year }}
+              <span class="nx-chip-n">{{ chipCount(catalog.yearCounts.value.get(year), catalog.filteredYearCounts.value.get(year)) }}</span>
+            </button>
+          </div>
         </div>
 
         <div
@@ -821,28 +964,34 @@ function selectSingle(facet, value) {
           v-else
           class="nx-chips"
         >
-          <button
-            v-for="item in filteredTagList"
-            :key="item.tag"
-            type="button"
-            class="nx-chip"
-            :class="tagState(item.tag) ? `on-${tagState(item.tag)}` : ''"
-            :aria-pressed="!!tagState(item.tag)"
-            :data-tag="item.tag"
-            :data-tag-tip="item.tag"
-            :data-tag-label="item.label"
-            @click="catalog.cycleTag(item.tag)"
+          <div
+            v-for="(row, rowIndex) in (tagChipRows.length ? tagChipRows : [filteredTagList])"
+            :key="rowIndex"
+            class="nx-chip-row"
           >
-            <span
-              v-if="triStateMark(tagState(item.tag))"
-              class="nx-chip-mark"
-            >{{ triStateMark(tagState(item.tag)) }}</span>
-            {{ item.label }}
-            <span
-              class="nx-chip-n"
-              :data-nx-tip="tagState(item.tag) === 'not' ? t('filter.excludedCount') : undefined"
-            >{{ chipCount(item.count, catalog.filteredTagCounts.value.get(item.tag)) }}</span>
-          </button>
+            <button
+              v-for="item in row"
+              :key="item.tag"
+              type="button"
+              class="nx-chip"
+              :class="tagState(item.tag) ? `on-${tagState(item.tag)}` : ''"
+              :aria-pressed="!!tagState(item.tag)"
+              :data-tag="item.tag"
+              :data-tag-tip="item.tag"
+              :data-tag-label="item.label"
+              @click="catalog.cycleTag(item.tag)"
+            >
+              <span
+                v-if="triStateMark(tagState(item.tag))"
+                class="nx-chip-mark"
+              >{{ triStateMark(tagState(item.tag)) }}</span>
+              {{ item.label }}
+              <span
+                class="nx-chip-n"
+                :data-nx-tip="tagState(item.tag) === 'not' ? t('filter.excludedCount') : undefined"
+              >{{ chipCount(item.count, catalog.filteredTagCounts.value.get(item.tag)) }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -914,6 +1063,11 @@ function selectSingle(facet, value) {
       </div>
     </section>
 
+    <div
+      ref="chipMeasureRef"
+      class="nx-chip-measure"
+      aria-hidden="true"
+    />
     <NxTagGlossary
       :show="tagGuideOpen"
       :locale="locale"

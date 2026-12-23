@@ -130,7 +130,7 @@ src/
 │   ├── ReadList.js           YAML 读取、日期归一化、名称索引
 │   ├── use*List.js           各目录的数据加载、缓存与字段归一化
 │   ├── UrlParams.js          新旧版共享的 page / tab 查询参数
-│   ├── TagUtil.js            标签文案、配色和三态筛选规则
+│   ├── TagUtil.js            标签文案、配色、三态筛选规则与胶囊分行（packChipRows）
 │   ├── Misc.js               版本对象读取、MF 制作软件判定等纯工具
 │   ├── DescriptionMarkdown.js 两套详情的 Markdown 渲染和外链处理
 │   ├── usePagination.js      新旧版共用的分页状态
@@ -186,7 +186,7 @@ src/pages/<entry>/main.js
 
 - 经典版 `FullscreenModal` 与新版详情共用 `src/util/DateUtil.js` 格式化相对时间，显示在完整日期旁。Softendo 的发布年份范围仍按年份显示。
 - 新版 MF 详情的下载版本胶囊始终把标记为最新的版本排在前面，组内沿用 YAML 顺序。新版详情的版本胶囊超过 10 个时默认显示排序后的前 10 个，并保留标记为最新、当前选中和卡片指定的版本，可展开其余版本或重新收起。
-- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/UrlParams.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
+- 五个目录页共用 `src/util/useCatalog.js`（标题 / 作者双搜索、多选筛选、三态标签、年份或日期区间、排序、分页、`activeId`）与 `NxCatalog.vue`（筛选栏 + 结果栏 + 列表/卡片 + 详情抽屉 + 分页）。筛选胶囊由 `NxFilterPane.vue` 渲染为 `TagUtil.js` 的 `packChipRows` 预先分好的固定行（`.nx-chips > .nx-chip-row > .nx-chip`，行容器 `flex-wrap: nowrap` 且固定高 `22px`），行成员按各胶囊最宽状态排定且**点击切换三态不重排**：只让同行右侧胶囊横移，保证所有胶囊不跨行、纵向位置不变，详见 `DESIGN.md`。标题与作者搜索分两遍（`SearchUtil.searchWithFuzzyFallback`，新旧版共用同一阈值）：第一遍用 `normalizedIncludes` 做标点 / 空格不敏感的严格匹配，严格结果少于 10 条（`FUZZY_FALLBACK_THRESHOLD`）时才补第二遍 `fuzzyMatch` 的错字容错结果（至少 4 个字符才启用编辑距离）；文件名走 `exactFields`（`fileSearch` 字段）的精确归一化匹配，避免错字误命中无关构建。旧版目录页用 `src/util/usePagination.js`，两者都通过 `src/util/UrlParams.js` 把当前页码同步到 URL（`?page=`，第 1 页省略）。
 - 记录模型在 `src/util/next/records.js`。MF 制作软件由 `src/util/Misc.js` 的 `getMfSoftware()` 统一判定，经典版、新版和静态 API 共用。平台自动检测与多数下载路径已收敛到共享规则模块；调整仍存在镜像实现的 `old-versions` 前缀、variant 拆分或 Softendo / Assets 归一化时，必须核对 `useMfList.js`、旧版 `MfGames.vue` 与 `scripts/generate-api.js` 等对应实现。
 - 直达链接：`?id=<record id>`；版本级 `<record id>::<verKey>`；文档页「查看该作者的全部作品」用 `?author=`；新版顶部标题搜索实时写入 `?q=`（作者搜索写入 `?author=`），空值移除参数，刷新或复制地址栏即可还原搜索；旧版四个目录页的单个 Filter 搜索框与这组参数互通：打开链接时预填（优先 `q`，没有时用 `author`），在旧版编辑搜索后写入 `q` 并移除 `author`（`UrlParams.js` 的 `readLegacySearchParam` / `writeLegacySearchParam`）；分页页码用 `?page=<n>`（新旧版共用，第 1 页不写此参数）；旧版 `?game=` / `?asset=` 仍被识别。详情抽屉的分享按钮复制 `?design=next&id=...`，确保收件人打开新版目录并展开该记录。
 - 文档页把 Markdown 中的 `<MfGamesEntry>` / `<AssetsEntry>` / `<SoftendoEntry>` 映射为 `NxEntry*` 单条预览；`<MwLevelsEntry :names="…">` 则映射为一个文档内嵌小目录（`NxEntryMw.vue`，names 为字符串或 `{name, author }` 消歧同名作品；标题 / 作者双搜索、名称 / 作者 / 日期排序（初始顺序跟随全局默认排序，**不提供数据顺序**）、列表 / 卡片切换（与目录页共享 `displayMode` 响应式状态，同页多个组件联动），点击展开详情，无筛选）。旧版同名组件接受同一 `names` prop，按**日期正序**平铺 GameCard（`card-container` 网格，不受全局排序设置影响）。条目可原地展开详情；`DesignMfTable.vue` 按当前设计切换原版 MF 下载表格。

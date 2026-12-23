@@ -189,3 +189,39 @@ export function matchTriStates(states, test) {
 export function matchTagStates(entryTags, tagStates) {
   return matchTriStates(tagStates, (tag) => entryTags.includes(tag));
 }
+
+/**
+ * Greedy first-fit row packing for tri-state filter chip rows with fixed
+ * membership. Rows are computed once from each chip's widest-state width and
+ * rendered with `flex-wrap: nowrap`, so cycling a chip's state can nudge
+ * same-row neighbours sideways without ever moving any chip to another row.
+ * `safety` absorbs sub-pixel rounding between measurement and render.
+ *
+ * @param {Array} items - Chips to pack in display order
+ * @param {number[]} maxWidths - Widest-state pixel width per chip (same order as items)
+ * @param {number} availableWidth - Inner width of the chip container in px
+ * @param {{ gap?: number, safety?: number }} [options]
+ * @returns {Array[]} Array of rows, each holding a slice of `items`
+ */
+export function packChipRows(items, maxWidths, availableWidth, { gap = 4, safety = 2 } = {}) {
+  const budget = Math.max(1, availableWidth - safety);
+  const rows = [];
+  let row = [];
+  let used = 0;
+
+  items.forEach((item, index) => {
+    const width = Math.max(0, Number(maxWidths[index]) || 0);
+    const nextUsed = row.length ? used + gap + width : width;
+    if (row.length && nextUsed > budget) {
+      rows.push(row);
+      row = [item];
+      used = width;
+    } else {
+      row.push(item);
+      used = nextUsed;
+    }
+  });
+
+  if (row.length) rows.push(row);
+  return rows;
+}
