@@ -152,11 +152,11 @@ function close() {
   scheduleUrlWrite(() => updateUrl(null));
 }
 
-// "See all works" for a domestic MF author: no File Hub folder exists, so the
-// author search box takes the first author's name (and the title query is
-// cleared, otherwise it would keep narrowing the results).
+// "View all their works": clear all existing filters (title query, facets,
+// tags, date and image filters) before applying the author search, so the
+// catalog lists all works by that author instead of keeping earlier filters.
 function searchAuthor(name) {
-  props.catalog.setQuery("");
+  props.catalog.clearAll();
   props.catalog.setAuthorQuery(name);
   close();
 }
