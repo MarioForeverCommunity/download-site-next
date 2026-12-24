@@ -2768,7 +2768,7 @@ onBeforeUnmount(() => {
                     class="nx-dl"
                     :class="[
                       downloadToneClass(item),
-                      { 'is-primary': item.primary && !item.tone, 'is-invalid': item.invalid, 'is-warn': item.toolbar },
+                      { 'is-primary': item.primary && !downloadToneClass(item), 'is-invalid': item.invalid, 'is-warn': item.toolbar },
                     ]"
                     :href="item.url"
                     target="_blank"

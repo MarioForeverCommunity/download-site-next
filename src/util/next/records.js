@@ -1415,6 +1415,7 @@ export function buildSoftendoRecords(entries, lan) {
           invalid: false,
           primary: true,
           kind: "installer",
+          tone: toolbar ? "toolbar" : "installer",
           toolbar,
           confirmToolbar: Boolean(ver.toolbar),
         });

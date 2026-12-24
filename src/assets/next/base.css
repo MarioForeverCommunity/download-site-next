@@ -3100,6 +3100,86 @@ button.nx-author-link {
   background: color-mix(in srgb, #d81b60 14%, var(--nx-canvas));
 }
 
+/* Dark theme overrides for Softendo & original-MF tone buttons: the light-mode
+   ink colours sit around 2.5–3.4:1 on #16181a, so lift text, border and tint
+   while keeping the same seven hues (AA >= 5.5:1 rest and hover). */
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-installer {
+  border-color: color-mix(in srgb, #4da3ff 45%, var(--nx-line));
+  color: #6cb0ff;
+  background: color-mix(in srgb, #4da3ff 12%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-toolbar {
+  border-color: color-mix(in srgb, #e67e22 45%, var(--nx-line));
+  color: #f2a654;
+  background: color-mix(in srgb, #e67e22 13%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-exe {
+  border-color: color-mix(in srgb, #22c55e 45%, var(--nx-line));
+  color: #4ecf7b;
+  background: color-mix(in srgb, #22c55e 11%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-archive {
+  border-color: color-mix(in srgb, #bd4de2 45%, var(--nx-line));
+  color: #d58bf0;
+  background: color-mix(in srgb, #bd4de2 12%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-swf {
+  border-color: color-mix(in srgb, #ff5b5b 45%, var(--nx-line));
+  color: #ff8080;
+  background: color-mix(in srgb, #ff5b5b 12%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-kliktopia {
+  border-color: color-mix(in srgb, #2dd4bf 45%, var(--nx-line));
+  color: #4ed4c3;
+  background: color-mix(in srgb, #2dd4bf 11%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-selfextract {
+  border-color: color-mix(in srgb, #ec4899 45%, var(--nx-line));
+  color: #f47da8;
+  background: color-mix(in srgb, #ec4899 12%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-installer:hover {
+  border-color: color-mix(in srgb, #4da3ff 64%, var(--nx-line));
+  background: color-mix(in srgb, #4da3ff 20%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-toolbar:hover {
+  border-color: color-mix(in srgb, #e67e22 64%, var(--nx-line));
+  background: color-mix(in srgb, #e67e22 21%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-exe:hover {
+  border-color: color-mix(in srgb, #22c55e 64%, var(--nx-line));
+  background: color-mix(in srgb, #22c55e 19%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-archive:hover {
+  border-color: color-mix(in srgb, #bd4de2 64%, var(--nx-line));
+  background: color-mix(in srgb, #bd4de2 20%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-swf:hover {
+  border-color: color-mix(in srgb, #ff5b5b 64%, var(--nx-line));
+  background: color-mix(in srgb, #ff5b5b 20%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-kliktopia:hover {
+  border-color: color-mix(in srgb, #2dd4bf 64%, var(--nx-line));
+  background: color-mix(in srgb, #2dd4bf 19%, var(--nx-canvas));
+}
+
+:root[data-nx-theme="dark"] .nx-dl.nx-dl.is-tone-selfextract:hover {
+  border-color: color-mix(in srgb, #ec4899 64%, var(--nx-line));
+  background: color-mix(in srgb, #ec4899 20%, var(--nx-canvas));
+}
+
 /* Inline extraction code inside the download button. */
 .nx-dl-code-inline {
   font-size: 10px;
