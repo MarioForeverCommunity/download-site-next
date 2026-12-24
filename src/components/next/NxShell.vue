@@ -240,6 +240,14 @@ function newLabel(item) {
     || newField(item, "name", displayLocale.value) || label(item, "name");
 }
 
+const CATALOG_PAGE_IDS = new Set([
+  "mf-games",
+  "mw-levels",
+  "mwr-levels",
+  "assets",
+  "softendo",
+]);
+
 const NAV_ICONS = {
   index: "home",
   "mf-games": "list",
@@ -694,8 +702,8 @@ const languageLabel = computed(() => localeInfo(displayLocale.value).name);
 const isPhone = ref(false);
 const isCompactDrawer = ref(false);
 const isDrawer = computed(() => isPhone.value || isCompactDrawer.value);
-// 861–1024px keeps the original narrow-desktop title compromise: the rail and
-// filter pane are both visible there, so mw-levels still drops to its short label.
+// 861–1024px keeps the narrow-desktop title compromise: the rail and search
+// inputs share the topbar there, so catalog pages drop to their short labels.
 const isCompactDesktop = ref(false);
 const isIconRail = computed(() => railCollapsed.value
   && !isDrawer.value
@@ -744,10 +752,10 @@ const pageTitle = computed(() => {
   if (isPhone.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
     return optionLabel(entry);
   }
-  // mw-levels has unusually long full titles; at 1024px the topbar is
-  // too cramped, so it uses the compact sidebar label too — non-Simplified only.
-  if (isCompactDesktop.value && props.pageId === "mw-levels"
-      && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
+  // Narrow desktop (861–1024px): catalog pages use the compact sidebar label
+  // across all locales because the rail and search inputs share one topbar row.
+  // Wide desktops and non-catalog pages keep their full titles.
+  if (isCompactDesktop.value && entry && CATALOG_PAGE_IDS.has(entry.id)) {
     return optionLabel(entry);
   }
   // The Softendo catalog is the one page whose Chinese title is long enough to
