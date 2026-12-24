@@ -65,7 +65,7 @@
   --nx-r-lg: 8px;
   --nx-rail-w: 244px;
   --nx-rail-collapsed-w: 64px;
-  --nx-pane-w: 236px;
+  --nx-pane-w: 264px;
   --nx-drawer-w: min(600px, 100vw);
   --nx-shadow-1: 0 1px 2px rgba(23, 24, 26, 0.06);
   --nx-shadow-2: 0 12px 32px rgba(23, 24, 26, 0.13);
@@ -4427,8 +4427,8 @@ html .nx-doc .carousel .carousel__next {
 
 @media (max-width: 1024px) {
   :root {
-    --nx-rail-w: 208px;
-    --nx-pane-w: 212px;
+    --nx-rail-w: 216px;
+    --nx-pane-w: 236px;
   }
 
   /* At 861-1024px the rail and filter pane are both still visible, leaving only
