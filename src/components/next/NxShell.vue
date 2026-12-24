@@ -745,11 +745,12 @@ function navItemLabel(item) {
 
 const pageTitle = computed(() => {
   const entry = pageEntry.value;
-  // Phones + a non-Simplified interface (English, Polish, Traditional Chinese):
-  // use the sidebar's compact label. This has to win over a `title` prop too —
-  // some pages pass their full title explicitly, and that is what wrapped the
+  // Narrow viewports (≤860px, regardless of User-Agent) + a non-Simplified
+  // interface (English, Polish, Japanese, Korean, Traditional Chinese): use the
+  // sidebar's compact label. This has to win over a `title` prop too — some
+  // pages pass their full title explicitly, and that is what wrapped the
   // topbar and pushed the action buttons off the right edge.
-  if (isPhone.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
+  if (isDrawer.value && (contentLang.value !== "zh" || isTraditionalUi.value) && entry) {
     return optionLabel(entry);
   }
   // Narrow desktop (861–1024px): catalog pages use the compact sidebar label
@@ -758,10 +759,9 @@ const pageTitle = computed(() => {
   if (isCompactDesktop.value && entry && CATALOG_PAGE_IDS.has(entry.id)) {
     return optionLabel(entry);
   }
-  // The Softendo catalog is the one page whose Chinese title is long enough to
-  // crowd the phone topbar (the others are already short), so it uses the
-  // sidebar name there too.
-  if (isPhone.value && entry && (entry.id === "softendo" || entry.id === "mwr-levels")) {
+  // Softendo and mwr-levels have Chinese titles long enough to crowd the narrow
+  // topbar (the others are already short), so they use the sidebar name there too.
+  if (isDrawer.value && entry && (entry.id === "softendo" || entry.id === "mwr-levels")) {
     return optionLabel(entry);
   }
   if (props.title) return props.title;
