@@ -418,8 +418,8 @@ export default {
       description: "The following are experimental features. They may be adjusted, integrated into the standard settings, or made default options in future versions based on user feedback. They may also be removed.",
       toggle: "Merged Mario Worker Levels Catalog",
       hint: "When enabled, MW 1.1, SMWP, and MW Remake levels appear in one catalog under MW Levels, and the MW Remake catalog link redirects there. The page reloads after changing this setting; the legacy design is unaffected.",
-      singleColumnToggle: "Optimize single-column and mobile list layouts",
-      singleColumnHint: "When enabled, single-column card views place the image on the left, details on the right, and actions below; mobile list views (≤860px) use the borderless layout with dividers. Multi-column cards and the desktop list are unchanged.",
+      singleColumnToggle: "Optimize single-column and narrow-screen list layouts",
+      singleColumnHint: "When enabled, single-column card views place the image on the left, details on the right, and actions below; narrow-desktop and mobile list views (≤1024px) use the borderless layout with dividers. Multi-column cards and the wide-desktop list are unchanged.",
     },
     doc: {
       title: "About this catalog",

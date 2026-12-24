@@ -53,7 +53,7 @@ const props = defineProps({
 });
 
 const labSingleColumnCards = getLabSingleColumnCards();
-const mobileListLayout = useMediaQuery("(max-width: 860px)");
+const compactListLayout = useMediaQuery("(max-width: 1024px)");
 
 const emit = defineEmits(["clear-external-filters"]);
 
@@ -299,7 +299,7 @@ const countTotal = computed(() => props.totalCount ?? props.records.length);
     </div>
 
     <div
-      v-else-if="view === 'cards' || (labSingleColumnCards && mobileListLayout)"
+      v-else-if="view === 'cards' || (labSingleColumnCards && compactListLayout)"
       class="nx-cards"
       :class="{ 'nx-cards-row-view': view !== 'cards' }"
     >

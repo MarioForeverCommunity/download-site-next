@@ -105,7 +105,7 @@ const emit = defineEmits(["random"]);
 
 const { t } = useI18n(() => props.locale);
 const labSingleColumnCards = getLabSingleColumnCards();
-const mobileListLayout = useMediaQuery("(max-width: 860px)");
+const compactListLayout = useMediaQuery("(max-width: 1024px)");
 
 const text = computed(() => ({
   count: (n, total, filtered) => t(filtered ? "catalog.countFiltered" : "catalog.count", { n, total }),
@@ -658,7 +658,7 @@ defineExpose({ randomRecord, open });
         </div>
 
         <div
-          v-else-if="showCards && (catalog.view.value === 'cards' || (labSingleColumnCards && mobileListLayout))"
+          v-else-if="showCards && (catalog.view.value === 'cards' || (labSingleColumnCards && compactListLayout))"
           class="nx-cards"
           :class="{ 'nx-cards-row-view': catalog.view.value !== 'cards' }"
         >
