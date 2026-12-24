@@ -320,6 +320,12 @@ export const TAG_METADATA = {
     descriptions: { "zh-Hans": "本作有除了马里奥和路易吉以外的可供玩家游玩的角色。", "zh-Hant": "本作包含瑪利歐與路易吉以外的可遊玩角色。", "en": "Features playable characters other than Mario and Luigi.", "pl": "Zawiera grywalne postacie inne niż Mario i Luigi.", "ja": "マリオとルイージ以外のプレイアブルキャラクターがいます。", "ko": "마리오와 루이지 외에 플레이할 수 있는 캐릭터가 있습니다." },
     colors: { light: { "bg": "#ffe8e0", "border": "#f08060", "text": "#c25334" }, dark: { "bg": "#3a211a", "border": "#FF9670", "text": "#FF9670" } },
   },
+  "Chaos": {
+    slug: "chaos",
+    labels: { "zh-Hans": "混沌", "zh-Hant": "混亂", "en": "Chaos", "pl": "Chaos", "ja": "カオス", "ko": "카오스" },
+    descriptions: { "zh-Hans": "其中包含一些关卡，里面充斥着数量极其夸张的危险要素，令玩家应接不暇，严重干扰了游戏体验。", "zh-Hant": "包含關卡，其中充斥著數量誇張的危險要素，讓玩家難以招架。", "en": "Contains levels with an absurd amount of hazards that overwhelm the player's experience.", "pl": "Zawiera poziomy z absurdalną ilością przeszkód, które przytłaczają rozgrywkę.", "ja": "常軌を逸した量の障害物があるレベルを含み、プレイヤーの体験を圧倒します。", "ko": "플레이어의 경험을 압도할 정도로 터무니없이 많은 위험 요소가 배치된 레벨들이 포함되어 있습니다." },
+    colors: { light: { "bg": "#eaeaf8", "border": "#6d6dc0", "text": "#4a4a9e" }, dark: { "bg": "#1f1f38", "border": "#6d6dc0", "text": "#6d6dc0" } },
+  },
   "Castle": {
     slug: "castle",
     labels: { "zh-Hans": "城堡", "zh-Hant": "城堡", "en": "Castle", "pl": "Zamek", "ja": "城", "ko": "성" },
@@ -514,4 +520,5 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Casual",
   "Troll",
   "Custom Character",
+  "Chaos",
 ]);
