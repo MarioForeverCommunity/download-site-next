@@ -3660,10 +3660,12 @@ html .nx-doc td {
 
 /* tab strip inside docs (markdown uses .radio-inputs).
    The markdown files ship their own legacy pill styling (rounded container with
-   a full border and shadow). Doubled class + !important-free specificity resets
-   it to a plain underlined tab strip; the only rule that survives is the active
-   tab's bottom border, which is the underline the design wants. */
-html .nx-doc .radio-inputs.radio-inputs {
+   a full border and shadow), including `body.dark` overrides that are injected
+   after this sheet. `html body` + doubled class keeps specificity above those
+   scoped rules without !important and resets it to a plain underlined tab strip;
+   the only rule that survives is the active tab's bottom border, which is the
+   underline the design wants. */
+html body .nx-doc .radio-inputs.radio-inputs {
   display: flex;
   flex-wrap: wrap;
   gap: 0;
@@ -3679,7 +3681,8 @@ html .nx-doc .radio-inputs.radio-inputs {
   line-height: 1.3;
 }
 
-html .nx-doc .radio-inputs.radio-inputs .radio {
+html body .nx-doc .radio-inputs.radio-inputs .radio,
+html body .nx-doc .radio-inputs.radio-inputs .radio:hover {
   flex: 0 0 auto;
   text-align: left;
   border-radius: 0;
@@ -3689,7 +3692,7 @@ html .nx-doc .radio-inputs.radio-inputs .radio {
   border: 0;
 }
 
-html .nx-doc .radio-inputs.radio-inputs .radio .radio-text {
+html body .nx-doc .radio-inputs.radio-inputs .radio .radio-text {
   display: block;
   padding: 7px 10px;
   border: 0;
@@ -3702,25 +3705,25 @@ html .nx-doc .radio-inputs.radio-inputs .radio .radio-text {
   background: transparent;
 }
 
-html .nx-doc .radio-inputs.radio-inputs .radio:hover .radio-text {
+html body .nx-doc .radio-inputs.radio-inputs .radio:hover .radio-text {
   color: var(--nx-ink);
   background: transparent;
 }
 
-html .nx-doc .radio-inputs.radio-inputs .radio.checked,
-html .nx-doc .radio-inputs.radio-inputs .radio.checked:hover {
+html body .nx-doc .radio-inputs.radio-inputs .radio.checked,
+html body .nx-doc .radio-inputs.radio-inputs .radio.checked:hover {
   background: transparent;
   box-shadow: none;
 }
 
-html .nx-doc .radio-inputs.radio-inputs .radio.checked .radio-text {
+html body .nx-doc .radio-inputs.radio-inputs .radio.checked .radio-text {
   color: var(--nx-ink);
   font-weight: 600;
   border-bottom-color: var(--nx-accent);
 }
 
-html .nx-doc .radio-inputs.radio-inputs + div > h2:first-child,
-html .nx-doc .radio-inputs.radio-inputs + h2 {
+html body .nx-doc .radio-inputs.radio-inputs + div > h2:first-child,
+html body .nx-doc .radio-inputs.radio-inputs + h2 {
   margin-top: 16px;
   padding-top: 0;
   border-top: 0;
