@@ -28,8 +28,8 @@
 脚本行为：
 
 1. 使用 `/run/lock/mfdownload-deploy.lock` 防止重叠运行。
-2. 分别获取网站仓与数据仓 `origin/main` 的精确 SHA。
-3. 与当前 `manifest.json` 比较；相同则退出。失败版本进入 15 分钟冷却，避免每 3 分钟重复切换故障版本。
+2. 分别以 `--quiet` 获取网站仓与数据仓 `origin/main` 的精确 SHA。
+3. 与当前 `manifest.json` 比较；相同则静默退出，不向日志追加内容。失败版本进入 15 分钟冷却，避免每 3 分钟重复切换故障版本。
 4. 在固定工具目录 `tooling/site` 检出对应网站 SHA；只有 `package.json` 或 `bun.lock` 的内容指纹变化时才执行 `bun install`，普通站点修改与纯数据发布都复用已有依赖。数据通过 `git archive` 从精确数据 SHA 导出，不读取工作树中的未提交文件。
 5. 网站 SHA 变化时由 Vite 完整构建前端，并重新打包 Bun API；只有数据 SHA 变化时传入 `MFD_REUSE_SITE_FROM=<当前 release>`，只复制上一 release 的前端静态文件与 `server/api.js`，重新生成数据、图片索引、静态 API 与 manifest，不执行 Vite 构建和服务端打包。
 6. 验证所需文件、manifest SHA、打包后的 Bun API、静态 API 与页面健康状态。
@@ -53,6 +53,8 @@
 9. 至少观察一个完整运行周期，再决定何时清理 legacy webroot 归档。
 
 `/data/wwwroot/download.marioforever.net` 与 `/data/mfdownload/current` 都直接指向同一个真实 release。发布时脚本会同时更新两个链接，因此 Nginx 配置无需修改，WinSCP 也能把 webroot 作为单层链接目录直接打开。回滚时脚本同样会把两个链接切回上一份完整 release 并重启 API。
+
+`/etc/logrotate.d/mfdownload-deploy` 每周轮转一次，保留最近 5 份日志；`maxsize 10M` 仍作为单份日志提前轮转上限。
 
 ## 回滚
 

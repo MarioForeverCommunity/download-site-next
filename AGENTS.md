@@ -82,7 +82,7 @@ dist/api/*.json              ← 静态 JSON API（发布产物）
 ### 4.1 生产发布与分支
 
 - 站点代码和文档先在 `next` 开发、提交；上线时将 `main` 快进到 `next`（如 `git merge --ff-only next`）并把两个分支推送到远端。生产脚本只跟踪网站仓与数据仓的 `origin/main`；数据更新完全在数据仓库完成，不需要提交网站仓。
-- 生产统一根目录为 `/data/mfdownload/`，包含 `mfdownload-next/`、`mfdownload-data/`、`releases/`、`tmp/`、`state/` 与 `current`。`/root/deploy_mfdownload.sh` 每 3 分钟检查一次上游，日志在 `/root/deploy_mfdownload.log`；发布成功只保留最近 3 份 release，当前版本永不清理。
+- 生产统一根目录为 `/data/mfdownload/`，包含 `mfdownload-next/`、`mfdownload-data/`、`releases/`、`tmp/`、`state/` 与 `current`。`/root/deploy_mfdownload.sh` 每 3 分钟静默检查一次上游，只有检测到更新或需要修复时才写 `/root/deploy_mfdownload.log`；日志每周轮转、保留最近 5 份（单份超过 10M 会提前轮转）。发布成功只保留最近 3 份 release，当前版本永不清理。
 - `/data/mfdownload/current` 和 `/data/wwwroot/download.marioforever.net` 都直接指向同一个真实 release，是两个独立的单层链接；Nginx 配置位于 `/etc/nginx/sites-available/download.marioforever.net.conf`，`sites-enabled` 中是指向它的符号链接。`mfdownload-api.service` 从 `current` 运行打包后的 Bun API。
 - 数据变更而网站 SHA 未变时，部署脚本通过 `MFD_REUSE_SITE_FROM` 复用当前 release 的前端静态文件与 `server/api.js`，只重建数据、图片索引、静态 API 与 manifest；同时复用 `tooling/site` 中已安装的站点依赖，不再执行 `bun install` 或 Vite 构建。普通站点修改只切换工具目录的检出提交并完整构建，只有 `package.json` / `bun.lock` 指纹变化时才重新执行 `bun install`。此时页面的“构建于”保持原前端构建时间，“数据更新于”取自新的 `dataPublishedAt`。发布失败、构建失败或上游暂不可用时保留当前 release，不覆盖在线目录。
 - `next` 的 Cloudflare Pages 自动部署已禁用并计划下线；当前不依赖 Cloudflare Pages 提供生产站点或数据交付。可视化预览使用本地 `bun run dev` / `bun run preview` 或服务器受控影子目录。

@@ -175,9 +175,8 @@ validate_release() {
   stop_smoke_api
 }
 
-log "Checking upstream site and data revisions."
-git -C "$SITE_REPO" fetch --prune origin main
-git -C "$DATA_REPO" fetch --prune origin main
+git -C "$SITE_REPO" fetch --quiet --prune origin main
+git -C "$DATA_REPO" fetch --quiet --prune origin main
 SITE_SHA="$(git -C "$SITE_REPO" rev-parse origin/main)"
 DATA_SHA="$(git -C "$DATA_REPO" rev-parse origin/main)"
 DATA_TREE_SHA="$(git -C "$DATA_REPO" rev-parse "${DATA_SHA}:data")"
@@ -208,7 +207,6 @@ if [[ "$CURRENT_SITE_SHA" == "$SITE_SHA" && "$CURRENT_DATA_SHA" == "$DATA_SHA" ]
     log "Repairing webroot symlink to ${EXPECTED_WEBROOT_TARGET}."
     activate_current "$CURRENT_TARGET"
   fi
-  log "Already running site ${SITE_SHA:0:12} and data ${DATA_SHA:0:12}."
   exit 0
 fi
 
