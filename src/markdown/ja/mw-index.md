@@ -69,7 +69,7 @@ glider521alがGameMaker 7で制作したMario Forever風のエディターです
 **A**: 現在、[Mario Worker 1.1・Super Mario Worker Projectのカタログ](mw-levels.html)と[Mario Worker Remakeのカタログ](mwr-levels.html)を運営しています。後者には[Mario Worker Database](https://marioworkerdatabase.altervista.org/)と他のコミュニティからの作品が含まれます。データベースの作品の大部分は追加済みですが、**他の入手先の作品には未収録のものがあり、カタログは完成していません**。その他の派生版の作品は現在掲載していませんが、YouTube、Discordサーバー、Mario Foreverのフォーラムなどで探せます。
 
 **Q: Mario Worker RemakeはMario Worker 1.0の作品を読み込めますか？**  
-**A**:一部が原作を基にしていても、派生版どうしは一般に互換性がありません。主な例外は、Mario Worker 1.1の作品を読み込めるSuper Mario Worker Projectです。原則として、作品の制作に使われたバージョンで遊ぶことをお勧めします。
+**A**: 一部が原作を基にしていても、派生版どうしは一般に互換性がありません。主な例外は、Mario Worker 1.1の作品を読み込めるSuper Mario Worker Projectです。原則として、作品の制作に使われたバージョンで遊ぶことをお勧めします。
 
 ## Mario Workerのファイル形式一覧
 - `mfs` — Mario Worker 1.0（レベル）、Mario Worker 1.1（シナリオ）、Super Mario Worker Project v0.x（シナリオ）、Mario Worker Remake v1.2〜v2.1.0.5（レベル）
