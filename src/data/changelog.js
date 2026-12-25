@@ -5,6 +5,40 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0-rc.12",
+    date: "2026-12-25",
+    features: [
+      "MF 作品目录新增语言筛选与详情语言信息：新版支持「或 / 与 / 非」三态胶囊，经典版支持单选下拉；静态 API 与 API v2 同步返回 `language` 并支持语言筛选"
+    ],
+    features_en: [
+      "MF fangames now support language filters and language information in details. The redesigned catalog offers OR / AND / NOT language pills, while the classic catalog uses a single-select dropdown. The static API and API v2 expose `language` and support language filtering"
+    ],
+    improvements: [
+      "新版全局设置的「实验室功能」新增「优化单列与窄屏列表排布」：开启后，卡片视图每行只有一张卡片时改为图片在左、信息在右，并在信息下方显示与列表模式相同的操作按钮；图片采用圆角描边样式并适当放大。窄桌面端与移动端（≤1024px）的列表视图复用相同内容与条目内边距，但移除列表模块外围留白、卡片外框和卡片间距，以作品间分割线分隔。宽桌面端多列卡片与列表保持不变",
+      "新版桌面固定筛选栏略微加宽，筛选项显示更舒展；胶囊筛选组增加最大高度，超出部分可用滚轮上下滚动",
+      "新版详情抽屉点击「查看该作者的全部作品」时，自动清除先前已选的关键词、分类与标签等筛选条件，只按该作者筛选全部作品",
+      "新版窄桌面端（861–1024px）的目录页顶栏在所有语言下改用简短标题，避免与搜索框互相挤压"
+    ],
+    improvements_en: [
+      "The redesigned global settings add Optimize single-column and narrow-screen list layouts under Labs: when a card grid has one card per row, card view places the image on the left and details on the right, with action buttons below the details. Images use the rounded, bordered treatment of thumbnails at a larger size. On narrow desktops and mobile screens (1024px wide or narrower), list view reuses the same content and item padding, but removes the list module's outer spacing, card borders, and spacing between cards, separating items with dividers. Wide-desktop multi-column cards and the wide-desktop list remain unchanged",
+      "The redesigned desktop fixed filter sidebar is slightly wider for more breathing room, and its filter pill groups now have a maximum height and can be scrolled with the mouse wheel",
+      "Clicking View all their works in the redesigned detail drawer now clears previously selected search keywords, facets and tag filters before searching the author, so all of their works are listed",
+      "Catalog pages on narrow desktops (861–1024px) now use short topbar titles in all languages so the title and search boxes have enough room"
+    ],
+    fixes: [
+      "新版筛选胶囊切换「或 / 与 / 非」状态时不再上下跳动或挤到其他行，连续点击更顺手",
+      "修复新版深色模式下 Mario Forever、Mario Worker 导航文档的 tab 栏底色不透明的问题",
+      "修复新版深色模式下 Softendo 详情抽屉部分下载按钮显示为实心强调色的问题，并优化 Softendo 与原版 Mario Forever 各类下载按钮在深色模式下的配色和对比度"
+    ],
+    fixes_en: [
+      "Filter pills in the redesigned interface no longer jump vertically or wrap onto other rows when cycling through OR / AND / NOT, making repeated clicks easier",
+      "Fixed the non-transparent tab strip background in dark mode on the redesigned Mario Forever and Mario Worker resource pages",
+      "Fixed some Softendo detail download buttons turning solid accent blue in dark mode, and improved the colors and contrast of Softendo and original Mario Forever download buttons in dark mode"
+    ],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.11",
     date: "2026-12-21",
     features: [
@@ -64,7 +98,7 @@ export const changelog = [
       "Title and author searches in the redesigned catalogs stay in the address bar (`?q=` / `?author=`), so a reload or a shared link restores the same results. `design` and `lang` are now implicit parameters: they are applied when a page opens and removed from the address bar right away, leaving other query parameters untouched",
       "MF catalog adds a Flash platform, and can set a known platform manually per version (Windows, Linux, macOS, Android, iOS, J2ME, Flash), overriding automatic detection; the static API and API v2 expose the field and support filtering by platform",
       "The redesigned interface now uses custom-styled tooltips and adds tag descriptions: tag descriptions are available in both the redesigned filter pane and the legacy tag filter window, and hovering over a tag shows an explanation tooltip colored for that tag; Story, Arcade and Find the Differences tags have also been added",
-      "The redesigned MF catalog adds an orange Updated badge for multi-version games whose latest version was updated within 30 days; it can appear alongside New",
+      "The redesigned MF catalog adds an orange Updated badge for multi-version games whose latest version was updated within 30 days",
       "API v2 adds dynamic date filters `recent` and `new`, accepting the last 1–30 days (`true` equals 30 days; `false`/`0` exclude the last 30 days). For MF, `new` checks the earliest version's release date; in MW, MWR and other catalogs `new` is an alias of `recent`. API v2 also dynamically includes the MF Inactive tag in filters, facets and returned results, while the automatic Demo tag is now written into MF records' `tags` in the static API without duplicating an existing same-named tag"
     ],
     improvements: [
