@@ -76,7 +76,7 @@ Mario Constructor Master 是 Mario Worker 2 的後繼作品，由 Rubis et Cie �
 
 Mario Worker Android 是由 Alexandro Games 開發、以 Mario Worker 1.0 為基礎製作的 Mario Forever 關卡編輯器。它與其他以 MW 1.0 為基礎的編輯器均不相容。
 
-<AssetsEntry name="Mario Worker Android" />
+<AssetsEntry name="Mario Worker Android" variant="v1.5" />
 
 ### Mario Constructor Forever
 

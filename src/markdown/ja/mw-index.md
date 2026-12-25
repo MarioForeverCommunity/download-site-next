@@ -57,7 +57,7 @@ Rubis et CieとTheMarioVariableがC++で開発したMario Worker 2の後継作�
 ### Mario Worker Android
 Alexandro GamesがMario Worker 1.0を基に開発したエディターです。他の1.0系エディターとは互換性がありません。
 
-<AssetsEntry name="Mario Worker Android" />
+<AssetsEntry name="Mario Worker Android" variant="v1.5" />
 
 ### Mario Constructor Forever
 glider521alがGameMaker 7で制作したMario Forever風のエディターです。物理挙動は原作やMario Worker 1.1と異なります。

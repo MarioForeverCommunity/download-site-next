@@ -80,7 +80,7 @@ Mario Constructor Master to następca Mario Worker 2, opracowany przez Rubis et 
 
 Mario Worker Android to edytor poziomów do Mario Forever oparty na Mario Worker 1.0, opracowany przez Alexandro Games. Nie jest kompatybilny z innymi edytorami bazującymi na Mario Worker 1.0.
 
-<AssetsEntry name="Mario Worker Android" />
+<AssetsEntry name="Mario Worker Android" variant="v1.5" />
 
 ### Mario Constructor Forever
 
