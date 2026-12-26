@@ -155,9 +155,9 @@ DESIGN.md                     新版设计的布局、交互与交接说明（�
 
 ### 6.1 设计选择与默认值
 
-- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。`?design=` 与 `?lang=` 是**隐式参数**：页面读取并应用后立即从地址栏清除，同时保留其他查询参数。只有用户在新版界面主动点击「切换到经典设计」才把旧版写入 localStorage；`?design=legacy` 只对本次访问生效、不写入存储（否则旧版仍是默认设计时无意访问过旧版的访客，会在新版成为默认后被困在旧版）。`?design=next` 仍写回 localStorage，避免旧版的多页跳转丢失选择。
+- 解析顺序：`?design=` URL 参数 → localStorage `design` 键 → `DEFAULT_DESIGN`（`src/util/Design.js`）。`?design=` 与 `?lang=` 是**隐式参数**：页面读取并应用后立即从地址栏清除，同时保留其他查询参数。只有用户在新版界面主动点击「切换到经典设计」才把旧版写入 localStorage；`?design=legacy` 只对本次访问生效、不写入存储（避免一次带 `?design=legacy` 的访问让访客之后被困在旧版）。`?design=next` 仍写回 localStorage，避免旧版的多页跳转丢失选择。
 - 别名：`new` / `modern` / `beta` → `next`；`old` / `classic` → `legacy`。
-- 默认值：`3.0.0` 正式版发布前为旧版；`3.0.0` 稳定版及之后的版本（含 `3.0.1-beta.x`、`3.1.0-rc.x` 等预发布版）为新版。发版前验收新版需用 `?design=next` 或界面内开关。
+- 默认值：`3.0.0` 起固定为新版设计（`DEFAULT_DESIGN = NEXT_DESIGN`），不再根据 `package.json` 版本号区分稳定版与预发布版。旧版仍可通过 `?design=legacy` 或界面内开关进入。
 - 切换会整页重载，以重新执行入口 `main.js`；不要改成组件内热切换（两套界面的全局副作用如 `dark-mode.css` 的裸标签样式无法干净交接）。
 - `navTop` 中标记 `show_legacy_en: false` 的页面（如 `mw-levels.html`）在旧版英文导航中隐藏。英文直达该页面时启动新版并保留原有设计偏好。中文仍可启动旧版。从非中文界面（英文、波兰语、日语、韩语）的 MW 关卡目录切回旧版时进入旧版首页。
 - 入口：旧版「全局设置」弹窗的「界面设计」行；新版顶栏设置抽屉的「切换到经典设计」。控件统一为 `src/components/DesignSwitch.vue`（`chip` / `menu` / `row` 三种形态）。

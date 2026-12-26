@@ -1,5 +1,4 @@
 import { ref } from "vue";
-import packageJson from "../../package.json";
 import { navTop } from "../config.js";
 import { getLocale, legacyLangOf } from "../i18n/index.js";
 import { clearImplicitParams } from "./UrlParams.js";
@@ -16,9 +15,8 @@ import { readStoredString, writeStoredString } from "./StorageUtil.js";
 // DEFAULT_DESIGN. The parameter is implicit: it is applied once on load and then
 // removed from the address bar, keeping every other query parameter. Only an
 // explicit switch in the UI stores a choice; the legacy design in particular is
-// never persisted from a URL alone, so visitors who merely saw the legacy UI
-// while it was still the default move on to the new design when the default
-// flips.
+// never persisted from a URL alone, so visitors who merely opened a legacy
+// link return to the default new design afterwards.
 //
 // The choice lives in localStorage under the same `design` key, mirroring the
 // theme (`darkMode`, see Theme.js): a cookie would only live for the browser
@@ -27,17 +25,7 @@ import { readStoredString, writeStoredString } from "./StorageUtil.js";
 export const LEGACY_DESIGN = "legacy";
 export const NEXT_DESIGN = "next";
 
-// The redesigned UI becomes the default once 3.0.0 ships as a stable release.
-// Prerelease builds of 3.0.0 itself (3.0.0-beta.x / 3.0.0-rc.x) keep the legacy
-// UI as the fallback; the new design stays reachable via `?design=next` or the
-// in-site switch in the meantime. Versions after 3.0.0 already treat the new
-// design as released, so their prereleases (3.0.1-beta.x, 3.1.0-rc.x, …) use it
-// as the default too.
-const [coreVersion, ...versionSuffix] = String(packageJson.version).split(/[-+]/);
-const [majorVersion, minorVersion, patchVersion] = coreVersion.split(".").map(Number);
-const isAfter300 = majorVersion > 3 || (majorVersion === 3 && (minorVersion > 0 || patchVersion > 0));
-const isStable300 = majorVersion === 3 && minorVersion === 0 && patchVersion === 0 && versionSuffix.length === 0;
-export const DEFAULT_DESIGN = isAfter300 || isStable300 ? NEXT_DESIGN : LEGACY_DESIGN;
+export const DEFAULT_DESIGN = NEXT_DESIGN;
 
 const DESIGN_VALUES = [LEGACY_DESIGN, NEXT_DESIGN];
 

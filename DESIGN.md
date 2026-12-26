@@ -17,7 +17,7 @@ URL 参数可直接指定当前这次访问的设计与语言。`design` 与 `la
 /mf-games.html?lang=zh-Hant&q=...     # 繁体中文并搜索，随后地址栏只剩 ?q=...
 ```
 
-只有用户在新版界面主动点击「切换到经典设计」时，旧版才会写入浏览器本地存储（`design` 键）；仅靠 `?design=legacy` 打开旧版（分享链接、书签，或旧版仍为默认设计时的一次验收访问）不会写入存储，因此新版成为默认设计后这些访客会自然进入新版。`?design=next` 仍会写入存储，避免旧版的多页跳转丢失选择。
+只有用户在新版界面主动点击「切换到经典设计」时，旧版才会写入浏览器本地存储（`design` 键）；仅靠 `?design=legacy` 打开旧版（分享链接、书签或验收访问）不会写入存储，下次不带参数访问时仍默认进入新版。`?design=next` 仍会写入存储，避免旧版的多页跳转丢失选择。
 
 别名：`new` / `modern` / `beta` → 新版，`old` / `classic` → 旧版。切换为整页重载，保证两套界面的全局副作用（如 `dark-mode.css` 的裸标签样式）互不残留。
 
@@ -29,9 +29,7 @@ URL 参数可直接指定当前这次访问的设计与语言。`design` 与 `la
 
 ## 2. 默认设计
 
-`src/util/Design.js` 的 `DEFAULT_DESIGN` 决定未指定时的默认界面。新版设计在 3.0.0 正式版发布前**不作为默认设计**：`package.json` 版本号为 `3.0.0` 的预发布版本（如 `3.0.0-beta.0`、`3.0.0-rc.1`）默认沿用旧版，正式发布 `3.0.0` 后自动切为新版。3.0.0 之后的版本（如 `3.0.1-beta.1`、`3.1.0-rc.0`）已视为新版正式发布，其预发布版本同样默认使用新版。期间仍可通过 `?design=next` 或界面内开关进入新版。
-
-默认值由版本号推导，发版时**不需要改代码**；但每次发版前必须用 `?design=next` 完整验收新版。
+`src/util/Design.js` 的 `DEFAULT_DESIGN` 决定未指定时的默认界面。3.0.0 正式发布后新版设计即为默认设计，`DEFAULT_DESIGN` 固定为 `next`，不再根据 `package.json` 版本号区分稳定版与预发布版。旧版仍完整保留，可通过 `?design=legacy` 或界面内开关进入。
 
 ## 3. 界面结构
 
@@ -197,7 +195,7 @@ MW 资源页的 `<SmwpEntry>` 复用 Assets 卡片和详情布局。默认下载
 
 ## 7. 交接要点
 
-- **默认仍是旧版**：`3.0.0` 稳定版发布前，默认设计是旧版，`3.0.0` 正式发布后自动切到新版；不要为了验收手动改 `DEFAULT_DESIGN`，用 `?design=next` 即可。
+- **默认是新版**：`DEFAULT_DESIGN` 固定为 `next`；验收新版直接打开默认地址，验收旧版用 `?design=legacy` 或界面内开关。
 - **任何共享改动都要双向验证**：数据加载、下载链接、直链开关、语言、排序、分页等都在 `src/util/*`，改动后必须同时检查 `?design=legacy` 与 `?design=next`。
 - **新增页面**：`vite.config.js` 的 `input` → `src/util/next/router.js` 的 `ROUTES` → `src/config.js` 的 `navTop` → `src/pages/next/<page>/` 与 `src/pages/<page>/main.js`；新版页面只渲染内容并 `publishShell`。
 - **URL 与 history**：写 URL 一律 `replaceState` 且保留其他参数；抽屉的哨兵条目与路由导航必须按 `backGuard.js` 的约定配合，不要额外 `history.back()`。
