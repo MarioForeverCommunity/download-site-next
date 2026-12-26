@@ -5,6 +5,22 @@
 // - 条目仅收录站点本身的改动，不收录数据（data / list / yaml）更新记录
 export const changelog = [
   {
+    version: "3.0.0",
+    date: "2026-12-26",
+    features: [
+      "Mario Forever 社区下载门户 3.0 正式版发布"
+    ],
+    features_en: [
+      "Mario Forever Download Portal version 3.0 officially released"
+    ],
+    improvements: [],
+    improvements_en: [],
+    fixes: [],
+    fixes_en: [],
+    misc: [],
+    misc_en: []
+  },
+  {
     version: "3.0.0-rc.12",
     date: "2026-12-25",
     features: [
