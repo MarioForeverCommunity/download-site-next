@@ -13,6 +13,7 @@
     "deploy": "bash deploy.sh",
     "generate-images": "bun scripts/generate-image-index.js",
     "generate-api": "bun scripts/generate-api.js",
+    "youtube:check": "bun scripts/check-youtube-links.js",
     "api": "bun server/api.js",
     "api:dev": "bun scripts/dev-api.js",
     "monthly-report": "bun scripts/generate-monthly-report.js",
