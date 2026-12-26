@@ -329,7 +329,7 @@ export const TAG_METADATA = {
   "Alt Numbering": {
     slug: "alt_numbering",
     labels: { "zh-Hans": "替代编号", "zh-Hant": "替代編號", "en": "Alt Numbering", "pl": "Alternatywna numeracja", "ja": "代替ナンバリング", "ko": "대체 번호 매기기" },
-    descriptions: { "zh-Hans": "主世界采用非常规标识符（例如字母、负数、符号），而非标准的正整数编号（1、2、3……）。", "zh-Hant": "主要世界採用非標準識別符（例如：字母、負數、符號），而非標準的正整數編號（1、2、3……）。", "en": "Main worlds use non-standard identifiers (e.g., letters, negative numbers, symbols) instead of standard positive numbering (1, 2, 3...)..", "pl": "Główne światy używają niestandardowych oznaczeń (np. liter, liczb ujemnych, symboli) zamiast standardowej numeracji dodatnimi liczbami (1, 2, 3…).", "ja": "メインワールドに、標準的な正の連番（1、2、3…）ではなく、文字・負の数・記号などの非標準の識別子を使用しています。", "ko": "메인 월드에 표준 양수 번호(1, 2, 3…) 대신 문자, 음수, 기호 등 비표준 식별자를 사용합니다." },
+    descriptions: { "zh-Hans": "主世界采用非常规标识符（例如字母、负数、符号），而非标准的正整数编号（1、2、3……）。", "zh-Hant": "主要世界採用非標準識別符（例如：字母、負數、符號），而非標準的正整數編號（1、2、3……）。", "en": "Main worlds use non-standard identifiers (e.g. letters, negative numbers, symbols) instead of standard positive numbering (1, 2, 3...)..", "pl": "Główne światy używają niestandardowych oznaczeń (np. liter, liczb ujemnych, symboli) zamiast standardowej numeracji dodatnimi liczbami (1, 2, 3…).", "ja": "メインワールドに、標準的な正の連番（1、2、3…）ではなく、文字・負の数・記号などの非標準の識別子を使用しています。", "ko": "메인 월드에 표준 양수 번호(1, 2, 3…) 대신 문자, 음수, 기호 등 비표준 식별자를 사용합니다." },
     colors: { light: { "bg": "#f3e8ff", "border": "#b45dff", "text": "#7d2ec4" }, dark: { "bg": "#2c0054", "border": "#b45dff", "text": "#b45dff" } },
   },
   "Castle": {
