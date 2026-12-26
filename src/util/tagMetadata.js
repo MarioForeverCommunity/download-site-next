@@ -23,7 +23,7 @@ export const TAG_METADATA = {
   "Cancelled": {
     slug: "cancelled",
     labels: { "zh-Hans": "已取消", "zh-Hant": "已取消", "en": "Cancelled", "pl": "Anulowane", "ja": "制作中止", "ko": "제작 중단" },
-    descriptions: { "zh-Hans": "开发者已确认项目取消，且不再进行任何更新。", "zh-Hant": "開發者已確認專案取消，且不會再有後續更新。", "en": "Confirmed by the developer to have been cancelled and will receive no further updates.", "pl": "Deweloper potwierdził anulowanie projektu i zaprzestanie jego dalszego aktualizowania.", "ja": "開発者が制作中止を明言しており、今後の更新はありません。", "ko": "개발자가 제작을 중단했으며 더 이상 업데이트되지 않습니다." },
+    descriptions: { "zh-Hans": "开发者或其他可靠来源已确认项目取消，且不再进行任何更新。", "zh-Hant": "經開發者或其他可靠來源證實，該專案已被取消，且不會再有後續更新。", "en": "Confirmed by the developer or another reliable source to have been cancelled and will receive no further updates.", "pl": "Anulowanie projektu zostało potwierdzone przez dewelopera lub inne wiarygodne źródło; gra nie będzie już aktualizowana.", "ja": "開発者またはその他の信頼できる情報源により制作中止が確認されており、今後の更新はありません。", "ko": "개발자나 기타 신뢰할 수 있는 출처를 통해 취소된 것으로 확인되었으며, 향후 더 이상의 업데이트는 제공되지 않을 예정입니다." },
     colors: { light: { "bg": "#e8e8e8", "border": "#909090", "text": "#606060" }, dark: { "bg": "#282828", "border": "#A7A7A7", "text": "#A7A7A7" } },
   },
   "Christmas": {
@@ -120,7 +120,7 @@ export const TAG_METADATA = {
     slug: "minix",
     labels: { "zh-Hans": "Minix", "zh-Hant": "Minix", "en": "Minix", "pl": "Minix", "ja": "Minix", "ko": "Minix" },
     descriptions: { "zh-Hans": "遵循 Mario Minix 的玩法：用龟壳击杀从天而降的敌人并累积分数。", "zh-Hant": "遵循 Mario Minix 的玩法：使用龜殼擊敗從天而降的敵人並累積分數。", "en": "Follows the Mario Minix formula of killing enemies that fall from the sky with Koopa shells and racking up points.", "pl": "Wykorzystuje formułę Mario Minix: eliminowanie spadających z nieba przeciwników za pomocą skorup Koopa i zdobywanie punktów.", "ja": "空から落ちる敵をノコノコの甲羅で倒して得点を重ねるMario Minix形式の作品です。", "ko": "하늘에서 떨어지는 적을 엉금엉금의 등껍질로 쓰러뜨리고 점수를 얻는 Mario Minix 방식입니다." },
-    colors: { light: { "bg": "#fce7e9", "border": "#d63a4a", "text": "#a10012" }, dark: { "bg": "#2b1013", "border": "#C80018", "text": "#C80018" } },
+    colors: { light: { "bg": "#fde9e9", "border": "#df0000", "text": "#a50000" }, dark: { "bg": "#400007", "border": "#df0000", "text": "#df0000" } },
   },
   "Mod": {
     slug: "mod",
@@ -326,6 +326,12 @@ export const TAG_METADATA = {
     descriptions: { "zh-Hans": "其中包含一些关卡，里面充斥着数量极其夸张的危险要素，令玩家应接不暇，严重干扰了游戏体验。", "zh-Hant": "包含關卡，其中充斥著數量誇張的危險要素，讓玩家難以招架。", "en": "Contains levels with an absurd amount of hazards that overwhelm the player's experience.", "pl": "Zawiera poziomy z absurdalną ilością przeszkód, które przytłaczają rozgrywkę.", "ja": "常軌を逸した量の障害物があるレベルを含み、プレイヤーの体験を圧倒します。", "ko": "플레이어의 경험을 압도할 정도로 터무니없이 많은 위험 요소가 배치된 레벨들이 포함되어 있습니다." },
     colors: { light: { "bg": "#eaeaf8", "border": "#6d6dc0", "text": "#4a4a9e" }, dark: { "bg": "#1f1f38", "border": "#6d6dc0", "text": "#6d6dc0" } },
   },
+  "Alt Numbering": {
+    slug: "alt_numbering",
+    labels: { "zh-Hans": "替代编号", "zh-Hant": "替代編號", "en": "Alt Numbering", "pl": "Alternatywna numeracja", "ja": "代替ナンバリング", "ko": "대체 번호 매기기" },
+    descriptions: { "zh-Hans": "主世界采用非常规标识符（例如字母、负数、符号），而非标准的正整数编号（1、2、3……）。不包括标题中带有“系列”（Series）字样且使用常规世界编号的游戏。", "zh-Hant": "主要世界採用非標準識別符（例如：字母、負數、符號），而非標準的正整數編號（1、2、3……）。此類別不包含標題中含有「系列」（Series）一詞且使用一般世界編號的遊戲。", "en": "Main worlds use non-standard identifiers (e.g., letters, negative numbers, symbols) instead of standard positive numbering (1, 2, 3...). Excludes games that use \"Series\" in the title with normal world numbers.", "pl": "Główne światy używają niestandardowych oznaczeń (np. liter, liczb ujemnych, symboli) zamiast standardowej numeracji dodatnimi liczbami (1, 2, 3…). Nie dotyczy gier z „Series” w tytule i normalną numeracją światów.", "ja": "メインワールドに、標準的な正の連番（1、2、3…）ではなく、文字・負の数・記号などの非標準の識別子を使用しています。タイトルに「Series」を含み、通常のワールド番号を使用するゲームは除きます。", "ko": "메인 월드에 표준 양수 번호(1, 2, 3…) 대신 문자, 음수, 기호 등 비표준 식별자를 사용합니다. 제목에 'Series'가 있고 일반적인 월드 번호를 사용하는 게임은 제외됩니다." },
+    colors: { light: { "bg": "#f3e8ff", "border": "#b45dff", "text": "#7d2ec4" }, dark: { "bg": "#2c0054", "border": "#b45dff", "text": "#b45dff" } },
+  },
   "Castle": {
     slug: "castle",
     labels: { "zh-Hans": "城堡", "zh-Hant": "城堡", "en": "Castle", "pl": "Zamek", "ja": "城", "ko": "성" },
@@ -521,4 +527,5 @@ export const TAG_GUIDE_ORDER = Object.freeze([
   "Troll",
   "Custom Character",
   "Chaos",
+  "Alt Numbering",
 ]);
