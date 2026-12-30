@@ -109,7 +109,7 @@ scripts/
 ├── generate-image-index.js   图片索引生成
 ├── asset-image-index.js      创作资源图片目录索引
 ├── catalog-artifacts.js      统一生成图片索引与静态 JSON API（build 使用；dev 直接生成索引并后台调用 generate-api）
-├── generate-monthly-report.js 社区目录月报生成
+├── generate-monthly-report.js 社区目录月报生成（先刷新图片索引与静态 API）
 ├── build.js                  完整 release 构建入口
 ├── data-dev-plugin.js        开发期外部数据、索引缓存与整页刷新
 ├── data-paths.js             数据目录解析与有效性检查

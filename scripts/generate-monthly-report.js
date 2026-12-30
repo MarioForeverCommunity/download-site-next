@@ -5,6 +5,7 @@ import { load, YAML11_SCHEMA } from 'js-yaml';
 import { isMobilePlatform } from '../src/util/Misc.js';
 import { buildMfFileUrl, buildMwLevelFileUrl, unwrapInvalidUrl } from '../src/util/DownloadRules.js';
 import { resolveImageMetadata } from '../src/util/CatalogImageRules.js';
+import { generateCatalogArtifacts } from './catalog-artifacts.js';
 import { projectRoot, resolveDataDir } from './data-paths.js';
 
 const rootDir = projectRoot;
@@ -504,12 +505,19 @@ const renderSections = (sections, renderers, separator) => {
 
 // ---------- 主流程 ----------
 
-export function generateMonthlyReport(options = {}) {
+export async function generateMonthlyReport(options = {}) {
   dataDir = resolveDataDir({ dataDir: options.dataDir });
   imageIndexPath = resolve(options.imageIndexPath || join(defaultCacheDir, 'image-index.json'));
+  const apiDir = resolve(options.apiDir || join(defaultCacheDir, 'api'));
   siteBaseUrl = String(
     options.siteOrigin || process.env.MFD_SITE_ORIGIN || 'https://download.marioforever.net'
   ).replace(/\/+$/, '');
+  await generateCatalogArtifacts({
+    dataDir,
+    apiDir,
+    imageIndexPath,
+    siteOrigin: siteBaseUrl,
+  });
   const outputDir = resolve(options.outputDir || rootDir);
   imageIndex = null;
   missingImages.length = 0;
@@ -600,12 +608,13 @@ export function generateMonthlyReport(options = {}) {
   console.log(`\n已写入：${markdownFile}`);
   console.log(`已写入：${bbcodeFile}`);
 
-  return { dataDir, imageIndexPath, outputDir, markdownFile, bbcodeFile };
+  return { dataDir, imageIndexPath, apiDir, outputDir, markdownFile, bbcodeFile };
 }
 
 const valueFlags = new Map([
   ['--data-dir', 'dataDir'],
   ['--image-index', 'imageIndexPath'],
+  ['--api-dir', 'apiDir'],
   ['--site-origin', 'siteOrigin'],
   ['--output-dir', 'outputDir'],
 ]);
@@ -639,11 +648,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (options.help) {
       console.log(
         '用法：bun scripts/generate-monthly-report.js [--data-dir <目录>] ' +
-        '[--image-index <文件>] [--site-origin <URL>] [--output-dir <目录>]'
+        '[--image-index <文件>] [--api-dir <目录>] [--site-origin <URL>] [--output-dir <目录>]'
       );
       console.log(`默认图片索引：${join(defaultCacheDir, 'image-index.json')}`);
+      console.log(`默认 API 目录：${join(defaultCacheDir, 'api')}`);
     } else {
-      generateMonthlyReport(options);
+      await generateMonthlyReport(options);
     }
   } catch (error) {
     console.error(error.message);
