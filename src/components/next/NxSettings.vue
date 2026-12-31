@@ -1,6 +1,13 @@
 <script setup>
 import { computed } from "vue";
-import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getNextPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer, getFilterChipCap, NEXT_PAGE_SIZE_VALUES } from "../../util/GlobalSettingsUtil.js";
+import { downloadOptions, getDefaultSort, setDefaultSort, getUseDirectLink, getShowFileSize, getNextPageSize, setPageSize, getGalleryAutoplay, setGalleryAutoplay, getDataSaverPreference, getFilterDrawer, getFilterChipCap } from "../../util/GlobalSettingsUtil.js";
+import {
+  MAX_PAGE_SIZE,
+  MIN_PAGE_SIZE,
+  PAGE_SIZE_PRESETS,
+  PAGE_SIZE_STEP,
+  normalizePageSize,
+} from "../../util/PageSizeRules.js";
 import { NEXT_DESIGN } from "../../util/Design.js";
 import {
   getLabMergedLevels,
@@ -37,7 +44,7 @@ const text = computed(() => ({
   sort: t("settings.sort"),
   pageSize: t("settings.pageSize"),
   pageSizeHint: t("settings.pageSizeHint"),
-  pageSizes: NEXT_PAGE_SIZE_VALUES.map((value) => ({
+  pageSizes: PAGE_SIZE_PRESETS.map((value) => ({
     value,
     label: t("settings.pageSizeUnit", { n: value }),
   })),
@@ -93,6 +100,15 @@ const filterDrawer = getFilterDrawer();
 const filterChipCap = getFilterChipCap();
 const labMergedLevels = getLabMergedLevels();
 const labSingleColumnCards = getLabSingleColumnCards();
+const pageSizeProgress = computed(() => {
+  const ratio = (pageSize.value - MIN_PAGE_SIZE) / (MAX_PAGE_SIZE - MIN_PAGE_SIZE);
+  return `${Math.min(1, Math.max(0, ratio)) * 100}%`;
+});
+
+function updatePageSizeFromSlider(event) {
+  const next = normalizePageSize(event.target.value);
+  if (next != null) setPageSize(next);
+}
 
 useNxOverlay({
   open: () => props.show,
@@ -166,30 +182,67 @@ useNxOverlay({
           </section>
 
           <section class="nx-section">
-            <div class="nx-section-label">{{ text.pageSize }}</div>
+            <div class="nx-page-size-heading">
+              <div class="nx-section-label">{{ text.pageSize }}</div>
+              <output
+                for="nx-page-size-slider"
+                class="nx-page-size-value"
+              >
+                {{ t("settings.pageSizeUnit", { n: pageSize }) }}
+              </output>
+            </div>
+            <div class="nx-page-size-slider-wrap">
+              <div
+                class="nx-page-size-track"
+                aria-hidden="true"
+              >
+                <span
+                  class="nx-page-size-fill"
+                  :style="{ width: pageSizeProgress }"
+                />
+              </div>
+              <input
+                id="nx-page-size-slider"
+                class="nx-page-size-slider"
+                type="range"
+                :min="MIN_PAGE_SIZE"
+                :max="MAX_PAGE_SIZE"
+                :step="PAGE_SIZE_STEP"
+                :value="pageSize"
+                :aria-label="text.pageSize"
+                :aria-valuetext="t('settings.pageSizeUnit', { n: pageSize })"
+                aria-describedby="nx-page-size-hint"
+                @input="updatePageSizeFromSlider"
+              >
+            </div>
             <div
-              class="nx-checks"
-              role="radiogroup"
+              class="nx-page-size-scale"
+              aria-hidden="true"
+            >
+              <span>{{ MIN_PAGE_SIZE }}</span>
+              <span>{{ MAX_PAGE_SIZE }}</span>
+            </div>
+            <div
+              class="nx-page-size-presets"
+              role="group"
               :aria-label="text.pageSize"
             >
               <button
                 v-for="option in text.pageSizes"
                 :key="option.value"
                 type="button"
-                class="nx-check"
-                :class="{ on: pageSize === option.value }"
-                role="radio"
-                :aria-checked="pageSize === option.value"
+                class="nx-chip"
+                :class="{ 'on-or': pageSize === option.value }"
+                :aria-pressed="pageSize === option.value"
                 @click="setPageSize(option.value)"
               >
-                <span
-                  class="nx-radio"
-                  :class="{ on: pageSize === option.value }"
-                />
                 <span>{{ option.label }}</span>
               </button>
             </div>
-            <p style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;">
+            <p
+              id="nx-page-size-hint"
+              style="font-size:11.5px;color:var(--nx-muted);margin-top:6px;line-height:1.5;"
+            >
               {{ text.pageSizeHint }}
             </p>
           </section>

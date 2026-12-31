@@ -10,6 +10,10 @@ import {
   hasInvalidUrlMarker,
   isFileHubLink as pointsToFileHub,
 } from "./DownloadRules.js";
+import {
+  isValidStoredPageSize,
+  MAX_PAGE_SIZE,
+} from "./PageSizeRules.js";
 
 // Global settings outlive the browser session, like the theme and the design
 // choice (see Theme.js / Design.js): a cookie written without `expires` is
@@ -172,14 +176,14 @@ export function setDefaultSort(value) {
 }
 
 // 作品目录每页显示的记录数（0 表示全部显示，仅旧版提供），新旧版共用同一存储键，缺省 50 条。
-// 新版不提供「全部显示」：旧版设为 0 时新版按最大的 200 条分页，不改动存储值以便切回旧版沿用。
-const PAGE_SIZE_VALUES = [25, 50, 100, 200, 0];
-export const NEXT_PAGE_SIZE_VALUES = [25, 50, 100, 200];
-const MAX_NEXT_PAGE_SIZE = Math.max(...NEXT_PAGE_SIZE_VALUES);
+// 新版可选 20–300 内 5 的倍数；旧版设为 0 时新版按最大值 300 条分页，不改动存储值以便切回旧版沿用。
 const savedPageSize = readStoredString("pageSize");
+const parsedSavedPageSize = savedPageSize == null || savedPageSize.trim() === ""
+  ? null
+  : Number(savedPageSize);
 const pageSize = ref(
-  savedPageSize != null && PAGE_SIZE_VALUES.includes(Number(savedPageSize))
-    ? Number(savedPageSize)
+  isValidStoredPageSize(parsedSavedPageSize)
+    ? parsedSavedPageSize
     : 50
 );
 
@@ -191,14 +195,14 @@ export function getPageSize() {
   return pageSize;
 }
 
-/** 新版目录使用的每页条数：旧版的「全部显示」（0）在新版回落为最大档位。 */
+/** 新版目录使用的每页条数：旧版的「全部显示」（0）在新版回落为最大值 300。 */
 export function getNextPageSize() {
-  return computed(() => (pageSize.value === 0 ? MAX_NEXT_PAGE_SIZE : pageSize.value));
+  return computed(() => (pageSize.value === 0 ? MAX_PAGE_SIZE : pageSize.value));
 }
 
 export function setPageSize(value) {
   const size = Number(value);
-  pageSize.value = PAGE_SIZE_VALUES.includes(size) ? size : 50;
+  pageSize.value = isValidStoredPageSize(size) ? size : 50;
 }
 
 // 桌面端筛选面板抽屉化（全局共享状态，新版读取，localStorage 持久化）。

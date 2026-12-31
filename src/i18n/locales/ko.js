@@ -370,7 +370,7 @@ export default {
       subtitle: "이 브라우저에 저장됩니다",
       sort: "기본 정렬",
       pageSize: "페이지당 항목 수",
-      pageSizeHint: "모든 카탈로그의 목록 및 카드 보기에 공통으로 적용됩니다.",
+      pageSizeHint: "모든 카탈로그의 목록 및 카드 보기에 공통으로 적용됩니다(20–300, 5배수).",
       pageSizeUnit: "{n}",
       pageSizeAll: "모두 표시",
       filter: "필터 패널",

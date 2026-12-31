@@ -359,7 +359,7 @@ export default {
       subtitle: "Zapisywane w tej przeglądarce",
       sort: "Domyślne sortowanie",
       pageSize: "Pozycji na stronę",
-      pageSizeHint: "Wspólne dla wszystkich katalogów, w widoku listy i kart",
+      pageSizeHint: "Wspólne dla wszystkich katalogów (20–300 co 5), w widoku listy i kart",
       pageSizeUnit: "{n}",
       pageSizeAll: "Pokaż wszystkie",
       filter: "Panel filtrów",

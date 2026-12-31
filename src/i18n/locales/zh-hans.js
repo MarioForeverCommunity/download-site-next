@@ -361,7 +361,7 @@ export default {
       subtitle: "这些设置会保存在浏览器中",
       sort: "默认排序",
       pageSize: "每页显示条数",
-      pageSizeHint: "所有作品目录共用，列表与卡片视图均生效",
+      pageSizeHint: "所有作品目录共用（20–300，以 5 为单位），列表与卡片视图均生效",
       pageSizeUnit: "{n} 条",
       pageSizeAll: "全部显示",
       filter: "筛选面板",

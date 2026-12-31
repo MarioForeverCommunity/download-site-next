@@ -375,7 +375,7 @@ export default {
       subtitle: "Saved in this browser",
       sort: "Default sort",
       pageSize: "Records per page",
-      pageSizeHint: "Shared by every catalog, in both list and card view",
+      pageSizeHint: "Shared by every catalog (20–300 in steps of 5), in both list and card view",
       pageSizeUnit: "{n}",
       pageSizeAll: "Show all",
       filter: "Filter pane",

@@ -370,7 +370,7 @@ export default {
       subtitle: "このブラウザーに保存されます",
       sort: "既定の並び順",
       pageSize: "1ページあたりの件数",
-      pageSizeHint: "すべてのカタログのリスト表示とカード表示で共通です。",
+      pageSizeHint: "すべてのカタログのリスト表示とカード表示で共通です（20～300、5 刻み）。",
       pageSizeUnit: "{n}",
       pageSizeAll: "すべて表示",
       filter: "フィルター欄",

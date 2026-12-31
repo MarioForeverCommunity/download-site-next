@@ -356,7 +356,7 @@ export default {
       subtitle: "這些設定會儲存於瀏覽器中",
       sort: "預設排序",
       pageSize: "每頁顯示筆數",
-      pageSizeHint: "所有遊戲目錄共用，清單與卡片檢視均生效",
+      pageSizeHint: "所有遊戲目錄共用（20–300，以 5 筆為級距），清單與卡片檢視均生效",
       pageSizeUnit: "{n} 筆",
       pageSizeAll: "全部顯示",
       filter: "篩選面板",
