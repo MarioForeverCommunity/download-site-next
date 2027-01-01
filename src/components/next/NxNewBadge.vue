@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { useI18n } from "../../i18n/index.js";
+import { isRecentCatalogDate } from "../../util/DateUtil.js";
 
 const props = defineProps({
   date: { type: Date, default: null },
@@ -11,15 +12,9 @@ const props = defineProps({
 });
 
 const { t } = useI18n(() => props.locale);
-const dayMs = 24 * 60 * 60 * 1000;
-function isRecent(date) {
-  if (!date) return false;
-  const age = Math.floor(Date.now() / dayMs) - Math.floor(date.getTime() / dayMs);
-  return age >= 0 && age < 30;
-}
-const isNew = computed(() => isRecent(props.date));
+const isNew = computed(() => isRecentCatalogDate(props.date));
 const isUpdated = computed(() => props.kind === "mf"
-  && isRecent(props.updatedDate));
+  && isRecentCatalogDate(props.updatedDate));
 </script>
 
 <template>

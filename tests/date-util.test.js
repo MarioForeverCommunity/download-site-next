@@ -4,6 +4,7 @@ import {
   formatIsoDate,
   formatLocalDate,
   formatLocalDateTime,
+  isRecentCatalogDate,
 } from "../src/util/DateUtil.js";
 import {
   formatCommitDate,
@@ -24,4 +25,19 @@ test("commit date helpers select the newest valid timestamp", () => {
   assert.equal(formatCommitDate(older), "2026-01-02 03:04:05");
   assert.equal(formatLatestCommitDate(["invalid", older.toISOString(), newer.toISOString()]), "2026-01-03 04:05:06");
   assert.equal(formatCommitDate(null), null);
+});
+
+test("recent catalog dates change at the visitor's local midnight", () => {
+  const release = new Date("2026-01-01");
+  assert.equal(isRecentCatalogDate(release, { now: new Date(2026, 0, 1, 0, 30) }), true);
+  assert.equal(isRecentCatalogDate(release, { now: new Date(2025, 11, 31, 23, 59) }), false);
+  assert.equal(isRecentCatalogDate(release, { now: new Date(2026, 0, 2, 0, 0) }), true);
+});
+
+test("recent catalog dates use 30 calendar days and accept local date values", () => {
+  const now = new Date(2026, 0, 31, 0, 30);
+  assert.equal(isRecentCatalogDate(new Date("2026-01-02"), { now }), true);
+  assert.equal(isRecentCatalogDate(new Date("2026-01-01"), { now }), false);
+  assert.equal(isRecentCatalogDate(new Date(2026, 0, 2, 12), { now }), true);
+  assert.equal(isRecentCatalogDate(null, { now }), false);
 });
